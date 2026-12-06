@@ -53,7 +53,7 @@ export const kmsGenerateKeySchema = z.object({
 	algorithm: z
 		.string()
 		.describe(
-			"PQC algorithm (for example kyber-768, hqc-192, dilithium-3, sphincs-shake-256f-simple, mayo-2, cross-rsdp-192-balanced, falcon-512). See the tenant-enabled QNSI catalog.",
+			"PQC algorithm (for example kyber-768 for ML-KEM-768, frodokem-976-aes, dilithium-3 for ML-DSA-65, sphincs-shake-256f-simple for SLH-DSA, falcon-512 for FN-DSA-512, mayo-2). KEM keys are ML-KEM or FrodoKEM only; the tenant's crypto policy decides the rest.",
 		),
 	label: z.string().optional().describe("Human-readable key label"),
 	metadata: z.record(z.string(), z.string()).optional().describe("Key metadata tags"),

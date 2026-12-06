@@ -1,12 +1,15 @@
 ---
+
 title: Governed Migration Execution
 description: Execute PQC migration plans with hash-bound review, four-eyes approval, durable waves, recovery, and reconciliation evidence.
 last_updated: 2026-07-20
 source_files:
-  - /apps/crypto-inventory-service/src/routes/migration-execution.ts
-  - /apps/crypto-inventory-service/src/routes/migration-cutover.ts
-  - /apps/crypto-inventory-service/src/services/migration-execution-service.ts
-  - /apps/crypto-inventory-service/src/services/migration-asset-action-store.ts
+
+- /apps/crypto-inventory-service/src/routes/migration-execution.ts
+- /apps/crypto-inventory-service/src/routes/migration-cutover.ts
+- /apps/crypto-inventory-service/src/services/migration-execution-service.ts
+- /apps/crypto-inventory-service/src/services/migration-asset-action-store.ts
+
 ---
 
 # Governed Migration Execution
@@ -16,8 +19,10 @@ The execution workflow binds operator approval to an exact dry-run, records ever
 event, divides large estates into durable waves, and stops ambiguous provider outcomes from
 being reported as successful without evidence.
 
-New execution is entitlement and feature gated. Read-only execution history remains available
-so operators can investigate prior work even when the execution feature is disabled.
+New execution is entitlement and feature gated: a dry-run, a request, an approval or a resume
+needs the Crypto Migration Automation add-on, in the console and through the API. Read-only
+execution history, pause, cancel, cutover confirmation and reconciliation remain available so
+operators can investigate, stop and finish prior work after the add-on ends.
 
 ## Control flow
 

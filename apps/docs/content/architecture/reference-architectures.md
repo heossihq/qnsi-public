@@ -1,4 +1,5 @@
 ---
+
 title: Enterprise Reference Architectures
 description: Cloud, private-connectivity, on-premises, and disconnected QNSI deployment patterns with explicit qualification boundaries.
 ---
@@ -15,13 +16,13 @@ The edge is the external transport-policy boundary. It resolves identity, tenant
 
 ## Request lifecycle
 
-| Stage | Boundary | Result |
-| --- | --- | --- |
-| 1. Request | Workload or integration to QNSI Edge | An authenticated, tenant-scoped request enters the external policy boundary. |
-| 2. Decision | Edge to identity and decision | Identity, tenant, entitlement, policy, and capability context resolve to permit or deny. |
-| 3. Operation | Edge to eligible service | A permitted request is routed to the qualified service operation. |
-| 4. Evidence | Service to audit and evidence | Available decision and operation evidence is recorded with bounded references. |
-| 5. Response | Edge to workload | The result returns within the same tenant and policy context. |
+| Stage        | Boundary                             | Result                                                                                   |
+| ------------ | ------------------------------------ | ---------------------------------------------------------------------------------------- |
+| 1. Request   | Workload or integration to QNSI Edge | An authenticated, tenant-scoped request enters the external policy boundary.             |
+| 2. Decision  | Edge to identity and decision        | Identity, tenant, entitlement, policy, and capability context resolve to permit or deny. |
+| 3. Operation | Edge to eligible service             | A permitted request is routed to the qualified service operation.                        |
+| 4. Evidence  | Service to audit and evidence        | Available decision and operation evidence is recorded with bounded references.           |
+| 5. Response  | Edge to workload                     | The result returns within the same tenant and policy context.                            |
 
 This is a control-flow model. It does not assert that every service operation emits every evidence type.
 

@@ -1,12 +1,15 @@
 ---
+
 title: Key Rotation
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
-  - /apps/kms-service/src/config/env.ts
-  - /apps/storage-service/src/config/env.ts
+
+- /apps/kms-service/src/config/env.ts
+- /apps/storage-service/src/config/env.ts
+
 ---
 
 # Key Rotation
@@ -31,26 +34,28 @@ QNSI supports automatic and manual key rotation.
 ## Key versions
 
 Keys maintain version history:
+
 ```json
 {
-  "keyId": "key-uuid",
-  "currentVersion": 3,
-  "versions": [
-    {"version": 1, "state": "destroyed"},
-    {"version": 2, "state": "deactivated"},
-    {"version": 3, "state": "active"}
-  ]
+	"keyId": "key-uuid",
+	"currentVersion": 3,
+	"versions": [
+		{ "version": 1, "state": "destroyed" },
+		{ "version": 2, "state": "deactivated" },
+		{ "version": 3, "state": "active" }
+	]
 }
 ```
 
 ## Automatic rotation
 
 Configure rotation schedule:
+
 ```json
 {
-  "rotationPeriod": "90d",
-  "autoRotate": true,
-  "retainVersions": 3
+	"rotationPeriod": "90d",
+	"autoRotate": true,
+	"retainVersions": 3
 }
 ```
 
@@ -82,6 +87,7 @@ POST /kms/v1/keys/{keyId}/upgrade
 ## Rotation audit
 
 Rotation events are logged:
+
 - Old version ID
 - New version ID
 - Trigger reason

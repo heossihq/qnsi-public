@@ -1,9 +1,11 @@
 ---
+
 title: Algorithm Agility
 version: 0.0.1
 last_updated: 2026-09-15
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # Algorithm Agility
 
 QNSI is designed for algorithm agility to adapt to cryptographic advances.
@@ -24,22 +26,28 @@ remain in the denominator, and an empty inventory scores zero.
 ## Implementation
 
 ### Algorithm identifiers
+
 All cryptographic operations include algorithm ID:
+
 ```json
 {
-  "algorithm": "aes-256-gcm",
-  "keyId": "key-uuid"
+	"algorithm": "aes-256-gcm",
+	"keyId": "key-uuid"
 }
 ```
 
 ### Ciphertext format
+
 Ciphertext includes metadata:
+
 ```
 [version][algorithm][key-id][iv][ciphertext][tag]
 ```
 
 ### Key metadata
+
 Keys store algorithm information:
+
 ```json
 {
   "keyId": "uuid",
@@ -64,16 +72,19 @@ their connectors provide an authenticated, verifiable rotation path.
 ## Supported algorithms
 
 ### Current
+
 - AES-256-GCM, ChaCha20-Poly1305
 - Ed25519, Dilithium, Falcon
 - X25519, Kyber
 
 ### Deprecated
+
 - Listed in `/changes/crypto-sunset.md`
 
 ## Configuration
 
 Algorithm preferences configurable:
+
 ```
 PREFERRED_SYMMETRIC=aes-256-gcm
 PREFERRED_SIGNATURE=dilithium-3

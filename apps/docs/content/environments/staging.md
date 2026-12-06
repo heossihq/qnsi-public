@@ -1,4 +1,5 @@
 ---
+
 title: Staging Environment
 version: 0.0.1
 last_updated: 2026-04-23
@@ -35,25 +36,31 @@ Base URL: provided per deployment
 ## Configuration
 
 ### SDK
+
 ```typescript
 import { VaultClient, requestServiceToken } from "@heossihq/qnsi";
 
 const baseUrl = process.env["QNSI_BASE_URL"] ?? "";
 const token = await requestServiceToken({
-  authServiceUrl: baseUrl,
-  serviceId: process.env["QNSI_SERVICE_ID"] ?? "",
-  serviceSecret: process.env["QNSI_SERVICE_SECRET"] ?? "",
-  audience: "internal-service",
+	authServiceUrl: baseUrl,
+	serviceId: process.env["QNSI_SERVICE_ID"] ?? "",
+	serviceSecret: process.env["QNSI_SERVICE_SECRET"] ?? "",
+	audience: "internal-service",
 });
 if (!token) {
-  throw new Error("Failed to obtain service token");
+	throw new Error("Failed to obtain service token");
 }
 
 const vault = new VaultClient({ baseUrl, apiKey: token.accessToken });
-await vault.createSecret({ tenantId: "<tenant_uuid>", name: "example-secret", payload: "<base64_payload>" });
+await vault.createSecret({
+	tenantId: "<tenant_uuid>",
+	name: "example-secret",
+	payload: "<base64_payload>",
+});
 ```
 
 ### CLI
+
 ```bash
 export QNSI_EDGE_GATEWAY_URL=<staging_base_url>
 export QNSI_TENANT_ID=<tenant_uuid>
@@ -64,12 +71,14 @@ export QNSI_SERVICE_SECRET=<service_secret>
 ## Characteristics
 
 ### Similar to production
+
 - Same API versions
 - Same authentication
 - Same rate limits (reduced)
 - Real HSM (shared)
 
 ### Differences from production
+
 - Separate data
 - Lower SLAs
 - More frequent updates
@@ -84,11 +93,12 @@ export QNSI_SERVICE_SECRET=<service_secret>
 ## Rate limits
 
 Staging has reduced limits:
+
 | Endpoint | Production | Staging |
-|----------|------------|---------|
-| Auth | 100/s | 10/s |
-| KMS | 50/s | 5/s |
-| Vault | 50/s | 5/s |
+| -------- | ---------- | ------- |
+| Auth     | 100/s      | 10/s    |
+| KMS      | 50/s       | 5/s     |
+| Vault    | 50/s       | 5/s     |
 
 ## Monitoring
 

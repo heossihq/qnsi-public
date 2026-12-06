@@ -1,11 +1,10 @@
 ---
+
 title: Identity & Access
 description: Identity layer - authentication flows, federation, MFA, WebAuthn, and risk-based policies.
 ---
 
 # Identity & Access
-
-Identity layer - authentication flows, federation, MFA, WebAuthn, and risk-based policies.
 
 ## Pages
 
@@ -22,4 +21,3 @@ Identity layer - authentication flows, federation, MFA, WebAuthn, and risk-based
 - [Session Management](./session-management)
 - [Token Model](./token-model)
 - [WebAuthn](./webauthn)
-

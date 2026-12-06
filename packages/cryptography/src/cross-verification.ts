@@ -9,7 +9,7 @@
  * - Enterprise tiers: signature verification on critical operations
  * - Government tier: all signature and KEM operations must be dual-verified
  *
- * The 18 overlapping algorithms (noble ∩ liboqs):
+ * The 20 overlapping algorithms (noble ∩ liboqs):
  *   KEM: kyber-512, kyber-768, kyber-1024
  *   SIG: dilithium-2, dilithium-3, dilithium-5,
  *        sphincs-sha2-{128,192,256}{f,s}-simple,
@@ -58,6 +58,11 @@ const CROSS_VERIFIABLE_SIGNATURE_ALGORITHMS: ReadonlySet<string> = new Set([
 	"sphincs-shake-192s-simple",
 	"sphincs-shake-256f-simple",
 	"sphincs-shake-256s-simple",
+	// FN-DSA (FIPS 206, not yet published). Included because @noble/post-quantum ships Falcon,
+	// so a liboqs Falcon signature can be independently checked by the secondary
+	// provider. Draft status is a policy question, not a capability question.
+	"falcon-512",
+	"falcon-1024",
 ]);
 
 /**

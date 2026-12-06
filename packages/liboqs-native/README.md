@@ -4,7 +4,6 @@ This workspace package hosts the liboqs Node-API addon used whenever services
 set `PQC_LIBOQS_MODULE=@heossihq/liboqs-native`.
 
 Key characteristics:
-
 - **Prebuilds-first** - we generate prebuilt binaries via `prebuildify` and ship
   them under `prebuilds/<platform>-<arch>/node.napi.node`.
 - **Auto-fallback** - if a prebuild is missing the `install` script runs

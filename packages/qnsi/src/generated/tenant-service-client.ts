@@ -91,62 +91,6 @@ export class TenantSurfaceClient {
 	}
 
 	/**
-	 * GET /v1/tenants/:tenantId/policy -
-	 * Classification: PROTECTED.
-	 */
-	async getTenantsTenantIdPolicy(tenantId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(tenantId)}/policy`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * PUT /v1/tenants/:tenantId/policy -
-	 * Classification: PROTECTED.
-	 */
-	async putTenantsTenantIdPolicy(
-		tenantId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"PUT",
-			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(tenantId)}/policy`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * GET /v1/tenants/:tenantId/entitlements -
-	 * Classification: PROTECTED.
-	 */
-	async getTenantsTenantIdEntitlements(tenantId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(tenantId)}/entitlements`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * GET /v1/policy-bundles/:tenantId -
-	 * Classification: PROTECTED.
-	 */
-	async getPolicyBundlesTenantId(tenantId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/v1/policy-bundles/${encodePathSegment(tenantId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
 	 * POST /tenant/v1/health/snapshots -
 	 * Classification: PROTECTED.
 	 */
@@ -438,24 +382,6 @@ export class TenantSurfaceClient {
 	}
 
 	/**
-	 * POST /tenant/v1/onboarding/workflows/:workflowId/steps/:stepId/result -
-	 * Classification: PROTECTED.
-	 */
-	async postOnboardingWorkflowsWorkflowIdStepsStepIdResult(
-		workflowId: string,
-		stepId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/onboarding/workflows/${encodePathSegment(workflowId)}/steps/${encodePathSegment(stepId)}/result`,
-			body,
-			opts,
-		);
-	}
-
-	/**
 	 * GET /tenant/v1/onboarding/stats -
 	 * Classification: PROTECTED.
 	 */
@@ -535,24 +461,6 @@ export class TenantSurfaceClient {
 	}
 
 	/**
-	 * POST /tenant/v1/isolation/audits/:auditId/checks/:checkId/result -
-	 * Classification: PROTECTED.
-	 */
-	async postIsolationAuditsAuditIdChecksCheckIdResult(
-		auditId: string,
-		checkId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/isolation/audits/${encodePathSegment(auditId)}/checks/${encodePathSegment(checkId)}/result`,
-			body,
-			opts,
-		);
-	}
-
-	/**
 	 * GET /tenant/v1/isolation/findings -
 	 * Classification: PROTECTED.
 	 */
@@ -594,36 +502,6 @@ export class TenantSurfaceClient {
 			"GET",
 			`${PATH_PREFIX}/v1/isolation/current-status`,
 			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * GET /tenant/v1/internal/entitlements/:tenantId - Internal authoritative tenant entitlement state read
-	 * Classification: PROTECTED.
-	 */
-	async getInternalEntitlementsTenantId(tenantId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/v1/internal/entitlements/${encodePathSegment(tenantId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /tenant/v1/internal/entitlements/:tenantId/apply - Internal atomic billing-signed entitlement apply
-	 * Classification: PROTECTED.
-	 */
-	async postInternalEntitlementsTenantIdApply(
-		tenantId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/internal/entitlements/${encodePathSegment(tenantId)}/apply`,
-			body,
 			opts,
 		);
 	}
@@ -676,10 +554,182 @@ export class TenantSurfaceClient {
 	}
 
 	/**
-	 * POST /tenant/v1/invitations/accept - Accept an invitation by one-time token
+	 * GET /tenant/v1/tenants/:id/add-ons - Read the workspace's add-ons
 	 * Classification: PROTECTED.
 	 */
-	async postInvitationsAccept(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/invitations/accept`, body, opts);
+	async getTenantsIdAddOns(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(id)}/add-ons`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /tenant/v1/tenants/:id/approvals/:approvalId - Read a crypto-policy approval request
+	 * Classification: PROTECTED.
+	 */
+	async getTenantsIdApprovalsApprovalId(
+		id: string,
+		approvalId: string,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(id)}/approvals/${encodePathSegment(approvalId)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /tenant/v1/tenants/:id/crypto-policy-v1 - Read the workspace crypto policy
+	 * Classification: PROTECTED.
+	 */
+	async getTenantsIdCryptoPolicyV1(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(id)}/crypto-policy-v1`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /tenant/v1/tenants/:id/crypto-policy-v1/history - Read crypto-policy history
+	 * Classification: PROTECTED.
+	 */
+	async getTenantsIdCryptoPolicyV1History(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(id)}/crypto-policy-v1/history`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * PUT /tenant/v1/tenants/:id/crypto-policy-v1 - Change the workspace crypto policy
+	 * Classification: PROTECTED.
+	 */
+	async putTenantsIdCryptoPolicyV1(
+		id: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"PUT",
+			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(id)}/crypto-policy-v1`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /tenant/v1/tenants/:id/crypto-policy-v1/rollback - Roll the crypto policy back
+	 * Classification: PROTECTED.
+	 */
+	async postTenantsIdCryptoPolicyV1Rollback(
+		id: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(id)}/crypto-policy-v1/rollback`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /tenant/v1/tenants/:id/crypto-policy-v1/tier0/enable - Enable crypto tier 0
+	 * Classification: PROTECTED.
+	 */
+	async postTenantsIdCryptoPolicyV1Tier0Enable(
+		id: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(id)}/crypto-policy-v1/tier0/enable`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /tenant/v1/tenants/:id/crypto-policy-v1/tier0/disable - Disable crypto tier 0
+	 * Classification: PROTECTED.
+	 */
+	async postTenantsIdCryptoPolicyV1Tier0Disable(
+		id: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(id)}/crypto-policy-v1/tier0/disable`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /tenant/v1/tenants/:id/crypto-policy-v1/tier4/enable - Enable crypto tier 4
+	 * Classification: PROTECTED.
+	 */
+	async postTenantsIdCryptoPolicyV1Tier4Enable(
+		id: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(id)}/crypto-policy-v1/tier4/enable`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /tenant/v1/tenants/:id/domains - List the workspace's domains
+	 * Classification: PROTECTED.
+	 */
+	async getTenantsIdDomains(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(id)}/domains`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /tenant/v1/tenants/:id/integrations - List the workspace's integrations
+	 * Classification: PROTECTED.
+	 */
+	async getTenantsIdIntegrations(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(id)}/integrations`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /tenant/v1/tenants/:id/session-settings - Read session settings
+	 * Classification: PROTECTED.
+	 */
+	async getTenantsIdSessionSettings(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(id)}/session-settings`,
+			undefined,
+			opts,
+		);
 	}
 }

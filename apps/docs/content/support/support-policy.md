@@ -1,4 +1,5 @@
 ---
+
 title: Support Policy
 version: 1.0.0
 last_updated: 2026-04-23
@@ -15,48 +16,48 @@ The current authoritative Support and Maintenance Policy is published at https:/
 
 ### 1.1 Community Support (Free, Dev Starter)
 
-| Attribute | Details |
-|-----------|---------|
-| **Availability** | Best effort |
-| **Channels** | Documentation, GitHub Discussions, Stack Overflow (`qnsi` tag) |
-| **Response Time** | No guaranteed response time |
-| **Scope** | Self-service troubleshooting |
+| Attribute         | Details                                                        |
+| ----------------- | -------------------------------------------------------------- |
+| **Availability**  | Best effort                                                    |
+| **Channels**      | Documentation, GitHub Discussions, Stack Overflow (`qnsi` tag) |
+| **Response Time** | No guaranteed response time                                    |
+| **Scope**         | Self-service troubleshooting                                   |
 
 ### 1.2 Standard Support (Dev Pro, Dev Elite)
 
-| Attribute | Details |
-|-----------|---------|
-| **Availability** | Business hours (9:00-18:00 SGT, Mon-Fri) |
-| **Channels** | Email, Support Portal |
-| **Response Time** | 24 business hours |
-| **Scope** | Technical issues, configuration guidance |
+| Attribute         | Details                                  |
+| ----------------- | ---------------------------------------- |
+| **Availability**  | Business hours (9:00-18:00 SGT, Mon-Fri) |
+| **Channels**      | Email, Support Portal                    |
+| **Response Time** | 24 business hours                        |
+| **Scope**         | Technical issues, configuration guidance |
 
 ### 1.3 Business Support (Business Team, Business Advanced, Business Elite)
 
-| Attribute | Details |
-|-----------|---------|
-| **Availability** | Extended hours (8:00-22:00 SGT, Mon-Fri) |
-| **Channels** | Email, Support Portal, Chat |
-| **Response Time** | 4 business hours |
-| **Scope** | Technical issues, architecture guidance, onboarding assistance |
+| Attribute         | Details                                                        |
+| ----------------- | -------------------------------------------------------------- |
+| **Availability**  | Extended hours (8:00-22:00 SGT, Mon-Fri)                       |
+| **Channels**      | Email, Support Portal, Chat                                    |
+| **Response Time** | 4 business hours                                               |
+| **Scope**         | Technical issues, architecture guidance, onboarding assistance |
 
 ### 1.4 Enterprise Support (Enterprise Standard, Enterprise Pro)
 
-| Attribute | Details |
-|-----------|---------|
-| **Availability** | 24×7 for Severity 1 issues |
-| **Channels** | Email, Support Portal, Chat, Phone |
-| **Response Time** | 1 hour (Severity 1), 4 hours (Severity 2) |
-| **Scope** | Full technical support, architecture reviews, dedicated onboarding |
+| Attribute         | Details                                                            |
+| ----------------- | ------------------------------------------------------------------ |
+| **Availability**  | 24×7 for Severity 1 issues                                         |
+| **Channels**      | Email, Support Portal, Chat, Phone                                 |
+| **Response Time** | 1 hour (Severity 1), 4 hours (Severity 2)                          |
+| **Scope**         | Full technical support, architecture reviews, dedicated onboarding |
 
 ### 1.5 Elite Support (Enterprise Elite, Specialized)
 
-| Attribute | Details |
-|-----------|---------|
-| **Availability** | 24×7 |
-| **Channels** | All channels + dedicated Slack channel |
-| **Response Time** | 15 minutes (Severity 1), 1 hour (Severity 2) |
-| **Scope** | Full support + named account team, quarterly business reviews |
+| Attribute         | Details                                                       |
+| ----------------- | ------------------------------------------------------------- |
+| **Availability**  | 24×7                                                          |
+| **Channels**      | All channels + dedicated Slack channel                        |
+| **Response Time** | 15 minutes (Severity 1), 1 hour (Severity 2)                  |
+| **Scope**         | Full support + named account team, quarterly business reviews |
 
 ## 2. Support Add-Ons
 
@@ -85,23 +86,23 @@ The following support enhancements are available for purchase:
 
 ## 3. Severity Definitions
 
-| Severity | Definition | Examples |
-|----------|------------|----------|
+| Severity         | Definition                                                        | Examples                                                                               |
+| ---------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | **1 - Critical** | Production system down, complete loss of service, security breach | API returning 5xx for all requests, data breach detected, encryption keys inaccessible |
-| **2 - High** | Major functionality impaired, significant performance degradation | Intermittent API failures, latency >5x normal, partial service outage |
-| **3 - Medium** | Minor functionality impaired, workaround available | Non-critical feature unavailable, documentation unclear, minor performance issue |
-| **4 - Low** | General questions, feature requests, minor issues | How-to questions, enhancement requests, cosmetic issues |
+| **2 - High**     | Major functionality impaired, significant performance degradation | Intermittent API failures, latency >5x normal, partial service outage                  |
+| **3 - Medium**   | Minor functionality impaired, workaround available                | Non-critical feature unavailable, documentation unclear, minor performance issue       |
+| **4 - Low**      | General questions, feature requests, minor issues                 | How-to questions, enhancement requests, cosmetic issues                                |
 
 ## 4. Response Time Targets
 
 Response times are measured from ticket submission to first substantive response.
 
-| Severity | Community | Standard | Business | Enterprise | Elite |
-|----------|-----------|----------|----------|------------|-------|
-| **1 - Critical** | Best effort | 24h | 4h | 1h | 15min |
-| **2 - High** | Best effort | 24h | 4h | 4h | 1h |
-| **3 - Medium** | Best effort | 48h | 8h | 8h | 4h |
-| **4 - Low** | Best effort | 72h | 24h | 24h | 8h |
+| Severity         | Community   | Standard | Business | Enterprise | Elite |
+| ---------------- | ----------- | -------- | -------- | ---------- | ----- |
+| **1 - Critical** | Best effort | 24h      | 4h       | 1h         | 15min |
+| **2 - High**     | Best effort | 24h      | 4h       | 4h         | 1h    |
+| **3 - Medium**   | Best effort | 48h      | 8h       | 8h         | 4h    |
+| **4 - Low**      | Best effort | 72h      | 24h      | 24h        | 8h    |
 
 **Note:** Response times are targets, not guarantees, except where explicitly stated in your subscription agreement.
 
@@ -110,6 +111,7 @@ Response times are measured from ticket submission to first substantive response
 ### 5.1 Support Portal
 
 Primary channel for all support requests:
+
 ```
 https://cloud.qnsi.heossi.com/support
 ```
@@ -126,6 +128,7 @@ https://cloud.qnsi.heossi.com/support
 ### 5.3 Documentation
 
 Self-service resources:
+
 ```
 https://docs.qnsi.heossi.com
 ```
@@ -133,6 +136,7 @@ https://docs.qnsi.heossi.com
 ### 5.4 Status Page
 
 Real-time service status:
+
 ```
 https://qnsi.heossi.com#overview
 ```

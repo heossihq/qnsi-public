@@ -1,9 +1,11 @@
 ---
+
 title: Root of Trust
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # Root of Trust
 
 The root of trust establishes the foundation for all cryptographic operations.
@@ -11,6 +13,7 @@ The root of trust establishes the foundation for all cryptographic operations.
 ## Root key
 
 The root key is the top of the key hierarchy:
+
 - Generated in HSM during initialization
 - Never exported from HSM
 - Used only to wrap Tenant Master Keys
@@ -36,6 +39,7 @@ Root key creation follows a ceremony:
 ## Recovery
 
 If HSM fails:
+
 1. Provision new HSM cluster
 2. Assemble custodian quorum
 3. Restore root key from backup
@@ -45,6 +49,7 @@ If HSM fails:
 ## Attestation
 
 Root of trust verified via:
+
 - HSM attestation reports
 - Firmware version verification
 - Tamper-evident seals

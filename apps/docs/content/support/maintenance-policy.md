@@ -1,4 +1,5 @@
 ---
+
 title: Maintenance Policy
 version: 1.0.0
 last_updated: 2026-04-23
@@ -35,10 +36,10 @@ Unplanned maintenance required for security patches or critical fixes.
 
 Scheduled maintenance is performed during low-traffic periods:
 
-| Region | Maintenance Window (Local Time) |
-|--------|--------------------------------|
+| Region                   | Maintenance Window (Local Time)  |
+| ------------------------ | -------------------------------- |
 | Asia-Pacific (Singapore) | Tuesday/Thursday 02:00-06:00 SGT |
-| Additional regions | As defined per region |
+| Additional regions       | As defined per region            |
 
 ### 2.2 Window Preferences
 
@@ -48,19 +49,19 @@ Enterprise Elite and Specialized customers may request custom maintenance window
 
 ### 3.1 Scheduled Maintenance
 
-| Notice Period | Maintenance Type |
-|---------------|------------------|
-| 7 days | Major infrastructure changes, potential impact |
-| 3 days | Standard maintenance, minimal impact |
-| 24 hours | Reminder notification |
+| Notice Period | Maintenance Type                               |
+| ------------- | ---------------------------------------------- |
+| 7 days        | Major infrastructure changes, potential impact |
+| 3 days        | Standard maintenance, minimal impact           |
+| 24 hours      | Reminder notification                          |
 
 ### 3.2 Emergency Maintenance
 
-| Notice Period | Situation |
-|---------------|-----------|
-| Immediate | Active security threat or critical system failure |
-| 1 hour | Urgent security patch with known exploit |
-| 4 hours | Important security patch, no known active exploit |
+| Notice Period | Situation                                         |
+| ------------- | ------------------------------------------------- |
+| Immediate     | Active security threat or critical system failure |
+| 1 hour        | Urgent security patch with known exploit          |
+| 4 hours       | Important security patch, no known active exploit |
 
 ## 4. Notification Channels
 
@@ -74,6 +75,7 @@ Maintenance notifications are communicated through:
 ### 4.1 Subscribing to Notifications
 
 To receive maintenance notifications:
+
 - Log in to Cloud Portal → Settings → Notifications
 - Enable "Maintenance Notifications" for your preferred channels
 
@@ -108,6 +110,7 @@ Scheduled maintenance during announced maintenance windows is excluded from SLA 
 3. Maintenance duration did not exceed the announced duration by more than 50%
 
 Emergency maintenance is excluded from SLA calculations when:
+
 1. Required to address an active security threat
 2. Required to prevent imminent service failure
 3. Announced as soon as reasonably possible

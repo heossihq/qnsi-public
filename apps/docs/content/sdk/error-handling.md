@@ -1,14 +1,17 @@
 ---
+
 title: SDK Error Handling
-version: 0.6.0
-last_updated: 2026-07-20
+version: 0.7.0
+last_updated: 2026-11-03
 copyright: © 2025-2026 HEOSSI. All rights reserved.
 license: Apache-2.0
 source_files:
-  - /packages/qnsi/src/errors.ts
-  - /sdks/python/qnsi/src/qnsi/_errors.py
-  - /sdks/go/qnsi/internal/qnsicore/errors.go
-  - /sdks/rust/qnsi/src/errors.rs
+
+- /packages/qnsi/src/errors.ts
+- /sdks/python/qnsi/src/qnsi/_errors.py
+- /sdks/go/qnsi/internal/qnsicore/errors.go
+- /sdks/rust/qnsi/src/errors.rs
+
 ---
 
 > **Note** - As of 2026-04-30, the per-service `@heossihq/qnsi-vault-sdk` package is consolidated into the unified `@heossihq/qnsi` SDK (one package per language). New integrations should use:
@@ -21,17 +24,16 @@ source_files:
 >
 > See [SDK overview](../sdk/) for the consolidated package. The per-service shapes documented below remain accurate at the wire level (REST/gRPC) and are kept for reference.
 
-
 # SDK Error Handling
 
 Every QNSI SDK distinguishes four kinds of failure so callers can branch on the failure mode without parsing error strings:
 
-| Kind | When it fires |
-|---|---|
-| Network | DNS, TLS, timeout, or connection failure reaching the QNSI edge gateway |
-| Auth | API key rejected at activation (HTTP 401/403 from `/billing/v1/sdk/activate`) |
-| API | A QNSI service returned a 4xx/5xx with a structured body |
-| Webhook | Signature mismatch, timestamp out of skew, malformed payload, missing fields |
+| Kind    | When it fires                                                                 |
+| ------- | ----------------------------------------------------------------------------- |
+| Network | DNS, TLS, timeout, or connection failure reaching the QNSI edge gateway       |
+| Auth    | API key rejected at activation (HTTP 401/403 from `/billing/v1/sdk/activate`) |
+| API     | A QNSI service returned a 4xx/5xx with a structured body                      |
+| Webhook | Signature mismatch, timestamp out of skew, malformed payload, missing fields  |
 
 The class names differ per language but the taxonomy is identical, so the same `try`/`catch`/`Result` shape ports across stacks.
 
@@ -43,11 +45,11 @@ import { QnsiApiError, QnsiClient, QnsiNetworkError } from "@heossihq/qnsi";
 const qnsi = new QnsiClient({ apiKey: process.env.QNSI_API_KEY! });
 
 try {
-  await qnsi.vault.getSecret("missing");
+	await qnsi.vault.getSecret("missing");
 } catch (err) {
-  if (err instanceof QnsiApiError) console.log("HTTP", err.statusCode, err.code);
-  else if (err instanceof QnsiNetworkError) console.log("could not reach QNSI:", err.message);
-  else throw err;
+	if (err instanceof QnsiApiError) console.log("HTTP", err.statusCode, err.code);
+	else if (err instanceof QnsiNetworkError) console.log("could not reach QNSI:", err.message);
+	else throw err;
 }
 ```
 
@@ -138,18 +140,18 @@ All SDK errors extend the unchecked `QnsiException` base class - catch `QnsiExce
 
 QNSI services map to standard HTTP semantics:
 
-| Status | Meaning | Common cause |
-|---|---|---|
-| 400 | Bad request | Validation failure on request body |
-| 401 | Unauthorised | API key invalid OR activation token expired (SDK retries once) |
-| 402 | Payment required | Tier does not entitle the call (e.g. SSE on free tier) |
-| 403 | Forbidden | RBAC / capability check failed |
-| 404 | Not found | Resource id does not exist for the tenant |
-| 409 | Conflict | Idempotency key reuse with mismatched body, version mismatch on update |
-| 422 | Unprocessable | Semantically invalid request (e.g. unsupported algorithm name) |
-| 429 | Too many requests | Quota exhausted; retry after `Retry-After` header |
-| 502 | Bad gateway | Upstream service temporarily unavailable |
-| 503 | Service unavailable | Tenant entitlement state cannot be resolved |
+| Status | Meaning             | Common cause                                                           |
+| ------ | ------------------- | ---------------------------------------------------------------------- |
+| 400    | Bad request         | Validation failure on request body                                     |
+| 401    | Unauthorised        | API key invalid OR activation token expired (SDK retries once)         |
+| 402    | Payment required    | Tier does not entitle the call (e.g. SSE on free tier)                 |
+| 403    | Forbidden           | RBAC / capability check failed                                         |
+| 404    | Not found           | Resource id does not exist for the tenant                              |
+| 409    | Conflict            | Idempotency key reuse with mismatched body, version mismatch on update |
+| 422    | Unprocessable       | Semantically invalid request (e.g. unsupported algorithm name)         |
+| 429    | Too many requests   | Quota exhausted; retry after `Retry-After` header                      |
+| 502    | Bad gateway         | Upstream service temporarily unavailable                               |
+| 503    | Service unavailable | Tenant entitlement state cannot be resolved                            |
 
 Each SDK surfaces the structured body of an API error so you can act on `code` (a stable string identifier) rather than parsing the human-readable `message`.
 

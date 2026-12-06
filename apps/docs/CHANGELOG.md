@@ -15,12 +15,10 @@
 - 3a0f16c: Align all SDK documentation, cloud portal UI, web marketing pages, API routes, email templates, deployment docs, pricing docs, compliance docs, and business docs with the full 90-algorithm PQC registry, 12 SDKs, and 18 services.
 
   ## SDK Documentation (9 SDKs)
-
   - Updated all 9 SDK docs (auth, audit, vault, storage, kms-client, access-control, tenant, crypto-inventory, overview) to reflect the complete 90-algorithm ALGORITHM_TO_NIST mapping across 14 PQC families
   - All SDK docs updated to 2026-02-16 last_updated date
 
   ## Cloud Portal
-
   - Replaced hardcoded algorithm name mappings in PQC status route with canonical toNistAlgorithmName from @heossihq/qnsi-tenant-sdk
   - Replaced hardcoded algorithmToNist map in storage-client.tsx with canonical toNistAlgorithmName
   - Updated crypto policy tier descriptions to use NIST standard names (ML-KEM, ML-DSA, SLH-DSA, FN-DSA)
@@ -31,18 +29,15 @@
   - Fixed billing upgrade page: SDK count 10→11
 
   ## Web Marketing
-
   - Updated HeroSection algorithm count from 59 to 90 and added missing families
   - Updated page.tsx: services 17→18, added AI Intelligence Service
   - Updated cryptographic policy engine features and FAQ with full algorithm coverage
   - Updated quantum-imperative.ts timeline text with current FIPS references and 90-algorithm count
 
   ## Email Templates
-
   - Fixed auth-service email-service.ts: "10 SDKs included" → "12 SDKs included" in both HTML and plain text welcome email templates
 
   ## Documentation Alignment (Comprehensive)
-
   - Fixed docs/business/FINAL-PRICING-STRUCTURE.md: all 11 "10 SDKs" → "12 SDKs" references across all pricing tiers
   - Fixed docs/business/EXECUTIVE-SUMMARY.md: "10 SDK/client packages" → "12 SDK/client packages"
   - Fixed docs/business/QNSI-PITCH-DECK.md: "14 microservices" → "18 microservices", "60+ algorithms across 10 families" → "90 algorithms across 14 families"

@@ -89,12 +89,7 @@ await qnsi.search.upsertVectors("contracts", [{
   vector: clauseEmbedding,
   metadata: { counterparty, signedAt },
 }]);
-
-// 3. Audit
-await qnsi.audit.logEvent({
-  eventType: "contract.created",
-  payload: { contractId, secretId: secret.id },
-});`,
+`,
 			},
 			{
 				language: "typescript",
@@ -221,12 +216,7 @@ const secret = await qnsi.vault.createSecret({
     regulatoryClass: "sec-17a-4",
   },
 });
-
-// Source-linked Audit call; ML-DSA signing and ingestion are NOT VERIFIED
-await qnsi.audit.logEvent({
-  eventType: "trade.confirm.archived",
-  payload: { tradeId, secretId: secret.id, retainUntil: "2030-12-31" },
-});`,
+`,
 			},
 		],
 		relatedSolutions: [
@@ -371,18 +361,9 @@ const allowed = await qnsi.access.check({
 });
 
 if (!allowed.granted) {
-  await qnsi.audit.logEvent({
-    eventType: "foia.access.denied",
-    payload: { requesterId, recordId, reason: allowed.reason },
-  });
   return { error: "ACCESS_DENIED" };
 }
 
-// Source-linked Audit call; ordering and evidence ingestion are NOT VERIFIED
-await qnsi.audit.logEvent({
-  eventType: "foia.access.granted",
-  payload: { requesterId, recordId, foiaRequestId },
-});
 
 const record = await qnsi.vault.getSecret(\`record:\${recordId}\`);
 return { payload: record.payloadB64 };`,
@@ -418,18 +399,9 @@ return { payload: record.payloadB64 };`,
 		snippets: [
 			{
 				language: "json",
-				label: "Claude Desktop config - add the QNSI MCP server",
-				code: `{
-  "mcpServers": {
-    "qnsp": {
-      "command": "pnpm",
-      "args": ["dlx", "@heossihq/qnsi-mcp"],
-      "env": {
-        "QNSP_API_KEY": "YOUR_QNSI_API_KEY"
-      }
-    }
-  }
-}`,
+				label: "Claude Code - add the hosted QNSI MCP server",
+				code: `claude mcp add --transport http qnsi https://cloud.qnsi.heossi.com/api/mcp \\
+  --header "Authorization: Bearer $QNSI_API_KEY"`,
 			},
 		],
 		relatedSolutions: [

@@ -24,7 +24,7 @@ import {
 
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
 	log("QNSI extension activating");
-	await refreshSignedInContext(context);
+	const signedIn = await refreshSignedInContext(context);
 
 	const cbom = new CbomController(context);
 	const cbomTree = new CbomTreeProvider(cbom);
@@ -43,8 +43,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 	registerIntelliSense(context);
 
 	const refreshSignedInSurfaces = async (): Promise<void> => {
-		await Promise.allSettled([kmsTree.refresh(), statusBar.refresh()]);
-		vaultTree.refresh();
+		await Promise.allSettled([kmsTree.refresh(), vaultTree.refresh(), statusBar.refresh()]);
 	};
 
 	context.subscriptions.push(
@@ -95,9 +94,12 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 		}),
 	);
 
-	// Best-effort initial population if a key is already stored.
+	// Populate from a stored key. Without one, stay quiet: the welcome view offers sign-in.
 	void statusBar.refresh();
-	void kmsTree.refresh();
+	if (signedIn) {
+		void kmsTree.refresh();
+		void vaultTree.refresh();
+	}
 
 	log("QNSI extension activated");
 }

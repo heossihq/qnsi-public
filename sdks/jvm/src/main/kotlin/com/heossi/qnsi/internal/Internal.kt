@@ -214,6 +214,8 @@ internal class Internal(
         val builder = Request.Builder()
             .url(url)
             .header("accept", "application/json")
+            // Identifies the SDK on every request (OkHttp would send "okhttp/<v>").
+            .header("user-agent", "qnsi-jvm/$SDK_VERSION")
             .method(upper, requestBody)
         if (bearer != null) builder.header("authorization", "Bearer $bearer")
         if (tenantId != null) builder.header("x-qnsp-tenant-id", tenantId)

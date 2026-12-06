@@ -16,14 +16,14 @@ pnpm add @heossihq/qnsi-vault-sdk
 import { VaultClient } from "@heossihq/qnsi-vault-sdk";
 
 const vault = new VaultClient({
-  baseUrl: "https://api.qnsi.heossi.com",
-  apiKey: "YOUR_API_KEY",
+	baseUrl: "https://api.qnsi.heossi.com",
+	apiKey: "YOUR_API_KEY",
 });
 
 const secret = await vault.createSecret({
-  tenantId: "your-tenant-id",
-  name: "db/credentials",
-  payload: btoa(JSON.stringify({ user: "admin", pass: "s3cret" })),
+	tenantId: "your-tenant-id",
+	name: "db/credentials",
+	payload: btoa(JSON.stringify({ user: "admin", pass: "s3cret" })),
 });
 
 const retrieved = await vault.getSecret(secret.id);
@@ -68,7 +68,7 @@ cross-language/consumer migration remain NOT VERIFIED.
 
 ## Requirements
 
-- Node.js >= 24.18.0 (`engines` in `package.json`; QNSI monorepo baseline)
+- Node.js >= 26.13.1 (`engines` in `package.json`; QNSI monorepo baseline)
 - A QNSI account and API key - [sign up free](https://cloud.qnsi.heossi.com/auth) with GitHub, Google, or email
 
 ## License

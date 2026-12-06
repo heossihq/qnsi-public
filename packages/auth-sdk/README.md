@@ -16,14 +16,14 @@ pnpm add @heossihq/qnsi-auth-sdk
 import { AuthClient } from "@heossihq/qnsi-auth-sdk";
 
 const auth = new AuthClient({
-  baseUrl: "https://api.qnsi.heossi.com",
-  apiKey: "YOUR_API_KEY",
+	baseUrl: "https://api.qnsi.heossi.com",
+	apiKey: "YOUR_API_KEY",
 });
 
 const tokens = await auth.login({
-  email: "user@example.com",
-  password: "••••••••",
-  tenantId: "your-tenant-id",
+	email: "user@example.com",
+	password: "••••••••",
+	tenantId: "your-tenant-id",
 });
 
 const refreshed = await auth.refreshToken({ refreshToken: tokens.refreshToken!.token });
@@ -36,6 +36,7 @@ QNSI supports one-click sign-up and sign-in via GitHub and Google. OAuth is hand
 **Sign up or sign in at:** [cloud.qnsi.heossi.com/auth](https://cloud.qnsi.heossi.com/auth)
 
 Supported providers:
+
 - **GitHub** - authorizes via `github.com/login/oauth/authorize`, scopes: `user:email read:user`
 - **Google** - authorizes via `accounts.google.com/o/oauth2/v2/auth`, scopes: `openid email profile`
 
@@ -86,7 +87,7 @@ verified native audit retention. Production acceptance remains NOT VERIFIED.
 
 ## Requirements
 
-- Node.js >= 24.18.0 (`engines` in `package.json`; QNSI monorepo baseline)
+- Node.js >= 26.13.1 (`engines` in `package.json`; QNSI monorepo baseline)
 - A QNSI account and API key - [sign up free](https://cloud.qnsi.heossi.com/auth) with GitHub, Google, or email
 
 ## License

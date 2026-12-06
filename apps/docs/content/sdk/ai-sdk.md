@@ -1,12 +1,15 @@
 ---
+
 title: AI SDK (qnsi.ai)
 version: 0.1.11
 last_updated: 2026-04-30
 copyright: © 2025 HEOSSI. All rights reserved.
 license: Apache-2.0
 source_files:
-  - /packages/ai-sdk/src/client.ts
-  - /packages/ai-sdk/src/types.ts
+
+- /packages/ai-sdk/src/client.ts
+- /packages/ai-sdk/src/types.ts
+
 ---
 
 > **Note** - As of 2026-04-30, the per-service `@heossihq/qnsi-ai-sdk` package is consolidated into the unified `@heossihq/qnsi` SDK (one package per language). New integrations should use:
@@ -18,7 +21,6 @@ source_files:
 > ```
 >
 > See [SDK overview](../sdk/) for the consolidated package. The per-service shapes documented below remain accurate at the wire level (REST/gRPC) and are kept for reference.
-
 
 # AI SDK (`qnsi.ai`)
 
@@ -98,8 +100,12 @@ const deployment = await ai.deployModel({
 	manifest: {
 		version: "1.0.0",
 		framework: "pytorch",
-		inputSchema: { /* ... */ },
-		outputSchema: { /* ... */ },
+		inputSchema: {
+			/* ... */
+		},
+		outputSchema: {
+			/* ... */
+		},
 	},
 	resources: {
 		cpu: 4,
@@ -179,7 +185,7 @@ try {
 		token: "<token>",
 		tier: "dev-starter",
 	});
-	
+
 	// Training requires enterprise-pro tier
 	await ai.submitWorkload({
 		name: "fine-tuning-job",
@@ -450,9 +456,11 @@ await ai.configureDetection({
 ## Key APIs
 
 ### Artifacts
+
 - `AiOrchestratorClient.registerArtifact(input)` - Register model artifact
 
 ### Workloads
+
 - `AiOrchestratorClient.submitWorkload(input)` - Submit workload
 - `AiOrchestratorClient.deployModel(request)` - Deploy model (legacy)
 - `AiOrchestratorClient.getWorkload(workloadId)` - Get status
@@ -460,10 +468,12 @@ await ai.configureDetection({
 - `AiOrchestratorClient.cancelWorkload(input)` - Cancel workload
 
 ### Inference
+
 - `AiOrchestratorClient.invokeInference(request)` - Invoke inference
 - `AiOrchestratorClient.streamInferenceEvents(workloadId)` - Stream events
 
 ### Model Registry
+
 - `AiOrchestratorClient.registerModel(request)` - Register a new model
 - `AiOrchestratorClient.listModels(params?)` - List models with filters
 - `AiOrchestratorClient.getModel(modelId)` - Get model details
@@ -476,6 +486,7 @@ await ai.configureDetection({
 - `AiOrchestratorClient.stopDeployment(deploymentId, request)` - Stop deployment
 
 ### Cost Optimization
+
 - `AiOrchestratorClient.getCostSummary(params)` - Get cost summary
 - `AiOrchestratorClient.getCostAnalytics(params)` - Get cost analytics
 - `AiOrchestratorClient.createBudget(request)` - Create budget
@@ -488,6 +499,7 @@ await ai.configureDetection({
 - `AiOrchestratorClient.acceptRecommendation(recommendationId, request)` - Accept recommendation
 
 ### Bias Monitoring
+
 - `AiOrchestratorClient.createBiasEvaluation(request)` - Create evaluation
 - `AiOrchestratorClient.startEvaluation(evaluationId)` - Start evaluation
 - `AiOrchestratorClient.listEvaluations(params?)` - List evaluations
@@ -498,6 +510,7 @@ await ai.configureDetection({
 - `AiOrchestratorClient.getBiasSummary(params)` - Get bias summary
 
 ### Prompt Injection
+
 - `AiOrchestratorClient.createDetectionPattern(request)` - Create pattern
 - `AiOrchestratorClient.listPatterns(params?)` - List patterns
 - `AiOrchestratorClient.getPattern(patternId)` - Get pattern
@@ -508,6 +521,7 @@ await ai.configureDetection({
 - `AiOrchestratorClient.configureDetection(request)` - Configure detection
 
 ### Types
+
 - `SubmitWorkloadRequest` - Workload configuration
 - `ModelDeploymentRequest` - Model deployment config
 - `InferenceRequest` - Inference input

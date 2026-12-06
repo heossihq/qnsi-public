@@ -99,25 +99,11 @@ pub fn sig_algorithm(name: &str) -> Result<sig::Algorithm, CryptoError> {
         "MAYO-3" => Mayo3,
         "MAYO-5" => Mayo5,
 
-        "cross-rsdp-128-balanced" => CrossRsdp128Balanced,
-        "cross-rsdp-128-fast" => CrossRsdp128Fast,
-        "cross-rsdp-128-small" => CrossRsdp128Small,
-        "cross-rsdp-192-balanced" => CrossRsdp192Balanced,
-        "cross-rsdp-192-fast" => CrossRsdp192Fast,
-        "cross-rsdp-192-small" => CrossRsdp192Small,
-        "cross-rsdp-256-balanced" => CrossRsdp256Balanced,
-        "cross-rsdp-256-fast" => CrossRsdp256Fast,
-        "cross-rsdp-256-small" => CrossRsdp256Small,
-        "cross-rsdpg-128-balanced" => CrossRsdpg128Balanced,
-        "cross-rsdpg-128-fast" => CrossRsdpg128Fast,
-        "cross-rsdpg-128-small" => CrossRsdpg128Small,
-        "cross-rsdpg-192-balanced" => CrossRsdpg192Balanced,
-        "cross-rsdpg-192-fast" => CrossRsdpg192Fast,
-        "cross-rsdpg-192-small" => CrossRsdpg192Small,
-        "cross-rsdpg-256-balanced" => CrossRsdpg256Balanced,
-        "cross-rsdpg-256-fast" => CrossRsdpg256Fast,
-        "cross-rsdpg-256-small" => CrossRsdpg256Small,
-
+        // CROSS (cross-rsdp-*/cross-rsdpg-*) removed from QNSI 2026-11-05: HEOSSI
+        // product decision to drop the family outright across every surface. CROSS
+        // names now resolve to UnknownAlgorithm (fail closed). See
+        // docs/architecture/qnsi-crypto-engine-cavp-cmvp.md and
+        // packages/cryptography algorithm-lifecycle.ts for the recorded rationale.
         other => return Err(CryptoError::UnknownAlgorithm(other.to_string())),
     })
 }

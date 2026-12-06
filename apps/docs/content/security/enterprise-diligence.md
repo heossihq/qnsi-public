@@ -1,4 +1,5 @@
 ---
+
 title: Enterprise Diligence Index
 description: Public QNSI architecture, security, cryptographic evidence, operations, licensing, provenance, and known-gap index.
 ---

@@ -25,7 +25,7 @@ export const USE_CASE_SOURCES: readonly UseCaseSource[] = [
 		id: "nist-ir-8547",
 		publisher: "NIST",
 		title: "Transition to Post-Quantum Cryptography Standards",
-		url: "https://csrc.nist.gov/pubs/ir/8547/ipd",
+		url: "https://csrc.nist.gov/pubs/ir/8547/final",
 		relevance: "Transition planning from quantum-vulnerable public-key standards.",
 	},
 	{
@@ -138,6 +138,38 @@ export const USE_CASE_SOURCES: readonly UseCaseSource[] = [
 		url: "https://www.csa.gov.sg/legislation/cybersecurity-act/",
 		relevance:
 			"Singapore CII, foundational digital infrastructure, incident, and supplier obligations.",
+	},
+	{
+		id: "sg-csa-quantum-safe",
+		publisher: "Cyber Security Agency of Singapore",
+		title: "Advisory on Quantum-Safe Migration for Organisations",
+		url: "https://www.csa.gov.sg/alerts-and-advisories/advisories/advisory-on-quantum-safe-migration-for-organisations/",
+		relevance:
+			"Singapore CII migration by 2031 and other organisations by 2035, with migration plans in place by end 2027; home-jurisdiction quantum-safe guidance.",
+	},
+	{
+		id: "sg-csa-qri-handbook",
+		publisher: "Cyber Security Agency of Singapore",
+		title: "Quantum-Safe Handbook and Quantum Readiness Index",
+		url: "https://www.csa.gov.sg/resources/publications/quantum-safe-handbook-and-quantum-readiness-index/",
+		relevance:
+			"Self-assessment across Risk Assessment, Governance, Technology, Training and Capability, and External Engagements, plus step-by-step migration guidance.",
+	},
+	{
+		id: "sg-csa-kickstarter-grant",
+		publisher: "Cyber Security Agency of Singapore",
+		title: "Quantum-Safe Kickstarter Grant",
+		url: "https://www.csa.gov.sg/our-programmes/support-for-enterprises/quantum-safe-kickstarter-grant/",
+		relevance:
+			"Funding support for quantum-safe pilots for Singapore organisations; eligibility and funding terms are set by CSA.",
+	},
+	{
+		id: "eu-pqc-roadmap",
+		publisher: "European Commission",
+		title: "Post-Quantum Cryptography coordinated implementation roadmap",
+		url: "https://digital-strategy.ec.europa.eu/en/policies/post-quantum-cryptography",
+		relevance:
+			"Member-State groundwork and inventories by end 2026, high-risk use cases by 2030, and medium-risk by 2035.",
 	},
 	{
 		id: "sg-incident-forms",

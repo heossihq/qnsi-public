@@ -1,9 +1,11 @@
 ---
+
 title: Rust SDK
 version: 0.3.0
 last_updated: 2026-07-20
 copyright: © 2025-2026 HEOSSI. All rights reserved.
 ---
+
 # Rust SDK
 
 `qnsi` on crates.io ([source](https://github.com/heossihq/qnsi-public/tree/main/sdks/rust/qnsi), [changelog](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/CHANGELOG.md)).
@@ -70,18 +72,18 @@ async fn main() -> Result<(), qnsi::Error> {
 
 ## Modules
 
-| Module | Source | What it wraps |
-|---|---|---|
-| `qnsi::vault` | [src/vault.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/vault.rs) | `apps/vault-service` (`/vault/v1`) |
-| `qnsi::kms` | [src/kms.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/kms.rs) | `apps/kms-service` (`/kms/v1`) |
-| `qnsi::audit` | [src/audit.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/audit.rs) | `apps/audit-service` (`/audit/v1`) |
-| `qnsi::tenant` | [src/tenant.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/tenant.rs) | `apps/tenant-service` (`/tenant/v1`) |
-| `qnsi::access` | [src/access.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/access.rs) | `apps/access-control-service` (`/access/v1`) |
-| `qnsi::billing` | [src/billing.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/billing.rs) | `apps/billing-service` (`/billing/v1`) |
-| `qnsi::crypto_inventory` | [src/crypto_inventory.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/crypto_inventory.rs) | `apps/crypto-inventory-service` (`/crypto/v1`) |
-| `qnsi::storage` | [src/storage.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/storage.rs) | `apps/storage-service` (`/storage/storage/v1`) |
-| `qnsi::search` | [src/search.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/search.rs) | `apps/search-service` (`/search/v1`) |
-| `qnsi::crypto` (feature `crypto`) | [src/crypto.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/crypto.rs) | `oqs` 0.11 (local PQC primitives) |
+| Module                            | Source                                                                                                              | What it wraps                                  |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `qnsi::vault`                     | [src/vault.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/vault.rs)                       | `apps/vault-service` (`/vault/v1`)             |
+| `qnsi::kms`                       | [src/kms.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/kms.rs)                           | `apps/kms-service` (`/kms/v1`)                 |
+| `qnsi::audit`                     | [src/audit.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/audit.rs)                       | `apps/audit-service` (`/audit/v1`)             |
+| `qnsi::tenant`                    | [src/tenant.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/tenant.rs)                     | `apps/tenant-service` (`/tenant/v1`)           |
+| `qnsi::access`                    | [src/access.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/access.rs)                     | `apps/access-control-service` (`/access/v1`)   |
+| `qnsi::billing`                   | [src/billing.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/billing.rs)                   | `apps/billing-service` (`/billing/v1`)         |
+| `qnsi::crypto_inventory`          | [src/crypto_inventory.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/crypto_inventory.rs) | `apps/crypto-inventory-service` (`/crypto/v1`) |
+| `qnsi::storage`                   | [src/storage.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/storage.rs)                   | `apps/storage-service` (`/storage/storage/v1`) |
+| `qnsi::search`                    | [src/search.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/search.rs)                     | `apps/search-service` (`/search/v1`)           |
+| `qnsi::crypto` (feature `crypto`) | [src/crypto.rs](https://github.com/heossihq/qnsi-public/blob/main/sdks/rust/qnsi/src/crypto.rs)                     | `oqs` 0.11 (local PQC primitives)              |
 
 ## Webhook verification
 

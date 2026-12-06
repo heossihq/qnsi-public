@@ -1,20 +1,22 @@
-import { context, trace } from "@opentelemetry/api";
-import { NodeTracerProvider } from "@opentelemetry/sdk-trace-node";
+import { context, propagation, trace } from "@opentelemetry/api";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { type RequestContextValue, withRequestContext } from "./context.js";
+import { configureNodeTracing } from "./tracing.js";
 
 // The real OpenTelemetry API needs a real context manager for context.with to
-// propagate values. Registering a real NodeTracerProvider installs one - the
-// exact wiring services get from configureNodeTracing().
-let provider: NodeTracerProvider;
+// propagate values. Install the same explicit tracing boundary services use.
+let provider: ReturnType<typeof configureNodeTracing>;
 beforeAll(() => {
-	provider = new NodeTracerProvider();
-	provider.register();
+	provider = configureNodeTracing({
+		serviceName: "observability-integrity-test",
+		autoShutdown: false,
+	});
 });
 afterAll(async () => {
 	await provider.shutdown();
 	trace.disable();
 	context.disable();
+	propagation.disable();
 });
 
 import {

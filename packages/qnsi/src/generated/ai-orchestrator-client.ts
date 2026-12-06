@@ -81,65 +81,11 @@ export class AiOrchestratorSurfaceClient {
 	}
 
 	/**
-	 * POST /v1/embeddings - Generate embeddings
-	 * Classification: PROTECTED.
-	 */
-	async postEmbeddings(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/embeddings`, body, opts);
-	}
-
-	/**
-	 * POST /v1/training/start - Start training job
-	 * Classification: PROTECTED.
-	 */
-	async postTrainingStart(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/training/start`, body, opts);
-	}
-
-	/**
-	 * GET /v1/training/:jobId - Get training job status
-	 * Classification: PROTECTED.
-	 */
-	async getTrainingJobId(jobId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/v1/training/${encodePathSegment(jobId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /v1/training/:jobId/cancel - Cancel training job
-	 * Classification: PROTECTED.
-	 */
-	async postTrainingJobIdCancel(
-		jobId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/training/${encodePathSegment(jobId)}/cancel`,
-			body,
-			opts,
-		);
-	}
-
-	/**
 	 * GET /v1/models - List available models
 	 * Classification: PROTECTED.
 	 */
 	async getModels(opts?: RequestOptions): Promise<unknown> {
 		return this.internal.request("GET", `${PATH_PREFIX}/v1/models`, undefined, opts);
-	}
-
-	/**
-	 * POST /v1/models/deploy - Deploy model
-	 * Classification: PROTECTED.
-	 */
-	async postModelsDeploy(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/models/deploy`, body, opts);
 	}
 
 	/**
@@ -875,5 +821,365 @@ export class AiOrchestratorSurfaceClient {
 			undefined,
 			opts,
 		);
+	}
+
+	/**
+	 * GET /ai/v1/anomalies - Read anomalies
+	 * Classification: PROTECTED.
+	 */
+	async getAnomalies(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/anomalies`, undefined, opts);
+	}
+
+	/**
+	 * GET /ai/v1/cache/recommendations - Read cache recommendations
+	 * Classification: PROTECTED.
+	 */
+	async getCacheRecommendations(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/cache/recommendations`, undefined, opts);
+	}
+
+	/**
+	 * GET /ai/v1/cache/should-cache - Read cache should cache
+	 * Classification: PROTECTED.
+	 */
+	async getCacheShouldCache(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/cache/should-cache`, undefined, opts);
+	}
+
+	/**
+	 * GET /ai/v1/cache/stats - Read cache stats
+	 * Classification: PROTECTED.
+	 */
+	async getCacheStats(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/cache/stats`, undefined, opts);
+	}
+
+	/**
+	 * GET /ai/v1/compliance/report - Read compliance report
+	 * Classification: PROTECTED.
+	 */
+	async getComplianceReport(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/compliance/report`, undefined, opts);
+	}
+
+	/**
+	 * GET /ai/v1/compliance/violations - Read compliance violations
+	 * Classification: PROTECTED.
+	 */
+	async getComplianceViolations(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/compliance/violations`, undefined, opts);
+	}
+
+	/**
+	 * GET /ai/v1/correlation/incidents - Read correlation incidents
+	 * Classification: PROTECTED.
+	 */
+	async getCorrelationIncidents(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/correlation/incidents`, undefined, opts);
+	}
+
+	/**
+	 * GET /ai/v1/dashboard - Read dashboard
+	 * Classification: PROTECTED.
+	 */
+	async getDashboard(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/dashboard`, undefined, opts);
+	}
+
+	/**
+	 * GET /ai/v1/enclaves - Read enclaves
+	 * Classification: PROTECTED.
+	 */
+	async getEnclaves(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/enclaves`, undefined, opts);
+	}
+
+	/**
+	 * GET /ai/v1/errors/patterns - Read errors patterns
+	 * Classification: PROTECTED.
+	 */
+	async getErrorsPatterns(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/errors/patterns`, undefined, opts);
+	}
+
+	/**
+	 * GET /ai/v1/errors/recent - Read errors recent
+	 * Classification: PROTECTED.
+	 */
+	async getErrorsRecent(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/errors/recent`, undefined, opts);
+	}
+
+	/**
+	 * GET /ai/v1/healing-actions - Read healing actions
+	 * Classification: PROTECTED.
+	 */
+	async getHealingActions(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/healing-actions`, undefined, opts);
+	}
+
+	/**
+	 * GET /ai/v1/health-status - Read health status
+	 * Classification: PROTECTED.
+	 */
+	async getHealthStatus(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/health-status`, undefined, opts);
+	}
+
+	/**
+	 * GET /ai/v1/inference/:id/stream - Read inference id stream
+	 * Classification: PROTECTED.
+	 */
+	async getInferenceIdStream(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/inference/${encodePathSegment(id)}/stream`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /ai/v1/models/:id - Read models id
+	 * Classification: PROTECTED.
+	 */
+	async getModelsId(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/models/${encodePathSegment(id)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /ai/v1/nlp/intents - Read nlp intents
+	 * Classification: PROTECTED.
+	 */
+	async getNlpIntents(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/nlp/intents`, undefined, opts);
+	}
+
+	/**
+	 * GET /ai/v1/rate-limits/:tenantId - Read rate limits tenantId
+	 * Classification: PROTECTED.
+	 */
+	async getRateLimitsTenantId(tenantId: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/rate-limits/${encodePathSegment(tenantId)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /ai/v1/rate-limits/recommendations - Read rate limits recommendations
+	 * Classification: PROTECTED.
+	 */
+	async getRateLimitsRecommendations(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/rate-limits/recommendations`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /ai/v1/rca/recent - Read rca recent
+	 * Classification: PROTECTED.
+	 */
+	async getRcaRecent(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/rca/recent`, undefined, opts);
+	}
+
+	/**
+	 * GET /ai/v1/remediation/proposals - Read remediation proposals
+	 * Classification: PROTECTED.
+	 */
+	async getRemediationProposals(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/remediation/proposals`, undefined, opts);
+	}
+
+	/**
+	 * GET /ai/v1/scaling/recommendations - Read scaling recommendations
+	 * Classification: PROTECTED.
+	 */
+	async getScalingRecommendations(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/scaling/recommendations`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /ai/v1/anomalies/:id/resolve - Submit anomalies id resolve
+	 * Classification: PROTECTED.
+	 */
+	async postAnomaliesIdResolve(
+		id: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/anomalies/${encodePathSegment(id)}/resolve`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /ai/v1/compliance/audit - Submit compliance audit
+	 * Classification: PROTECTED.
+	 */
+	async postComplianceAudit(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/compliance/audit`, body, opts);
+	}
+
+	/**
+	 * POST /ai/v1/compliance/violations/:id/resolve - Submit compliance violations id resolve
+	 * Classification: PROTECTED.
+	 */
+	async postComplianceViolationsIdResolve(
+		id: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/compliance/violations/${encodePathSegment(id)}/resolve`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /ai/v1/correlation/incidents/:id/resolve - Submit correlation incidents id resolve
+	 * Classification: PROTECTED.
+	 */
+	async postCorrelationIncidentsIdResolve(
+		id: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/correlation/incidents/${encodePathSegment(id)}/resolve`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /ai/v1/enclaves - Submit enclaves
+	 * Classification: PROTECTED.
+	 */
+	async postEnclaves(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/enclaves`, body, opts);
+	}
+
+	/**
+	 * POST /ai/v1/errors/analyze - Submit errors analyze
+	 * Classification: PROTECTED.
+	 */
+	async postErrorsAnalyze(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/errors/analyze`, body, opts);
+	}
+
+	/**
+	 * POST /ai/v1/models - Submit models
+	 * Classification: PROTECTED.
+	 */
+	async postModels(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/models`, body, opts);
+	}
+
+	/**
+	 * POST /ai/v1/nlp/query - Submit nlp query
+	 * Classification: PROTECTED.
+	 */
+	async postNlpQuery(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/nlp/query`, body, opts);
+	}
+
+	/**
+	 * POST /ai/v1/rca/anomaly/:id - Submit rca anomaly id
+	 * Classification: PROTECTED.
+	 */
+	async postRcaAnomalyId(id: string, body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/rca/anomaly/${encodePathSegment(id)}`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /ai/v1/rca/correlation/:id - Submit rca correlation id
+	 * Classification: PROTECTED.
+	 */
+	async postRcaCorrelationId(id: string, body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/rca/correlation/${encodePathSegment(id)}`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /ai/v1/rca/error-pattern - Submit rca error pattern
+	 * Classification: PROTECTED.
+	 */
+	async postRcaErrorPattern(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/rca/error-pattern`, body, opts);
+	}
+
+	/**
+	 * POST /ai/v1/remediation/proposals/:id/approve - Submit remediation proposals id approve
+	 * Classification: PROTECTED.
+	 */
+	async postRemediationProposalsIdApprove(
+		id: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/remediation/proposals/${encodePathSegment(id)}/approve`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /ai/v1/remediation/proposals/:id/reject - Submit remediation proposals id reject
+	 * Classification: PROTECTED.
+	 */
+	async postRemediationProposalsIdReject(
+		id: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/remediation/proposals/${encodePathSegment(id)}/reject`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /ai/v1/scaling/manual - Submit scaling manual
+	 * Classification: PROTECTED.
+	 */
+	async postScalingManual(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/scaling/manual`, body, opts);
 	}
 }

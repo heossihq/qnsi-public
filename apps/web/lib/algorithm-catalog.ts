@@ -9,7 +9,7 @@
  *   - apps/web/public/pqc-evidence/acvp-latest.json - pass/fail counts
  *
  * Source-of-truth for the broader liboqs surface (HQC, BIKE, McEliece,
- * FrodoKEM, NTRU, NTRU-Prime, Falcon, MAYO, CROSS, UOV, SNOVA):
+ * FrodoKEM, NTRU, NTRU-Prime, Falcon, MAYO, UOV, SNOVA):
  *   - github.com/open-quantum-safe/liboqs @ 0.16.0 - src/kem/kem.h + src/sig/sig.h
  *   - tooling/liboqs-src/ (local clone for inspection)
  *
@@ -106,7 +106,7 @@ export const ALGORITHM_CATALOG: readonly AlgorithmFamily[] = [
 				publicKeyBytes: 1184,
 				secretKeyBytes: 2400,
 				ciphertextBytes: 1088,
-				note: "Policy default for eligible interoperability targets. Production hybrid negotiation must be proven from an observed deployment transcript.",
+				note: "Policy default for eligible interoperability targets. Measured on 2026-11-05: the public TLS 1.3 edge for qnsi.heossi.com and its api/cloud/docs endpoints negotiates the hybrid group X25519MLKEM768 (ML-KEM-768 + X25519, RFC 10024). Evidence: docs/audits/qnsi-tls-hybrid-2026-11-05/.",
 			},
 			{
 				name: "ML-KEM-1024",
@@ -128,7 +128,7 @@ export const ALGORITHM_CATALOG: readonly AlgorithmFamily[] = [
 			note: "Both providers pass all 240 ML-KEM ACVP tests (keyGen 75 + encapsulation AFT 75 + decapsulation VAL 30 + §7.2/§7.3 key-validation 60). liboqs driven via OQS_KEM_keypair_derand + OQS_KEM_encaps_derand bindings shipped in @heossihq/liboqs-native 0.16.0.",
 		},
 		useCases: [
-			"Hybrid TLS key-agreement target with X25519; production negotiation requires observed evidence",
+			"Hybrid TLS key-agreement with X25519; measured 2026-11-05 negotiating X25519MLKEM768 (RFC 10024) at the public TLS edge of qnsi.heossi.com and its api/cloud/docs endpoints",
 			"KMS-wrapped data keys (envelope encryption)",
 			"Vault secret-key derivation",
 			"PQC-encrypted object storage (SSE-X)",
@@ -309,7 +309,7 @@ export const ALGORITHM_CATALOG: readonly AlgorithmFamily[] = [
 		fipsStandard: "FIPS 206 (pending)",
 		fipsStatus: "FIPS-pending",
 		summary:
-			"NIST's fourth standardised PQC signature scheme, formally FN-DSA under FIPS 206 - the initial public draft is still the current publication as of October 2026. Falcon's signatures are the most compact of the lattice-based PQC schemes, making it preferred for size-constrained transport.",
+			"NIST's fourth standardised PQC signature scheme, to become FN-DSA under FIPS 206, which NIST has not yet published (no FIPS 206 document on csrc.nist.gov as of 20 November 2026). Falcon's signatures are the most compact of the lattice-based PQC schemes, making it preferred for size-constrained transport.",
 		mechanism:
 			"Falcon uses the GPV trapdoor framework over NTRU lattices, with signatures generated via a discrete Gaussian sampler over the lattice. The result is signatures roughly 1/4 the size of equivalent-security ML-DSA signatures. The implementation complexity is higher than ML-DSA (floating-point Gaussian sampling requires care to avoid side-channels and rounding errors), which is why ML-DSA shipped first.",
 		variants: [
@@ -704,49 +704,13 @@ export const ALGORITHM_CATALOG: readonly AlgorithmFamily[] = [
 		},
 	},
 
-	{
-		slug: "cross",
-		name: "CROSS",
-		longName: "Codes and Restricted Objects Signature Scheme",
-		aliases: [],
-		type: "Signature",
-		familyKind: "code-based",
-		fipsStatus: "non-FIPS",
-		summary:
-			"Code-based signature using the MPC-in-the-head paradigm over restricted syndrome decoding. Reached Round 2 of NIST's additional digital signature process but was not among the nine candidates advanced to Round 3 (October 2026), so it remains research and diversity only.",
-		mechanism:
-			"CROSS combines syndrome decoding with the MPC-in-the-head zero-knowledge proof system to produce signatures whose security reduces to the hardness of decoding random codes. Multiple parameter sets balance signature size against signing speed.",
-		variants: [
-			{
-				name: "CROSS-RSDP / CROSS-RSDPG (multiple param sets)",
-				securityLevel: 5,
-				securityLevels: [1, 3, 5],
-				publicKeyBytes: 77,
-				secretKeyBytes: 32,
-				signatureBytes: 13152,
-			},
-		],
-		qnsiSupport: {
-			providers: ["liboqs"],
-			minimumTier: "default",
-		},
-		acvp: {
-			nobleStatus: "non-addressable",
-			liboqsStatus: "non-addressable",
-		},
-		useCases: [
-			"Code-based signature option for assumption diversification",
-			"NIST PQC additional-signatures track inclusion",
-		],
-		tradeoffs: [
-			"Tiny public keys (77 bytes), large signatures",
-			"Code-based assumption diversifies away from lattice-based signature dominance",
-		],
-		references: {
-			designPaper: "https://www.cross-crypto.com/",
-			upstreamCode: "https://github.com/open-quantum-safe/liboqs/tree/main/src/sig/cross",
-		},
-	},
+	// CROSS removed by HEOSSI product decision (2026-11-04): QNSI has no external
+	// tenants requiring it. CROSS is an active NIST Additional Digital Signature
+	// Schemes (onramp) Round 2 candidate (code-based, NIST IR 8528); it is not
+	// NIST-standardized and was never a QNSI default or an enforced tier algorithm.
+	// QNSI chooses not to carry a pre-standard onramp candidate.
+	// Source: https://csrc.nist.gov/projects/pqc-dig-sig/round-2-additional-signatures
+	// (verified 2026-11-05).
 
 	{
 		slug: "uov",
@@ -857,12 +821,14 @@ export function algorithmSlugs(): readonly string[] {
 // NOTE: the catalog above lists display variants only - do NOT sum them to get the
 // total (that yields a smaller display-family count, not the full policy surface).
 const PQC_KEMS = 27;
-const PQC_SIGNATURES = 63;
+// 45 signatures after CROSS (18 parameter sets) was removed by HEOSSI product
+// decision (2026-11-04); see the removal note where the CROSS family entry stood.
+const PQC_SIGNATURES = 45;
 
 export const PQC = {
-	families: ALGORITHM_CATALOG.length, // derived from the catalog
+	families: ALGORITHM_CATALOG.length, // derived from the catalog (13 after CROSS removal)
 	kems: PQC_KEMS,
 	signatures: PQC_SIGNATURES,
-	total: PQC_KEMS + PQC_SIGNATURES, // 90
+	total: PQC_KEMS + PQC_SIGNATURES, // 72
 	policyTiers: 4, // default · strict · maximum · government
 } as const;

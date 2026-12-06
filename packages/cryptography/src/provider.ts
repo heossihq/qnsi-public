@@ -35,7 +35,7 @@ export type PqcAlgorithm =
 	| "hqc-128"
 	| "hqc-192"
 	| "hqc-256"
-	// Classic McEliece (ISO standard)
+	// Classic McEliece (ISO/IEC 18033-2:2006/Amd 2:2026; BSI advises against new use since 2026-10-01)
 	| "mceliece-348864"
 	| "mceliece-460896"
 	| "mceliece-6688128"
@@ -62,24 +62,13 @@ export type PqcAlgorithm =
 	| "mayo-2"
 	| "mayo-3"
 	| "mayo-5"
-	| "cross-rsdp-128-balanced"
-	| "cross-rsdp-128-fast"
-	| "cross-rsdp-128-small"
-	| "cross-rsdp-192-balanced"
-	| "cross-rsdp-192-fast"
-	| "cross-rsdp-192-small"
-	| "cross-rsdp-256-balanced"
-	| "cross-rsdp-256-fast"
-	| "cross-rsdp-256-small"
-	| "cross-rsdpg-128-balanced"
-	| "cross-rsdpg-128-fast"
-	| "cross-rsdpg-128-small"
-	| "cross-rsdpg-192-balanced"
-	| "cross-rsdpg-192-fast"
-	| "cross-rsdpg-192-small"
-	| "cross-rsdpg-256-balanced"
-	| "cross-rsdpg-256-fast"
-	| "cross-rsdpg-256-small"
+	// CROSS removed by HEOSSI product decision (2026-11-04): QNSI has no external
+	// tenants requiring it. CROSS is an active NIST Post-Quantum Additional Digital
+	// Signature Schemes (onramp) Round 2 candidate (code-based, NIST IR 8528); it is
+	// not NIST-standardized and was never a QNSI default or an enforced tier
+	// algorithm. QNSI chooses not to carry a pre-standard onramp candidate.
+	// Source: https://csrc.nist.gov/projects/pqc-dig-sig/round-2-additional-signatures
+	// (verified 2026-11-05). Unknown/removed names now fail closed everywhere.
 	// UOV (Unbalanced Oil and Vinegar, NIST Additional Signatures Round 2)
 	| "ov-Is"
 	| "ov-Ip"
@@ -105,7 +94,39 @@ export type PqcAlgorithm =
 	| "snova-56-25-2"
 	| "snova-49-11-3"
 	| "snova-60-10-4"
-	| "snova-29-6-5";
+	| "snova-29-6-5"
+	// MQOM (NIST Additional Digital Signature Schemes Round 3 candidate, draft).
+	// Extended pool only; requires a time-bounded DraftOptIn; never a default and
+	// never satisfies the standardized pool. Available in the pinned liboqs
+	// 0.16.0 build. See algorithm-lifecycle.ts for the dated NIST sources.
+	| "mqom2-cat1-gf16-fast-r3"
+	| "mqom2-cat1-gf16-fast-r5"
+	| "mqom2-cat1-gf16-short-r3"
+	| "mqom2-cat1-gf16-short-r5"
+	| "mqom2-cat3-gf16-fast-r3"
+	| "mqom2-cat3-gf16-fast-r5"
+	| "mqom2-cat3-gf16-short-r3"
+	| "mqom2-cat3-gf16-short-r5"
+	| "mqom2-cat5-gf16-fast-r3"
+	| "mqom2-cat5-gf16-fast-r5"
+	| "mqom2-cat5-gf16-short-r3"
+	| "mqom2-cat5-gf16-short-r5"
+	// SP 800-208 stateful hash-based signatures (LMS / XMSS).
+	// Verification only: liboqs gates stateful signing behind a flag it calls
+	// hazardous, because index reuse breaks the scheme, and no durable signing
+	// state exists in the platform yet.
+	| "lms-sha256-h5-w1"
+	| "lms-sha256-h5-w8"
+	| "lms-sha256-h10-w8"
+	| "lms-sha256-h15-w8"
+	| "lms-sha256-h20-w8"
+	| "lms-sha256-h25-w8"
+	| "xmss-sha2-10-192"
+	| "xmss-sha2-16-192"
+	| "xmss-sha2-20-192"
+	| "xmss-sha2-10-256"
+	| "xmss-sha2-16-256"
+	| "xmss-sha2-20-256";
 
 /**
  * Raised when a PQC algorithm is known to the registry but cannot be used by

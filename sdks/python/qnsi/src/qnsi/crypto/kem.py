@@ -49,7 +49,7 @@ class KemEncapsulation:
 _LIBOQS_INSTALL_HINT: Final = (
     "Install the QNSI local-crypto extra:\n"
     "  pip install 'qnsi[crypto]'\n\n"
-    "This pulls in liboqs-python==0.16.0.1 which expects the liboqs C library "
+    "This pulls in liboqs-python==0.16.0.2 which expects the liboqs C library "
     "to be available on your system. Easiest paths:\n"
     "  - macOS:    brew install liboqs\n"
     "  - Debian:   apt install liboqs-dev\n"

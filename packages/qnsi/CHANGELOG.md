@@ -1,5 +1,55 @@
 # @heossihq/qnsi
 
+## 0.8.0
+
+### Minor Changes
+
+- 19ce12c: The TypeScript SDK `cryptoInventory` client gains `createAcmeCredential` (a single-use
+  ACME external-account-binding credential for the tenant authority) and
+  `getAcmeDirectoryUrl`. The ACME server itself (RFC 8555, `/acme/:tenantId/*`) runs in
+  crypto-inventory-service and is exposed by the edge gateway without a bearer
+  credential, because every ACME request is authenticated by a JWS signed with the
+  account key and new accounts require the binding. Names outside the tenant namespace
+  need http-01 or dns-01 validation with address filtering. This is a private CA: PQC
+  and composite private CA available; public browser trust in progress.
+- e0b6cc1: The TypeScript SDK `cryptoInventory` client gains private certificate authority
+  methods: `createCa`, `listCas`, `issueCertificate`, `issueHybridCertificate`,
+  `revokeCertificate`, `listCertificates`, `getCertificate`, `publishCrl`, and the URL
+  helpers `getCrlUrl`, `getOcspUrl` and `getCaCertificateUrl`. Issuance accepts an
+  idempotency key. The generated surface operations for all SDKs include the new
+  `/crypto/v1/pki/*` routes.
+
+  The edge gateway forwards the public `/pki/:tenantId/{ca.pem,crl.der,crl.pem,trust.json,ocsp}`
+  paths without a credential so revocation checks work, and keeps every
+  `/crypto/v1/pki/*` route authenticated. The cloud portal gains a Certificates page.
+  These are private CA features: PQC and composite private CA available; public
+  browser trust in progress.
+- 27581ad: Add manifest operation discovery across the SDK ecosystem, MCP and editor.
+  Generated TypeScript methods accept query and idempotency options and encode
+  resource identifiers; include the KMS export-policy denial endpoint. Preserve
+  existing methods and compatibility tools. Add MCP operation listing/execution
+  and strengthen mandatory verb-aware, per-language catalog contract checks.
+
+  These are source changes, not a claim of published binaries, supported live
+  authentication for every catalog entry, or production acceptance. Registry
+  publication remains subject to the enterprise assurance gates.
+
+### Patch Changes
+
+- 5ce38c8: Move the released packages' runtime dependencies to current stable.
+
+  `@heossihq/qnsi` takes `commander` 14 to 15, `dotenv` 17 to 18, `@noble/hashes`
+  2.3 to 2.4 and `zod` 4.4.3 to 4.6.5. `@heossihq/qnsi-mcp` takes the same `zod`
+  bump. `@heossihq/qnsi-agent` receives the `zod` bump too but is on the changesets
+  ignore list, so it carries no entry here.
+
+  `commander` and `dotenv` are ordinary dependencies rather than peers, so the
+  major bumps are not part of the public contract: consumers resolve the new
+  versions transitively and no exported signature changes. The CLI argument
+  surface and environment loading behaviour are unchanged, and the typecheck,
+  lint, unit and integration suites were re-run for every affected package.
+- dd0f6b3: Migrate the supported npm distribution surface from `@heossi` to `@heossihq`.
+
 ## 0.5.3
 
 ### Patch Changes

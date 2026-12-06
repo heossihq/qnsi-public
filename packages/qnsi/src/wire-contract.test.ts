@@ -360,16 +360,29 @@ describe("QNSI service clients emit only canonically mounted manifest routes", (
 		);
 		expect(publicMethods(cryptoInventory)).toEqual(
 			[
+				"createAcmeCredential",
+				"createCa",
 				"discoverAssets",
+				"getAcmeDirectoryUrl",
 				"getAsset",
 				"getAssetStats",
+				"getCaCertificateUrl",
 				"getCbom",
+				"getCertificate",
+				"getCrlUrl",
+				"getOcspUrl",
 				"getPqcReadinessRecommendations",
 				"getPqcReadinessScore",
 				"getReadinessScore",
 				"importAssets",
+				"issueCertificate",
+				"issueHybridCertificate",
 				"listAssets",
+				"listCas",
+				"listCertificates",
 				"listDiscoveryRuns",
+				"publishCrl",
+				"revokeCertificate",
 			].sort(),
 		);
 		expect(publicMethods(kms)).toEqual(

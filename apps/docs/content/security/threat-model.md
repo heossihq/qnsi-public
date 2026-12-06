@@ -1,9 +1,11 @@
 ---
+
 title: Threat Model
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # Threat Model
 
 QNSI's security threat model and mitigations.
@@ -19,16 +21,19 @@ QNSI's security threat model and mitigations.
 ## Threat actors
 
 ### External attackers
+
 - Network-based attacks
 - Credential theft
 - API abuse
 
 ### Malicious insiders
+
 - Privileged access abuse
 - Data exfiltration
 - Unauthorized access
 
 ### Compromised workloads
+
 - Container escape
 - Supply chain attacks
 - Malware
@@ -36,25 +41,28 @@ QNSI's security threat model and mitigations.
 ## Attack vectors
 
 ### Network attacks
-| Threat | Mitigation |
-|--------|------------|
+
+| Threat            | Mitigation                   |
+| ----------------- | ---------------------------- |
 | Man-in-the-middle | TLS 1.3, certificate pinning |
-| DDoS | Rate limiting, WAF, CDN |
-| API abuse | Authentication, rate limits |
+| DDoS              | Rate limiting, WAF, CDN      |
+| API abuse         | Authentication, rate limits  |
 
 ### Authentication attacks
-| Threat | Mitigation |
-|--------|------------|
-| Credential stuffing | Rate limiting, MFA |
-| Token theft | Short TTL, secure storage |
-| Session hijacking | Secure cookies, token binding |
+
+| Threat              | Mitigation                    |
+| ------------------- | ----------------------------- |
+| Credential stuffing | Rate limiting, MFA            |
+| Token theft         | Short TTL, secure storage     |
+| Session hijacking   | Secure cookies, token binding |
 
 ### Cryptographic attacks
-| Threat | Mitigation |
-|--------|------------|
-| Quantum attacks | PQC algorithms |
-| Key extraction | HSM, enclave protection |
-| Side channels | Constant-time implementations |
+
+| Threat          | Mitigation                    |
+| --------------- | ----------------------------- |
+| Quantum attacks | PQC algorithms                |
+| Key extraction  | HSM, enclave protection       |
+| Side channels   | Constant-time implementations |
 
 ## Trust boundaries
 

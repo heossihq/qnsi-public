@@ -1,12 +1,15 @@
 ---
+
 title: Documentation Scope
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 license: Apache-2.0 (SDK packages) / BSL-1.1 (core platform)
 source_files:
-  - /package.json
-  - /LICENSE.md
+
+- /package.json
+- /LICENSE.md
+
 ---
 
 # Documentation Scope
@@ -14,7 +17,7 @@ source_files:
 This documentation covers the **Quantum-Native Security Infrastructure (QNSI)** developer-facing APIs, SDKs, and integration patterns.
 
 > **Monorepo**: `@heossihq/qnsi-monorepo` v0.0.1
-> **Node.js**: ≥24.18.0 | **pnpm**: ≥11.21.0
+> **Node.js**: ≥26.13.1 | **pnpm**: ≥11.21.0
 
 ## In scope
 

@@ -24,20 +24,20 @@
 	"dependencies": {
 		"@heossihq/qnsi-sdk-activation": "workspace:*",
 		"@heossihq/qnsi-shared-kernel": "workspace:*",
-		"@opentelemetry/api": "^1.9.1",
-		"@opentelemetry/exporter-metrics-otlp-http": "^0.222.0",
-		"@opentelemetry/resources": "^2.11.0",
-		"@opentelemetry/sdk-metrics": "^2.11.0",
-		"undici": "^8.10.2",
-		"zod": "^4.6.5"
+		"@opentelemetry/api": "^1.10.0",
+		"@opentelemetry/exporter-metrics-otlp-http": "^0.301.1",
+		"@opentelemetry/resources": "^3.1.1",
+		"@opentelemetry/sdk-metrics": "^3.1.1",
+		"undici": "^8.12.4",
+		"zod": "^4.6.7"
 	},
 	"devDependencies": {
-		"@types/node": "^26.6.2",
+		"@types/node": "^26.6.6",
 		"tsx": "^4.23.15",
-		"vitest": "5.0.1"
+		"vitest": "5.1.0"
 	},
 	"engines": {
-		"node": ">=24.18.0"
+		"node": ">=26.13.1"
 	},
 	"keywords": [
 		"qnsi",

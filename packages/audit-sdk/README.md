@@ -16,15 +16,15 @@ pnpm add @heossihq/qnsi-audit-sdk
 import { AuditClient } from "@heossihq/qnsi-audit-sdk";
 
 const audit = new AuditClient({
-  baseUrl: "https://api.qnsi.heossi.com",
-  apiKey: "YOUR_API_KEY",
+	baseUrl: "https://api.qnsi.heossi.com",
+	apiKey: "YOUR_API_KEY",
 });
 
 const logs = await audit.listEvents({
-  tenantId: "your-tenant-id",
-  topic: "secret.read",
-  since: "2025-01-01T00:00:00Z",
-  limit: 50,
+	tenantId: "your-tenant-id",
+	topic: "secret.read",
+	since: "2025-01-01T00:00:00Z",
+	limit: 50,
 });
 ```
 
@@ -36,7 +36,7 @@ const logs = await audit.listEvents({
 
 ## Requirements
 
-- Node.js >= 24.18.0 (`engines` in `package.json`; QNSI monorepo baseline)
+- Node.js >= 26.13.1 (`engines` in `package.json`; QNSI monorepo baseline)
 - A QNSI account and API key - [sign up free](https://cloud.qnsi.heossi.com/auth) with GitHub, Google, or email
 
 ## License

@@ -4,6 +4,15 @@ import { detectInText } from "./cbom/detector";
 
 const WORD_RE = /[A-Za-z0-9_+./-]+/;
 
+/** What the algorithm is, without claiming a standard it does not have. */
+export function standardStatus(name: string): string {
+	if (/^ML-KEM-/i.test(name)) return "post-quantum key encapsulation, NIST FIPS 203";
+	if (/^ML-DSA-/i.test(name)) return "post-quantum signatures, NIST FIPS 204";
+	if (/^SLH-DSA-/i.test(name)) return "post-quantum hash-based signatures, NIST FIPS 205";
+	if (/^FN-DSA-/i.test(name)) return "post-quantum signatures, FIPS 206 not yet published";
+	return "post-quantum algorithm that is not a finalized NIST standard";
+}
+
 class AlgorithmHoverProvider implements vscode.HoverProvider {
 	provideHover(document: vscode.TextDocument, position: vscode.Position): vscode.Hover | undefined {
 		const range = document.getWordRangeAtPosition(position, WORD_RE);
@@ -16,9 +25,7 @@ class AlgorithmHoverProvider implements vscode.HoverProvider {
 		if (PQC_ALGORITHMS.has(lower) || PQC_NIST_NAMES.has(lower)) {
 			const nist = ALGORITHM_TO_NIST[lower] ?? word;
 			const md = new vscode.MarkdownString();
-			md.appendMarkdown(
-				`**${nist}** - post-quantum, quantum-resistant ✅\n\nSafe against Shor's algorithm; a NIST-recognized PQC algorithm.`,
-			);
+			md.appendMarkdown(`**${nist}** - ${standardStatus(nist)}.`);
 			return new vscode.Hover(md, range);
 		}
 
@@ -27,7 +34,7 @@ class AlgorithmHoverProvider implements vscode.HoverProvider {
 		if (finding) {
 			const md = new vscode.MarkdownString();
 			md.appendMarkdown(
-				`**${finding.algorithm}** - quantum-vulnerable (${finding.urgency}) ⚠️\n\n${finding.reason}\n\n**Recommended:** ${finding.recommend}`,
+				`**${finding.algorithm}** - quantum-vulnerable (${finding.urgency})\n\n${finding.reason}\n\n**Recommended:** ${finding.recommend}`,
 			);
 			return new vscode.Hover(md, range);
 		}
@@ -41,10 +48,8 @@ class AlgorithmCompletionProvider implements vscode.CompletionItemProvider {
 	constructor() {
 		this.items = Object.entries(ALGORITHM_TO_NIST).map(([id, nist]) => {
 			const item = new vscode.CompletionItem(id, vscode.CompletionItemKind.Constant);
-			item.detail = `${nist} (post-quantum)`;
-			item.documentation = new vscode.MarkdownString(
-				`NIST PQC algorithm - **${nist}**. Quantum-resistant.`,
-			);
+			item.detail = nist;
+			item.documentation = new vscode.MarkdownString(`**${nist}** - ${standardStatus(nist)}.`);
 			return item;
 		});
 	}

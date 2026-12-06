@@ -106,6 +106,22 @@ describe("scanWorkspace", () => {
 		controller.dispose();
 	});
 
+	it("scans without an account and fetches readiness only when signed in", async () => {
+		configure({ "scan.include": ["**/*.ts"], "scan.exclude": [] });
+		vscode.workspace.findFiles.mockResolvedValue([] as never);
+		const signedOut = new CbomController(context(""));
+		await signedOut.scanWorkspace();
+		expect(sdk.cryptoInventory.getReadinessScore).not.toHaveBeenCalled();
+		expect(vscode.window.showWarningMessage).not.toHaveBeenCalled();
+		sdk.tenantId.mockResolvedValue("tenant-1");
+		sdk.cryptoInventory.getReadinessScore.mockResolvedValue({ readiness: { overallScore: 90 } });
+		const signedIn = new CbomController(context());
+		await signedIn.scanWorkspace();
+		expect(signedIn.readiness?.score).toBe(90);
+		signedOut.dispose();
+		signedIn.dispose();
+	});
+
 	it("celebrates a clean scan and honors cancellation with multiple globs", async () => {
 		const controller = new CbomController(context(""));
 		configure({ "scan.include": ["**/*.ts", "**/*.py"], "scan.exclude": ["**/dist/**"] });
@@ -163,16 +179,19 @@ describe("refreshReadiness", () => {
 	it("stores the score, keeps nulls honest, and preserves state in vendor-signed-out mode", async () => {
 		const controller = new CbomController(context());
 		sdk.tenantId.mockResolvedValue("tenant-1");
+		// The shape production returns (GET /crypto/v1/readiness, read 2026-11-29).
 		sdk.cryptoInventory.getReadinessScore.mockResolvedValueOnce({
-			score: 71,
-			status: "improving",
+			readiness: { tenantId: "tenant-1", overallScore: 71, totalAssets: 19, pqcAssets: 13 },
 		});
 		await controller.refreshReadiness();
-		expect(controller.readiness).toEqual({ score: 71, detail: "improving" });
+		expect(controller.readiness).toEqual({
+			score: 71,
+			detail: "13 of 19 inventoried assets use post-quantum cryptography",
+		});
 
 		sdk.cryptoInventory.getReadinessScore.mockResolvedValueOnce({ odd: true });
 		await controller.refreshReadiness();
-		expect(controller.readiness).toEqual({ score: null, detail: "Readiness retrieved" });
+		expect(controller.readiness).toEqual({ score: null, detail: "asset counts unavailable" });
 
 		sdk.cryptoInventory.getReadinessScore.mockRejectedValueOnce(new Error("service down"));
 		await controller.refreshReadiness();

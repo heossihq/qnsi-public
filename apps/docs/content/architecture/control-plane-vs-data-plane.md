@@ -1,9 +1,11 @@
 ---
+
 title: Control Plane vs Data Plane
 version: 0.0.1
 last_updated: 2026-07-28
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # Control Plane vs Data Plane
 
 QNSI separates control plane operations from data plane operations.
@@ -23,6 +25,7 @@ Management operations that configure the system:
 - Audit configuration
 
 Control plane operations are:
+
 - Lower throughput
 - Strongly consistent
 - Fully audited
@@ -43,6 +46,7 @@ Runtime operations that process data:
 - Token validation
 
 Data plane operations are:
+
 - High throughput
 - Eventually consistent where safe
 - Optimized for latency
@@ -54,6 +58,7 @@ fall back to a weaker algorithm, another tenant or an unaudited key.
 ## Isolation
 
 Control and data plane share authentication but have separate:
+
 - Rate limit pools
 - Failure domains
 - Scaling characteristics

@@ -1,11 +1,14 @@
 ---
+
 title: Auth SDK (qnsi.auth)
 version: 0.3.6
 last_updated: 2026-04-30
 copyright: © 2025 HEOSSI. All rights reserved.
 license: Apache-2.0
 source_files:
-  - /packages/auth-sdk/src/index.ts
+
+- /packages/auth-sdk/src/index.ts
+
 ---
 
 > **Note** - As of 2026-04-30, the per-service `@heossihq/qnsi-auth-sdk` package is consolidated into the unified `@heossihq/qnsi` SDK (one package per language). New integrations should use:
@@ -17,7 +20,6 @@ source_files:
 > ```
 >
 > See [SDK overview](../sdk/) for the consolidated package. The per-service shapes documented below remain accurate at the wire level (REST/gRPC) and are kept for reference.
-
 
 # Auth SDK (`qnsi.auth`)
 
@@ -173,7 +175,7 @@ fetch(url, {
 
 ## PQC Algorithm Information
 
-The Auth SDK exports the NIST name mapping covering all PQC families supported by QNSI: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), FN-DSA (FIPS 206 draft), BIKE, Classic McEliece, FrodoKEM, NTRU, NTRU-Prime, MAYO, CROSS, UOV, and SNOVA.
+The Auth SDK exports the NIST name mapping covering all PQC families supported by QNSI: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), FN-DSA (FIPS 206, not yet published), BIKE, Classic McEliece, FrodoKEM, NTRU, NTRU-Prime, MAYO, UOV, and SNOVA.
 
 ```ts
 import { toNistAlgorithmName, ALGORITHM_TO_NIST } from "@heossihq/qnsi";
@@ -181,7 +183,7 @@ import { toNistAlgorithmName, ALGORITHM_TO_NIST } from "@heossihq/qnsi";
 // Convert internal to NIST name
 const nistName = toNistAlgorithmName("dilithium-3"); // "ML-DSA-65"
 
-// Full mapping covers all 90 PQC algorithms. Representative entries:
+// Full mapping covers all 72 PQC algorithms. Representative entries:
 console.log(ALGORITHM_TO_NIST);
 // {
 //   "kyber-512": "ML-KEM-512",        // FIPS 203
@@ -192,18 +194,18 @@ console.log(ALGORITHM_TO_NIST);
 //   "dilithium-5": "ML-DSA-87",
 //   "sphincs-sha2-128f-simple": "SLH-DSA-SHA2-128f",  // FIPS 205
 //   "sphincs-shake-256f-simple": "SLH-DSA-SHAKE-256f",
-//   "falcon-512": "FN-DSA-512",       // FIPS 206 (draft)
+//   "falcon-512": "FN-DSA-512",       // FIPS 206 (not yet published)
 //   "falcon-1024": "FN-DSA-1024",
 //   "bike-l1": "BIKE-L1",             // NIST Round 4
-//   "mceliece-348864": "Classic-McEliece-348864",  // ISO standard
+//   "mceliece-348864": "Classic-McEliece-348864",  // ISO/IEC 18033-2 Amd 2:2026
 //   "frodokem-640-aes": "FrodoKEM-640-AES",        // ISO standard
 //   "ntru-hps-2048-509": "NTRU-HPS-2048-509",      // liboqs 0.15
 //   "sntrup761": "sntrup761",          // NTRU-Prime
 //   "mayo-1": "MAYO-1",               // NIST Additional Signatures
-//   "cross-rsdp-128-balanced": "CROSS-RSDP-128-balanced",
+//   // CROSS removed by HEOSSI product decision (2026-11-04)
 //   "ov-Is": "UOV-Is",
 //   "snova-24-5-4": "SNOVA-24-5-4",
-//   ... // 90 algorithms total
+//   ... // 72 algorithms total
 // }
 ```
 
@@ -231,10 +233,10 @@ const risk = await auth.evaluateRisk({
 	},
 });
 
-console.log(risk.riskScore);       // 0-100
-console.log(risk.riskLevel);       // "low" | "medium" | "high" | "critical"
-console.log(risk.requiredAction);  // "allow" | "mfa_required" | "block" | "review"
-console.log(risk.riskFactors);     // Contributing factors
+console.log(risk.riskScore); // 0-100
+console.log(risk.riskLevel); // "low" | "medium" | "high" | "critical"
+console.log(risk.requiredAction); // "allow" | "mfa_required" | "block" | "review"
+console.log(risk.riskFactors); // Contributing factors
 
 // Create a risk policy
 const policy = await auth.createRiskPolicy({
@@ -284,7 +286,7 @@ const signals = await auth.getUserRiskSignals("<user_uuid>", {
 
 // Get risk statistics
 const stats = await auth.getRiskStats();
-console.log(stats.riskDistribution);         // { low: 850, medium: 120, high: 25, critical: 5 }
+console.log(stats.riskDistribution); // { low: 850, medium: 120, high: 25, critical: 5 }
 console.log(stats.blockedAttemptsLast24Hours);
 ```
 
@@ -341,10 +343,12 @@ for (const activity of crossTenant.activity) {
 ## Key APIs
 
 ### Authentication
+
 - `AuthClient.login(request)`
 - `AuthClient.refreshToken(request)`
 
 ### WebAuthn
+
 - `AuthClient.registerPasskeyStart(request)`
 - `AuthClient.registerPasskeyComplete(request)`
 - `AuthClient.authenticatePasskeyStart(request)`
@@ -353,18 +357,22 @@ for (const activity of crossTenant.activity) {
 - `AuthClient.deletePasskey(credentialId, userId)`
 
 ### MFA
+
 - `AuthClient.mfaChallenge(request)`
 - `AuthClient.mfaVerify(request)`
 
 ### Federation
+
 - `AuthClient.federateSAML(request)`
 - `AuthClient.federateOIDC(request)`
 
 ### Service Tokens
+
 - `requestServiceToken(config)` - Get service-to-service token
 - `getServiceAuthHeader(config)` - Get ready-to-use auth header
 
 ### Risk-Based Authentication
+
 - `AuthClient.evaluateRisk(input)` - Evaluate authentication risk score
 - `AuthClient.createRiskPolicy(policy, tenantId?)` - Create risk policy
 - `AuthClient.listRiskPolicies(tenantId?)` - List risk policies
@@ -373,6 +381,7 @@ for (const activity of crossTenant.activity) {
 - `AuthClient.getRiskStats(tenantId?)` - Get risk statistics
 
 ### Federated Audit
+
 - `AuthClient.queryFederatedAudit(query, tenantId?)` - Query federated audit events
 - `AuthClient.createFederatedAuditReport(report, tenantId?)` - Generate compliance report
 - `AuthClient.listFederatedAuditReports(options?)` - List reports
@@ -380,5 +389,6 @@ for (const activity of crossTenant.activity) {
 - `AuthClient.getCrossTenantActivity(hours?)` - Cross-tenant activity
 
 ### Utilities
+
 - `toNistAlgorithmName(algorithm)` - Convert internal to NIST name
 - `ALGORITHM_TO_NIST` - Algorithm name mapping

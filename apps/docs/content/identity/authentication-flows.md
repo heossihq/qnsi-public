@@ -1,9 +1,11 @@
 ---
+
 title: Authentication Flows
 version: 0.0.2
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # Authentication Flows
 
 QNSI supports multiple authentication flows depending on identity type.
@@ -11,6 +13,7 @@ QNSI supports multiple authentication flows depending on identity type.
 ## User authentication
 
 ### Password flow
+
 ```
 POST /auth/login
 {
@@ -23,11 +26,13 @@ POST /auth/login
 Returns access token + refresh token.
 
 ### WebAuthn flow
+
 1. `POST /auth/webauthn/authenticate/start` - get challenge
 2. Client signs with authenticator
 3. `POST /auth/webauthn/authenticate/complete` - verify and get tokens
 
 ### OAuth / Social Sign-In
+
 One-click sign-up and sign-in via GitHub, Google, LinkedIn, or Microsoft. Handled entirely by the Cloud Portal BFF - no direct auth-service API calls required from the client.
 
 1. User navigates to `GET /api/auth/oauth/{provider}`
@@ -49,27 +54,30 @@ One-click sign-up and sign-in via GitHub, Google, LinkedIn, or Microsoft. Handle
 11. Session cookies written; user redirected to `/dashboard` or back to `/profile?tab=accounts` for link flows
 
 **Environment variables** (Cloud Portal):
-| Variable | Description |
-|---|---|
-| `CLOUD_OAUTH_GITHUB_CLIENT_ID` | GitHub OAuth app client ID |
-| `CLOUD_OAUTH_GITHUB_CLIENT_SECRET` | GitHub OAuth app client secret |
-| `CLOUD_OAUTH_GITHUB_CALLBACK_URL` | Optional GitHub callback override |
-| `CLOUD_OAUTH_GOOGLE_CLIENT_ID` | Google OAuth app client ID |
-| `CLOUD_OAUTH_GOOGLE_CLIENT_SECRET` | Google OAuth app client secret |
-| `CLOUD_OAUTH_GOOGLE_CALLBACK_URL` | Optional Google callback override |
-| `CLOUD_OAUTH_LINKEDIN_CLIENT_ID` | LinkedIn OAuth app client ID |
-| `CLOUD_OAUTH_LINKEDIN_CLIENT_SECRET` | LinkedIn OAuth app client secret |
-| `CLOUD_OAUTH_LINKEDIN_CALLBACK_URL` | Optional LinkedIn callback override |
-| `CLOUD_OAUTH_MICROSOFT_CLIENT_ID` | Microsoft OAuth app client ID |
-| `CLOUD_OAUTH_MICROSOFT_CLIENT_SECRET` | Microsoft OAuth app client secret |
-| `CLOUD_OAUTH_MICROSOFT_CALLBACK_URL` | Optional Microsoft callback override |
-| `CLOUD_OAUTH_SESSION_SECRET` | HMAC secret for CSRF state signing |
-| `CLOUD_PORTAL_URL` | Callback base URL (default: `https://cloud.qnsi.heossi.com`) |
+
+| Variable                              | Description                                                  |
+| ------------------------------------- | ------------------------------------------------------------ |
+| `CLOUD_OAUTH_GITHUB_CLIENT_ID`        | GitHub OAuth app client ID                                   |
+| `CLOUD_OAUTH_GITHUB_CLIENT_SECRET`    | GitHub OAuth app client secret                               |
+| `CLOUD_OAUTH_GITHUB_CALLBACK_URL`     | Optional GitHub callback override                            |
+| `CLOUD_OAUTH_GOOGLE_CLIENT_ID`        | Google OAuth app client ID                                   |
+| `CLOUD_OAUTH_GOOGLE_CLIENT_SECRET`    | Google OAuth app client secret                               |
+| `CLOUD_OAUTH_GOOGLE_CALLBACK_URL`     | Optional Google callback override                            |
+| `CLOUD_OAUTH_LINKEDIN_CLIENT_ID`      | LinkedIn OAuth app client ID                                 |
+| `CLOUD_OAUTH_LINKEDIN_CLIENT_SECRET`  | LinkedIn OAuth app client secret                             |
+| `CLOUD_OAUTH_LINKEDIN_CALLBACK_URL`   | Optional LinkedIn callback override                          |
+| `CLOUD_OAUTH_MICROSOFT_CLIENT_ID`     | Microsoft OAuth app client ID                                |
+| `CLOUD_OAUTH_MICROSOFT_CLIENT_SECRET` | Microsoft OAuth app client secret                            |
+| `CLOUD_OAUTH_MICROSOFT_CALLBACK_URL`  | Optional Microsoft callback override                         |
+| `CLOUD_OAUTH_SESSION_SECRET`          | HMAC secret for CSRF state signing                           |
+| `CLOUD_PORTAL_URL`                    | Callback base URL (default: `https://cloud.qnsi.heossi.com`) |
 
 **Sign up / sign in at:** [cloud.qnsi.heossi.com/auth](https://cloud.qnsi.heossi.com/auth)
 
 ### Enterprise Federation (OIDC / SAML)
+
 QNSI supports workforce federation for:
+
 - Microsoft Entra ID
 - Okta
 - Auth0
@@ -78,6 +86,7 @@ QNSI supports workforce federation for:
 - Tenant-configured SAML 2.0 or OIDC providers
 
 Flow:
+
 1. User selects **Continue with your company SSO**
 2. QNSI performs tenant discovery by verified email domain first, then tenant/workspace identifier
 3. If multiple workforce providers exist for the tenant, QNSI presents a provider selector instead of guessing
@@ -87,9 +96,11 @@ Flow:
    - links the external identity to the currently authenticated QNSI user when the flow was initiated from profile settings
 
 ### Linked External Identities
+
 Authenticated users can manage linked identities from **Profile → Linked Accounts** in the Cloud Portal.
 
 Supported linking paths:
+
 - Social OAuth: GitHub, Google, LinkedIn, Microsoft
 - Workforce SSO: Entra ID, Okta, Auth0, Google Workspace, AWS IAM Identity Center, and configured tenant SAML/OIDC providers
 
@@ -98,6 +109,7 @@ Unlinking removes the external identity binding without deleting the QNSI user a
 ## Service authentication
 
 ### Service token flow
+
 ```
 POST /auth/service-token
 Authorization: Bearer <service-secret>

@@ -1,5 +1,5 @@
 use chrono::{Duration, Utc};
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use sha2::Sha256;
 
 use qnsi::{parse_webhook, verify_webhook_signature, WebhookError, MAX_WEBHOOK_SKEW};

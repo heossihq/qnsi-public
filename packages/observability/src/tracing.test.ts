@@ -1,14 +1,16 @@
-import { SpanKind, SpanStatusCode, trace } from "@opentelemetry/api";
-import { InMemorySpanExporter, SimpleSpanProcessor } from "@opentelemetry/sdk-trace-node";
+import { context, propagation, SpanKind, SpanStatusCode, trace } from "@opentelemetry/api";
+import { InMemorySpanExporter, SimpleSpanProcessor } from "@opentelemetry/sdk-trace";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { configureNodeTracing, createSpan } from "./tracing.js";
 
 afterEach(() => {
 	vi.restoreAllMocks();
-	// The OpenTelemetry global tracer provider registers once per process;
-	// disable it so each test's provider.register() actually takes effect.
+	// Global providers are process-wide; clear them so each test installs a fresh
+	// tracer, Node async context manager, and W3C propagator.
 	trace.disable();
+	context.disable();
+	propagation.disable();
 });
 
 describe("tracing", () => {
@@ -36,7 +38,7 @@ describe("tracing", () => {
 		const exporter = new InMemorySpanExporter();
 		const provider = configureNodeTracing({
 			serviceName: "observability-test",
-			processor: new SimpleSpanProcessor(exporter),
+			processor: new SimpleSpanProcessor({ exporter }),
 			autoShutdown: false,
 		});
 

@@ -2,14 +2,9 @@ import * as vscode from "vscode";
 import { getClient, getRawAuth, NotSignedInError } from "./client";
 import { logError } from "./output";
 
-function num(o: Record<string, unknown>, ...keys: string[]): number | null {
-	for (const k of keys) {
-		const v = o[k];
-		if (typeof v === "number" && Number.isFinite(v)) {
-			return v;
-		}
-	}
-	return null;
+function num(o: Record<string, unknown>, key: string): number | null {
+	const v = o[key];
+	return typeof v === "number" && Number.isFinite(v) ? v : null;
 }
 
 export class ConformanceStatusBar {
@@ -64,16 +59,23 @@ export class ConformanceStatusBar {
 					signal: AbortSignal.timeout(10_000),
 				},
 			);
+			if (res.status === 403) {
+				return "Conformance: this API key does not carry the read:audit scope";
+			}
 			if (!res.ok) {
 				return null;
 			}
-			const body = (await res.json()) as Record<string, unknown>;
-			const passed = num(body, "passed", "passedCount", "passedRuns");
-			const failed = num(body, "failed", "failedCount", "failedRuns");
-			if (passed === null && failed === null) {
+			const body = (await res.json()) as { runs?: Record<string, unknown> };
+			const runs = body.runs ?? {};
+			const passed = num(runs, "passed");
+			const failed = num(runs, "failed");
+			const total = num(runs, "total");
+			if (passed === null || failed === null || total === null) {
 				return null;
 			}
-			return `Conformance L0-L3: ${passed ?? 0} passed, ${failed ?? 0} failed`;
+			return total === 0
+				? "Conformance: no runs in the last 30 days"
+				: `Conformance runs, last 30 days: ${passed} passed, ${failed} failed, ${total} total`;
 		} catch (err) {
 			logError("conformance stats", err);
 			return null;

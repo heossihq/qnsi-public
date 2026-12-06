@@ -23,6 +23,14 @@ export class CryptoInventorySurfaceClient {
 	}
 
 	/**
+	 * GET /crypto/v1/cbom/cyclonedx - Export the aggregate as a conformant CycloneDX 1.7 CBOM (requires crypto-attestation-cbom addon)
+	 * Classification: PROTECTED.
+	 */
+	async getCbomCyclonedx(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/cbom/cyclonedx`, undefined, opts);
+	}
+
+	/**
 	 * POST /crypto/v1/assets/import - Import an external cryptographic inventory (SBOM/CBOM/scan); each asset is auto-classified and PQC-readiness-assessed
 	 * Classification: PROTECTED.
 	 */
@@ -536,6 +544,19 @@ export class CryptoInventorySurfaceClient {
 			"GET",
 			`${PATH_PREFIX}/v1/compliance/nist-report`,
 			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /crypto/v1/compliance/csa-pilot-report-pack -
+	 * Classification: PROTECTED.
+	 */
+	async postComplianceCsaPilotReportPack(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/compliance/csa-pilot-report-pack`,
+			body,
 			opts,
 		);
 	}
@@ -1220,15 +1241,104 @@ export class CryptoInventorySurfaceClient {
 	}
 
 	/**
-	 * DELETE /crypto/v1/internal/tenant/:tenantId - Internal: purge all tenant data for workspace deletion (token-gated, crypto-erase)
+	 * POST /crypto/v1/pki/authorities - Create a tenant PQC or composite private certificate authority; the signing key is created in kms-service and never leaves it
 	 * Classification: PROTECTED.
 	 */
-	async deleteInternalTenantTenantId(tenantId: string, opts?: RequestOptions): Promise<unknown> {
+	async postPkiAuthorities(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/pki/authorities`, body, opts);
+	}
+
+	/**
+	 * GET /crypto/v1/pki/authorities - List the tenant certificate authorities
+	 * Classification: PROTECTED.
+	 */
+	async getPkiAuthorities(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/pki/authorities`, undefined, opts);
+	}
+
+	/**
+	 * POST /crypto/v1/pki/crl/publish - Sign and store a fresh CRL for a tenant authority
+	 * Classification: PROTECTED.
+	 */
+	async postPkiCrlPublish(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/pki/crl/publish`, body, opts);
+	}
+
+	/**
+	 * POST /crypto/v1/pki/certificates - Issue a pure ML-DSA or composite-signed certificate; honours Idempotency-Key; plan lifetime, key-usage and active-certificate limits apply
+	 * Classification: PROTECTED.
+	 */
+	async postPkiCertificates(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/pki/certificates`, body, opts);
+	}
+
+	/**
+	 * POST /crypto/v1/pki/certificates/hybrid - Issue a linked post-quantum and Ed25519 certificate pair for one identity; honours Idempotency-Key
+	 * Classification: PROTECTED.
+	 */
+	async postPkiCertificatesHybrid(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/pki/certificates/hybrid`, body, opts);
+	}
+
+	/**
+	 * GET /crypto/v1/pki/certificates - List issued certificates with revocation state
+	 * Classification: PROTECTED.
+	 */
+	async getPkiCertificates(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/pki/certificates`, undefined, opts);
+	}
+
+	/**
+	 * GET /crypto/v1/pki/certificates/expiring - List unrevoked certificates that expire within a threshold
+	 * Classification: PROTECTED.
+	 */
+	async getPkiCertificatesExpiring(opts?: RequestOptions): Promise<unknown> {
 		return this.internal.request(
-			"DELETE",
-			`${PATH_PREFIX}/v1/internal/tenant/${encodePathSegment(tenantId)}`,
+			"GET",
+			`${PATH_PREFIX}/v1/pki/certificates/expiring`,
 			undefined,
 			opts,
 		);
+	}
+
+	/**
+	 * GET /crypto/v1/pki/certificates/:serialNumber - Get one issued certificate record
+	 * Classification: PROTECTED.
+	 */
+	async getPkiCertificatesSerialNumber(
+		serialNumber: string,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/pki/certificates/${encodePathSegment(serialNumber)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /crypto/v1/pki/certificates/:serialNumber/revoke - Revoke a certificate (both halves of a hybrid pair) and republish the CRL
+	 * Classification: PROTECTED.
+	 */
+	async postPkiCertificatesSerialNumberRevoke(
+		serialNumber: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/pki/certificates/${encodePathSegment(serialNumber)}/revoke`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /crypto/v1/pki/acme/eab-credentials - Create a single-use ACME external-account-binding credential; the HMAC key is returned once and stored sealed under the tenant's ML-KEM wrapping key; a protection failure keeps its typed CONFIG_ENCRYPTION_* code
+	 * Classification: PROTECTED.
+	 */
+	async postPkiAcmeEabCredentials(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/pki/acme/eab-credentials`, body, opts);
 	}
 }

@@ -1,19 +1,22 @@
 ---
+
 title: "Host Agents"
 description: "Deploy the QNSI Host Agent to discover cryptographic assets across your server fleet and report them to the QNSI platform."
 version: 0.1.1
-last_updated: 2026-07-20
+last_updated: 2026-11-03
 copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
-  - /apps/qnsp-agent/src/index.ts
-  - /apps/qnsp-agent/src/config.ts
-  - /apps/qnsp-agent/src/scanner.ts
-  - /apps/qnsp-agent/src/reporter.ts
-  - /apps/qnsp-agent/src/scan-checkpoint.ts
-  - /apps/qnsp-agent/src/offline-bundle.ts
-  - /apps/crypto-inventory-service/src/routes/agents.ts
-  - /apps/crypto-inventory-service/src/services/agent-auth.ts
+
+- /apps/qnsp-agent/src/index.ts
+- /apps/qnsp-agent/src/config.ts
+- /apps/qnsp-agent/src/scanner.ts
+- /apps/qnsp-agent/src/reporter.ts
+- /apps/qnsp-agent/src/scan-checkpoint.ts
+- /apps/qnsp-agent/src/offline-bundle.ts
+- /apps/crypto-inventory-service/src/routes/agents.ts
+- /apps/crypto-inventory-service/src/services/agent-auth.ts
+
 ---
 
 # Host Agents
@@ -29,7 +32,7 @@ Use agents when the assets are not fully reachable through provider APIs or when
 
 ## Prerequisites
 
-- Node.js 24.18.0 or later
+- Node.js 26.13.1 or later
 - An active QNSI tenant
 - `host-agent-ingestion` feature enabled for your tenant (contact your account team if not enabled)
 - `tenant_admin` role to register agents
@@ -62,23 +65,23 @@ Response:
 
 ```json
 {
-  "agent": {
-    "id": "<agent-uuid>",
-    "name": "web-01-prod",
-    "status": "active",
-    "labels": {},
-    "lastSeenAt": null,
-    "createdAt": "2026-03-06T00:00:00.000Z",
-    "updatedAt": "2026-03-06T00:00:00.000Z"
-  },
-  "secret": "<64-char-hex-secret>",
-  "warning": "Store this secret securely. It will not be shown again."
+	"agent": {
+		"id": "<agent-uuid>",
+		"name": "web-01-prod",
+		"status": "active",
+		"labels": {},
+		"lastSeenAt": null,
+		"createdAt": "2026-03-06T00:00:00.000Z",
+		"updatedAt": "2026-03-06T00:00:00.000Z"
+	},
+	"secret": "<64-char-hex-secret>",
+	"warning": "Store this secret securely. It will not be shown again."
 }
 ```
 
 ### 2. Install the agent
 
-The host agent is a tenant-enabled deployment artifact, not a general public npm install. Your QNSI onboarding package provides the signed artifact and deployment instructions for your operating environment. Requires Node.js 24.18.0+.
+The host agent is a tenant-enabled deployment artifact, not a general public npm install. Your QNSI onboarding package provides the signed artifact and deployment instructions for your operating environment. Requires Node.js 26.13.1+.
 
 ### 3. Configure the agent
 
@@ -118,27 +121,27 @@ qnsi-agent daemon
 
 ## Configuration Reference
 
-| Variable | Required | Default | Description |
-|---|---|---|---|
-| `QNSI_AGENT_ID` | ✅ | - | Agent UUID from the QNSI portal |
-| `QNSI_AGENT_SECRET` | ✅ | - | 64-char hex secret from registration |
-| `QNSI_ENDPOINT` | ✅ | - | `https://api.qnsi.heossi.com` |
-| `QNSI_TENANT_ID` | ✅ | - | Your tenant UUID |
-| `QNSI_SCAN_PATHS` | ❌ | `/etc/ssl,/etc/pki,/etc/ssh,/home,/root,...` | Comma-separated paths to scan |
-| `QNSI_INTERVAL_SECS` | ❌ | `300` | Report interval in daemon mode (30-86400) |
-| `QNSI_LOG_LEVEL` | ❌ | `info` | `silent`, `error`, `warn`, `info`, `debug` |
-| `QNSI_HOSTNAME` | ❌ | `os.hostname()` | Override the reported hostname |
+| Variable             | Required | Default                                      | Description                                |
+| -------------------- | -------- | -------------------------------------------- | ------------------------------------------ |
+| `QNSI_AGENT_ID`      | ✅       | -                                            | Agent UUID from the QNSI portal            |
+| `QNSI_AGENT_SECRET`  | ✅       | -                                            | 64-char hex secret from registration       |
+| `QNSI_ENDPOINT`      | ✅       | -                                            | `https://api.qnsi.heossi.com`              |
+| `QNSI_TENANT_ID`     | ✅       | -                                            | Your tenant UUID                           |
+| `QNSI_SCAN_PATHS`    | ❌       | `/etc/ssl,/etc/pki,/etc/ssh,/home,/root,...` | Comma-separated paths to scan              |
+| `QNSI_INTERVAL_SECS` | ❌       | `300`                                        | Report interval in daemon mode (30-86400)  |
+| `QNSI_LOG_LEVEL`     | ❌       | `info`                                       | `silent`, `error`, `warn`, `info`, `debug` |
+| `QNSI_HOSTNAME`      | ❌       | `os.hostname()`                              | Override the reported hostname             |
 
 ## What the Agent Discovers
 
-| Asset Type | Examples |
-|---|---|
-| SSH private keys | `id_rsa`, `id_ecdsa`, `id_ed25519`, `*.key` |
-| X.509 certificates | `*.pem`, `*.crt`, `*.cer`, `*.der` |
-| PKCS#12 keystores | `*.p12`, `*.pfx` |
-| JKS keystores | `*.jks`, `*.keystore` |
-| JWT signing keys | Files matching `jwt*.pem`, `signing*.pem` |
-| TLS endpoints | Active TLS listeners on common ports (443, 8443, etc.) |
+| Asset Type         | Examples                                               |
+| ------------------ | ------------------------------------------------------ |
+| SSH private keys   | `id_rsa`, `id_ecdsa`, `id_ed25519`, `*.key`            |
+| X.509 certificates | `*.pem`, `*.crt`, `*.cer`, `*.der`                     |
+| PKCS#12 keystores  | `*.p12`, `*.pfx`                                       |
+| JKS keystores      | `*.jks`, `*.keystore`                                  |
+| JWT signing keys   | Files matching `jwt*.pem`, `signing*.pem`              |
+| TLS endpoints      | Active TLS listeners on common ports (443, 8443, etc.) |
 
 For each asset, the agent reports: type, file path, algorithm, key size (where applicable), expiry date (for certificates), subject/issuer (for certificates), and a SHA-256 fingerprint.
 
@@ -198,11 +201,11 @@ sudo systemctl enable --now qnsi-agent
 
 ## Agent Status Values
 
-| Status | Meaning |
-|---|---|
-| `active` | Agent is registered and can submit reports |
-| `disabled` | Agent is temporarily suspended - reports will be rejected |
-| `revoked` | Agent access is permanently revoked - cannot be re-activated |
+| Status     | Meaning                                                      |
+| ---------- | ------------------------------------------------------------ |
+| `active`   | Agent is registered and can submit reports                   |
+| `disabled` | Agent is temporarily suspended - reports will be rejected    |
+| `revoked`  | Agent access is permanently revoked - cannot be re-activated |
 
 ## Security Model
 

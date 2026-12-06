@@ -3,7 +3,7 @@
 Wraps the open-quantum-safe `liboqs-python` 0.12.0 binding (installed via the
 `qnsi[crypto]` extra) so QNSP customers get the full FIPS 203 / 204 / 205
 algorithm surface - ML-KEM, ML-DSA, SLH-DSA, Falcon, plus the round-2 NIST
-additional signatures (MAYO, CROSS, UOV, SNOVA) - without needing to
+additional signatures (MAYO, UOV, SNOVA) - without needing to
 write `oqs` calls themselves.
 
 The same liboqs C library that backs the TypeScript `@heossihq/qnsi-cryptography`

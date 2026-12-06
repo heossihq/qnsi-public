@@ -58,18 +58,23 @@ describe("qnsi crypto scan", () => {
 		expect(payload.findings[0]?.lineHash).toMatch(/^[0-9a-f]{64}$/);
 	});
 
-	it("writes a CycloneDX 1.5 CBOM with --format cbom --output", async () => {
+	it("writes a CycloneDX 1.7 CBOM with --format cbom --output", async () => {
 		const outFile = join(dir, "cbom.json");
 		await runScan(mockConfig, [dir, "--format", "cbom", "--output", outFile]);
 
 		const cbom = JSON.parse(await readFile(outFile, "utf8")) as {
+			format: string;
+			schemaVersion: number;
 			bomFormat: string;
 			specVersion: string;
-			components: Array<{ name: string; postureClass: string }>;
+			components: Array<{ type: string; name: string; postureClass: string }>;
 			summary: { classical: number };
 		};
+		expect(cbom.format).toBe("qnsi-cbom-aggregate");
+		expect(cbom.schemaVersion).toBe(2);
 		expect(cbom.bomFormat).toBe("CycloneDX");
-		expect(cbom.specVersion).toBe("1.5");
+		expect(cbom.specVersion).toBe("1.7");
+		expect(cbom.components[0]?.type).toBe("cryptographic-asset");
 		expect(cbom.components[0]?.name).toBe("rsa-2048");
 		expect(cbom.components[0]?.postureClass).toBe("classical");
 		expect(cbom.summary.classical).toBe(1);

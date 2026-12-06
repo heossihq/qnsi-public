@@ -1,13 +1,18 @@
 ---
+
+description: "Cursor pagination for QNSI list endpoints: page sizes, cursor semantics, stable ordering and how to resume a listing."
 title: Pagination
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
-  - /apps/audit-service/src/routes/events.ts
-  - /apps/audit-service/src/services/audit-store.ts
+
+- /apps/audit-service/src/routes/events.ts
+- /apps/audit-service/src/services/audit-store.ts
+
 ---
+
 # Pagination
 
 List endpoints use cursor-based pagination.
@@ -16,12 +21,13 @@ List endpoints use cursor-based pagination.
 
 From `apps/audit-service/src/routes/events.ts`:
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `limit` | integer | Items per page (1-200, default 50) |
-| `cursor` | string | Opaque cursor for next page |
+| Parameter | Type    | Description                        |
+| --------- | ------- | ---------------------------------- |
+| `limit`   | integer | Items per page (1-200, default 50) |
+| `cursor`  | string  | Opaque cursor for next page        |
 
 **Implementation**: Audit service enforces `limit` between 1-200 with default 50:
+
 ```typescript
 const limit = Math.min(Math.max(Number(query.limit ?? "50"), 1), 200);
 ```
@@ -43,9 +49,9 @@ GET /audit/v1/events?limit=20&cursor=eyJsYXN0SWQiOiJ...
 
 ## Pagination fields
 
-| Field | Description |
-|-------|-------------|
-| `items` | Page of results |
+| Field        | Description                          |
+| ------------ | ------------------------------------ |
+| `items`      | Page of results                      |
 | `nextCursor` | Cursor for the next page (or `null`) |
 
 ## Iterating pages
@@ -63,10 +69,10 @@ do {
 
 From code analysis:
 
-| Endpoint | Max Limit | Default Limit | Source |
-|----------|-----------|---------------|--------|
-| Audit events | 200 | 50 | `audit-service/src/routes/events.ts` |
-| Other services | Varies | Varies | Implementation-specific |
+| Endpoint       | Max Limit | Default Limit | Source                               |
+| -------------- | --------- | ------------- | ------------------------------------ |
+| Audit events   | 200       | 50            | `audit-service/src/routes/events.ts` |
+| Other services | Varies    | Varies        | Implementation-specific              |
 
 ## Cursor validity
 

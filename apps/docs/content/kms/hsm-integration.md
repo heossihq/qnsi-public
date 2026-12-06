@@ -1,31 +1,35 @@
 ---
+
 title: HSM Integration
 version: 0.2.0
 description: Qualify customer HSM custody and use HSM-Sealed Post-Quantum Keys without overstating the hardware boundary.
 last_updated: 2026-07-20
 copyright: © 2025 HEOSSI. All rights reserved.
 source_files:
-  - /apps/kms-service/src/routes/byohsm.ts
-  - /apps/kms-service/src/routes/byohsm-provider.ts
-  - /apps/kms-service/src/modules/keys/service.ts
-  - /packages/qnsi/src/kms.ts
+
+- /apps/kms-service/src/routes/byohsm.ts
+- /apps/kms-service/src/routes/byohsm-provider.ts
+- /apps/kms-service/src/modules/keys/service.ts
+- /packages/qnsi/src/kms.ts
+
 ---
+
 # HSM Integration
 
 QNSI KMS integrates with Hardware Security Modules for root key protection.
 
 ## Supported HSMs
 
-| Vendor | Model/service | Interface |
-|--------|---------------|-----------|
-| AWS | CloudHSM | PKCS#11 |
-| Microsoft Azure | Dedicated HSM | PKCS#11 |
-| Thales | Luna | PKCS#11 |
-| Entrust | nShield | PKCS#11 |
-| Utimaco | CryptoServer | PKCS#11 |
-| Marvell | LiquidSecurity HSM | PKCS#11 |
-| Fortanix | Data Security Manager | REST |
-| HashiCorp | Vault HSM / Transit | REST |
+| Vendor          | Model/service         | Interface |
+| --------------- | --------------------- | --------- |
+| AWS             | CloudHSM              | PKCS#11   |
+| Microsoft Azure | Dedicated HSM         | PKCS#11   |
+| Thales          | Luna                  | PKCS#11   |
+| Entrust         | nShield               | PKCS#11   |
+| Utimaco         | CryptoServer          | PKCS#11   |
+| Marvell         | LiquidSecurity HSM    | PKCS#11   |
+| Fortanix        | Data Security Manager | REST      |
+| HashiCorp       | Vault HSM / Transit   | REST      |
 
 The BYOHSM registry therefore exposes eight integrations: six PKCS#11 vendors
 and two REST-backed providers.
@@ -33,11 +37,13 @@ and two REST-backed providers.
 ## HSM-protected operations
 
 ### Root key storage
+
 - Tenant Master Keys wrapped by HSM root
 - Root key never leaves HSM
 - All unwrap operations in HSM
 
 ### Key generation
+
 - Optional HSM-based RNG
 - Key material generated in HSM
 - Exported wrapped
@@ -62,11 +68,11 @@ hsm:
 
 ## Performance
 
-| Operation | Latency |
-|-----------|---------|
-| Unwrap key | 5-10 ms |
-| Generate key | 10-20 ms |
-| Sign - classical algorithms, in HSM (ECDSA, Ed25519, RSA) | 5-15 ms |
+| Operation                                                 | Latency  |
+| --------------------------------------------------------- | -------- |
+| Unwrap key                                                | 5-10 ms  |
+| Generate key                                              | 10-20 ms |
+| Sign - classical algorithms, in HSM (ECDSA, Ed25519, RSA) | 5-15 ms  |
 
 Some current HSM and cloud-KMS products expose native post-quantum mechanisms. QNSI's
 current **HSPK** route is a separate compatibility path for qualified PKCS#11 estates
@@ -91,7 +97,7 @@ be rotated (`resealPqcPrivateKey`) without regenerating the PQC keypair.
 
 HSPK provides a practical custody pattern when the qualified HSM does not itself expose
 the required PQC mechanism. The unified `@heossihq/qnsi` SDK provides HSPK seal and sign
-client methods, and `@heossihq/qnsi-mcp` exposes the same authorized operations to MCP agents.
+client methods, and the hosted MCP server exposes the same authorized operations to MCP agents.
 
 ## Live qualification
 
@@ -104,9 +110,9 @@ configuration, failure behavior, and operation path pass live qualification.
 ## Compliance
 
 When a qualified hardware HSM is provisioned, HSM integration can anchor custody in:
+
 - A FIPS 140-3 Level 3 module (for example, the Marvell LS2 module used by AWS CloudHSM `hsm2m.medium`, under Marvell Semiconductor CMVP certificate #4703), subject to the exact validated configuration and operation
-- PCI DSS
-- Common Criteria
+- Other certifications the specific HSM carries (for example PCI PTS HSM or Common Criteria), only as held by that HSM vendor for that exact model and configuration. QNSI itself holds no PCI or Common Criteria certification.
 
 SoftHSM is a software PKCS#11 module, not a hardware HSM. Platform root keys are
 wrapped with AES Key Wrap (RFC 3394) under a durable master key; tenants provision

@@ -1,7 +1,7 @@
 plugins {
-    kotlin("jvm") version "2.0.21"
-    kotlin("plugin.serialization") version "2.0.21"
-    id("org.jetbrains.kotlinx.binary-compatibility-validator") version "0.16.3"
+    kotlin("jvm") version "2.4.21"
+    kotlin("plugin.serialization") version "2.4.21"
+    id("org.jetbrains.kotlinx.binary-compatibility-validator") version "0.18.2"
     `maven-publish`
     signing
 }
@@ -17,14 +17,14 @@ dependencies {
     // OkHttp is the only runtime transport dependency. It is the de-facto HTTP
     // client on BOTH the JVM and Android (Android 5.0 / API 21+), which is what
     // lets this single artifact serve Spring backends and native Android.
-    api("com.squareup.okhttp3:okhttp:4.12.0")
+    api("com.squareup.okhttp3:okhttp:5.5.1")
     // kotlinx.serialization: compile-time, no reflection -> R8/ProGuard-clean on
     // Android and a smaller supply-chain surface than Jackson.
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
 
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
-    testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
-    testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.14.4")
+    testImplementation("com.squareup.okhttp3:mockwebserver:5.5.1")
 }
 
 kotlin {

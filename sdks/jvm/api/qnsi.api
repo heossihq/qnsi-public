@@ -67,7 +67,7 @@ public final class com/heossi/qnsi/AssignRoleRequest {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/AssignRoleRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/AssignRoleRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/AssignRoleRequest$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/AssignRoleRequest;
@@ -153,7 +153,7 @@ public final class com/heossi/qnsi/CheckPermissionRequest {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/CheckPermissionRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/CheckPermissionRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/CheckPermissionRequest$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/CheckPermissionRequest;
@@ -192,7 +192,7 @@ public final class com/heossi/qnsi/CreateIndexRequest {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/CreateIndexRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/CreateIndexRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/CreateIndexRequest$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/CreateIndexRequest;
@@ -234,7 +234,7 @@ public final class com/heossi/qnsi/CreateKeyRequest {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/CreateKeyRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/CreateKeyRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/CreateKeyRequest$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/CreateKeyRequest;
@@ -268,7 +268,7 @@ public final class com/heossi/qnsi/CreateRoleRequest {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/CreateRoleRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/CreateRoleRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/CreateRoleRequest$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/CreateRoleRequest;
@@ -304,7 +304,7 @@ public final class com/heossi/qnsi/CreateSecretRequest {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/CreateSecretRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/CreateSecretRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/CreateSecretRequest$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/CreateSecretRequest;
@@ -344,7 +344,7 @@ public final class com/heossi/qnsi/CreateTenantRequest {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/CreateTenantRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/CreateTenantRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/CreateTenantRequest$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/CreateTenantRequest;
@@ -394,7 +394,7 @@ public final class com/heossi/qnsi/DiscoverAssetsRequest {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/DiscoverAssetsRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/DiscoverAssetsRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/DiscoverAssetsRequest$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/DiscoverAssetsRequest;
@@ -441,7 +441,7 @@ public final class com/heossi/qnsi/DynamicSecretConfigRequest {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/DynamicSecretConfigRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/DynamicSecretConfigRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/DynamicSecretConfigRequest$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/DynamicSecretConfigRequest;
@@ -477,7 +477,7 @@ public final class com/heossi/qnsi/InferenceRequest {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/InferenceRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/InferenceRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/InferenceRequest$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/InferenceRequest;
@@ -513,7 +513,7 @@ public final class com/heossi/qnsi/IngestMeterRequest {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/IngestMeterRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/IngestMeterRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/IngestMeterRequest$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/IngestMeterRequest;
@@ -570,7 +570,7 @@ public final class com/heossi/qnsi/LogEventRequest {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/LogEventRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/LogEventRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/LogEventRequest$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/LogEventRequest;
@@ -601,7 +601,7 @@ public final class com/heossi/qnsi/LoginRequest {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/LoginRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/LoginRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/LoginRequest$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/LoginRequest;
@@ -706,7 +706,7 @@ public final class com/heossi/qnsi/QnsiOperation {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/QnsiOperation$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/QnsiOperation$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/QnsiOperation$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/QnsiOperation;
@@ -771,7 +771,7 @@ public final class com/heossi/qnsi/QueryRequest {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/QueryRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/QueryRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/QueryRequest$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/QueryRequest;
@@ -809,7 +809,7 @@ public final class com/heossi/qnsi/RegisterArtifactRequest {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/RegisterArtifactRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/RegisterArtifactRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/RegisterArtifactRequest$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/RegisterArtifactRequest;
@@ -847,7 +847,7 @@ public final class com/heossi/qnsi/RegisterModelRequest {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/RegisterModelRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/RegisterModelRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/RegisterModelRequest$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/RegisterModelRequest;
@@ -926,7 +926,7 @@ public final class com/heossi/qnsi/SubmitWorkloadRequest {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/SubmitWorkloadRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/SubmitWorkloadRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/SubmitWorkloadRequest$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/SubmitWorkloadRequest;
@@ -1027,7 +1027,7 @@ public final class com/heossi/qnsi/Vector {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/Vector$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/Vector$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/Vector$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/Vector;
@@ -1068,7 +1068,7 @@ public final class com/heossi/qnsi/internal/ActivationLimits {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/internal/ActivationLimits$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/internal/ActivationLimits$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/internal/ActivationLimits$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/internal/ActivationLimits;
@@ -1109,7 +1109,7 @@ public final class com/heossi/qnsi/internal/ActivationResponse {
 	public fun toString ()Ljava/lang/String;
 }
 
-public synthetic class com/heossi/qnsi/internal/ActivationResponse$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+public final synthetic class com/heossi/qnsi/internal/ActivationResponse$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
 	public static final field INSTANCE Lcom/heossi/qnsi/internal/ActivationResponse$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/heossi/qnsi/internal/ActivationResponse;

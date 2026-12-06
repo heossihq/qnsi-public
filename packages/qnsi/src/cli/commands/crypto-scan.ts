@@ -2,7 +2,7 @@
  * `qnsi crypto scan` - source-code cryptography scanning.
  *
  * Runs the @heossihq/qnsi/code-scan engine locally (parse-only, zero network in
- * scan mode) and prints findings as a table, JSON, or a CycloneDX 1.5 CBOM.
+ * scan mode) and prints findings as a table, JSON, or a CBOM aggregate.
  * With --upload, submits a findings-only report (never source code) to
  * POST /proxy/crypto/v1/code-scan-reports using the same HMAC agent protocol
  * as the legacy host agent. Design: docs/design/code-crypto-scanner.md.
@@ -72,7 +72,14 @@ function toWireFinding(finding: CodeCryptoFinding): Record<string, unknown> {
 	};
 }
 
-/** Minimal CycloneDX 1.5 CBOM built locally from scan findings. */
+/**
+ * Minimal local CBOM aggregate built from scan findings.
+ *
+ * Mirrors the crypto-inventory-service aggregate shape: `format:
+ * "qnsi-cbom-aggregate"` with `schemaVersion: 2`, and deprecated
+ * CycloneDX-shaped keys carrying the truthful values (CycloneDX 1.7, component
+ * type `cryptographic-asset`).
+ */
 function buildLocalCbom(summary: ScanSummary, scannedPath: string): Record<string, unknown> {
 	const byAlgorithm = new Map<string, { count: number; classification: string }>();
 	for (const finding of summary.findings) {
@@ -88,15 +95,17 @@ function buildLocalCbom(summary: ScanSummary, scannedPath: string): Record<strin
 	}
 
 	return {
+		format: "qnsi-cbom-aggregate",
+		schemaVersion: 2,
 		bomFormat: "CycloneDX",
-		specVersion: "1.5",
+		specVersion: "1.7",
 		metadata: {
 			timestamp: new Date().toISOString(),
 			tools: [{ name: "qnsi crypto scan", version: cliPackage.version }],
 			component: { type: "application", name: scannedPath },
 		},
 		components: Array.from(byAlgorithm.entries()).map(([algorithm, info]) => ({
-			type: "crypto-asset",
+			type: "cryptographic-asset",
 			name: algorithm,
 			postureClass: info.classification,
 			occurrences: info.count,

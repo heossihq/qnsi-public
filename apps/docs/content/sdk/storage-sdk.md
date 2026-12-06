@@ -1,11 +1,14 @@
 ---
+
 title: Storage SDK (qnsi.storage)
 version: 0.3.6
 last_updated: 2026-04-30
 copyright: © 2025 HEOSSI. All rights reserved.
 license: Apache-2.0
 source_files:
-  - /packages/storage-sdk/src/index.ts
+
+- /packages/storage-sdk/src/index.ts
+
 ---
 
 > **Note** - As of 2026-04-30, the per-service `@heossihq/qnsi-storage-sdk` package is consolidated into the unified `@heossihq/qnsi` SDK (one package per language). New integrations should use:
@@ -17,7 +20,6 @@ source_files:
 > ```
 >
 > See [SDK overview](../sdk/) for the consolidated package. The per-service shapes documented below remain accurate at the wire level (REST/gRPC) and are kept for reference.
-
 
 # Storage SDK (`qnsi.storage`)
 
@@ -84,7 +86,7 @@ const descriptor = await storage.getDownloadDescriptor(documentId, version);
 const { stream, totalSize, checksumSha3 } = await storage.downloadStream(
 	documentId,
 	version,
-	{ range: "bytes=0-1023" } // Optional range request
+	{ range: "bytes=0-1023" }, // Optional range request
 );
 
 // Process stream
@@ -133,9 +135,7 @@ const policy = await storage.createClassificationPolicy({
 	classificationLevel: "confidential",
 	piiDetectionEnabled: true,
 	autoClassify: true,
-	patterns: [
-		{ name: "SSN", regex: "\\d{3}-\\d{2}-\\d{4}", piiType: "ssn", weight: 100 },
-	],
+	patterns: [{ name: "SSN", regex: "\\d{3}-\\d{2}-\\d{4}", piiType: "ssn", weight: 100 }],
 });
 
 // List classification policies
@@ -303,7 +303,7 @@ for (const rec of recommendations) {
 
 ## PQC Algorithm Information
 
-The Storage SDK exports the NIST name mapping covering all PQC families supported by QNSI: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), FN-DSA (FIPS 206 draft), BIKE, Classic McEliece, FrodoKEM, NTRU, NTRU-Prime, MAYO, CROSS, UOV, and SNOVA.
+The Storage SDK exports the NIST name mapping covering all PQC families supported by QNSI: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), FN-DSA (FIPS 206, not yet published), BIKE, Classic McEliece, FrodoKEM, NTRU, NTRU-Prime, MAYO, UOV, and SNOVA.
 
 ```ts
 import { toNistAlgorithmName, ALGORITHM_TO_NIST } from "@heossihq/qnsi";
@@ -312,10 +312,12 @@ import { toNistAlgorithmName, ALGORITHM_TO_NIST } from "@heossihq/qnsi";
 const nistName = toNistAlgorithmName("kyber-768"); // "ML-KEM-768"
 
 // All uploads include PQC metadata
-const upload = await storage.initiateUpload({ /* ... */ });
+const upload = await storage.initiateUpload({
+	/* ... */
+});
 console.log(`Encrypted with ${upload.pqc.algorithmNist}`);
 
-// Full mapping covers all 90 PQC algorithms. Representative entries:
+// Full mapping covers all 72 PQC algorithms. Representative entries:
 console.log(ALGORITHM_TO_NIST);
 // {
 //   "kyber-512": "ML-KEM-512",        // FIPS 203
@@ -325,32 +327,35 @@ console.log(ALGORITHM_TO_NIST);
 //   "dilithium-3": "ML-DSA-65",
 //   "dilithium-5": "ML-DSA-87",
 //   "sphincs-sha2-128f-simple": "SLH-DSA-SHA2-128f",  // FIPS 205
-//   "falcon-512": "FN-DSA-512",       // FIPS 206 (draft)
+//   "falcon-512": "FN-DSA-512",       // FIPS 206 (not yet published)
 //   "bike-l1": "BIKE-L1",             // NIST Round 4
-//   "mceliece-348864": "Classic-McEliece-348864",  // ISO standard
+//   "mceliece-348864": "Classic-McEliece-348864",  // ISO/IEC 18033-2 Amd 2:2026
 //   "frodokem-640-aes": "FrodoKEM-640-AES",        // ISO standard
 //   "ntru-hps-2048-509": "NTRU-HPS-2048-509",      // liboqs 0.15
 //   "mayo-1": "MAYO-1",               // NIST Additional Signatures
-//   "cross-rsdp-128-balanced": "CROSS-RSDP-128-balanced",
+//   // CROSS removed by HEOSSI product decision (2026-11-04)
 //   "ov-Is": "UOV-Is",
 //   "snova-24-5-4": "SNOVA-24-5-4",
-//   ... // 90 algorithms total
+//   ... // 72 algorithms total
 // }
 ```
 
 ## Key APIs
 
 ### Upload Lifecycle
+
 - `StorageClient.initiateUpload(options)` - Returns PQC metadata
 - `StorageClient.uploadPart(uploadId, partId, data)`
 - `StorageClient.getUploadStatus(uploadId)`
 - `StorageClient.completeUpload(uploadId)`
 
 ### Download
+
 - `StorageClient.getDownloadDescriptor(documentId, version, options?)`
 - `StorageClient.downloadStream(documentId, version, options?)`
 
 ### Document Policies
+
 - `StorageClient.getDocumentPolicies(documentId)`
 - `StorageClient.updateDocumentPolicies(documentId, input)`
 - `StorageClient.applyLegalHold(documentId, request)`
@@ -358,6 +363,7 @@ console.log(ALGORITHM_TO_NIST);
 - `StorageClient.scheduleLifecycleTransition(documentId, request)`
 
 ### Data Classification
+
 - `StorageClient.createClassificationPolicy(policy)` - Create policy
 - `StorageClient.listClassificationPolicies(options?)` - List policies
 - `StorageClient.classifyObject(objectId, classification)` - Tag object
@@ -367,6 +373,7 @@ console.log(ALGORITHM_TO_NIST);
 - `StorageClient.getClassificationStats()` - Get statistics
 
 ### Retention Policies
+
 - `StorageClient.createRetentionPolicy(policy)` - Create policy
 - `StorageClient.listRetentionPolicies(options?)` - List policies
 - `StorageClient.placeHold(objectId, hold)` - Place legal hold
@@ -375,6 +382,7 @@ console.log(ALGORITHM_TO_NIST);
 - `StorageClient.evaluateRetention(objectId, options?)` - Check if deletable
 
 ### Cross-Region Replication
+
 - `StorageClient.createReplicationConfig(config)` - Create config
 - `StorageClient.listReplicationConfigs(options?)` - List configs
 - `StorageClient.replicateObject(objectId, regions, options?)` - Replicate
@@ -383,6 +391,7 @@ console.log(ALGORITHM_TO_NIST);
 - `StorageClient.getRegionHealth()` - Get region health
 
 ### Intelligent Tiering
+
 - `StorageClient.createTieringPolicy(policy)` - Create policy
 - `StorageClient.listTieringPolicies()` - List policies
 - `StorageClient.evaluateTiering(policyId, dryRun?)` - Evaluate policy
@@ -390,5 +399,6 @@ console.log(ALGORITHM_TO_NIST);
 - `StorageClient.getTieringRecommendations()` - Get recommendations
 
 ### Utilities
+
 - `toNistAlgorithmName(algorithm)` - Convert internal to NIST name
 - `ALGORITHM_TO_NIST` - Algorithm name mapping

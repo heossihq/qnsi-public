@@ -33,19 +33,19 @@
 		"install": "node ./tools/install.js"
 	},
 	"engines": {
-		"node": ">=24.18.0"
+		"node": ">=26.13.1"
 	},
 	"dependencies": {
 		"node-addon-api": "^8.9.2",
 		"node-gyp-build": "^4.8.4"
 	},
 	"devDependencies": {
-		"@types/node": "^26.6.2",
-		"@vitest/coverage-v8": "5.0.1",
-		"node-gyp": "^13.0.2",
+		"@types/node": "^26.6.6",
+		"@vitest/coverage-v8": "5.1.0",
+		"node-gyp": "^13.1.0",
 		"prebuildify": "^6.0.1",
 		"typescript": "^7.0.2",
-		"vitest": "5.0.1"
+		"vitest": "5.1.0"
 	},
 	"private": true
 }

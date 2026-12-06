@@ -1,11 +1,10 @@
 ---
+
 title: Key Management Service (KMS)
 description: Post-quantum key management - KEM/signature key generation, rotation, wrapping, attestation, and HSM integration.
 ---
 
 # Key Management Service (KMS)
-
-Post-quantum key management - KEM/signature key generation, rotation, wrapping, attestation, and HSM integration.
 
 ## Pages
 
@@ -18,4 +17,3 @@ Post-quantum key management - KEM/signature key generation, rotation, wrapping, 
 - [Key Types](./key-types)
 - [PKCS#11 Interface](./pkcs11)
 - [Root of Trust](./root-of-trust)
-

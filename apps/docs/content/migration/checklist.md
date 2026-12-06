@@ -1,9 +1,11 @@
 ---
+
 title: Migration Checklist
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2026 HEOSSI. All rights reserved.
 ---
+
 # Migration Checklist
 
 Use this checklist alongside [Migration Journey to QNSI](/migration/journey). The checklist is execution-oriented; the journey document explains the target operating model and the logic behind each stage.

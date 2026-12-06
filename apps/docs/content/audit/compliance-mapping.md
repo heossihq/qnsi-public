@@ -1,10 +1,12 @@
 ---
+
 title: Compliance Evidence Mapping
 version: 1.0.0
 last_updated: 2026-08-10
 description: QNSI evidence areas for ISO/IEC 27001:2022, ISO/IEC 42001:2023, and ISO/IEC 19790:2025.
 copyright: © 2025-2026 HEOSSI. All rights reserved.
 ---
+
 # Compliance Evidence Mapping
 
 HEOSSI (PTE.) LTD owns and administers the company compliance programme and is

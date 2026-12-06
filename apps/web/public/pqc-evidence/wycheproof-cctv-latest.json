@@ -1,0 +1,364 @@
+{
+	"schemaVersion": 1,
+	"provider": {
+		"name": "noble",
+		"package": "@noble/post-quantum",
+		"version": "0.7.1"
+	},
+	"sources": {
+		"wycheproof": {
+			"repo": "C2SP/wycheproof",
+			"ref": "65ca494727a52944c204441c860b039e6786b99b"
+		},
+		"cctv": {
+			"repo": "C2SP/CCTV",
+			"ref": "b88c4b206254ac543df240097e0f1fcc6a664821"
+		}
+	},
+	"results": [
+		{
+			"suite": "wycheproof",
+			"file": "mlkem_512_test.json",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-512",
+			"operation": "keygen + decaps",
+			"totalTests": 200,
+			"passed": 200,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mlkem_512_encaps_test.json",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-512",
+			"operation": "encaps",
+			"totalTests": 261,
+			"passed": 261,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mlkem_512_keygen_seed_test.json",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-512",
+			"operation": "keygen from seed",
+			"totalTests": 100,
+			"passed": 100,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mlkem_512_semi_expanded_decaps_test.json",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-512",
+			"operation": "decaps",
+			"totalTests": 9,
+			"passed": 9,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mlkem_768_test.json",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-768",
+			"operation": "keygen + decaps",
+			"totalTests": 201,
+			"passed": 201,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mlkem_768_encaps_test.json",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-768",
+			"operation": "encaps",
+			"totalTests": 265,
+			"passed": 265,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mlkem_768_keygen_seed_test.json",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-768",
+			"operation": "keygen from seed",
+			"totalTests": 100,
+			"passed": 100,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mlkem_768_semi_expanded_decaps_test.json",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-768",
+			"operation": "decaps",
+			"totalTests": 9,
+			"passed": 9,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mlkem_1024_test.json",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-1024",
+			"operation": "keygen + decaps",
+			"totalTests": 202,
+			"passed": 202,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mlkem_1024_encaps_test.json",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-1024",
+			"operation": "encaps",
+			"totalTests": 269,
+			"passed": 269,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mlkem_1024_keygen_seed_test.json",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-1024",
+			"operation": "keygen from seed",
+			"totalTests": 100,
+			"passed": 100,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mlkem_1024_semi_expanded_decaps_test.json",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-1024",
+			"operation": "decaps",
+			"totalTests": 9,
+			"passed": 9,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mldsa_44_verify_test.json",
+			"algorithm": "ML-DSA",
+			"parameterSet": "ML-DSA-44",
+			"operation": "verify",
+			"totalTests": 180,
+			"passed": 180,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mldsa_44_sign_seed_test.json",
+			"algorithm": "ML-DSA",
+			"parameterSet": "ML-DSA-44",
+			"operation": "sign (seed key)",
+			"totalTests": 86,
+			"passed": 86,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mldsa_44_sign_noseed_test.json",
+			"algorithm": "ML-DSA",
+			"parameterSet": "ML-DSA-44",
+			"operation": "sign (expanded key)",
+			"totalTests": 73,
+			"passed": 73,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mldsa_65_verify_test.json",
+			"algorithm": "ML-DSA",
+			"parameterSet": "ML-DSA-65",
+			"operation": "verify",
+			"totalTests": 210,
+			"passed": 210,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mldsa_65_sign_seed_test.json",
+			"algorithm": "ML-DSA",
+			"parameterSet": "ML-DSA-65",
+			"operation": "sign (seed key)",
+			"totalTests": 105,
+			"passed": 105,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mldsa_65_sign_noseed_test.json",
+			"algorithm": "ML-DSA",
+			"parameterSet": "ML-DSA-65",
+			"operation": "sign (expanded key)",
+			"totalTests": 78,
+			"passed": 78,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mldsa_87_verify_test.json",
+			"algorithm": "ML-DSA",
+			"parameterSet": "ML-DSA-87",
+			"operation": "verify",
+			"totalTests": 241,
+			"passed": 241,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mldsa_87_sign_seed_test.json",
+			"algorithm": "ML-DSA",
+			"parameterSet": "ML-DSA-87",
+			"operation": "sign (seed key)",
+			"totalTests": 96,
+			"passed": 96,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "wycheproof",
+			"file": "mldsa_87_sign_noseed_test.json",
+			"algorithm": "ML-DSA",
+			"parameterSet": "ML-DSA-87",
+			"operation": "sign (expanded key)",
+			"totalTests": 69,
+			"passed": 69,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "cctv",
+			"file": "ML-KEM/modulus/ML-KEM-512.txt.gz",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-512",
+			"operation": "reject non-reduced encapsulation keys",
+			"totalTests": 775,
+			"passed": 775,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "cctv",
+			"file": "ML-KEM/strcmp/ML-KEM-512.txt",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-512",
+			"operation": "implicit rejection (strcmp)",
+			"totalTests": 1,
+			"passed": 1,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "cctv",
+			"file": "ML-KEM/unluckysample/ML-KEM-512.txt",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-512",
+			"operation": "SampleNTT many rejections",
+			"totalTests": 3,
+			"passed": 2,
+			"failed": 0,
+			"notApplicable": 1,
+			"notApplicableReason": "key derivation from d and z: the vector was generated with FIPS 203 ipd KeyGen; FIPS 203 final adds a domain separator, so only encapsulation and decapsulation with the supplied keys apply"
+		},
+		{
+			"suite": "cctv",
+			"file": "ML-KEM/modulus/ML-KEM-768.txt.gz",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-768",
+			"operation": "reject non-reduced encapsulation keys",
+			"totalTests": 780,
+			"passed": 780,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "cctv",
+			"file": "ML-KEM/strcmp/ML-KEM-768.txt",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-768",
+			"operation": "implicit rejection (strcmp)",
+			"totalTests": 1,
+			"passed": 1,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "cctv",
+			"file": "ML-KEM/unluckysample/ML-KEM-768.txt",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-768",
+			"operation": "SampleNTT many rejections",
+			"totalTests": 3,
+			"passed": 2,
+			"failed": 0,
+			"notApplicable": 1,
+			"notApplicableReason": "key derivation from d and z: the vector was generated with FIPS 203 ipd KeyGen; FIPS 203 final adds a domain separator, so only encapsulation and decapsulation with the supplied keys apply"
+		},
+		{
+			"suite": "cctv",
+			"file": "ML-KEM/modulus/ML-KEM-1024.txt.gz",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-1024",
+			"operation": "reject non-reduced encapsulation keys",
+			"totalTests": 1040,
+			"passed": 1040,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "cctv",
+			"file": "ML-KEM/strcmp/ML-KEM-1024.txt",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-1024",
+			"operation": "implicit rejection (strcmp)",
+			"totalTests": 1,
+			"passed": 1,
+			"failed": 0,
+			"notApplicable": 0
+		},
+		{
+			"suite": "cctv",
+			"file": "ML-KEM/unluckysample/ML-KEM-1024.txt",
+			"algorithm": "ML-KEM",
+			"parameterSet": "ML-KEM-1024",
+			"operation": "SampleNTT many rejections",
+			"totalTests": 3,
+			"passed": 2,
+			"failed": 0,
+			"notApplicable": 1,
+			"notApplicableReason": "key derivation from d and z: the vector was generated with FIPS 203 ipd KeyGen; FIPS 203 final adds a domain separator, so only encapsulation and decapsulation with the supplied keys apply"
+		}
+	],
+	"summary": {
+		"files": 30,
+		"passed": 5467,
+		"failed": 0,
+		"notApplicable": 3
+	},
+	"generatedAt": "2026-11-22T19:31:24.737Z",
+	"environment": {
+		"node": "v26.13.1"
+	},
+	"digest": "cce46262f7fe9ca75f628f293c873c6c0d279747865b061f1c65b17ca2fbf7a5"
+}

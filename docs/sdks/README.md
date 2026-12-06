@@ -6,33 +6,34 @@ This page lists the **TypeScript** packages on npm. Python, Go, and Rust SDKs ar
 
 The supported `@heossihq` packages below are TypeScript-first, ESM, and published to the public npm registry under **Apache-2.0**. They install cleanly from a default `.npmrc` with **no GitHub Packages scope configuration required**.
 
-**Runtime floor:** the consolidated SDK and MCP server require Node.js 22 or newer. The product-facts signing schema requires Node.js 24 or newer for native ML-DSA support.
+**Runtime floor:** the consolidated SDK and MCP server require Node.js 26.13.1 LTS or newer.
+
+Last verified: 2026-11-03.
 
 The service-specific TypeScript packages remain private workspace modules. Their public API is consolidated into `@heossihq/qnsi`; they are not separate `@heossihq` registry artifacts.
 
 For the full SDK and API reference see:
 [`docs/technical/QNSP-SDKs-APIs.md`](../technical/QNSP-SDKs-APIs.md)
 
-## TypeScript packages on npm (last updated 2026-07-27)
+## TypeScript packages on npm (last updated 2026-11-03)
 
 ### Supported public packages
 
-| Package | Version | Install | Purpose |
-|---------|---------|---------|---------|
-| `@heossihq/qnsi` | 0.6.0 | `pnpm add @heossihq/qnsi` | Consolidated Node.js/TypeScript SDK |
-| `@heossihq/qnsi-mcp` | 0.2.0 | `pnpm add -g @heossihq/qnsi-mcp` | MCP server (`qnsi-mcp`) |
-| `@heossihq/qnsi-agent` | 0.1.2 | `pnpm add -g @heossihq/qnsi-agent` | Local QNSI agent |
-| `@heossihq/product-facts-schema` | 0.1.0 | `pnpm add @heossihq/product-facts-schema` | Canonical product-facts signing and verification |
+| Package                          | Version | Install                                   | Purpose                                          |
+| -------------------------------- | ------- | ----------------------------------------- | ------------------------------------------------ |
+| `@heossihq/qnsi`                 | 0.7.0   | `pnpm add @heossihq/qnsi`                 | Consolidated Node.js/TypeScript SDK              |
+| `@heossihq/qnsi-mcp`             | 0.4.0   | `pnpm add -g @heossihq/qnsi-mcp@0.4.0`   | Latest public MCP server (`qnsi-mcp`)            |
+| `@heossihq/qnsi-agent`           | 0.1.2   | `pnpm add -g @heossihq/qnsi-agent`        | Local QNSI agent                                 |
 
 ## Python, Go, Rust SDKs
 
 Each language ships **one** package with sub-modules per service (vault, kms, audit, tenant, access, billing, crypto-inventory, storage, search) plus local PQC primitives via the language's liboqs binding.
 
-| Language | Package | Source | Activation `sdkId` |
-|---|---|---|---|
-| Python | [`qnsi` on PyPI](https://pypi.org/project/qnsi/) | [`sdks/python/qnsi/`](../../sdks/python/qnsi) | `qnsi-python` |
-| Go | `github.com/heossihq/qnsi-public/sdks/go/qnsi` | [`sdks/go/qnsi/`](../../sdks/go/qnsi) | `qnsi-go` |
-| Rust | [`qnsi` on crates.io](https://crates.io/crates/qnsi) | [`sdks/rust/qnsi/`](../../sdks/rust/qnsi) | `qnsi-rust` |
+| Language | Package                                              | Source                                        | Activation `sdkId` |
+| -------- | ---------------------------------------------------- | --------------------------------------------- | ------------------ |
+| Python   | [`qnsi` on PyPI](https://pypi.org/project/qnsi/)     | [`sdks/python/qnsi/`](../../sdks/python/qnsi) | `qnsi-python`      |
+| Go       | `github.com/heossihq/qnsi-public/sdks/go/qnsi`       | [`sdks/go/qnsi/`](../../sdks/go/qnsi)         | `qnsi-go`          |
+| Rust     | [`qnsi` on crates.io](https://crates.io/crates/qnsi) | [`sdks/rust/qnsi/`](../../sdks/rust/qnsi)     | `qnsi-rust`        |
 
 ### Install
 

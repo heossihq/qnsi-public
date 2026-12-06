@@ -526,35 +526,6 @@ export class SearchSurfaceClient {
 	}
 
 	/**
-	 * POST /search/v1/optimization/rebuild -
-	 * Classification: PROTECTED.
-	 */
-	async postOptimizationRebuild(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/optimization/rebuild`, body, opts);
-	}
-
-	/**
-	 * POST /search/v1/optimization/vacuum -
-	 * Classification: PROTECTED.
-	 */
-	async postOptimizationVacuum(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/optimization/vacuum`, body, opts);
-	}
-
-	/**
-	 * DELETE /search/v1/internal/tenant/:tenantId - Internal: purge all tenant data for workspace deletion (token-gated, crypto-erase)
-	 * Classification: PROTECTED.
-	 */
-	async deleteInternalTenantTenantId(tenantId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"DELETE",
-			`${PATH_PREFIX}/v1/internal/tenant/${encodePathSegment(tenantId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
 	 * POST /search/v1/indexes - Create a vector index (exact KNN)
 	 * Classification: PROTECTED.
 	 */

@@ -32,7 +32,6 @@ org. There is **no PyPI API for this - it is web-UI only.**
 
 Per <https://docs.pypi.org/organization-accounts/actions/project-actions/>,
 logged in as the `heossi` user (who owns both the project and the org):
-
 1. **Your organizations** → **Manage** on `heossi`
 2. **Projects**
 3. Scroll to the bottom, pick **`qnsp`** from the project dropdown
@@ -51,16 +50,15 @@ trusted-publishing fallback below.
 
 `qnsp` now exists, so this is a **regular** trusted-publisher binding (not the
 "pending publisher" flow). Add it on the project's own page:
-
 1. <https://pypi.org/manage/project/qnsp/settings/publishing/> →
    **Add a new publisher** (GitHub Actions), values (case-sensitive):
 
-   | Field | Value |
-   |---|---|
-   | Owner | `heossi` |
-   | Repository name | `qnsp` |
-   | Workflow name | `publish-python-sdks.yml` |
-   | Environment name | `pypi-publish` |
+   | Field            | Value                     |
+   | ---------------- | ------------------------- |
+   | Owner            | `heossi`                  |
+   | Repository name  | `qnsp`                    |
+   | Workflow name    | `publish-python-sdks.yml` |
+   | Environment name | `pypi-publish`            |
 
    > "Owner" here is the **GitHub** org (where the source repo lives), which
    > happens to share the name `heossi` with the PyPI org but is configured
@@ -107,7 +105,6 @@ The publish action is invoked with `skip-existing: true`, so re-running
 the workflow on the same version is a no-op (PyPI rejects the duplicate
 upload, and the action treats it as a successful skip). To trigger a real
 publish:
-
 1. Bump `version` in
    [`sdks/python/qnsi/pyproject.toml`](pyproject.toml).
 2. Add a new entry to [`CHANGELOG.md`](CHANGELOG.md).
@@ -119,7 +116,6 @@ publish:
 `qnsp` v0.2.0+ calls `/billing/v1/sdk/activate` on first use with
 `sdkId="qnsp-python"` and `runtime="python"`. Both the sdkId and the
 runtime label live in two source-of-truth files that are kept in sync:
-
 - [`packages/sdk-activation/src/types.ts`](../../../packages/sdk-activation/src/types.ts)
 - [`apps/billing-service/src/routes/sdk-activation-schemas.ts`](../../../apps/billing-service/src/routes/sdk-activation-schemas.ts)
 

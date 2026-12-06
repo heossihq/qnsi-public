@@ -98,8 +98,12 @@ SIGNATURE_ALGORITHMS: dict[str, tuple[str, ...]] = {
     "MAYO-1": ("MAYO-1",),
     "MAYO-3": ("MAYO-3",),
     "MAYO-5": ("MAYO-5",),
-    "CROSS-RSDP-128-balanced": ("CROSS-RSDP-128-balanced",),
-    "CROSS-RSDP-256-balanced": ("CROSS-RSDP-256-balanced",),
+    # CROSS (CROSS-RSDP-*/CROSS-RSDPG-*) removed from QNSI 2026-11-05: HEOSSI
+    # product decision to drop the family outright across every surface. CROSS
+    # names are no longer registered, so is_supported_signature() returns False
+    # and resolve_signature_candidates() raises ValueError (fail closed). See
+    # docs/architecture/qnsi-crypto-engine-cavp-cmvp.md and the cryptography
+    # package algorithm-lifecycle.ts for the recorded rationale.
 }
 
 SUPPORTED_KEMS: frozenset[str] = frozenset(KEM_ALGORITHMS.keys())

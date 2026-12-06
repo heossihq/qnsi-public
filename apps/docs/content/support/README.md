@@ -1,11 +1,10 @@
 ---
+
 title: Support
 description: Support channels, SLAs, escalation, and incident communication.
 ---
 
 # Support
-
-Support channels, SLAs, escalation, and incident communication.
 
 ## Pages
 
@@ -16,4 +15,3 @@ Support channels, SLAs, escalation, and incident communication.
 - [Reporting Issues](./reporting-issues)
 - [Status Page](./status-page)
 - [Support Policy](./support-policy)
-

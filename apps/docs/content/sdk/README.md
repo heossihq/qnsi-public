@@ -1,4 +1,5 @@
 ---
+
 title: SDK Reference
 description: Per-language SDKs (TypeScript, Python, Go, Rust, JVM/Android) and SDK-level guides covering authentication, retries, and error handling.
 ---
@@ -13,18 +14,15 @@ description: Per-language SDKs (TypeScript, Python, Go, Rust, JVM/Android) and S
 >
 > See [SDK overview](../sdk/) for the consolidated package. The per-service shapes documented below remain accurate at the wire level (REST/gRPC) and are kept for reference.
 
-
 # SDK Reference
-
-Per-language SDKs (TypeScript, Python, Go, Rust, JVM/Android) and SDK-level guides covering authentication, retries, and error handling.
 
 ## Pages
 
 The pages below document each service's client **shape** - the methods, request bodies and
 error codes. They are accurate at the wire level. They are **not** separate npm packages:
 every client below ships **inside `@heossihq/qnsi`** and is reached as `qnsi.<service>` (or
-imported by name from `@heossihq/qnsi`). There are exactly two public npm packages -
-`@heossihq/qnsi` and `@heossihq/qnsi-mcp`.
+imported by name from `@heossihq/qnsi`). The public npm package is `@heossihq/qnsi`; the MCP server is hosted at
+`https://cloud.qnsi.heossi.com/api/mcp`.
 
 - [Access Control client](./access-control-sdk) - `qnsi.access`
 - [AI client](./ai-sdk) - `qnsi.ai`
@@ -43,7 +41,7 @@ imported by name from `@heossihq/qnsi`). There are exactly two public npm packag
 - [LangChain Integration](./langchain-qnsp)
 - [Supported Languages](./languages)
 - [LlamaIndex Integration](./llamaindex-qnsp)
-- [MCP Server (@heossihq/qnsi-mcp)](./mcp-server)
+- [MCP Server (hosted)](./mcp-server)
 - [Memory Zeroization](./memory-zeroization)
 - [SDK Overview](./overview)
 - [Resilience Utilities](./resilience)
@@ -62,4 +60,3 @@ imported by name from `@heossihq/qnsi`). There are exactly two public npm packag
 - [Node](./node)
 - [Python](./python)
 - [Rust](./rust)
-

@@ -1,10 +1,12 @@
 ---
+
 title: OIDC Federation and Enterprise SSO
 version: 0.0.2
 last_updated: 2026-07-31
 description: Configure OpenID Connect federation for QNSI workforce sign-in, tenant SSO, authorization-code exchange, claim mapping, and identity linking.
 copyright: 2025 HEOSSI. All rights reserved.
 ---
+
 # OIDC Federation and Enterprise SSO
 
 QNSI supports OpenID Connect for workforce federation, tenant SSO, and authenticated identity linking.
@@ -15,19 +17,19 @@ Register an OIDC federation provider:
 
 ```json
 {
-  "id": "google-oidc",
-  "provider": "oidc",
-  "name": "Google Workspace",
-  "enabled": true,
-  "metadata": {
-    "issuer": "https://accounts.google.com",
-    "authorizationEndpoint": "https://accounts.google.com/o/oauth2/v2/auth",
-    "tokenEndpoint": "https://oauth2.googleapis.com/token",
-    "userInfoEndpoint": "https://openidconnect.googleapis.com/v1/userinfo",
-    "clientId": "...",
-    "clientSecret": "...",
-    "scopes": ["openid", "email", "profile"]
-  }
+	"id": "google-oidc",
+	"provider": "oidc",
+	"name": "Google Workspace",
+	"enabled": true,
+	"metadata": {
+		"issuer": "https://accounts.google.com",
+		"authorizationEndpoint": "https://accounts.google.com/o/oauth2/v2/auth",
+		"tokenEndpoint": "https://oauth2.googleapis.com/token",
+		"userInfoEndpoint": "https://openidconnect.googleapis.com/v1/userinfo",
+		"clientId": "...",
+		"clientSecret": "...",
+		"scopes": ["openid", "email", "profile"]
+	}
 }
 ```
 
@@ -35,6 +37,7 @@ Register an OIDC federation provider:
 
 1. Your client completes an authorization code flow with the IdP.
 2. Exchange the authorization code via QNSI:
+
    ```
    POST /auth/federation/oidc/callback
    {
@@ -52,12 +55,12 @@ Register an OIDC federation provider:
 
 Map IdP claims to QNSI attributes:
 
-| IdP Claim | QNSI Attribute |
-|-----------|----------------|
-| `sub` | External ID |
-| `email` | Email |
-| `name` | Display name |
-| `groups` | Roles (if configured) |
+| IdP Claim | QNSI Attribute        |
+| --------- | --------------------- |
+| `sub`     | External ID           |
+| `email`   | Email                 |
+| `name`    | Display name          |
+| `groups`  | Roles (if configured) |
 
 ## Supported providers
 

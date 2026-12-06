@@ -93,16 +93,19 @@ describe("ConformanceStatusBar", () => {
 	it("shows the tier with conformance stats from the audit service", async () => {
 		sdk.ensureActivated.mockResolvedValue({ tenantId: "tenant-1", tier: "pro" });
 		fetchMock.mockResolvedValue(
-			new Response(JSON.stringify({ passed: 12, failed: 1 }), {
-				status: 200,
-				headers: { "Content-Type": "application/json" },
-			}),
+			new Response(
+				JSON.stringify({ runs: { total: 13, passed: 12, failed: 1, error: 0, running: 0 } }),
+				{
+					status: 200,
+					headers: { "Content-Type": "application/json" },
+				},
+			),
 		);
 		const bar = new ConformanceStatusBar(context());
 		await bar.refresh();
 		const item = lastStatusItem();
 		expect(item.text).toBe("$(shield) QNSI: pro");
-		expect(item.tooltip).toContain("Conformance L0-L3: 12 passed, 1 failed");
+		expect(item.tooltip).toContain("12 passed, 1 failed, 13 total");
 	});
 
 	it("degrades honestly on stats variants and activation failure", async () => {
@@ -119,10 +122,14 @@ describe("ConformanceStatusBar", () => {
 		expect(lastStatusItem().tooltip).not.toContain("Conformance");
 
 		fetchMock.mockResolvedValueOnce(
-			new Response(JSON.stringify({ passedCount: 3 }), { status: 200 }),
+			new Response(JSON.stringify({ runs: { total: 0, passed: 0, failed: 0 } }), { status: 200 }),
 		);
 		await bar.refresh();
-		expect(lastStatusItem().tooltip).toContain("3 passed, 0 failed");
+		expect(lastStatusItem().tooltip).toContain("no runs in the last 30 days");
+
+		fetchMock.mockResolvedValueOnce(new Response("{}", { status: 403 }));
+		await bar.refresh();
+		expect(lastStatusItem().tooltip).toContain("read:audit");
 
 		fetchMock.mockRejectedValueOnce(new Error("network down"));
 		await bar.refresh();
@@ -164,10 +171,15 @@ describe("configureMcpCommand", () => {
 		];
 		expect(uri.fsPath).toBe("/repo/.vscode/mcp.json");
 		const written = JSON.parse(Buffer.from(bytes).toString("utf8")) as {
-			servers: { qnsi: { command: string } };
+			servers: { qnsi: { type: string; url: string; headers: Record<string, string> } };
 			inputs: unknown[];
 		};
-		expect(written.servers.qnsi.command).toBe("npx");
+		// The hosted server, not the npm package (0.4.0 does not install).
+		expect(written.servers.qnsi.type).toBe("http");
+		expect(written.servers.qnsi.url).toBe("https://cloud.qnsi.heossi.com/api/mcp");
+		expect(written.servers.qnsi.headers["Authorization"]).toMatch(
+			/^Bearer \$\{input:qnsi-api-key\}$/,
+		);
 		expect(written.inputs).toHaveLength(1);
 		expect(vscode.window.showTextDocument).toHaveBeenCalled();
 	});
@@ -263,7 +275,7 @@ describe("intellisense", () => {
 		).toContain("ML-KEM-768");
 		expect(
 			(required(pqc?.contents, "the PQC hover contents") as { value: string }).value,
-		).toContain("quantum-resistant");
+		).toContain("FIPS 203");
 
 		const vulnerable = hover.provideHover(docWith("ed25519"), new Position(0, 1));
 		expect(

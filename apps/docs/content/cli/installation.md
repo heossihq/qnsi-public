@@ -1,18 +1,22 @@
 ---
+
 title: Install the QNSI CLI
-version: 0.6.0
-last_updated: 2026-07-31
+version: 0.7.0
+last_updated: 2026-11-03
 description: Install and verify the QNSI command-line interface, authenticate a workspace, run a local cryptography scan, and upgrade the unified package.
 copyright: © 2025 HEOSSI. All rights reserved.
 license: Apache-2.0
 source_files:
-  - /packages/qnsi/package.json
-  - /packages/qnsi/src/cli/index.ts
+
+- /packages/qnsi/package.json
+- /packages/qnsi/src/cli/index.ts
+
 ---
 
 # Install the QNSI CLI
 
-Install the QNSI command-line interface.
+Install the QNSI command-line interface. Use Node.js 26.13.1 LTS or newer.
+Node.js 26 no longer bundles Corepack, so install pnpm explicitly before using it.
 
 The `qnsi` executable is included in the same public package as the TypeScript
 SDK. A separate legacy CLI package is not required.
@@ -23,27 +27,29 @@ The CLI ships in the unified TypeScript package:
 
 ```json
 {
-  "name": "@heossihq/qnsi",
-  "version": "0.6.0",
-  "license": "Apache-2.0",
-  "bin": {
-    "qnsi": "./dist/cli/index.js"
-  }
+	"name": "@heossihq/qnsi",
+	"version": "0.7.0",
+	"license": "Apache-2.0",
+	"bin": {
+		"qnsi": "./dist/cli/index.js"
+	}
 }
 ```
 
 ## Installation Methods
 
 ### pnpm (recommended)
+
 ```bash
-corepack enable
+npm install -g pnpm@12.21.0
 pnpm add -g @heossihq/qnsi
 ```
 
 ### Verify installation
+
 ```bash
 qnsi --version
-# Output: 0.6.0
+# Output: 0.7.0
 
 qnsi --help
 ```

@@ -66,7 +66,7 @@ export class KmsSurfaceClient {
 	}
 
 	/**
-	 * POST /kms/v1/keys - Create new key; an existing key ID returns 409 KEY_ALREADY_EXISTS and an algorithm unavailable in this build returns 422 ALGORITHM_UNAVAILABLE
+	 * POST /kms/v1/keys - Create new key; an existing key ID returns 409 KEY_ALREADY_EXISTS and an algorithm unavailable in this build returns 422 ALGORITHM_UNAVAILABLE; a tenant crypto-policy refusal returns 422 KMS_CRYPTO_POLICY_VIOLATION. Reserved for reviewed service creators (two kinds, each with its own codes): intent ca-signing or metadata.pkiAlgorithm marks a hosted CA claim (else 403 KMS_CA_CREATION_DENIED; a repeat returns 200 with x-kms-ca-signing-enrollment); intent tenant-wrapping marks a per-tenant ML-KEM wrapping-key claim under a creator-reserved key id, with ML-KEM-768 or ML-KEM-1024 resolved from the tenant crypto policy when no algorithm is named (else 403 KMS_WRAPPING_CREATION_DENIED, 422 KMS_WRAPPING_ALGORITHM_UNAVAILABLE; a repeat returns 200 with x-kms-service-key-enrollment; refusals KMS_WRAPPING_ADOPTION_REFUSED, KMS_WRAPPING_KEY_NOT_USABLE, KMS_WRAPPING_CREATION_IN_PROGRESS). A tenant wrapping key's lifecycle is locked: retire, revoke, rotate, upgrade, policy writes, rotation schedules, rebind and import are refused 409 KMS_WRAPPING_LIFECYCLE_DENIED. A reserved key id or the serviceKeyKind metadata marker on any other request returns 403 KMS_SERVICE_KEY_RESERVED
 	 * Classification: PROTECTED.
 	 */
 	async postKeys(body?: unknown, opts?: RequestOptions): Promise<unknown> {
@@ -82,6 +82,40 @@ export class KmsSurfaceClient {
 			"DELETE",
 			`${PATH_PREFIX}/v1/keys/${encodePathSegment(keyId)}`,
 			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /kms/v1/keys/:keyId/retire - Administrative retirement of an audited data key (operator in a designated tenant; reason recorded in kms_operations; dryRun supported; root/master refused). A tenant wrapping key is never retired: 409 KMS_WRAPPING_LIFECYCLE_DENIED, recorded
+	 * Classification: PROTECTED.
+	 */
+	async postKeysKeyIdRetire(
+		keyId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/keys/${encodePathSegment(keyId)}/retire`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /kms/v1/keys/:keyId/adopt-workspace-default - A key with no policy (created before the workspace default policy) adopts the default policy creation writes, with the caller as creator, recorded as a tenant_policy_author policy_first_enrollment audit row. Only a non-delegated member of the key's own customer workspace; not add-on gated. 409 KEY_POLICY_ENROLLMENT_CONFLICT when a policy exists, 409 KEY_POLICY_DESIGNATED for a designated key, 403 WORKSPACE_DEFAULT_NOT_APPLICABLE for an internal workspace; a tenant wrapping key is refused (409 KMS_WRAPPING_LIFECYCLE_DENIED)
+	 * Classification: PROTECTED.
+	 */
+	async postKeysKeyIdAdoptWorkspaceDefault(
+		keyId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/keys/${encodePathSegment(keyId)}/adopt-workspace-default`,
+			body,
 			opts,
 		);
 	}
@@ -1127,7 +1161,7 @@ export class KmsSurfaceClient {
 	}
 
 	/**
-	 * POST /kms/v1/byok/import - Import a BYOK key; an existing key ID returns 409 KEY_ALREADY_EXISTS
+	 * POST /kms/v1/byok/import - Import a BYOK key; an existing key ID returns 409 KEY_ALREADY_EXISTS. A creator-reserved key id or the serviceKeyKind metadata marker is refused 403 KMS_SERVICE_KEY_RESERVED, recorded
 	 * Classification: PROTECTED.
 	 */
 	async postByokImport(body?: unknown, opts?: RequestOptions): Promise<unknown> {
@@ -1135,7 +1169,7 @@ export class KmsSurfaceClient {
 	}
 
 	/**
-	 * POST /kms/v1/keys/:keyId/unwrap -
+	 * POST /kms/v1/keys/:keyId/unwrap - For a tenant wrapping key the associated data must be tenant:<key tenant> and is bound into the wrap with the key version (403 KMS_WRAPPING_CONTEXT_MISMATCH otherwise); wrap returns keyVersion; a blob in an unknown ML-KEM scheme is refused 422 KMS_WRAP_SCHEME_UNSUPPORTED
 	 * Classification: PROTECTED.
 	 */
 	async postKeysKeyIdUnwrap(
@@ -1169,53 +1203,13 @@ export class KmsSurfaceClient {
 	}
 
 	/**
-	 * POST /kms/v1/keys/:keyId/wrap -
+	 * POST /kms/v1/keys/:keyId/wrap - For a tenant wrapping key the associated data must be tenant:<key tenant> and is bound into the wrap with the key version (403 KMS_WRAPPING_CONTEXT_MISMATCH otherwise); wrap returns keyVersion
 	 * Classification: PROTECTED.
 	 */
 	async postKeysKeyIdWrap(keyId: string, body?: unknown, opts?: RequestOptions): Promise<unknown> {
 		return this.internal.request(
 			"POST",
 			`${PATH_PREFIX}/v1/keys/${encodePathSegment(keyId)}/wrap`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * DELETE /kms/v1/internal/tenant/:tenantId - Internal: purge all tenant data for workspace deletion (token-gated, crypto-erase)
-	 * Classification: PROTECTED.
-	 * Server rejects every caller that is not an allow-listed QNSI operator.
-	 * @internal
-	 */
-	async deleteInternalTenantTenantId(tenantId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"DELETE",
-			`${PATH_PREFIX}/v1/internal/tenant/${encodePathSegment(tenantId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /kms/v1/designated-grants/keys - Operator-only: atomically create a native PQC key with service-enforced non-exportability and an insert-only least-privilege policy for a configured designated principal
-	 * Classification: PROTECTED.
-	 * Server rejects every caller that is not an allow-listed QNSI operator.
-	 * @internal
-	 */
-	async postDesignatedGrantsKeys(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/designated-grants/keys`, body, opts);
-	}
-
-	/**
-	 * POST /kms/v1/designated-grants/enrollments - Operator-only: insert-only least-privilege policy enrollment of an existing key for a configured designated principal; never alters custody policy
-	 * Classification: PROTECTED.
-	 * Server rejects every caller that is not an allow-listed QNSI operator.
-	 * @internal
-	 */
-	async postDesignatedGrantsEnrollments(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/designated-grants/enrollments`,
 			body,
 			opts,
 		);

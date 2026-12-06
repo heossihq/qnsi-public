@@ -1,4 +1,12 @@
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+// The version the package will publish as; the server must report exactly this.
+const PUBLISHED_VERSION = (
+	JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as {
+		version: string;
+	}
+).version;
 
 const activation = vi.hoisted(() => ({ activateSdk: vi.fn() }));
 
@@ -54,7 +62,7 @@ describe("SessionManager", () => {
 		expect(activation.activateSdk).toHaveBeenCalledWith({
 			apiKey: "key",
 			sdkId: "mcp-server",
-			sdkVersion: "0.4.1",
+			sdkVersion: PUBLISHED_VERSION,
 			platformUrl: "https://api.qnsi.heossi.com",
 		});
 		expect(session.isActivated).toBe(true);

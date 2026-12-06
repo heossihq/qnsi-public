@@ -4,6 +4,7 @@
 
 #include <napi.h>
 #include <oqs/oqs.h>
+#include <oqs/sig_stfl.h>
 #include <openssl/err.h>
 
 namespace {
@@ -343,6 +344,137 @@ Napi::Value GetSupportedKems(const Napi::CallbackInfo& info) {
 	return result;
 }
 
+/**
+ * Stateful signature wrapper (LMS / XMSS, SP 800-208).
+ *
+ * VERIFICATION ONLY.
+ *
+ * liboqs gates stateful key generation and signing behind
+ * OQS_HAZARDOUS_EXPERIMENTAL_ENABLE_SIG_STFL_KEY_SIG_GEN, because signing
+ * consumes a one-time key index and index reuse breaks the scheme outright. Our
+ * build does not enable that flag, so OQS_SIG_STFL_new returns an object whose
+ * generation and signing entry points are not functional.
+ *
+ * The platform therefore exposes verification only: it can validate SP 800-208
+ * firmware and code signatures, and the inventory can classify LMS/XMSS material
+ * it discovers, without ever creating state that would have to be fenced.
+ *
+ * When keygen/sign support is absent, the typedef OQS_SIG_STFL resolves to
+ * OQS_SIG with a different in-memory layout, so this wrapper reads only the
+ * length fields that both layouts share and never touches stateful-only members.
+ */
+class SigStflWrapper : public Napi::ObjectWrap<SigStflWrapper> {
+public:
+	static Napi::Function DefineClass(Napi::Env env) {
+		return Napi::ObjectWrap<SigStflWrapper>::DefineClass(
+			env,
+			"SigStfl",
+			{
+				SigStflWrapper::InstanceMethod("verify", &SigStflWrapper::Verify),
+				SigStflWrapper::InstanceMethod("details", &SigStflWrapper::Details),
+				SigStflWrapper::InstanceMethod("free", &SigStflWrapper::Free),
+			});
+	}
+
+	SigStflWrapper(const Napi::CallbackInfo& info)
+		: Napi::ObjectWrap<SigStflWrapper>(info), sig_(nullptr) {
+		if (info.Length() < 1 || !info[0].IsString()) {
+			throw Napi::TypeError::New(info.Env(), "Algorithm name required");
+		}
+		const std::string algorithm = info[0].As<Napi::String>();
+		sig_ = OQS_SIG_STFL_new(algorithm.c_str());
+		if (sig_ == nullptr) {
+			throw Napi::Error::New(info.Env(), "OQS_SIG_STFL_new failed for algorithm " + algorithm);
+		}
+	}
+
+	~SigStflWrapper() override {
+		if (sig_ != nullptr) {
+			OQS_SIG_STFL_free(sig_);
+			sig_ = nullptr;
+		}
+	}
+
+	Napi::Value Verify(const Napi::CallbackInfo& info) {
+		auto env = info.Env();
+		if (info.Length() < 3) {
+			throw Napi::TypeError::New(env, "message, signature, and publicKey required");
+		}
+		Napi::Buffer<uint8_t> messageBuffer = info[0].As<Napi::Buffer<uint8_t>>();
+		Napi::Buffer<uint8_t> signatureBuffer = info[1].As<Napi::Buffer<uint8_t>>();
+		const auto public_key = BufferToVector(info[2], "publicKey", sig_->length_public_key);
+
+		if (signatureBuffer.Length() > sig_->length_signature) {
+			return Napi::Boolean::New(env, false);
+		}
+
+		OQS_STATUS status = OQS_SIG_STFL_verify(
+			sig_,
+			messageBuffer.Data(),
+			messageBuffer.Length(),
+			signatureBuffer.Data(),
+			signatureBuffer.Length(),
+			public_key.data());
+
+		return Napi::Boolean::New(env, status == OQS_SUCCESS);
+	}
+
+	Napi::Value Details(const Napi::CallbackInfo& info) {
+		auto env = info.Env();
+		Napi::Object result = Napi::Object::New(env);
+		result.Set("name", Napi::String::New(env, sig_->method_name ? sig_->method_name : ""));
+		result.Set("lengthPublicKey", Napi::Number::New(env, static_cast<double>(sig_->length_public_key)));
+		result.Set("lengthSignature", Napi::Number::New(env, static_cast<double>(sig_->length_signature)));
+		// Capability, not policy: the platform refuses to sign because the build
+		// omits the hazardous flag, and reports that fact rather than implying
+		// signing is available.
+		result.Set("keygenAndSignSupported",
+			Napi::Boolean::New(env, OQS_SIG_STFL_keygen_and_sign_supported() == 1));
+		return result;
+	}
+
+	Napi::Value Free(const Napi::CallbackInfo& info) {
+		if (sig_ != nullptr) {
+			OQS_SIG_STFL_free(sig_);
+			sig_ = nullptr;
+		}
+		return info.Env().Undefined();
+	}
+
+private:
+	OQS_SIG_STFL* sig_;
+};
+
+Napi::Value GetSupportedStatefulSignatures(const Napi::CallbackInfo& info) {
+	auto env = info.Env();
+	const int count = OQS_SIG_STFL_alg_count();
+	// Built by appending: the identifier list includes algorithms compiled out of
+	// this build, so the enabled count is not known up front.
+	Napi::Array result = Napi::Array::New(env);
+	for (int i = 0; i < count; ++i) {
+		const char* identifier = OQS_SIG_STFL_alg_identifier(static_cast<size_t>(i));
+		// Identifiers are listed even when the algorithm was compiled out, so
+		// filter to those actually enabled in this build.
+		if (identifier && OQS_SIG_STFL_alg_is_enabled(identifier) == 1) {
+			result.Set(result.Length(), Napi::String::New(env, identifier));
+		}
+	}
+	return result;
+}
+
+Napi::Value IsStatefulSignatureSupported(const Napi::CallbackInfo& info) {
+	auto env = info.Env();
+	if (info.Length() < 1 || !info[0].IsString()) {
+		throw Napi::TypeError::New(env, "Algorithm name required");
+	}
+	const std::string algorithm = info[0].As<Napi::String>();
+	return Napi::Boolean::New(env, OQS_SIG_STFL_alg_is_enabled(algorithm.c_str()) == 1);
+}
+
+Napi::Value StatefulKeygenAndSignSupported(const Napi::CallbackInfo& info) {
+	return Napi::Boolean::New(info.Env(), OQS_SIG_STFL_keygen_and_sign_supported() == 1);
+}
+
 Napi::Value GetSupportedSignatures(const Napi::CallbackInfo& info) {
 	auto env = info.Env();
 	const size_t count = OQS_SIG_alg_count();
@@ -402,8 +534,12 @@ Napi::Value HasOpenSslErrorQueueEntries(const Napi::CallbackInfo& info) {
 Napi::Object Init(Napi::Env env, Napi::Object exports) {
 	exports.Set("KEM", KEMWrapper::DefineClass(env));
 	exports.Set("Sig", SigWrapper::DefineClass(env));
+	exports.Set("SigStfl", SigStflWrapper::DefineClass(env));
 	exports.Set("getSupportedKems", Napi::Function::New(env, GetSupportedKems));
 	exports.Set("getSupportedSignatures", Napi::Function::New(env, GetSupportedSignatures));
+	exports.Set("getSupportedStatefulSignatures", Napi::Function::New(env, GetSupportedStatefulSignatures));
+	exports.Set("isStatefulSignatureSupported", Napi::Function::New(env, IsStatefulSignatureSupported));
+	exports.Set("statefulKeygenAndSignSupported", Napi::Function::New(env, StatefulKeygenAndSignSupported));
 	exports.Set("isKemAlgorithmSupported", Napi::Function::New(env, IsKemAlgorithmSupported));
 	exports.Set("isSignatureAlgorithmSupported", Napi::Function::New(env, IsSignatureAlgorithmSupported));
 	exports.Set("version", Napi::Function::New(env, Version));

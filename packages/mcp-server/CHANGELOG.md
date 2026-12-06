@@ -1,5 +1,54 @@
 # @heossihq/qnsi-mcp
 
+## 0.5.0
+
+### Minor Changes
+
+- Key generation describes what QNSI KMS really accepts: ML-KEM or FrodoKEM for key
+  encapsulation, ML-DSA, SLH-DSA, FN-DSA (Falcon), MAYO, UOV or SNOVA for signatures. The
+  0.4.0 text listed HQC, BIKE and Classic McEliece, which KMS refuses; the hqc and bike
+  keywords are removed. The package now ships the Apache-2.0 license text (0.4.0 shipped a
+  pointer file instead), its homepage is https://qnsi.heossi.com, and its @heossihq/qnsi
+  dependency is a published version (0.4.0 shipped "workspace:*", which could not install).
+- 27581ad: Add manifest operation discovery across the SDK ecosystem, MCP and editor.
+  Generated TypeScript methods accept query and idempotency options and encode
+  resource identifiers; include the KMS export-policy denial endpoint. Preserve
+  existing methods and compatibility tools. Add MCP operation listing/execution
+  and strengthen mandatory verb-aware, per-language catalog contract checks.
+
+  These are source changes, not a claim of published binaries, supported live
+  authentication for every catalog entry, or production acceptance. Registry
+  publication remains subject to the enterprise assurance gates.
+
+### Patch Changes
+
+- 5ce38c8: Move the released packages' runtime dependencies to current stable.
+
+  `@heossihq/qnsi` takes `commander` 14 to 15, `dotenv` 17 to 18, `@noble/hashes`
+  2.3 to 2.4 and `zod` 4.4.3 to 4.6.5. `@heossihq/qnsi-mcp` takes the same `zod`
+  bump. `@heossihq/qnsi-agent` receives the `zod` bump too but is on the changesets
+  ignore list, so it carries no entry here.
+
+  `commander` and `dotenv` are ordinary dependencies rather than peers, so the
+  major bumps are not part of the public contract: consumers resolve the new
+  versions transitively and no exported signature changes. The CLI argument
+  surface and environment loading behaviour are unchanged, and the typecheck,
+  lint, unit and integration suites were re-run for every affected package.
+- 8101163: Register the full-surface edge passthrough tool under the current brand as
+  `qnsi_api_request`. No released version implemented this tool - `0.4.0`
+  documented it in its README but did not register it - so no existing client
+  configuration can be relying on the former name. The 27 tools that `0.4.0`
+  actually implements keep their published names so installed clients continue to
+  work; that rename is tracked as an unresolved migration in
+  `docs/operations/heossi-identity-cutover.md`.
+- dd0f6b3: Migrate the supported npm distribution surface from `@heossi` to `@heossihq`.
+- Updated dependencies [19ce12c]
+- Updated dependencies [e0b6cc1]
+- Updated dependencies [5ce38c8]
+- Updated dependencies [27581ad]
+- Updated dependencies [dd0f6b3]
+  - @heossihq/qnsi@0.8.0
+
 ## 0.4.1
 
 ### Patch Changes

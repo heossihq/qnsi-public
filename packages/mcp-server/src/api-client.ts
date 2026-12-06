@@ -1,3 +1,5 @@
+import { PACKAGE_VERSION } from "./version.js";
+
 /**
  * QNSI API Client
  *
@@ -91,7 +93,7 @@ export class ApiClient {
 			"x-qnsp-tenant-id": this.tenantId,
 			"x-tenant-id": this.tenantId,
 			"content-type": "application/json",
-			"user-agent": "qnsi-mcp-server/0.2.0",
+			"user-agent": `qnsi-mcp/${PACKAGE_VERSION}`,
 		};
 		if (options?.idempotencyKey) headers["idempotency-key"] = options.idempotencyKey;
 

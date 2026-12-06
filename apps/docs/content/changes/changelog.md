@@ -1,8 +1,10 @@
 ---
+
 title: Changelog
 last_updated: 2026-08-28
 copyright: © 2026 HEOSSI (PTE.) LTD. All rights reserved.
 ---
+
 # Changelog
 
 Curated, high-signal changes to the QNSI platform, SDKs, and developer surfaces.

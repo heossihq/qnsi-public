@@ -162,7 +162,7 @@ export class PqcFuzzer {
 				// Generate random input data
 				const sizeRand = new Uint32Array(1);
 				crypto.getRandomValues(sizeRand);
-				const sizeValue = sizeRand[0] ?? 0;
+				const sizeValue = sizeRand.reduce((sum, value) => sum + value, 0);
 				const inputSize = (sizeValue % maxInputSize) + 1;
 				const input = new Uint8Array(inputSize);
 				crypto.getRandomValues(input);
@@ -191,8 +191,7 @@ export class PqcFuzzer {
 				}
 
 				// Test with modified data (should fail)
-				const modifiedInput = new Uint8Array(input);
-				modifiedInput[0] = (modifiedInput[0] ?? 0) ^ 0xff;
+				const modifiedInput = input.map((byte, index) => (index === 0 ? byte ^ 0xff : byte));
 
 				const verifiedModified = await this.provider.verify({
 					algorithm: options.algorithm,
@@ -250,7 +249,7 @@ export class PqcFuzzer {
 		];
 
 		for (let i = 0; i < iterations; i++) {
-			const input = malformedInputs[i % malformedInputs.length] ?? new Uint8Array(0);
+			const input = malformedInputs[i % malformedInputs.length] as Uint8Array;
 			try {
 				// Try to sign with malformed input
 				await this.provider.sign({

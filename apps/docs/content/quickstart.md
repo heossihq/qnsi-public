@@ -1,4 +1,5 @@
 ---
+
 title: "Quickstart"
 description: "Get started with QNSI in under 10 minutes - create a tenant, obtain an API token, and make your first secure API call from TypeScript, Python, Go, Rust, or JVM/Android."
 version: 0.2.0
@@ -6,6 +7,7 @@ last_updated: 2026-04-30
 copyright: © 2025-2026 HEOSSI. All rights reserved.
 license: BSL-1.1
 ---
+
 # Quickstart
 
 Get from zero to a working QNSI integration in under 10 minutes.
@@ -15,6 +17,7 @@ Get from zero to a working QNSI integration in under 10 minutes.
 Sign up at [cloud.qnsi.heossi.com/auth](https://cloud.qnsi.heossi.com/auth).
 
 Available paths today:
+
 - One-click social sign-in with **GitHub**, **Google**, **LinkedIn**, or **Microsoft**
 - Email + password signup for a new workspace
 - Enterprise SSO with **Microsoft Entra ID**, **Okta**, **Auth0**, **Google Workspace**, **AWS IAM Identity Center**, or a tenant-configured **SAML 2.0 / OIDC** provider
@@ -60,8 +63,8 @@ import { QnsiClient } from "@heossihq/qnsi";
 const qnsi = new QnsiClient({ apiKey: process.env.QNSI_API_KEY! });
 
 const secret = await qnsi.vault.createSecret({
-  name: "db-password",
-  payloadB64: Buffer.from("s3cr3t").toString("base64"),
+	name: "db-password",
+	payloadB64: Buffer.from("s3cr3t").toString("base64"),
 });
 console.log(secret.id);
 ```

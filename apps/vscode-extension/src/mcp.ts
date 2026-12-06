@@ -1,13 +1,15 @@
 import * as vscode from "vscode";
 import { log } from "./output";
 
-/** VS Code agent-mode MCP server entry for the published @heossihq/qnsi-mcp package. */
+/**
+ * VS Code agent-mode MCP server entry for the hosted QNSI MCP server (Streamable HTTP,
+ * bearer API key).
+ */
 const SERVER_ENTRY = {
-	type: "stdio",
-	command: "npx",
-	args: ["-y", "@heossihq/qnsi-mcp"],
+	type: "http",
+	url: "https://cloud.qnsi.heossi.com/api/mcp",
 	// biome-ignore lint/suspicious/noTemplateCurlyInString: VS Code mcp.json requires the literal ${input:...} variable syntax.
-	env: { QNSP_API_KEY: "${input:qnsi-api-key}" },
+	headers: { Authorization: "Bearer ${input:qnsi-api-key}" },
 } as const;
 
 const INPUT_ENTRY = {

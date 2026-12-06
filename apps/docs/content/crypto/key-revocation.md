@@ -1,21 +1,23 @@
 ---
+
 title: Key Revocation
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # Key Revocation
 
 QNSI supports immediate key revocation for security incidents.
 
 ## Revocation vs rotation
 
-| Aspect | Rotation | Revocation |
-|--------|----------|------------|
-| Timing | Scheduled | Immediate |
-| Old key | Decrypt-only | Disabled |
-| Data access | Maintained | May be lost |
-| Use case | Normal lifecycle | Security incident |
+| Aspect      | Rotation         | Revocation        |
+| ----------- | ---------------- | ----------------- |
+| Timing      | Scheduled        | Immediate         |
+| Old key     | Decrypt-only     | Disabled          |
+| Data access | Maintained       | May be lost       |
+| Use case    | Normal lifecycle | Security incident |
 
 ## Revocation process
 
@@ -46,6 +48,7 @@ before the revoke executes.
 ## Recovery
 
 Revoked keys cannot be recovered. If revocation was in error:
+
 1. Generate new key
 2. Re-encrypt data from backups
 3. Update key references
@@ -53,6 +56,7 @@ Revoked keys cannot be recovered. If revocation was in error:
 ## Cascade revocation
 
 When a parent key is revoked:
+
 - Child keys can be automatically revoked
 - Or marked for manual review
 - Configurable per key policy

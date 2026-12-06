@@ -1,9 +1,11 @@
 ---
+
 title: RBAC and Policies
 version: 0.0.1
 last_updated: 2026-07-28
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # RBAC and Policies
 
 QNSI enforces access control via roles and policies.
@@ -17,21 +19,20 @@ decisions separate when diagnosing a denied request.
 Roles are collections of permissions assigned to identities.
 
 ### Built-in roles
+
 - `owner`: Full tenant access
 - `admin`: Administrative operations
 - `developer`: Development operations
 - `viewer`: Read-only access
 
 ### Custom roles
+
 Define custom roles with specific permissions:
+
 ```json
 {
-  "name": "key-manager",
-  "permissions": [
-    "kms:keys:read",
-    "kms:keys:create",
-    "kms:keys:rotate"
-  ]
+	"name": "key-manager",
+	"permissions": ["kms:keys:read", "kms:keys:create", "kms:keys:rotate"]
 }
 ```
 
@@ -42,11 +43,13 @@ contain the smallest operation set needed by the workload.
 ## Permission format
 
 Permissions follow the pattern:
+
 ```
 <service>:<resource>:<action>
 ```
 
 Examples:
+
 - `kms:keys:create`
 - `vault:secrets:read`
 - `storage:objects:write`
@@ -58,6 +61,7 @@ must not silently grant access.
 ## Policy evaluation
 
 Access control service evaluates:
+
 1. Identity roles
 2. Resource policies
 3. Tenant-level overrides
@@ -83,6 +87,7 @@ this evidence.
 ## Capability tokens
 
 For fine-grained access, capability tokens encode:
+
 - Specific resource
 - Allowed actions
 - Expiry

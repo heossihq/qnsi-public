@@ -102,14 +102,14 @@ const KEM_ALGORITHM_MAP: Record<PqcAlgorithm, readonly string[] | null> = {
 	"bike-l1": ["BIKE-L1"],
 	"bike-l3": ["BIKE-L3"],
 	"bike-l5": ["BIKE-L5"],
-	// HQC mapped to null = UNAVAILABLE in this build (OQS_ENABLE_KEM_HQC=OFF), pending
-	// the 2025-spec rewrite; unpatched CVE-2025-48946. null keeps the exhaustive
-	// Record<PqcAlgorithm,...> valid while detectCapabilities() skips it, so HQC is
-	// never reported as a supported algorithm. See crypto-policy.ts DISABLED_KEM_ALGORITHMS.
-	"hqc-128": null,
-	"hqc-192": null,
-	"hqc-256": null,
-	// Classic McEliece (ISO standard)
+	// HQC. liboqs 0.16.0 ships the 20250822 spec and enables it by default, but
+	// renamed the identifiers to the security-category form (HQC-1/HQC-3/HQC-5),
+	// so a null mapping would leave policy admitting an algorithm the provider
+	// could never resolve. HQC remains pre-standard: FIPS 207 is unpublished.
+	"hqc-128": ["HQC-1"],
+	"hqc-192": ["HQC-3"],
+	"hqc-256": ["HQC-5"],
+	// Classic McEliece (ISO/IEC 18033-2:2006/Amd 2:2026; BSI advises against new use since 2026-10-01)
 	"mceliece-348864": ["Classic-McEliece-348864"],
 	"mceliece-460896": ["Classic-McEliece-460896"],
 	"mceliece-6688128": ["Classic-McEliece-6688128"],
@@ -127,24 +127,7 @@ const KEM_ALGORITHM_MAP: Record<PqcAlgorithm, readonly string[] | null> = {
 	"mayo-2": null,
 	"mayo-3": null,
 	"mayo-5": null,
-	"cross-rsdp-128-balanced": null,
-	"cross-rsdp-128-fast": null,
-	"cross-rsdp-128-small": null,
-	"cross-rsdp-192-balanced": null,
-	"cross-rsdp-192-fast": null,
-	"cross-rsdp-192-small": null,
-	"cross-rsdp-256-balanced": null,
-	"cross-rsdp-256-fast": null,
-	"cross-rsdp-256-small": null,
-	"cross-rsdpg-128-balanced": null,
-	"cross-rsdpg-128-fast": null,
-	"cross-rsdpg-128-small": null,
-	"cross-rsdpg-192-balanced": null,
-	"cross-rsdpg-192-fast": null,
-	"cross-rsdpg-192-small": null,
-	"cross-rsdpg-256-balanced": null,
-	"cross-rsdpg-256-fast": null,
-	"cross-rsdpg-256-small": null,
+	// CROSS removed by HEOSSI product decision (2026-11-04); see provider.ts.
 	// UOV (NIST Additional Signatures Round 2, KEMs only = null)
 	"ov-Is": null,
 	"ov-Ip": null,
@@ -171,6 +154,19 @@ const KEM_ALGORITHM_MAP: Record<PqcAlgorithm, readonly string[] | null> = {
 	"snova-49-11-3": null,
 	"snova-60-10-4": null,
 	"snova-29-6-5": null,
+	// MQOM (NIST Additional Signatures Round 3 candidate, signatures only = null)
+	"mqom2-cat1-gf16-fast-r3": null,
+	"mqom2-cat1-gf16-fast-r5": null,
+	"mqom2-cat1-gf16-short-r3": null,
+	"mqom2-cat1-gf16-short-r5": null,
+	"mqom2-cat3-gf16-fast-r3": null,
+	"mqom2-cat3-gf16-fast-r5": null,
+	"mqom2-cat3-gf16-short-r3": null,
+	"mqom2-cat3-gf16-short-r5": null,
+	"mqom2-cat5-gf16-fast-r3": null,
+	"mqom2-cat5-gf16-fast-r5": null,
+	"mqom2-cat5-gf16-short-r3": null,
+	"mqom2-cat5-gf16-short-r5": null,
 	// NTRU (lattice-based KEM, re-added in liboqs 0.15)
 	"ntru-hps-2048-509": ["NTRU-HPS-2048-509"],
 	"ntru-hps-2048-677": ["NTRU-HPS-2048-677"],
@@ -180,6 +176,19 @@ const KEM_ALGORITHM_MAP: Record<PqcAlgorithm, readonly string[] | null> = {
 	"ntru-hrss-1373": ["NTRU-HRSS-1373"],
 	// NTRU-Prime (lattice-based KEM)
 	sntrup761: ["sntrup761"],
+	// SP 800-208 stateful signatures (verify-only; not KEMs)
+	"lms-sha256-h5-w1": null,
+	"lms-sha256-h5-w8": null,
+	"lms-sha256-h10-w8": null,
+	"lms-sha256-h15-w8": null,
+	"lms-sha256-h20-w8": null,
+	"lms-sha256-h25-w8": null,
+	"xmss-sha2-10-192": null,
+	"xmss-sha2-16-192": null,
+	"xmss-sha2-20-192": null,
+	"xmss-sha2-10-256": null,
+	"xmss-sha2-16-256": null,
+	"xmss-sha2-20-256": null,
 };
 
 /**
@@ -285,24 +294,7 @@ const SIGNATURE_ALGORITHM_MAP: Record<PqcAlgorithm, readonly string[] | null> = 
 	"mayo-2": ["MAYO-2"],
 	"mayo-3": ["MAYO-3"],
 	"mayo-5": ["MAYO-5"],
-	"cross-rsdp-128-balanced": ["CROSS-RSDP-128-balanced"],
-	"cross-rsdp-128-fast": ["CROSS-RSDP-128-fast"],
-	"cross-rsdp-128-small": ["CROSS-RSDP-128-small"],
-	"cross-rsdp-192-balanced": ["CROSS-RSDP-192-balanced"],
-	"cross-rsdp-192-fast": ["CROSS-RSDP-192-fast"],
-	"cross-rsdp-192-small": ["CROSS-RSDP-192-small"],
-	"cross-rsdp-256-balanced": ["CROSS-RSDP-256-balanced"],
-	"cross-rsdp-256-fast": ["CROSS-RSDP-256-fast"],
-	"cross-rsdp-256-small": ["CROSS-RSDP-256-small"],
-	"cross-rsdpg-128-balanced": ["CROSS-RSDPG-128-balanced"],
-	"cross-rsdpg-128-fast": ["CROSS-RSDPG-128-fast"],
-	"cross-rsdpg-128-small": ["CROSS-RSDPG-128-small"],
-	"cross-rsdpg-192-balanced": ["CROSS-RSDPG-192-balanced"],
-	"cross-rsdpg-192-fast": ["CROSS-RSDPG-192-fast"],
-	"cross-rsdpg-192-small": ["CROSS-RSDPG-192-small"],
-	"cross-rsdpg-256-balanced": ["CROSS-RSDPG-256-balanced"],
-	"cross-rsdpg-256-fast": ["CROSS-RSDPG-256-fast"],
-	"cross-rsdpg-256-small": ["CROSS-RSDPG-256-small"],
+	// CROSS removed by HEOSSI product decision (2026-11-04); see provider.ts.
 	// UOV (NIST Additional Signatures Round 2)
 	"ov-Is": ["OV-Is"],
 	"ov-Ip": ["OV-Ip"],
@@ -329,6 +321,22 @@ const SIGNATURE_ALGORITHM_MAP: Record<PqcAlgorithm, readonly string[] | null> = 
 	"snova-49-11-3": ["SNOVA_49_11_3"],
 	"snova-60-10-4": ["SNOVA_60_10_4"],
 	"snova-29-6-5": ["SNOVA_29_6_5"],
+	// MQOM (NIST Additional Signatures Round 3 candidate). OQS public identifiers
+	// equal the MQOMv2 parameter-set names exactly (verified against the pinned
+	// liboqs 0.16.0 build headers sig_mqom.h and the enabled parameter-set strings
+	// in the native addon).
+	"mqom2-cat1-gf16-fast-r3": ["mqom2_cat1_gf16_fast_r3"],
+	"mqom2-cat1-gf16-fast-r5": ["mqom2_cat1_gf16_fast_r5"],
+	"mqom2-cat1-gf16-short-r3": ["mqom2_cat1_gf16_short_r3"],
+	"mqom2-cat1-gf16-short-r5": ["mqom2_cat1_gf16_short_r5"],
+	"mqom2-cat3-gf16-fast-r3": ["mqom2_cat3_gf16_fast_r3"],
+	"mqom2-cat3-gf16-fast-r5": ["mqom2_cat3_gf16_fast_r5"],
+	"mqom2-cat3-gf16-short-r3": ["mqom2_cat3_gf16_short_r3"],
+	"mqom2-cat3-gf16-short-r5": ["mqom2_cat3_gf16_short_r5"],
+	"mqom2-cat5-gf16-fast-r3": ["mqom2_cat5_gf16_fast_r3"],
+	"mqom2-cat5-gf16-fast-r5": ["mqom2_cat5_gf16_fast_r5"],
+	"mqom2-cat5-gf16-short-r3": ["mqom2_cat5_gf16_short_r3"],
+	"mqom2-cat5-gf16-short-r5": ["mqom2_cat5_gf16_short_r5"],
 	// NTRU (KEMs only)
 	"ntru-hps-2048-509": null,
 	"ntru-hps-2048-677": null,
@@ -338,6 +346,19 @@ const SIGNATURE_ALGORITHM_MAP: Record<PqcAlgorithm, readonly string[] | null> = 
 	"ntru-hrss-1373": null,
 	// NTRU-Prime (KEMs only)
 	sntrup761: null,
+	// SP 800-208 stateful signatures (verify-only)
+	"lms-sha256-h5-w1": ["LMS_SHA256_H5_W1"],
+	"lms-sha256-h5-w8": ["LMS_SHA256_H5_W8"],
+	"lms-sha256-h10-w8": ["LMS_SHA256_H10_W8"],
+	"lms-sha256-h15-w8": ["LMS_SHA256_H15_W8"],
+	"lms-sha256-h20-w8": ["LMS_SHA256_H20_W8"],
+	"lms-sha256-h25-w8": ["LMS_SHA256_H25_W8"],
+	"xmss-sha2-10-192": ["XMSS-SHA2_10_192"],
+	"xmss-sha2-16-192": ["XMSS-SHA2_16_192"],
+	"xmss-sha2-20-192": ["XMSS-SHA2_20_192"],
+	"xmss-sha2-10-256": ["XMSS-SHA2_10_256"],
+	"xmss-sha2-16-256": ["XMSS-SHA2_16_256"],
+	"xmss-sha2-20-256": ["XMSS-SHA2_20_256"],
 };
 
 type KemAlgorithm = keyof typeof KEM_ALGORITHM_MAP;
@@ -357,14 +378,55 @@ interface LiboqsSignature {
 	free?: () => void;
 }
 
+/** Verify-only stateful signature (LMS / XMSS, SP 800-208). */
+interface LiboqsStatefulSignature {
+	verify(message: Uint8Array, signature: Uint8Array, publicKey: Uint8Array): boolean;
+	details(): {
+		readonly name: string;
+		readonly lengthPublicKey: number;
+		readonly lengthSignature: number;
+		readonly keygenAndSignSupported: boolean;
+	};
+	free?: () => void;
+}
+
+/**
+ * SP 800-208 stateful parameter sets exposed for verification.
+ *
+ * Kept as an explicit set rather than derived from the alias map so an addition
+ * to the registry cannot silently make a stateful scheme selectable for signing.
+ */
+export const STATEFUL_SIGNATURE_ALGORITHMS: ReadonlySet<string> = new Set([
+	"lms-sha256-h5-w1",
+	"lms-sha256-h5-w8",
+	"lms-sha256-h10-w8",
+	"lms-sha256-h15-w8",
+	"lms-sha256-h20-w8",
+	"lms-sha256-h25-w8",
+	"xmss-sha2-10-192",
+	"xmss-sha2-16-192",
+	"xmss-sha2-20-192",
+	"xmss-sha2-10-256",
+	"xmss-sha2-16-256",
+	"xmss-sha2-20-256",
+]);
+
+export function isStatefulSignature(algorithm: string): boolean {
+	return STATEFUL_SIGNATURE_ALGORITHMS.has(algorithm);
+}
+
 interface LiboqsModule {
 	readonly version?: () => string | undefined;
 	readonly KEM: new (algorithm: string) => LiboqsKem;
 	readonly Sig: new (algorithm: string) => LiboqsSignature;
+	readonly SigStfl?: new (algorithm: string) => LiboqsStatefulSignature;
 	readonly getSupportedKems?: () => readonly string[];
 	readonly getSupportedSignatures?: () => readonly string[];
 	readonly isKemAlgorithmSupported?: (algorithm: string) => boolean;
 	readonly isSignatureAlgorithmSupported?: (algorithm: string) => boolean;
+	readonly getSupportedStatefulSignatures?: () => readonly string[];
+	readonly isStatefulSignatureSupported?: (algorithm: string) => boolean;
+	readonly statefulKeygenAndSignSupported?: () => boolean;
 }
 
 interface LiboqsFactoryDependencies {
@@ -487,6 +549,40 @@ function withSignatureInstance<T>(
 	} finally {
 		signature.free?.();
 	}
+}
+
+function withStatefulSignatureInstance<T>(
+	liboqs: LiboqsModule,
+	algorithm: SignatureAlgorithm,
+	fn: (sig: LiboqsStatefulSignature) => T,
+): T {
+	if (!liboqs.SigStfl) {
+		throw new Error("stateful signatures unsupported: addon exposes no SigStfl");
+	}
+	// Only reached for STATEFUL_SIGNATURE_ALGORITHMS, each of which has a non-empty
+	// alias entry in SIGNATURE_ALGORITHM_MAP (asserted by the stateful test suite).
+	const aliases = SIGNATURE_ALGORITHM_MAP[algorithm] as readonly string[];
+	let lastError: unknown;
+	for (const alias of aliases) {
+		if (liboqs.isStatefulSignatureSupported && !liboqs.isStatefulSignatureSupported(alias)) {
+			continue;
+		}
+		try {
+			const instance = new liboqs.SigStfl(alias);
+			try {
+				return fn(instance);
+			} finally {
+				instance.free?.();
+			}
+		} catch (error) {
+			lastError = error;
+		}
+	}
+	throw new Error(
+		`stateful signature algorithm '${algorithm}' is not available in this build${
+			lastError instanceof Error ? `: ${lastError.message}` : ""
+		}`,
+	);
 }
 
 function detectCapabilities(liboqs: LiboqsModule): LiboqsCapabilities {
@@ -634,6 +730,12 @@ function createProvider(liboqs: LiboqsModule, allowed: ReadonlySet<PqcAlgorithm>
 		}: GenerateKeyPairOptions): Promise<{ keyPair: PqcKeyPair }> {
 			ensureAllowed(algorithm);
 
+			if (isStatefulSignature(algorithm)) {
+				throw new Error(
+					`${algorithm} is a stateful hash-based signature scheme (SP 800-208) and is verify-only in this platform. Key generation is refused: the native liboqs build does not enable stateful key/signature generation (OQS_HAZARDOUS_EXPERIMENTAL_ENABLE_SIG_STFL_KEY_SIG_GEN is off), and SP 800-208 requires key and signature generation to run in a hardware cryptographic module that does not export secret keying material, so software keygen would not be conformant. Use the HSM-backed PKCS#11 path for conformant LMS/XMSS key and signature generation.`,
+				);
+			}
+
 			if (KEM_ALGORITHM_MAP[algorithm]) {
 				ensureKemAlgorithm(algorithm);
 				return withKemInstance(liboqs, algorithm, (kem) => {
@@ -699,6 +801,15 @@ function createProvider(liboqs: LiboqsModule, allowed: ReadonlySet<PqcAlgorithm>
 			ensureAllowed(algorithm);
 			ensureSignatureAlgorithm(algorithm);
 
+			// Stateful schemes are verify-only. Refuse explicitly rather than letting
+			// a caller discover it when a signature silently fails or, worse, when a
+			// one-time index is reused (which breaks the scheme's security).
+			if (isStatefulSignature(algorithm)) {
+				throw new Error(
+					`${algorithm} is a stateful hash-based signature scheme (SP 800-208) and is verify-only in this platform. Signing is refused: the native liboqs build does not enable stateful key/signature generation (OQS_HAZARDOUS_EXPERIMENTAL_ENABLE_SIG_STFL_KEY_SIG_GEN is off), and SP 800-208 requires signature generation to run in a hardware cryptographic module that does not export secret keying material, so software signing would not be conformant and must never be labelled SP 800-208 or CNSA 2.0 conformant. Use the HSM-backed PKCS#11 path for conformant LMS/XMSS signing.`,
+				);
+			}
+
 			return withSignatureInstance(liboqs, algorithm, (sig) => {
 				const signature = sig.sign(normalizeUint8Array(data), normalizeUint8Array(privateKey));
 				return {
@@ -711,6 +822,18 @@ function createProvider(liboqs: LiboqsModule, allowed: ReadonlySet<PqcAlgorithm>
 		async verify({ algorithm, data, signature, publicKey }: VerifyOptions): Promise<boolean> {
 			ensureAllowed(algorithm);
 			ensureSignatureAlgorithm(algorithm);
+
+			// Stateful schemes verify without any key state, so they are routed to the
+			// dedicated instance rather than being refused.
+			if (isStatefulSignature(algorithm)) {
+				return withStatefulSignatureInstance(liboqs, algorithm, (sig) =>
+					sig.verify(
+						normalizeUint8Array(data),
+						normalizeUint8Array(signature),
+						normalizeUint8Array(publicKey),
+					),
+				);
+			}
 
 			return withSignatureInstance(liboqs, algorithm, (sig) =>
 				sig.verify(

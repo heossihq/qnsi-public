@@ -1,13 +1,17 @@
 ---
+
 title: Idempotency
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
-  - /apps/edge-gateway/src/routes/proxy.ts
-  - /apps/platform-api/src/config/env.ts
+
+- /apps/edge-gateway/src/routes/proxy.ts
+- /apps/platform-api/src/config/env.ts
+
 ---
+
 # Idempotency
 
 Idempotency is supported on a limited set of endpoints that accept an `Idempotency-Key` header.
@@ -25,6 +29,7 @@ Idempotency-Key: <unique-uuid>
 ## Supported endpoints
 
 Examples in this repo:
+
 - `POST /auth/email/addon-request` (header is accepted and logged; replay semantics are not implemented here)
 - AI Orchestrator endpoints (e.g., `POST /ai/v1/workloads`, `POST /ai/v1/inference`) support replay and may return `200` with `x-idempotency-replayed: true`
 

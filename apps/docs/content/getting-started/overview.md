@@ -1,12 +1,15 @@
 ---
+
 title: Getting Started Overview
 version: 0.0.4
 last_updated: 2026-07-20
 copyright: © 2025 HEOSSI. All rights reserved.
 license: Apache-2.0 (SDK packages) / BSL-1.1 (core platform)
 source_files:
-  - /package.json
-  - /apps/*/src/config/env.ts
+
+- /package.json
+- /apps/*/src/config/env.ts
+
 ---
 
 # Overview
@@ -16,7 +19,7 @@ QNSI is an API-first platform providing tenant-scoped security primitives: ident
 QNSI was conceived, architected, and engineered starting in Dec 2020. The current monorepo was bootstrapped in Nov 2025.
 
 > **Monorepo**: `@heossihq/qnsi-monorepo` v0.0.1
-> **Node.js**: ≥24.18.0 | **pnpm**: ≥10.25.0
+> **Node.js**: ≥26.13.1 | **pnpm**: ≥10.25.0
 
 ## What QNSI Provides
 
@@ -40,23 +43,23 @@ The migration path is documented in [Migration Journey to QNSI](/migration/journ
 
 Ports derived from `apps/*/src/config/env.ts`:
 
-| Service | Default Port | Purpose |
-|---------|--------------|---------|
-| `platform-api` | 8080 | Platform management API |
-| `auth-service` | 8081 | Token issuance, WebAuthn, identity |
-| `vault-service` | 8090 | Secrets management |
-| `storage-service` | 8092 | Encrypted object storage |
-| `ai-orchestrator` | 8094 | AI/ML workload orchestration |
-| `kms-service` | 8095 | Key management, HSM integration |
-| `search-service` | 8101 | Searchable encryption queries |
-| `access-control-service` | 8102 | Policy evaluation, RBAC |
-| `audit-service` | 8103 | Event logging, Merkle checkpointing |
-| `security-monitoring-service` | 8104 | Threat detection |
-| `observability-service` | 8105 | Metrics, OTLP |
-| `billing-service` | 8106 | Subscription, usage metering |
-| `edge-gateway` | 8107 | Ingress, WAF, DDoS, rate limiting |
-| `tenant-service` | 8108 | Tenant provisioning |
-| `crypto-inventory-service` | 8115 | Cryptographic asset tracking |
+| Service                       | Default Port | Purpose                             |
+| ----------------------------- | ------------ | ----------------------------------- |
+| `platform-api`                | 8080         | Platform management API             |
+| `auth-service`                | 8081         | Token issuance, WebAuthn, identity  |
+| `vault-service`               | 8090         | Secrets management                  |
+| `storage-service`             | 8092         | Encrypted object storage            |
+| `ai-orchestrator`             | 8094         | AI/ML workload orchestration        |
+| `kms-service`                 | 8095         | Key management, HSM integration     |
+| `search-service`              | 8101         | Searchable encryption queries       |
+| `access-control-service`      | 8102         | Policy evaluation, RBAC             |
+| `audit-service`               | 8103         | Event logging, Merkle checkpointing |
+| `security-monitoring-service` | 8104         | Threat detection                    |
+| `observability-service`       | 8105         | Metrics, OTLP                       |
+| `billing-service`             | 8106         | Subscription, usage metering        |
+| `edge-gateway`                | 8107         | Ingress, WAF, DDoS, rate limiting   |
+| `tenant-service`              | 8108         | Tenant provisioning                 |
+| `crypto-inventory-service`    | 8115         | Cryptographic asset tracking        |
 
 ## Next Steps
 

@@ -1,4 +1,12 @@
+import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+// The version the package will publish as; the server must report exactly this.
+const PUBLISHED_VERSION = (
+	JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as {
+		version: string;
+	}
+).version;
 
 interface Registration {
 	readonly name: string;
@@ -126,8 +134,8 @@ describe("MCP server entrypoint", () => {
 		const server = createSandboxServer();
 
 		expect(server).toBeDefined();
-		expect(PACKAGE_VERSION).toBe("0.4.1");
-		expect(mocks.serverMetadata).toContainEqual({ name: "qnsi", version: "0.4.1" });
+		expect(PACKAGE_VERSION).toBe(PUBLISHED_VERSION);
+		expect(mocks.serverMetadata).toContainEqual({ name: "qnsi", version: PUBLISHED_VERSION });
 		expect(mocks.apiConfigs).toContainEqual({
 			baseUrl: "https://api.qnsi.heossi.com",
 			apiKey: "sandbox",

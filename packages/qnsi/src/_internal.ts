@@ -16,7 +16,7 @@ import { QnsiApiError, QnsiAuthError, QnsiNetworkError } from "./errors.js";
 export const SDK_ID = "qnsi";
 // Bump in lockstep with packages/qnsi/package.json `version` (activation
 // telemetry label). Same release contract as browser/sdk-package-version.ts.
-export const SDK_VERSION = "0.7.0";
+export const SDK_VERSION = "0.8.0";
 
 const DEFAULT_BASE_URL = "https://api.qnsi.heossi.com";
 const DEFAULT_TIMEOUT_MS = 15_000;
@@ -177,6 +177,9 @@ export class Internal {
 			authorization: `Bearer ${this.apiKey}`,
 			accept: "application/json",
 		};
+		// Identify the SDK outside browsers. In a browser, user-agent is not a CORS-safelisted
+		// request header, so setting it would force a preflight; the browser's own agent stays.
+		if (!isBrowserRuntime()) headers["user-agent"] = `qnsi-typescript/${SDK_VERSION}`;
 		const init: RequestInit = { method, headers };
 		if (body !== undefined) {
 			headers["content-type"] = "application/json";
@@ -275,4 +278,13 @@ function parseApiError(status: number, raw: string): QnsiApiError {
 		message = raw;
 	}
 	return new QnsiApiError(message, status, code, body);
+}
+
+/** True in a browser main thread or worker, where fetch manages user-agent itself. */
+export function isBrowserRuntime(): boolean {
+	const scope = globalThis as { window?: unknown; document?: unknown; WorkerGlobalScope?: unknown };
+	return (
+		(typeof scope.window !== "undefined" && typeof scope.document !== "undefined") ||
+		typeof scope.WorkerGlobalScope !== "undefined"
+	);
 }

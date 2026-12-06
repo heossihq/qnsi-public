@@ -1,5 +1,5 @@
 import * as vscode from "vscode";
-import { withClient } from "../client";
+import { getApiKey, withClient } from "../client";
 import { getScanExclude, getScanInclude, getScanMaxFiles } from "../config";
 import { log, logError } from "../output";
 import { buildCycloneDxCbom } from "./cyclonedx";
@@ -152,13 +152,16 @@ export class CbomController {
 			},
 		);
 
-		await this.refreshReadiness();
+		// The scan is local and needs no account; the workspace score does.
+		if (await getApiKey(this.context)) {
+			await this.refreshReadiness();
+		}
 		this.changeEmitter.fire();
 
 		const c = this.counts();
 		if (c.total === 0) {
 			void vscode.window.showInformationMessage(
-				"QNSI: no quantum-vulnerable cryptography found. 🎉",
+				"QNSI: no quantum-vulnerable cryptography found in the scanned files.",
 			);
 		} else {
 			void vscode.window.showWarningMessage(
@@ -178,9 +181,17 @@ export class CbomController {
 						string,
 						unknown
 					>;
-					const score = pickNumber(raw, ["score", "readinessScore", "overallScore"]);
-					const detail = pickString(raw, ["status", "label", "summary"]) ?? "Readiness retrieved";
-					return { score, detail };
+					const readiness = (raw["readiness"] ?? {}) as Record<string, unknown>;
+					const score = pickNumber(readiness, ["overallScore"]);
+					const total = pickNumber(readiness, ["totalAssets"]);
+					const pqc = pickNumber(readiness, ["pqcAssets"]);
+					return {
+						score,
+						detail:
+							total === null || pqc === null
+								? "asset counts unavailable"
+								: `${pqc} of ${total} inventoried assets use post-quantum cryptography`,
+					};
 				} catch (err) {
 					logError("readiness fetch", err);
 					return null;
@@ -221,16 +232,6 @@ function pickNumber(obj: Record<string, unknown>, keys: string[]): number | null
 	for (const k of keys) {
 		const v = obj[k];
 		if (typeof v === "number" && Number.isFinite(v)) {
-			return v;
-		}
-	}
-	return null;
-}
-
-function pickString(obj: Record<string, unknown>, keys: string[]): string | null {
-	for (const k of keys) {
-		const v = obj[k];
-		if (typeof v === "string" && v.length > 0) {
 			return v;
 		}
 	}

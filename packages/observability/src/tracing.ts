@@ -1,17 +1,13 @@
+import type { Attributes, Span, SpanKind, SpanOptions } from "@opentelemetry/api";
+import { context, propagation, SpanStatusCode, trace } from "@opentelemetry/api";
+import { AsyncLocalStorageContextManager } from "@opentelemetry/context-async-hooks";
 import {
-	type Attributes,
-	type Span,
-	type SpanKind,
-	type SpanOptions,
-	SpanStatusCode,
-	trace,
-} from "@opentelemetry/api";
-import type { SpanExporter, SpanProcessor } from "@opentelemetry/sdk-trace-node";
-import {
-	BatchSpanProcessor,
-	ConsoleSpanExporter,
-	NodeTracerProvider,
-} from "@opentelemetry/sdk-trace-node";
+	CompositePropagator,
+	W3CBaggagePropagator,
+	W3CTraceContextPropagator,
+} from "@opentelemetry/core";
+import type { SpanExporter, SpanProcessor } from "@opentelemetry/sdk-trace";
+import { BatchSpanProcessor, ConsoleSpanExporter, TracerProvider } from "@opentelemetry/sdk-trace";
 
 import { createTelemetryResource, type TelemetryResourceOptions } from "./resource.js";
 
@@ -21,19 +17,30 @@ export interface TracingOptions extends TelemetryResourceOptions {
 	readonly autoShutdown?: boolean;
 }
 
-export function configureNodeTracing(options: TracingOptions): NodeTracerProvider {
+/** Configure the low-level OTel 3 tracing SDK and its Node.js context boundary. */
+export function configureNodeTracing(options: TracingOptions): TracerProvider {
 	const spanProcessor =
 		options.processor ??
-		new BatchSpanProcessor(options.exporter ?? new ConsoleSpanExporter(), {
+		new BatchSpanProcessor({
+			exporter: options.exporter ?? new ConsoleSpanExporter(),
 			maxQueueSize: 2048,
 			maxExportBatchSize: 512,
 		});
 
-	const provider = new NodeTracerProvider({
+	const provider = new TracerProvider({
 		resource: createTelemetryResource(options),
 		spanProcessors: [spanProcessor],
 	});
-	provider.register();
+
+	// sdk-trace 3 intentionally has no Node-specific provider that mutates
+	// process globals. Register each Node runtime boundary explicitly.
+	context.setGlobalContextManager(new AsyncLocalStorageContextManager().enable());
+	propagation.setGlobalPropagator(
+		new CompositePropagator({
+			propagators: [new W3CTraceContextPropagator(), new W3CBaggagePropagator()],
+		}),
+	);
+	trace.setGlobalTracerProvider(provider);
 
 	if (options.autoShutdown ?? true) {
 		const shutdown = async (): Promise<void> => {

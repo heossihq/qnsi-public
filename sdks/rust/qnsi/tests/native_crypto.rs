@@ -60,3 +60,34 @@ fn native_signature_round_trips_reject_tampering() {
     }
     assert!(sig_round_trip("not-an-algorithm", b"message").is_err());
 }
+
+#[test]
+fn cross_signatures_removed_fail_closed() {
+    // CROSS (cross-rsdp-*/cross-rsdpg-*) was removed outright 2026-11-05; every
+    // CROSS name must now resolve to UnknownAlgorithm (fail closed).
+    for name in [
+        "cross-rsdp-128-balanced",
+        "cross-rsdp-128-fast",
+        "cross-rsdp-128-small",
+        "cross-rsdp-192-balanced",
+        "cross-rsdp-192-fast",
+        "cross-rsdp-192-small",
+        "cross-rsdp-256-balanced",
+        "cross-rsdp-256-fast",
+        "cross-rsdp-256-small",
+        "cross-rsdpg-128-balanced",
+        "cross-rsdpg-128-fast",
+        "cross-rsdpg-128-small",
+        "cross-rsdpg-192-balanced",
+        "cross-rsdpg-192-fast",
+        "cross-rsdpg-192-small",
+        "cross-rsdpg-256-balanced",
+        "cross-rsdpg-256-fast",
+        "cross-rsdpg-256-small",
+    ] {
+        assert!(
+            sig_algorithm(name).is_err(),
+            "CROSS signature {name} must be rejected after removal"
+        );
+    }
+}

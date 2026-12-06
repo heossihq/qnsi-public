@@ -46,16 +46,16 @@ Each cryptographic component includes:
 
 ```json
 {
-  "id": "algorithm:kyber-768",
-  "name": "ML-KEM-768",
-  "type": "algorithm",
-  "algorithm": "kyber-768",
-  "nistStatus": "NIST_FINAL",
-  "securityLevel": 3,
-  "usage": ["kem"],
-  "metadata": {
-    "nistStandard": "FIPS 203"
-  }
+	"id": "algorithm:kyber-768",
+	"name": "ML-KEM-768",
+	"type": "algorithm",
+	"algorithm": "kyber-768",
+	"nistStatus": "NIST_FINAL",
+	"securityLevel": 3,
+	"usage": ["kem"],
+	"metadata": {
+		"nistStandard": "FIPS 203"
+	}
 }
 ```
 
@@ -65,11 +65,11 @@ Each service's cryptographic posture:
 
 ```json
 {
-  "serviceName": "auth-service",
-  "version": "1.0.0",
-  "pqcProvider": "liboqs",
-  "pqcProviderVersion": "0.15.0",
-  "algorithms": ["dilithium-2", "kyber-768"]
+	"serviceName": "auth-service",
+	"version": "1.0.0",
+	"pqcProvider": "liboqs",
+	"pqcProviderVersion": "0.15.0",
+	"algorithms": ["dilithium-2", "kyber-768"]
 }
 ```
 
@@ -79,17 +79,17 @@ Key material inventory (without sensitive data):
 
 ```json
 {
-  "keyId": "jwt-signing-key-001",
-  "algorithm": "dilithium-2",
-  "purpose": "signing",
-  "origin": "hsm",
-  "createdAt": "2025-01-01T00:00:00Z",
-  "expiresAt": "2026-01-01T00:00:00Z",
-  "isQuantumResistant": true,
-  "provenance": {
-    "source": "AWS CloudHSM",
-    "hsmProtected": true
-  }
+	"keyId": "jwt-signing-key-001",
+	"algorithm": "dilithium-2",
+	"purpose": "signing",
+	"origin": "hsm",
+	"createdAt": "2025-01-01T00:00:00Z",
+	"expiresAt": "2026-01-01T00:00:00Z",
+	"isQuantumResistant": true,
+	"provenance": {
+		"source": "AWS CloudHSM",
+		"hsmProtected": true
+	}
 }
 ```
 
@@ -97,13 +97,10 @@ Key material inventory (without sensitive data):
 
 ```json
 {
-  "minVersion": "TLS 1.3",
-  "cipherSuites": [
-    "TLS_AES_256_GCM_SHA384",
-    "TLS_CHACHA20_POLY1305_SHA256"
-  ],
-  "pqcEnabled": true,
-  "hybridMode": true
+	"minVersion": "TLS 1.3",
+	"cipherSuites": ["TLS_AES_256_GCM_SHA384", "TLS_CHACHA20_POLY1305_SHA256"],
+	"pqcEnabled": true,
+	"hybridMode": true
 }
 ```
 
@@ -111,10 +108,10 @@ Key material inventory (without sensitive data):
 
 ```json
 {
-  "framework": "CNSA 2.0",
-  "status": "compliant",
-  "checkedAt": "2025-12-31T06:30:00Z",
-  "findings": []
+	"framework": "CNSA 2.0",
+	"status": "compliant",
+	"checkedAt": "2025-12-31T06:30:00Z",
+	"findings": []
 }
 ```
 
@@ -123,6 +120,7 @@ Key material inventory (without sensitive data):
 ### CNSA 2.0 (NSA Commercial National Security Algorithm Suite)
 
 Checks include:
+
 - PQC-TLS enabled
 - No deprecated algorithms in use
 - All key materials quantum-resistant
@@ -130,6 +128,7 @@ Checks include:
 ### FIPS 140-3
 
 Checks include:
+
 - NIST-approved algorithms only
 - TLS 1.3 minimum version
 - Proper key management
@@ -148,7 +147,6 @@ qnsi crypto scan ./ --upload --repo-id payments-api --repo-name example/payments
 Uploaded reports are durably acknowledged first. Start a `code_repo` discovery run to
 materialize them as `code_usage` assets in the tenant CBOM. QNSI does not upload source-file
 contents. See [Source-Code Cryptography Scanning](../crypto/source-code-scanning).
-
 
 ### Generate CBOM
 

@@ -1,4 +1,5 @@
 ---
+
 title: Development Environment
 version: 0.0.1
 last_updated: 2026-04-23
@@ -26,6 +27,7 @@ Configure QNSI for local development.
 Local development expects Docker-compatible containers (OrbStack on macOS).
 
 Required containers:
+
 ```
 qnsi-postgres
 qnsi-redis
@@ -33,17 +35,21 @@ qnsi-clamav
 ```
 
 Network:
+
 ```
 qnsi-net
 ```
 
 ### Start backend services
+
 From the repo root:
+
 ```bash
 node scripts/dev/start-backend-cluster.mjs
 ```
 
 ### Environment variables
+
 ```bash
 export QNSI_EDGE_GATEWAY_URL=http://localhost:8107
 export QNSI_TENANT_ID=<tenant_uuid>
@@ -55,16 +61,21 @@ export QNSI_VERBOSE=true
 ## Development features
 
 ### Relaxed validation
+
 - Longer token TTLs
 - Relaxed rate limits
 - Verbose error messages
 
 ### Test data
+
 Pre-seeded test data:
+
 - Create a test tenant via `node scripts/dev/create-dev-tenant.mjs` and export the returned tenant UUID.
 
 ### Mock HSM
+
 Development uses software HSM:
+
 ```yaml
 hsm:
   provider: softhsm
@@ -101,11 +112,13 @@ await vault.createSecret({
 ## Debugging
 
 Enable verbose CLI logging:
+
 ```bash
 export QNSI_VERBOSE=true
 ```
 
 If you see HTTPS validation errors in development, set:
+
 ```bash
 export NODE_ENV=development
 ```
@@ -113,6 +126,7 @@ export NODE_ENV=development
 ## Limitations
 
 Development environment:
+
 - Not for production data
 - Single-node deployment
 - No HSM security

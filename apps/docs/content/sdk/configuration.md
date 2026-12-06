@@ -1,4 +1,5 @@
 ---
+
 title: SDK Configuration
 version: 0.0.1
 last_updated: 2026-04-23
@@ -25,11 +26,11 @@ SDK configuration is per-service. QNSI publishes separate SDK packages (for exam
 
 Most SDKs share these common options:
 
-| Option | Required | Description |
-|--------|----------|-------------|
-| `baseUrl` | Yes | Service base URL (for example `https://api.qnsi.heossi.com`) |
-| `apiKey` | No | Bearer token used for `Authorization: Bearer <token>` |
-| `timeoutMs` | No | Request timeout in ms |
+| Option      | Required | Description                                                  |
+| ----------- | -------- | ------------------------------------------------------------ |
+| `baseUrl`   | Yes      | Service base URL (for example `https://api.qnsi.heossi.com`) |
+| `apiKey`    | No       | Bearer token used for `Authorization: Bearer <token>`        |
+| `timeoutMs` | No       | Request timeout in ms                                        |
 
 Some SDKs also require tenant context (for example `@heossihq/qnsi-storage-sdk` sends `x-tenant-id` based on the configured `tenantId`).
 
@@ -39,18 +40,18 @@ Some SDKs also require tenant context (for example `@heossihq/qnsi-storage-sdk` 
 import { AuthClient, StorageClient, VaultClient } from "@heossihq/qnsi";
 
 const authClient = new AuthClient({
-  baseUrl: "https://api.qnsi.heossi.com",
-  apiKey: process.env.QNSI_API_KEY,
+	baseUrl: "https://api.qnsi.heossi.com",
+	apiKey: process.env.QNSI_API_KEY,
 });
 
 const vaultClient = new VaultClient({
-  baseUrl: "https://api.qnsi.heossi.com/proxy/vault",
-  apiKey: process.env.QNSI_API_KEY,
+	baseUrl: "https://api.qnsi.heossi.com/proxy/vault",
+	apiKey: process.env.QNSI_API_KEY,
 });
 
 const storageClient = new StorageClient({
-  baseUrl: "https://api.qnsi.heossi.com/proxy/storage",
-  apiKey: process.env.QNSI_API_KEY,
-  tenantId: process.env.QNSI_TENANT_ID,
+	baseUrl: "https://api.qnsi.heossi.com/proxy/storage",
+	apiKey: process.env.QNSI_API_KEY,
+	tenantId: process.env.QNSI_TENANT_ID,
 });
 ```

@@ -16,12 +16,28 @@ pnpm add @heossihq/qnsi-billing-sdk
 import { BillingClient } from "@heossihq/qnsi-billing-sdk";
 
 const billing = new BillingClient({
-  baseUrl: "https://api.qnsi.heossi.com",
-  apiKey: "YOUR_API_KEY",
+	baseUrl: "https://api.qnsi.heossi.com",
+	apiKey: "YOUR_API_KEY",
 });
 
 await billing.ingestMeters({
-  meters: [{ tenantId: "your-tenant-id", source: "api", meterType: "api-calls", quantity: 150, unit: "count", recordedAt: new Date().toISOString(), security: { controlPlaneTokenSha256: null, pqcSignatures: [], hardwareProvider: null, attestationStatus: null, attestationProof: null } }],
+	meters: [
+		{
+			tenantId: "your-tenant-id",
+			source: "api",
+			meterType: "api-calls",
+			quantity: 150,
+			unit: "count",
+			recordedAt: new Date().toISOString(),
+			security: {
+				controlPlaneTokenSha256: null,
+				pqcSignatures: [],
+				hardwareProvider: null,
+				attestationStatus: null,
+				attestationProof: null,
+			},
+		},
+	],
 });
 
 const invoices = await billing.listInvoices("your-tenant-id");
@@ -35,7 +51,7 @@ const invoices = await billing.listInvoices("your-tenant-id");
 
 ## Requirements
 
-- Node.js >= 24.18.0 (`engines` in `package.json`; QNSI monorepo baseline)
+- Node.js >= 26.13.1 (`engines` in `package.json`; QNSI monorepo baseline)
 - A QNSI account and API key - [sign up free](https://cloud.qnsi.heossi.com/auth) with GitHub, Google, or email
 
 ## License

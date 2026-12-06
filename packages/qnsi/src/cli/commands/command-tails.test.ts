@@ -191,7 +191,7 @@ describe("command tails", () => {
 			expect(cbom.components.map((c: { name: string }) => c.name).sort()).toEqual(["md5", "sha1"]);
 
 			await run(registerCryptoScanCommands, ["crypto", "scan", dir, "--format", "cbom"]);
-			expect(env.mockLog.mock.calls.join(" ")).toContain("crypto-asset");
+			expect(env.mockLog.mock.calls.join(" ")).toContain("cryptographic-asset");
 
 			const jsonPath = join(dir, "out.json");
 			await run(registerCryptoScanCommands, [

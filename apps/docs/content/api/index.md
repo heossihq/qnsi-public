@@ -1,4 +1,5 @@
 ---
+
 title: "API Reference"
 description: "QNSI REST API reference - authentication, endpoints, pagination, errors, and versioning."
 version: 0.0.1
@@ -6,6 +7,7 @@ last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 ---
+
 # API Reference
 
 The QNSI REST API is the foundation for all programmatic access to the platform. All requests are proxied through the edge gateway at `https://api.qnsi.heossi.com`.

@@ -32,7 +32,7 @@ Base install (HTTP clients for vault, KMS, audit):
 pip install qnsi
 ```
 
-With local PQC primitives (`qnsi.crypto` - wraps `liboqs-python` 0.16.0.1 and
+With local PQC primitives (`qnsi.crypto` - wraps `liboqs-python` 0.16.0.2 and
 loads the host liboqs runtime, including liboqs 0.16.0 identifiers when present):
 
 ```bash
@@ -41,21 +41,21 @@ pip install 'qnsi[crypto]'
 
 `liboqs-python` requires the `liboqs` C library available on the host. Easiest paths:
 
-| Platform | Command |
-| --- | --- |
-| macOS | `brew install liboqs` |
-| Debian/Ubuntu | `apt install liboqs-dev` |
-| From source | `cmake -DBUILD_SHARED_LIBS=ON ...` - see <https://github.com/open-quantum-safe/liboqs> |
+| Platform      | Command                                                                                |
+| ------------- | -------------------------------------------------------------------------------------- |
+| macOS         | Build a shared liboqs 0.16.0 library with CMake; the current Homebrew bottle is static-only |
+| Debian/Ubuntu | `apt install liboqs-dev`                                                               |
+| From source   | `cmake -DBUILD_SHARED_LIBS=ON ...` - see <https://github.com/open-quantum-safe/liboqs> |
 
 The Python wheel does not bundle a native library. Install a shared liboqs library
-before importing the optional crypto module. Static archives are not sufficient.
-Treat native-library paths and build environment variables as trusted configuration.
+before importing the optional crypto module. Static archives are not sufficient. The
+binding can build liboqs in an isolated trusted prefix on first import; for reproducible
+local verification, set `OQS_INSTALL_PATH` to a private writable directory and
+`PYOQS_VERSION=0.16.0`. Treat both values as trusted configuration.
 The binding pin includes the fix for
 [GHSA-pw23-r5gj-42g8](https://github.com/open-quantum-safe/liboqs-python/security/advisories/GHSA-pw23-r5gj-42g8).
 
-Declares Python 3.10+ support and requires `httpx`. The current source and patched
-crypto binding passed the complete local suite on CPython 3.13 and 3.14 on macOS
-ARM64. Current acceptance on other interpreters and platforms is **NOT VERIFIED**.
+Declares Python 3.11+ support and requires `httpx`. Python 3.10 reached upstream end of life on 2026-10-31 and is no longer supported by this SDK. The current source and patched crypto binding passed the complete local suite on CPython 3.13, 3.14, and 3.15.2 on macOS ARM64. Current acceptance on other interpreters and platforms is **NOT VERIFIED**.
 
 ## Quick start
 
@@ -159,11 +159,11 @@ The verifier runs HMAC comparison in constant time, rejects timestamps older tha
 
 All errors descend from `qnsi.QnsiError`:
 
-| Class | When |
-| --- | --- |
-| `QnsiNetworkError` | DNS, TLS, timeout, or connection failure |
-| `QnsiAuthError` | API key rejected at activation |
-| `QnsiApiError` | A service returned 4xx/5xx with a structured body |
+| Class              | When                                                   |
+| ------------------ | ------------------------------------------------------ |
+| `QnsiNetworkError` | DNS, TLS, timeout, or connection failure               |
+| `QnsiAuthError`    | API key rejected at activation                         |
+| `QnsiApiError`     | A service returned 4xx/5xx with a structured body      |
 | `QnsiWebhookError` | HMAC mismatch, expired timestamp, malformed body, etc. |
 
 ```python
@@ -203,7 +203,6 @@ security envelopes, signatures, deployment identities or document versions.
 The backend remains authoritative for schema and cryptographic validation.
 
 The convenience modules below expose subsets of service contracts:
-
 - `qnsi.vault` - secrets management (create / get / get-version / rotate / soft-delete / list-versions), dynamic engine catalog/configuration, credential issuance, lease lifecycle and measured statistics
 - `qnsi.kms` - server-side PQC keys (create / list / get / rotate / delete / sign / verify / wrap / unwrap)
 - `qnsi.audit` - immutable hash-chained event log (log-event / ingest-events / list-events)
@@ -217,8 +216,7 @@ The convenience modules below expose subsets of service contracts:
 - `qnsi.ai` - model registry, AI workloads with enclave attestation, `invoke_inference`, artifacts
 
 Local primitives + integration:
-
-- `qnsi.crypto` (requires `qnsi[crypto]`) - ML-KEM (512/768/1024), HQC (1/3/5 when exposed by the host liboqs runtime), ML-DSA (44/65/87), SLH-DSA (12 variants using liboqs 0.16 `SLH_DSA_*` identifiers with legacy SPHINCS+ fallbacks), Falcon/FN-DSA (512/1024), plus BIKE, FrodoKEM, Classic-McEliece, MAYO, CROSS. Available algorithms depend on the installed native build; unavailable algorithms fail closed.
+- `qnsi.crypto` (requires `qnsi[crypto]`) - ML-KEM (512/768/1024), HQC (1/3/5 when exposed by the host liboqs runtime), ML-DSA (44/65/87), SLH-DSA (12 variants using liboqs 0.16 `SLH_DSA_*` identifiers with legacy SPHINCS+ fallbacks), Falcon/FN-DSA (512/1024), plus BIKE, FrodoKEM, Classic-McEliece, MAYO. Available algorithms depend on the installed native build; unavailable algorithms fail closed. (CROSS was removed outright on 2026-11-05.)
 - `qnsi.parse_qnsi_webhook` / `qnsi.verify_qnsi_webhook_signature` - HMAC-SHA-256 verify + replay protection
 - `qnsi.QnsiClient` - API-key activation with caching and 401 retry
 
@@ -243,7 +241,7 @@ not an authoritative crypto selector. Inspect the returned authenticated envelop
 for the executing algorithm. Secret deletion is soft deletion, not destruction of
 all historical values.
 
-On local CPython 3.14 with the pinned liboqs build, the complete gate passes
+On local CPython 3.15.2 with liboqs 0.16.0 built in an isolated path, the complete gate passes
 223 tests with no skips, plus seven coverage-gate self-tests. Full-source coverage
 measures 1,042 executable statements/lines, 274 branches and 327 function entries
 across 22 Python production files, all at 100 percent. HTTP contract fixtures do

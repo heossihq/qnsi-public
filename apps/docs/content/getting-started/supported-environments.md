@@ -1,10 +1,12 @@
 ---
+
 title: QNSI Production and Local Environments
 version: 0.0.1
 last_updated: 2026-07-31
 description: Configure QNSI development, test, and production behavior, approved API base URLs, runtime secrets, and production promotion checks.
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # QNSI Production and Local Environments
 
 QNSI services recognize three environment types via `NODE_ENV`:
@@ -15,11 +17,11 @@ customer owns a request.
 
 ## Environment types
 
-| Environment | Purpose | Characteristics |
-|-------------|---------|-----------------|
-| `development` | Local development | Relaxed validation, verbose logging |
-| `test` | Automated testing | Deterministic behavior, test fixtures |
-| `production` | Live workloads | Strict validation, optimized performance |
+| Environment   | Purpose           | Characteristics                          |
+| ------------- | ----------------- | ---------------------------------------- |
+| `development` | Local development | Relaxed validation, verbose logging      |
+| `test`        | Automated testing | Deterministic behavior, test fixtures    |
+| `production`  | Live workloads    | Strict validation, optimized performance |
 
 Tests may use deterministic providers and fixtures that are deliberately
 unavailable to production. Evidence produced in `test` must therefore be
@@ -28,10 +30,10 @@ production control.
 
 ## Base URLs
 
-| Environment | Base URL |
-|-------------|----------|
-| Production | `https://api.qnsi.heossi.com` |
-| Local | `http://localhost:<port>` |
+| Environment | Base URL                      |
+| ----------- | ----------------------------- |
+| Production  | `https://api.qnsi.heossi.com` |
+| Local       | `http://localhost:<port>`     |
 
 Staging endpoints (if available) are provided separately per deployment.
 

@@ -13,6 +13,10 @@ export type QnsiUseCase = {
 	validation: string;
 	sourceIds: readonly string[];
 	keywords: readonly string[];
+	asOf?: string;
+	reviewedAt?: string;
+	priority?: "primary" | "secondary";
+	standardsIds?: readonly string[];
 };
 
 export const QNSI_HOMEPAGE_FEATURED_CASE_SLUGS = [
@@ -2110,6 +2114,182 @@ export const QNSI_USE_CASES: readonly QnsiUseCase[] = [
 			"The operator tests authorization, prompt-injection containment, secret isolation, human approval, audit completeness, and shutdown.",
 		sourceIds: ["nist-ai-rmf", "nist-zero-trust"],
 		keywords: ["AI agent credential security", "MCP key management", "autonomous agent zero trust"],
+	},
+	{
+		slug: "ai-agent-provenance-eu-ai-act-article-50",
+		title: "Prove AI agent identity and action provenance under Article 50",
+		sector: "AI & agent platforms",
+		owner: "Head of AI Platform · DPO · Security Engineering",
+		decision:
+			"How do we prove agent identity, disclosure and action provenance for interactive AI systems without breaking the product?",
+		pain: "EU AI Act Article 50 transparency duties apply from 2 August 2026 and OWASP agent-control guidance now expects attributable agent actions, but most stacks cannot show which model, which tool and which human approved an action.",
+		trigger:
+			"Article 50 in-force date (2 August 2026), OWASP Agentic Top 10 (2026) adoption, or a customer contract requiring AI provenance.",
+		qnsiAction:
+			"Record agent provenance with ML-DSA-signed action records, enforce tenant policy on AI surfaces, and retain audit-chain evidence for disclosure.",
+		deliverable:
+			"An agent provenance register with signed action records, disclosure status per surface, and an evidence pack for regulators.",
+		validation:
+			"Legal confirms Article 50 scope per deployment; AI teams verify the provenance record does not degrade inference latency or break tool contracts.",
+		sourceIds: ["eu-ai-act", "nist-ai-rmf"],
+		standardsIds: [
+			"eu-ai-act-article-50",
+			"owasp-agent-control-standard",
+			"owasp-agentic-top-10-2026",
+		],
+		keywords: [
+			"AI agent provenance",
+			"EU AI Act Article 50",
+			"agentic AI security",
+			"ML-DSA signed actions",
+			"AI transparency",
+		],
+		asOf: "2026-10-26",
+		reviewedAt: "2026-10-26",
+		priority: "primary",
+	},
+	{
+		slug: "device-maker-cra-vulnerability-reporting",
+		title: "Stand up CRA Article 14 reporting with signed incident evidence",
+		sector: "Software & SaaS",
+		owner: "Product Security Officer · Head of Engineering · Legal",
+		decision:
+			"How do we meet the CRA's actively-exploited-vulnerability and severe-incident reporting duties without leaking customer data in the process?",
+		pain: "CRA Article 14 reporting applies from September 2026 through the ENISA Single Reporting Platform, and manufacturers must report inside strict windows while protecting evidence and customer data.",
+		trigger:
+			"CRA Article 14 enforcement from 11 September 2026, or a notified-body conformity-assessment schedule.",
+		qnsiAction:
+			"Scope affected products from inventory and CBOM records, encrypt and sign incident evidence, and govern the disclosure workflow with policy-controlled access.",
+		deliverable:
+			"A CRA-aligned reporting runbook with signed incident evidence, product-scope records and an authorised SRP submission path.",
+		validation:
+			"Legal owns notification wording and timelines; engineering verifies the evidence pack excludes customer-confidential material.",
+		sourceIds: ["cra-reporting", "cra-summary"],
+		standardsIds: ["cra-article-14-srp"],
+		keywords: [
+			"CRA Article 14 reporting",
+			"ENISA SRP",
+			"vulnerability reporting",
+			"product security",
+			"CBOM",
+		],
+		asOf: "2026-10-26",
+		reviewedAt: "2026-10-26",
+		priority: "primary",
+	},
+	{
+		slug: "federal-supplier-eo-14412-hva-pqc",
+		title: "Accelerate federal HVA PQC migration under EO 14412",
+		sector: "Public sector",
+		owner: "Federal Program Lead · Cryptography Lead · CISO",
+		decision:
+			"Which high-value asset systems can meet the accelerated PQC key-establishment deadline, and in what sequence?",
+		pain: "EO 14412 (June 2026) accelerates federal HVA and high-impact-system PQC key-establishment migration ahead of earlier timelines, and suppliers must show inventory, CBOM and a dated migration plan.",
+		trigger:
+			"EO 14412 direction and agency CIO milestones, alongside FedRAMP 2026 consolidated-rules reporting.",
+		qnsiAction:
+			"Classify HVA cryptography from inventory/CBOM records, plan FIPS 203/204/205 transitions, and publish signed migration evidence.",
+		deliverable:
+			"An HVA crypto migration plan with dated waves, FIPS-boundary notes and agency-ready evidence.",
+		validation:
+			"The program office validates agency milestones; cryptography confirms FIPS boundaries and enclave/HSM constraints.",
+		sourceIds: ["fedramp", "nsa-cnsa", "nist-ir-8547"],
+		standardsIds: ["us-eo-14412", "fedramp-consolidated-rules-2026", "nist-ir-8547-transition"],
+		keywords: [
+			"EO 14412",
+			"federal HVA PQC",
+			"key establishment migration",
+			"FedRAMP 2026",
+			"CBOM",
+		],
+		asOf: "2026-10-26",
+		reviewedAt: "2026-10-26",
+		priority: "primary",
+	},
+	{
+		slug: "singapore-cii-operator-csa-ccop-2026",
+		title: "Align CII cryptography with CSA CCOP 2026",
+		sector: "Energy & utilities",
+		owner: "CISO · OT Security Lead · Compliance",
+		decision:
+			"How do we align cryptography and key custody with CSA CII CCOP 2026 without disrupting OT?",
+		pain: "CSA's 2026 CII Code of Practice raises expectations for cryptographic governance in critical information infrastructure, including key custody and crypto-policy evidence.",
+		trigger: "CSA CII CCOP 2026 adoption and CII regulatory review cycles.",
+		qnsiAction:
+			"Apply QNSI policy tiers with HSM custody, record crypto-policy evidence and stage quantum-safe transitions for CII segments.",
+		deliverable:
+			"A CII-aligned crypto-policy and custody evidence pack with staged transition records.",
+		validation:
+			"Compliance maps CCOP clauses to controls; OT owners validate change windows and air-gapped boundaries.",
+		sourceIds: ["sg-cybersecurity-act", "nist-key-management"],
+		standardsIds: ["csa-cii-ccop-2026"],
+		keywords: [
+			"CSA CII CCOP 2026",
+			"critical information infrastructure",
+			"crypto custody",
+			"OT security",
+			"Singapore CII",
+		],
+		asOf: "2026-10-26",
+		reviewedAt: "2026-10-26",
+		priority: "primary",
+	},
+	{
+		slug: "payment-processor-pci-4-0-1-signing",
+		title: "Evidence post-quantum signing for cardholder-data paths",
+		sector: "Banking & payments",
+		owner: "Payments Security Lead · QSA Liaison · Platform Engineering",
+		decision:
+			"How do we evidence post-quantum signing and integrity for cardholder-data paths under PCI DSS 4.0.1?",
+		pain: "PCI DSS 4.0.1 expects cryptographic agility and documented key management, and assessors increasingly ask about PQC posture for future-dated obligations.",
+		trigger: "PCI DSS 4.0.1 assessment cycles and acquiring-bank PQC questionnaires.",
+		qnsiAction:
+			"Record cardholder-path signing operations with policy-enforced algorithms, produce audit-chain evidence and rehearse algorithm transitions.",
+		deliverable:
+			"An assessor-ready evidence pack: algorithm inventory, signing records, policy history and transition plan.",
+		validation:
+			"The QSA validates control mapping; payments engineering verifies no CHD-path latency or scheme-rule regression.",
+		sourceIds: ["pci-dss", "mas-psn05"],
+		standardsIds: ["pci-dss-4-0-1"],
+		keywords: [
+			"PCI DSS 4.0.1",
+			"PQC signing",
+			"cardholder data",
+			"crypto agility",
+			"payment security",
+		],
+		asOf: "2026-10-26",
+		reviewedAt: "2026-10-26",
+		priority: "primary",
+	},
+	{
+		slug: "saas-vendor-sovereign-crypto-custody",
+		title: "Offer in-region cryptographic custody for sovereign deals",
+		sector: "Software & SaaS",
+		owner: "CTO · Data Protection Officer · Platform Lead",
+		decision:
+			"Can we offer customers in-region cryptographic custody without rebuilding the product?",
+		pain: "Sovereign-cloud and data-residency deals increasingly demand customer-controlled or in-region key custody with evidence, and multi-tenant SaaS stacks cannot answer with a single HSM vendor quote.",
+		trigger:
+			"Enterprise RFP residency clauses, CSA Cloud CCOP expectations, or regulated-market entry.",
+		qnsiAction:
+			"Run tenant-bound custody in-region through QNSI BYOHSM/REST custody paths and policy tiers, with signed custody evidence.",
+		deliverable:
+			"A residency offer: custody topology, key-location evidence and customer-controlled migration options.",
+		validation:
+			"Legal confirms residency scope; platform verifies HSM boundaries and failover behaviour.",
+		sourceIds: ["nist-key-management", "eudi"],
+		standardsIds: ["csa-cloud-ccop"],
+		keywords: [
+			"sovereign cloud",
+			"data residency",
+			"BYOHSM",
+			"crypto custody",
+			"multi-tenant SaaS",
+		],
+		asOf: "2026-10-26",
+		reviewedAt: "2026-10-26",
+		priority: "primary",
 	},
 ] as const;
 

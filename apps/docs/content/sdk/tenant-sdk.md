@@ -1,11 +1,14 @@
 ---
+
 title: Tenant SDK (qnsi.tenant)
 version: 0.3.6
 last_updated: 2026-04-30
 copyright: © 2025 HEOSSI. All rights reserved.
 license: Apache-2.0
 source_files:
-  - /packages/tenant-sdk/src/index.ts
+
+- /packages/tenant-sdk/src/index.ts
+
 ---
 
 > **Note** - As of 2026-04-30, the per-service `@heossihq/qnsi-tenant-sdk` package is consolidated into the unified `@heossihq/qnsi` SDK (one package per language). New integrations should use:
@@ -17,7 +20,6 @@ source_files:
 > ```
 >
 > See [SDK overview](../sdk/) for the consolidated package. The per-service shapes documented below remain accurate at the wire level (REST/gRPC) and are kept for reference.
-
 
 # Tenant SDK (`qnsi.tenant`)
 
@@ -63,7 +65,9 @@ const tenant = await tenants.getTenant("<tenant_uuid>");
 // Update a tenant
 const updated = await tenants.updateTenant("<tenant_uuid>", {
 	plan: "enterprise-pro",
-	security: { /* ... */ },
+	security: {
+		/* ... */
+	},
 });
 
 // List tenants
@@ -252,12 +256,12 @@ const defaultSig = await tenants.getDefaultSignatureAlgorithm("<tenant_uuid>");
 
 ## Legacy Crypto Policy Tiers (v0)
 
-| Tier | KEM Default | Signature Default | Use Case |
-|------|-------------|-------------------|----------|
-| `default` | kyber-768 | dilithium-3 | Standard business |
-| `strict` | kyber-768 | dilithium-3 | Security-conscious |
-| `maximum` | kyber-1024 | dilithium-5 | High-security |
-| `government` | kyber-1024 | dilithium-5 | Government compliance |
+| Tier         | KEM Default | Signature Default | Use Case              |
+| ------------ | ----------- | ----------------- | --------------------- |
+| `default`    | kyber-768   | dilithium-3       | Standard business     |
+| `strict`     | kyber-768   | dilithium-3       | Security-conscious    |
+| `maximum`    | kyber-1024  | dilithium-5       | High-security         |
+| `government` | kyber-1024  | dilithium-5       | Government compliance |
 
 ## Crypto Policy V1 (Profiles + Tiers)
 
@@ -279,11 +283,7 @@ const updated = await tenants.updateTenantCryptoPolicyV1(
 );
 
 // Enable Tier0 legacy (time-bounded)
-await tenants.enableTier0Legacy(
-	"<tenant_uuid>",
-	{ expiry: "2026-12-31T00:00:00Z" },
-	policyV1.etag,
-);
+await tenants.enableTier0Legacy("<tenant_uuid>", { expiry: "2026-12-31T00:00:00Z" }, policyV1.etag);
 
 // Enable Tier4 experimental (requires acknowledgement)
 await tenants.enableTier4Experimental(
@@ -317,7 +317,7 @@ await tenants.rollbackTenantCryptoPolicyV1(
 
 ## Algorithm Name Conversion
 
-Convert between internal and NIST standardized names. The Tenant SDK exports the NIST name mapping covering all PQC families supported by QNSI: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), FN-DSA (FIPS 206 draft), BIKE, Classic McEliece, FrodoKEM, NTRU, NTRU-Prime, MAYO, CROSS, UOV, and SNOVA.
+Convert between internal and NIST standardized names. The Tenant SDK exports the NIST name mapping covering all PQC families supported by QNSI: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), FN-DSA (FIPS 206, not yet published), BIKE, Classic McEliece, FrodoKEM, NTRU, NTRU-Prime, MAYO, UOV, and SNOVA.
 
 ```ts
 import { toNistAlgorithmName, ALGORITHM_TO_NIST } from "@heossihq/qnsi";
@@ -326,7 +326,7 @@ import { toNistAlgorithmName, ALGORITHM_TO_NIST } from "@heossihq/qnsi";
 const nistName = toNistAlgorithmName("kyber-768"); // "ML-KEM-768"
 const nistSig = toNistAlgorithmName("dilithium-3"); // "ML-DSA-65"
 
-// Full mapping covers all 90 PQC algorithms. Representative entries:
+// Full mapping covers all 72 PQC algorithms. Representative entries:
 console.log(ALGORITHM_TO_NIST);
 // {
 //   "kyber-512": "ML-KEM-512",        // FIPS 203
@@ -337,30 +337,32 @@ console.log(ALGORITHM_TO_NIST);
 //   "dilithium-5": "ML-DSA-87",
 //   "sphincs-sha2-128f-simple": "SLH-DSA-SHA2-128f",  // FIPS 205
 //   "sphincs-shake-256f-simple": "SLH-DSA-SHAKE-256f",
-//   "falcon-512": "FN-DSA-512",       // FIPS 206 (draft)
+//   "falcon-512": "FN-DSA-512",       // FIPS 206 (not yet published)
 //   "falcon-1024": "FN-DSA-1024",
 //   "bike-l1": "BIKE-L1",             // NIST Round 4
-//   "mceliece-348864": "Classic-McEliece-348864",  // ISO standard
+//   "mceliece-348864": "Classic-McEliece-348864",  // ISO/IEC 18033-2 Amd 2:2026
 //   "frodokem-640-aes": "FrodoKEM-640-AES",        // ISO standard
 //   "ntru-hps-2048-509": "NTRU-HPS-2048-509",      // liboqs 0.15
 //   "sntrup761": "sntrup761",          // NTRU-Prime
 //   "mayo-1": "MAYO-1",               // NIST Additional Signatures
-//   "cross-rsdp-128-balanced": "CROSS-RSDP-128-balanced",
+//   // CROSS removed by HEOSSI product decision (2026-11-04)
 //   "ov-Is": "UOV-Is",
 //   "snova-24-5-4": "SNOVA-24-5-4",
-//   ... // 90 algorithms total
+//   ... // 72 algorithms total
 // }
 ```
 
 ## Key APIs
 
 ### Tenant Lifecycle
+
 - `TenantClient.createTenant(request)`
 - `TenantClient.updateTenant(id, request)`
 - `TenantClient.getTenant(id)`
 - `TenantClient.listTenants(options?)`
 
 ### Health Dashboard
+
 - `TenantClient.recordHealthSnapshot(request)` - Record health metrics
 - `TenantClient.getCurrentHealth(tenantId)` - Get current health status
 - `TenantClient.getHealthTrends(request)` - Get health trends over time
@@ -368,23 +370,27 @@ console.log(ALGORITHM_TO_NIST);
 - `TenantClient.acknowledgeAlert(request)` - Acknowledge alert
 
 ### Quota Forecasting
+
 - `TenantClient.recordQuotaUsage(request)` - Record quota usage
 - `TenantClient.getCurrentQuotas(tenantId)` - Get current quota status
 - `TenantClient.getForecast(request)` - Get quota forecast
 - `TenantClient.getQuotaSuggestions(tenantId)` - Get quota recommendations
 
 ### Onboarding
+
 - `TenantClient.createWorkflowTemplate(request)` - Create workflow template
 - `TenantClient.startOnboarding(request)` - Start onboarding workflow
 - `TenantClient.getOnboardingStatus(tenantId)` - Get onboarding progress
 - `TenantClient.getOnboardingStats(options?)` - Get onboarding analytics
 
 ### Isolation Audit
+
 - `TenantClient.createIsolationPolicy(request)` - Create isolation policy
 - `TenantClient.runIsolationAudit(request)` - Run isolation audit
 - `TenantClient.getIsolationFindings(request)` - Get audit findings
 
 ### Crypto Policy (v0)
+
 - `TenantClient.getTenantCryptoPolicy(tenantId)`
 - `TenantClient.upsertTenantCryptoPolicy(tenantId, policy)`
 - `TenantClient.getAllowedKemAlgorithms(tenantId)`
@@ -393,6 +399,7 @@ console.log(ALGORITHM_TO_NIST);
 - `TenantClient.getDefaultSignatureAlgorithm(tenantId)`
 
 ### Crypto Policy (v1)
+
 - `TenantClient.getTenantCryptoPolicyV1(tenantId)`
 - `TenantClient.listTenantCryptoPolicyV1History(tenantId, { limit? })`
 - `TenantClient.updateTenantCryptoPolicyV1(tenantId, policy, etag)`
@@ -402,6 +409,7 @@ console.log(ALGORITHM_TO_NIST);
 - `TenantClient.rollbackTenantCryptoPolicyV1(tenantId, { historyId | policyHash }, etag)`
 
 ### Utilities
+
 - `toNistAlgorithmName(algorithm)` - Convert internal to NIST name
 - `getAlgorithmConfigForTier(tier)` - Get algorithm config for a tier
 - `CRYPTO_POLICY_ALGORITHMS` - Full tier algorithm configurations

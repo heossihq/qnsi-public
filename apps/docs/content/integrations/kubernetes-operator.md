@@ -1,9 +1,11 @@
 ---
+
 title: Kubernetes Operator
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # Kubernetes Operator
 
 Manage QNSI resources as Kubernetes custom resources.
@@ -17,6 +19,7 @@ If you need a supported Kubernetes integration for managing QNSI resources, cont
 ## Configuration
 
 Create credentials secret:
+
 ```yaml
 apiVersion: v1
 kind: Secret

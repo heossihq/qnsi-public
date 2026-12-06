@@ -1,9 +1,11 @@
 ---
+
 title: Audit Log Immutability
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # Audit Log Immutability
 
 QNSI audit logs are immutable and tamper-evident.
@@ -11,18 +13,20 @@ QNSI audit logs are immutable and tamper-evident.
 ## Immutability guarantees
 
 - Events cannot be modified after creation
-- Events cannot be deleted (except by retention policy)
+- Events cannot be deleted
 - All modifications are logged as new events
 - Cryptographic verification available
 
 ## Implementation
 
 ### Write-once storage
+
 - Append-only log structure
 - No update or delete operations
-- Separate retention management
+- The database refuses updates and deletions
 
 ### Cryptographic binding
+
 - Each event signed at creation
 - Hash chain links events
 - Merkle tree for batch verification
@@ -30,24 +34,27 @@ QNSI audit logs are immutable and tamper-evident.
 ## Verification
 
 ### Single event
+
 ```
 GET /audit/v1/events/{eventId}/verify
 ```
 
 Returns:
+
 ```json
 {
-  "eventId": "uuid",
-  "verified": true,
-  "signature": "base64...",
-  "hashChain": {
-    "previous": "hash...",
-    "current": "hash..."
-  }
+	"eventId": "uuid",
+	"verified": true,
+	"signature": "base64...",
+	"hashChain": {
+		"previous": "hash...",
+		"current": "hash..."
+	}
 }
 ```
 
 ### Batch verification
+
 ```
 POST /audit/v1/verify
 {
@@ -59,6 +66,7 @@ POST /audit/v1/verify
 ## Tampering detection
 
 If tampering is detected:
+
 - Verification fails
 - Alert generated
 - Incident response triggered
@@ -66,6 +74,7 @@ If tampering is detected:
 ## Compliance
 
 Immutability supports:
+
 - SOC 2 audit trail requirements
 - PCI DSS log integrity
 - HIPAA audit controls

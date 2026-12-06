@@ -1,9 +1,11 @@
 ---
+
 title: SLOs and SLAs
 version: 1.0.0
 last_updated: 2026-04-23
 copyright: © 2025-2026 HEOSSI (PTE.) LTD All rights reserved.
 ---
+
 # SLOs and SLAs
 
 Service Level Objectives (SLOs) and Service Level Agreements (SLAs) for QNSI Cloud services provided by HEOSSI (PTE.) LTD
@@ -21,32 +23,32 @@ SLO targets below reflect current operational targets for QNSI Cloud hosted prod
 
 ### Availability Targets
 
-| Service | SLO Target | Notes |
-|---------|------------|-------|
-| Edge Gateway | 99.99% | Primary ingress point |
-| Auth Service | 99.9% | Authentication and token issuance |
-| KMS Service | 99.9% | Key management operations |
-| Vault Service | 99.9% | Secrets management |
-| Storage Service | 99.9% | Encrypted object storage |
-| Search Service | 99.9% | Searchable encryption |
-| Audit Service | 99.9% | Audit log ingestion |
+| Service         | SLO Target | Notes                             |
+| --------------- | ---------- | --------------------------------- |
+| Edge Gateway    | 99.99%     | Primary ingress point             |
+| Auth Service    | 99.9%      | Authentication and token issuance |
+| KMS Service     | 99.9%      | Key management operations         |
+| Vault Service   | 99.9%      | Secrets management                |
+| Storage Service | 99.9%      | Encrypted object storage          |
+| Search Service  | 99.9%      | Searchable encryption             |
+| Audit Service   | 99.9%      | Audit log ingestion               |
 
 ### Latency Targets (P99)
 
-| Operation | Target | Notes |
-|-----------|--------|-------|
-| Authentication | < 200ms | Initial login |
-| Token refresh | < 100ms | Token renewal |
-| KMS encrypt/decrypt | < 100ms | Single operation |
-| Secret read | < 150ms | Single secret |
-| Storage GET (< 1MB) | < 300ms | Small object retrieval |
-| Storage GET (< 100MB) | < 2s | Medium object retrieval |
-| Search query | < 500ms | SSE-X encrypted search |
+| Operation             | Target  | Notes                   |
+| --------------------- | ------- | ----------------------- |
+| Authentication        | < 200ms | Initial login           |
+| Token refresh         | < 100ms | Token renewal           |
+| KMS encrypt/decrypt   | < 100ms | Single operation        |
+| Secret read           | < 150ms | Single secret           |
+| Storage GET (< 1MB)   | < 300ms | Small object retrieval  |
+| Storage GET (< 100MB) | < 2s    | Medium object retrieval |
+| Search query          | < 500ms | SSE-X encrypted search  |
 
 ### Error Rate Targets
 
-| Service | Target |
-|---------|--------|
+| Service      | Target              |
+| ------------ | ------------------- |
 | All services | < 0.1% (5xx errors) |
 
 ## SLO Monitoring
@@ -70,11 +72,11 @@ Burn rate measures how quickly the error budget is being consumed:
 burn_rate = actual_error_rate / (1 - SLO_target)
 ```
 
-| Burn Rate | Alert Level | Action |
-|-----------|-------------|--------|
-| > 14.4× | Critical | Page on-call, immediate response |
-| > 6× | High | Alert, investigate within 1 hour |
-| > 1× | Warning | Monitor, investigate within 4 hours |
+| Burn Rate | Alert Level | Action                              |
+| --------- | ----------- | ----------------------------------- |
+| > 14.4×   | Critical    | Page on-call, immediate response    |
+| > 6×      | High        | Alert, investigate within 1 hour    |
+| > 1×      | Warning     | Monitor, investigate within 4 hours |
 
 ### SLO Dashboard
 
@@ -92,17 +94,18 @@ SLAs provide contractual availability commitments with Service Credits for eligi
 
 ### SLA Eligibility by Tier
 
-| Tier | SLA Coverage |
-|------|--------------|
-| Free, Dev Starter | No SLA |
-| Dev Pro, Dev Elite | Monitoring only (no credits) |
-| Business Team, Business Advanced, Business Elite | 99.9% SLA with credits |
-| Enterprise Standard, Enterprise Pro | 99.95% SLA with credits |
-| Enterprise Elite, Specialized | Custom SLA per agreement |
+| Tier                                             | SLA Coverage                 |
+| ------------------------------------------------ | ---------------------------- |
+| Free, Dev Starter                                | No SLA                       |
+| Dev Pro, Dev Elite                               | Monitoring only (no credits) |
+| Business Team, Business Advanced, Business Elite | 99.9% SLA with credits       |
+| Enterprise Standard, Enterprise Pro              | 99.95% SLA with credits      |
+| Enterprise Elite, Specialized                    | Custom SLA per agreement     |
 
 ### Service Credit Schedule
 
 See the [full SLA document](/legal/service-level-agreement) for:
+
 - Detailed credit percentages
 - SLA exclusions
 - Credit request procedures

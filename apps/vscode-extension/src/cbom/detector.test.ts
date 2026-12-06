@@ -24,6 +24,32 @@ describe("detectInText", () => {
 		expect(detectInText("use ml-kem-768 and ml-dsa-65 everywhere")).toEqual([]);
 	});
 
+	it.each([
+		"ML-KEM-768",
+		"ML-DSA-65",
+		"HashML-DSA-87",
+		"SLH-DSA-SHA2-128f",
+		"HashSLH-DSA-SHA2-128f",
+		"FN-DSA-512",
+		"X25519MLKEM768",
+		"AES-256-GCM",
+		"SHA-256",
+		"la liste des clefs",
+	])("never flags %s", (text) => {
+		expect(detectInText(text)).toEqual([]);
+	});
+
+	it.each([
+		["DSA-SHA256", "DSA"],
+		["new DSA()", "DSA"],
+		["DES", "3DES/DES"],
+		["des-ede3-cbc", "3DES/DES"],
+		["RSA-2048", "RSA"],
+		["ecdsa-with-SHA256", "ECC"],
+	])("flags classical %s", (text, algorithm) => {
+		expect(detectInText(text).map((f) => f.algorithm)).toContain(algorithm);
+	});
+
 	it("dedupes identical rule hits and guards zero-width matches via injected rules", () => {
 		const dupRule = {
 			id: "DUP",

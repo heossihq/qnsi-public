@@ -16,25 +16,25 @@ pnpm add @heossihq/qnsi-access-control-sdk
 import { AccessControlClient } from "@heossihq/qnsi-access-control-sdk";
 
 const acl = new AccessControlClient({
-  baseUrl: "https://api.qnsi.heossi.com",
-  apiKey: "YOUR_API_KEY",
+	baseUrl: "https://api.qnsi.heossi.com",
+	apiKey: "YOUR_API_KEY",
 });
 
 const policy = await acl.createPolicy({
-  tenantId: "your-tenant-id",
-  name: "vault-read",
-  statement: {
-    effect: "allow",
-    actions: ["vault:read"],
-    resources: ["secret:*"],
-  },
+	tenantId: "your-tenant-id",
+	name: "vault-read",
+	statement: {
+		effect: "allow",
+		actions: ["vault:read"],
+		resources: ["secret:*"],
+	},
 });
 
 const capability = await acl.issueCapability({
-  tenantId: "your-tenant-id",
-  policyId: policy.id,
-  subject: { type: "user", id: "user-id" },
-  issuedBy: "admin",
+	tenantId: "your-tenant-id",
+	policyId: policy.id,
+	subject: { type: "user", id: "user-id" },
+	issuedBy: "admin",
 });
 ```
 
@@ -46,7 +46,7 @@ const capability = await acl.issueCapability({
 
 ## Requirements
 
-- Node.js >= 24.18.0 (`engines` in `package.json`; QNSI monorepo baseline)
+- Node.js >= 26.13.1 (`engines` in `package.json`; QNSI monorepo baseline)
 - A QNSI account and API key - [sign up free](https://cloud.qnsi.heossi.com/auth) with GitHub, Google, or email
 
 ## License

@@ -1,0 +1,1270 @@
+{
+	"schemaVersion": 3,
+	"generatedAt": "2026-12-03T16:58:48.031Z",
+	"gitSha": "468e5c095d1e7dcfa12229b82acf3688dfbc4168",
+	"liboqsVersion": "0.16.0",
+	"nobleVersion": "0.7.1",
+	"environment": {
+		"platform": "darwin",
+		"arch": "arm64",
+		"cpuModel": "Apple M4 Max",
+		"cpuCount": 14,
+		"nodeVersion": "v26.13.1",
+		"totalMemoryGiB": 36
+	},
+	"reproducibility": {
+		"publishedJson": "https://qnsi.heossi.com/pqc-benchmarks/pqc-latest.json",
+		"publicMirror": "https://github.com/heossihq/qnsi-public",
+		"publicLibrary": "https://github.com/paulmillr/noble-post-quantum",
+		"liveSandbox": "https://qnsi.heossi.com/api/sandbox/pqc-runtime",
+		"readerSnippet": "npm i @noble/post-quantum && node --input-type=module -e \"import {ml_kem768} from '@noble/post-quantum/ml-kem.js'; const t=performance.now(); const kp=ml_kem768.keygen(); console.log('keygen ms:', (performance.now()-t).toFixed(3), '- pubkey bytes:', kp.publicKey.length);\"",
+		"note": "Absolute timings depend on hardware, kernel scheduler, and thermal state. Cross-algorithm ratios are stable. Schema v3 adds multi-process scaling, batched memory measurement, and side-by-side noble comparison."
+	},
+	"kems": [
+		{
+			"algorithm": "ML-KEM-512",
+			"fipsStandard": "FIPS 203",
+			"securityCategory": 1,
+			"publicKeyBytes": 800,
+			"secretKeyBytes": 1632,
+			"ciphertextBytes": 768,
+			"sharedSecretBytes": 32,
+			"iterations": 500,
+			"operations": [
+				{
+					"operation": "keygen",
+					"p50Ms": 0.006,
+					"p95Ms": 0.008,
+					"p99Ms": 0.009,
+					"meanMs": 0.006,
+					"opsPerSecond": 161529
+				},
+				{
+					"operation": "encaps",
+					"p50Ms": 0.007,
+					"p95Ms": 0.008,
+					"p99Ms": 0.009,
+					"meanMs": 0.007,
+					"opsPerSecond": 152097
+				},
+				{
+					"operation": "decaps",
+					"p50Ms": 0.007,
+					"p95Ms": 0.007,
+					"p99Ms": 0.008,
+					"meanMs": 0.007,
+					"opsPerSecond": 142893
+				}
+			],
+			"coldStart": {
+				"operation": "keygen",
+				"firstNMs": [0.012, 0.006, 0.009, 0.006, 0.006],
+				"firstCallMs": 0.012,
+				"warmupMedianMs": 0.006,
+				"coldToWarmRatio": 1.938
+			},
+			"memoryFootprint": {
+				"batchSize": 200,
+				"baselineRssBytes": 91914240,
+				"postBatchRssBytes": 92880896,
+				"perInstanceRssBytes": 4833,
+				"v8HeapDeltaBytes": 295176,
+				"perInstanceHeapBytes": 1476
+			},
+			"concurrency": [
+				{
+					"workers": 1,
+					"operation": "keygen",
+					"totalOps": 50,
+					"durationMs": 1.255,
+					"opsPerSecond": 39853,
+					"scalingEfficiency": 0.247
+				},
+				{
+					"workers": 2,
+					"operation": "keygen",
+					"totalOps": 100,
+					"durationMs": 0.77,
+					"opsPerSecond": 129912,
+					"scalingEfficiency": 0.402
+				},
+				{
+					"workers": 4,
+					"operation": "keygen",
+					"totalOps": 200,
+					"durationMs": 1.534,
+					"opsPerSecond": 130378,
+					"scalingEfficiency": 0.202
+				},
+				{
+					"workers": 8,
+					"operation": "keygen",
+					"totalOps": 400,
+					"durationMs": 2.429,
+					"opsPerSecond": 164688,
+					"scalingEfficiency": 0.127
+				},
+				{
+					"workers": 16,
+					"operation": "keygen",
+					"totalOps": 800,
+					"durationMs": 4.867,
+					"opsPerSecond": 164371,
+					"scalingEfficiency": 0.064
+				}
+			],
+			"multiProcessConcurrency": [
+				{
+					"processes": 1,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 100,
+					"durationMs": 48.774,
+					"opsPerSecond": 2050,
+					"scalingEfficiency": 0.013
+				},
+				{
+					"processes": 2,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 200,
+					"durationMs": 46.926,
+					"opsPerSecond": 4262,
+					"scalingEfficiency": 0.013
+				},
+				{
+					"processes": 4,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 400,
+					"durationMs": 49.922,
+					"opsPerSecond": 8012,
+					"scalingEfficiency": 0.012
+				},
+				{
+					"processes": 8,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 800,
+					"durationMs": 53.895,
+					"opsPerSecond": 14844,
+					"scalingEfficiency": 0.011
+				}
+			],
+			"nobleComparison": {
+				"liboqsKeygenP50Ms": 0.006,
+				"nobleKeygenP50Ms": 0.152,
+				"liboqsKeygenOpsPerSecond": 161529,
+				"nobleKeygenOpsPerSecond": 5638,
+				"speedupRatio": 25.361
+			}
+		},
+		{
+			"algorithm": "ML-KEM-768",
+			"fipsStandard": "FIPS 203",
+			"securityCategory": 3,
+			"publicKeyBytes": 1184,
+			"secretKeyBytes": 2400,
+			"ciphertextBytes": 1088,
+			"sharedSecretBytes": 32,
+			"iterations": 500,
+			"operations": [
+				{
+					"operation": "keygen",
+					"p50Ms": 0.009,
+					"p95Ms": 0.011,
+					"p99Ms": 0.015,
+					"meanMs": 0.01,
+					"opsPerSecond": 104199
+				},
+				{
+					"operation": "encaps",
+					"p50Ms": 0.01,
+					"p95Ms": 0.011,
+					"p99Ms": 0.013,
+					"meanMs": 0.01,
+					"opsPerSecond": 103205
+				},
+				{
+					"operation": "decaps",
+					"p50Ms": 0.011,
+					"p95Ms": 0.013,
+					"p99Ms": 0.018,
+					"meanMs": 0.011,
+					"opsPerSecond": 89509
+				}
+			],
+			"coldStart": {
+				"operation": "keygen",
+				"firstNMs": [0.016, 0.01, 0.01, 0.013, 0.011],
+				"firstCallMs": 0.016,
+				"warmupMedianMs": 0.011,
+				"coldToWarmRatio": 1.75
+			},
+			"memoryFootprint": {
+				"batchSize": 200,
+				"baselineRssBytes": 107200512,
+				"postBatchRssBytes": 107511808,
+				"perInstanceRssBytes": 1556,
+				"v8HeapDeltaBytes": 282376,
+				"perInstanceHeapBytes": 1412
+			},
+			"concurrency": [
+				{
+					"workers": 1,
+					"operation": "keygen",
+					"totalOps": 50,
+					"durationMs": 0.511,
+					"opsPerSecond": 97855,
+					"scalingEfficiency": 0.939
+				},
+				{
+					"workers": 2,
+					"operation": "keygen",
+					"totalOps": 100,
+					"durationMs": 0.996,
+					"opsPerSecond": 100368,
+					"scalingEfficiency": 0.482
+				},
+				{
+					"workers": 4,
+					"operation": "keygen",
+					"totalOps": 200,
+					"durationMs": 1.941,
+					"opsPerSecond": 103053,
+					"scalingEfficiency": 0.247
+				},
+				{
+					"workers": 8,
+					"operation": "keygen",
+					"totalOps": 400,
+					"durationMs": 3.967,
+					"opsPerSecond": 100836,
+					"scalingEfficiency": 0.121
+				},
+				{
+					"workers": 16,
+					"operation": "keygen",
+					"totalOps": 800,
+					"durationMs": 7.762,
+					"opsPerSecond": 103073,
+					"scalingEfficiency": 0.062
+				}
+			],
+			"multiProcessConcurrency": [
+				{
+					"processes": 1,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 100,
+					"durationMs": 46.148,
+					"opsPerSecond": 2167,
+					"scalingEfficiency": 0.021
+				},
+				{
+					"processes": 2,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 200,
+					"durationMs": 52.669,
+					"opsPerSecond": 3797,
+					"scalingEfficiency": 0.018
+				},
+				{
+					"processes": 4,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 400,
+					"durationMs": 53.186,
+					"opsPerSecond": 7521,
+					"scalingEfficiency": 0.018
+				},
+				{
+					"processes": 8,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 800,
+					"durationMs": 59.189,
+					"opsPerSecond": 13516,
+					"scalingEfficiency": 0.016
+				}
+			],
+			"nobleComparison": {
+				"liboqsKeygenP50Ms": 0.009,
+				"nobleKeygenP50Ms": 0.224,
+				"liboqsKeygenOpsPerSecond": 104199,
+				"nobleKeygenOpsPerSecond": 4401,
+				"speedupRatio": 24.921
+			}
+		},
+		{
+			"algorithm": "ML-KEM-1024",
+			"fipsStandard": "FIPS 203",
+			"securityCategory": 5,
+			"publicKeyBytes": 1568,
+			"secretKeyBytes": 3168,
+			"ciphertextBytes": 1568,
+			"sharedSecretBytes": 32,
+			"iterations": 500,
+			"operations": [
+				{
+					"operation": "keygen",
+					"p50Ms": 0.014,
+					"p95Ms": 0.016,
+					"p99Ms": 0.018,
+					"meanMs": 0.014,
+					"opsPerSecond": 69214
+				},
+				{
+					"operation": "encaps",
+					"p50Ms": 0.015,
+					"p95Ms": 0.016,
+					"p99Ms": 0.021,
+					"meanMs": 0.015,
+					"opsPerSecond": 67377
+				},
+				{
+					"operation": "decaps",
+					"p50Ms": 0.016,
+					"p95Ms": 0.026,
+					"p99Ms": 0.033,
+					"meanMs": 0.017,
+					"opsPerSecond": 59634
+				}
+			],
+			"coldStart": {
+				"operation": "keygen",
+				"firstNMs": [0.036, 0.016, 0.015, 0.015, 0.032],
+				"firstCallMs": 0.036,
+				"warmupMedianMs": 0.016,
+				"coldToWarmRatio": 2.539
+			},
+			"memoryFootprint": {
+				"batchSize": 200,
+				"baselineRssBytes": 116834304,
+				"postBatchRssBytes": 117669888,
+				"perInstanceRssBytes": 4178,
+				"v8HeapDeltaBytes": 283848,
+				"perInstanceHeapBytes": 1419
+			},
+			"concurrency": [
+				{
+					"workers": 1,
+					"operation": "keygen",
+					"totalOps": 50,
+					"durationMs": 0.766,
+					"opsPerSecond": 65285,
+					"scalingEfficiency": 0.943
+				},
+				{
+					"workers": 2,
+					"operation": "keygen",
+					"totalOps": 100,
+					"durationMs": 1.488,
+					"opsPerSecond": 67225,
+					"scalingEfficiency": 0.486
+				},
+				{
+					"workers": 4,
+					"operation": "keygen",
+					"totalOps": 200,
+					"durationMs": 2.952,
+					"opsPerSecond": 67756,
+					"scalingEfficiency": 0.245
+				},
+				{
+					"workers": 8,
+					"operation": "keygen",
+					"totalOps": 400,
+					"durationMs": 5.852,
+					"opsPerSecond": 68351,
+					"scalingEfficiency": 0.123
+				},
+				{
+					"workers": 16,
+					"operation": "keygen",
+					"totalOps": 800,
+					"durationMs": 11.393,
+					"opsPerSecond": 70217,
+					"scalingEfficiency": 0.063
+				}
+			],
+			"multiProcessConcurrency": [
+				{
+					"processes": 1,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 100,
+					"durationMs": 50.512,
+					"opsPerSecond": 1980,
+					"scalingEfficiency": 0.029
+				},
+				{
+					"processes": 2,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 200,
+					"durationMs": 51.231,
+					"opsPerSecond": 3904,
+					"scalingEfficiency": 0.028
+				},
+				{
+					"processes": 4,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 400,
+					"durationMs": 51.823,
+					"opsPerSecond": 7719,
+					"scalingEfficiency": 0.028
+				},
+				{
+					"processes": 8,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 800,
+					"durationMs": 62.594,
+					"opsPerSecond": 12781,
+					"scalingEfficiency": 0.023
+				}
+			],
+			"nobleComparison": {
+				"liboqsKeygenP50Ms": 0.014,
+				"nobleKeygenP50Ms": 0.347,
+				"liboqsKeygenOpsPerSecond": 69214,
+				"nobleKeygenOpsPerSecond": 2864,
+				"speedupRatio": 24.777
+			}
+		}
+	],
+	"signatures": [
+		{
+			"algorithm": "ML-DSA-44",
+			"fipsStandard": "FIPS 204",
+			"securityCategory": 2,
+			"publicKeyBytes": 1312,
+			"secretKeyBytes": 2560,
+			"signatureBytes": 2420,
+			"messageBytes": 177,
+			"iterations": 200,
+			"operations": [
+				{
+					"operation": "keygen",
+					"p50Ms": 0.021,
+					"p95Ms": 0.027,
+					"p99Ms": 0.03,
+					"meanMs": 0.021,
+					"opsPerSecond": 46762
+				},
+				{
+					"operation": "sign",
+					"p50Ms": 0.044,
+					"p95Ms": 0.116,
+					"p99Ms": 0.154,
+					"meanMs": 0.053,
+					"opsPerSecond": 18777
+				},
+				{
+					"operation": "verify",
+					"p50Ms": 0.019,
+					"p95Ms": 0.023,
+					"p99Ms": 0.027,
+					"meanMs": 0.019,
+					"opsPerSecond": 51445
+				}
+			],
+			"coldStart": {
+				"operation": "keygen",
+				"firstNMs": [0.028, 0.023, 0.022, 0.022, 0.025],
+				"firstCallMs": 0.028,
+				"warmupMedianMs": 0.023,
+				"coldToWarmRatio": 1.325
+			},
+			"memoryFootprint": {
+				"batchSize": 200,
+				"baselineRssBytes": 127549440,
+				"postBatchRssBytes": 127877120,
+				"perInstanceRssBytes": 1638,
+				"v8HeapDeltaBytes": 281224,
+				"perInstanceHeapBytes": 1406
+			},
+			"concurrency": [
+				{
+					"workers": 1,
+					"operation": "keygen",
+					"totalOps": 50,
+					"durationMs": 1.174,
+					"opsPerSecond": 42608,
+					"scalingEfficiency": 0.911
+				},
+				{
+					"workers": 2,
+					"operation": "keygen",
+					"totalOps": 100,
+					"durationMs": 2.204,
+					"opsPerSecond": 45381,
+					"scalingEfficiency": 0.485
+				},
+				{
+					"workers": 4,
+					"operation": "keygen",
+					"totalOps": 200,
+					"durationMs": 4.376,
+					"opsPerSecond": 45701,
+					"scalingEfficiency": 0.244
+				},
+				{
+					"workers": 8,
+					"operation": "keygen",
+					"totalOps": 400,
+					"durationMs": 8.662,
+					"opsPerSecond": 46178,
+					"scalingEfficiency": 0.123
+				},
+				{
+					"workers": 16,
+					"operation": "keygen",
+					"totalOps": 800,
+					"durationMs": 17.223,
+					"opsPerSecond": 46451,
+					"scalingEfficiency": 0.062
+				}
+			],
+			"multiProcessConcurrency": [
+				{
+					"processes": 1,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 100,
+					"durationMs": 51.737,
+					"opsPerSecond": 1933,
+					"scalingEfficiency": 0.041
+				},
+				{
+					"processes": 2,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 200,
+					"durationMs": 52.501,
+					"opsPerSecond": 3809,
+					"scalingEfficiency": 0.041
+				},
+				{
+					"processes": 4,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 400,
+					"durationMs": 54.489,
+					"opsPerSecond": 7341,
+					"scalingEfficiency": 0.039
+				},
+				{
+					"processes": 8,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 800,
+					"durationMs": 56.909,
+					"opsPerSecond": 14058,
+					"scalingEfficiency": 0.038
+				}
+			],
+			"nobleComparison": {
+				"liboqsKeygenP50Ms": 0.021,
+				"nobleKeygenP50Ms": 0.914,
+				"liboqsKeygenOpsPerSecond": 46762,
+				"nobleKeygenOpsPerSecond": 1070,
+				"speedupRatio": 43.53
+			}
+		},
+		{
+			"algorithm": "ML-DSA-65",
+			"fipsStandard": "FIPS 204",
+			"securityCategory": 3,
+			"publicKeyBytes": 1952,
+			"secretKeyBytes": 4032,
+			"signatureBytes": 3309,
+			"messageBytes": 177,
+			"iterations": 200,
+			"operations": [
+				{
+					"operation": "keygen",
+					"p50Ms": 0.043,
+					"p95Ms": 0.051,
+					"p99Ms": 0.063,
+					"meanMs": 0.042,
+					"opsPerSecond": 23584
+				},
+				{
+					"operation": "sign",
+					"p50Ms": 0.066,
+					"p95Ms": 0.142,
+					"p99Ms": 0.211,
+					"meanMs": 0.075,
+					"opsPerSecond": 13347
+				},
+				{
+					"operation": "verify",
+					"p50Ms": 0.032,
+					"p95Ms": 0.033,
+					"p99Ms": 0.041,
+					"meanMs": 0.032,
+					"opsPerSecond": 31644
+				}
+			],
+			"coldStart": {
+				"operation": "keygen",
+				"firstNMs": [0.049, 0.038, 0.039, 0.046, 0.041],
+				"firstCallMs": 0.049,
+				"warmupMedianMs": 0.041,
+				"coldToWarmRatio": 1.145
+			},
+			"memoryFootprint": {
+				"batchSize": 200,
+				"baselineRssBytes": 136249344,
+				"postBatchRssBytes": 137478144,
+				"perInstanceRssBytes": 6144,
+				"v8HeapDeltaBytes": 279664,
+				"perInstanceHeapBytes": 1398
+			},
+			"concurrency": [
+				{
+					"workers": 1,
+					"operation": "keygen",
+					"totalOps": 50,
+					"durationMs": 1.913,
+					"opsPerSecond": 26139,
+					"scalingEfficiency": 1.108
+				},
+				{
+					"workers": 2,
+					"operation": "keygen",
+					"totalOps": 100,
+					"durationMs": 3.741,
+					"opsPerSecond": 26734,
+					"scalingEfficiency": 0.567
+				},
+				{
+					"workers": 4,
+					"operation": "keygen",
+					"totalOps": 200,
+					"durationMs": 7.293,
+					"opsPerSecond": 27422,
+					"scalingEfficiency": 0.291
+				},
+				{
+					"workers": 8,
+					"operation": "keygen",
+					"totalOps": 400,
+					"durationMs": 14.85,
+					"opsPerSecond": 26937,
+					"scalingEfficiency": 0.143
+				},
+				{
+					"workers": 16,
+					"operation": "keygen",
+					"totalOps": 800,
+					"durationMs": 29.226,
+					"opsPerSecond": 27373,
+					"scalingEfficiency": 0.073
+				}
+			],
+			"multiProcessConcurrency": [
+				{
+					"processes": 1,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 100,
+					"durationMs": 49.303,
+					"opsPerSecond": 2028,
+					"scalingEfficiency": 0.086
+				},
+				{
+					"processes": 2,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 200,
+					"durationMs": 49.541,
+					"opsPerSecond": 4037,
+					"scalingEfficiency": 0.086
+				},
+				{
+					"processes": 4,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 400,
+					"durationMs": 52.697,
+					"opsPerSecond": 7590,
+					"scalingEfficiency": 0.08
+				},
+				{
+					"processes": 8,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 800,
+					"durationMs": 59.65,
+					"opsPerSecond": 13412,
+					"scalingEfficiency": 0.071
+				}
+			],
+			"nobleComparison": {
+				"liboqsKeygenP50Ms": 0.043,
+				"nobleKeygenP50Ms": 1.368,
+				"liboqsKeygenOpsPerSecond": 23584,
+				"nobleKeygenOpsPerSecond": 729,
+				"speedupRatio": 31.821
+			}
+		},
+		{
+			"algorithm": "ML-DSA-87",
+			"fipsStandard": "FIPS 204",
+			"securityCategory": 5,
+			"publicKeyBytes": 2592,
+			"secretKeyBytes": 4896,
+			"signatureBytes": 4627,
+			"messageBytes": 177,
+			"iterations": 100,
+			"operations": [
+				{
+					"operation": "keygen",
+					"p50Ms": 0.06,
+					"p95Ms": 0.065,
+					"p99Ms": 0.076,
+					"meanMs": 0.06,
+					"opsPerSecond": 16610
+				},
+				{
+					"operation": "sign",
+					"p50Ms": 0.094,
+					"p95Ms": 0.192,
+					"p99Ms": 0.222,
+					"meanMs": 0.105,
+					"opsPerSecond": 9502
+				},
+				{
+					"operation": "verify",
+					"p50Ms": 0.055,
+					"p95Ms": 0.06,
+					"p99Ms": 0.062,
+					"meanMs": 0.055,
+					"opsPerSecond": 18115
+				}
+			],
+			"coldStart": {
+				"operation": "keygen",
+				"firstNMs": [0.064, 0.068, 0.059, 0.066, 0.065],
+				"firstCallMs": 0.064,
+				"warmupMedianMs": 0.066,
+				"coldToWarmRatio": 1.066
+			},
+			"memoryFootprint": {
+				"batchSize": 200,
+				"baselineRssBytes": 150896640,
+				"postBatchRssBytes": 152600576,
+				"perInstanceRssBytes": 8520,
+				"v8HeapDeltaBytes": 283472,
+				"perInstanceHeapBytes": 1417
+			},
+			"concurrency": [
+				{
+					"workers": 1,
+					"operation": "keygen",
+					"totalOps": 50,
+					"durationMs": 2.886,
+					"opsPerSecond": 17324,
+					"scalingEfficiency": 1.043
+				},
+				{
+					"workers": 2,
+					"operation": "keygen",
+					"totalOps": 100,
+					"durationMs": 5.871,
+					"opsPerSecond": 17033,
+					"scalingEfficiency": 0.513
+				},
+				{
+					"workers": 4,
+					"operation": "keygen",
+					"totalOps": 200,
+					"durationMs": 11.996,
+					"opsPerSecond": 16672,
+					"scalingEfficiency": 0.251
+				},
+				{
+					"workers": 8,
+					"operation": "keygen",
+					"totalOps": 400,
+					"durationMs": 24.612,
+					"opsPerSecond": 16252,
+					"scalingEfficiency": 0.122
+				},
+				{
+					"workers": 16,
+					"operation": "keygen",
+					"totalOps": 800,
+					"durationMs": 48.097,
+					"opsPerSecond": 16633,
+					"scalingEfficiency": 0.063
+				}
+			],
+			"multiProcessConcurrency": [
+				{
+					"processes": 1,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 100,
+					"durationMs": 64.675,
+					"opsPerSecond": 1546,
+					"scalingEfficiency": 0.093
+				},
+				{
+					"processes": 2,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 200,
+					"durationMs": 53.967,
+					"opsPerSecond": 3706,
+					"scalingEfficiency": 0.112
+				},
+				{
+					"processes": 4,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 400,
+					"durationMs": 59.057,
+					"opsPerSecond": 6773,
+					"scalingEfficiency": 0.102
+				},
+				{
+					"processes": 8,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 800,
+					"durationMs": 61.465,
+					"opsPerSecond": 13016,
+					"scalingEfficiency": 0.098
+				}
+			],
+			"nobleComparison": {
+				"liboqsKeygenP50Ms": 0.06,
+				"nobleKeygenP50Ms": 2.085,
+				"liboqsKeygenOpsPerSecond": 16610,
+				"nobleKeygenOpsPerSecond": 478,
+				"speedupRatio": 34.747
+			}
+		},
+		{
+			"algorithm": "Falcon-512",
+			"fipsStandard": "FN-DSA",
+			"securityCategory": 1,
+			"publicKeyBytes": 897,
+			"secretKeyBytes": 1281,
+			"signatureBytes": 653,
+			"messageBytes": 177,
+			"iterations": 50,
+			"operations": [
+				{
+					"operation": "keygen",
+					"p50Ms": 2.849,
+					"p95Ms": 4.596,
+					"p99Ms": 5.253,
+					"meanMs": 3.038,
+					"opsPerSecond": 329
+				},
+				{
+					"operation": "sign",
+					"p50Ms": 0.106,
+					"p95Ms": 0.12,
+					"p99Ms": 0.132,
+					"meanMs": 0.106,
+					"opsPerSecond": 9430
+				},
+				{
+					"operation": "verify",
+					"p50Ms": 0.016,
+					"p95Ms": 0.019,
+					"p99Ms": 0.025,
+					"meanMs": 0.016,
+					"opsPerSecond": 61087
+				}
+			],
+			"coldStart": {
+				"operation": "keygen",
+				"firstNMs": [3.27, 2.637, 3.044, 2.897, 2.789],
+				"firstCallMs": 3.27,
+				"warmupMedianMs": 2.897,
+				"coldToWarmRatio": 1.148
+			},
+			"memoryFootprint": {
+				"batchSize": 200,
+				"baselineRssBytes": 167067648,
+				"postBatchRssBytes": 167297024,
+				"perInstanceRssBytes": 1147,
+				"v8HeapDeltaBytes": 276664,
+				"perInstanceHeapBytes": 1383
+			},
+			"concurrency": [
+				{
+					"workers": 1,
+					"operation": "keygen",
+					"totalOps": 50,
+					"durationMs": 146.425,
+					"opsPerSecond": 341,
+					"scalingEfficiency": 1.036
+				},
+				{
+					"workers": 2,
+					"operation": "keygen",
+					"totalOps": 100,
+					"durationMs": 299.964,
+					"opsPerSecond": 333,
+					"scalingEfficiency": 0.506
+				},
+				{
+					"workers": 4,
+					"operation": "keygen",
+					"totalOps": 200,
+					"durationMs": 581.843,
+					"opsPerSecond": 344,
+					"scalingEfficiency": 0.261
+				},
+				{
+					"workers": 8,
+					"operation": "keygen",
+					"totalOps": 400,
+					"durationMs": 1191.478,
+					"opsPerSecond": 336,
+					"scalingEfficiency": 0.128
+				},
+				{
+					"workers": 16,
+					"operation": "keygen",
+					"totalOps": 800,
+					"durationMs": 2383.959,
+					"opsPerSecond": 336,
+					"scalingEfficiency": 0.064
+				}
+			],
+			"multiProcessConcurrency": [
+				{
+					"processes": 1,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 100,
+					"durationMs": 351.179,
+					"opsPerSecond": 285,
+					"scalingEfficiency": 0.866
+				},
+				{
+					"processes": 2,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 200,
+					"durationMs": 369.059,
+					"opsPerSecond": 542,
+					"scalingEfficiency": 0.824
+				},
+				{
+					"processes": 4,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 400,
+					"durationMs": 365.086,
+					"opsPerSecond": 1096,
+					"scalingEfficiency": 0.833
+				},
+				{
+					"processes": 8,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 800,
+					"durationMs": 383.225,
+					"opsPerSecond": 2088,
+					"scalingEfficiency": 0.793
+				}
+			],
+			"nobleComparison": {
+				"liboqsKeygenP50Ms": 2.849,
+				"nobleKeygenP50Ms": 0,
+				"liboqsKeygenOpsPerSecond": 329,
+				"nobleKeygenOpsPerSecond": 0,
+				"speedupRatio": 0,
+				"note": "Falcon (FN-DSA pending FIPS 206) is not in @noble/post-quantum's catalog as of 0.6.0."
+			}
+		},
+		{
+			"algorithm": "SLH-DSA-SHA2-128f",
+			"fipsStandard": "FIPS 205",
+			"securityCategory": 1,
+			"publicKeyBytes": 32,
+			"secretKeyBytes": 64,
+			"signatureBytes": 17088,
+			"messageBytes": 177,
+			"iterations": 25,
+			"operations": [
+				{
+					"operation": "keygen",
+					"p50Ms": 0.485,
+					"p95Ms": 0.515,
+					"p99Ms": 0.52,
+					"meanMs": 0.485,
+					"opsPerSecond": 2062
+				},
+				{
+					"operation": "sign",
+					"p50Ms": 11.448,
+					"p95Ms": 11.617,
+					"p99Ms": 11.651,
+					"meanMs": 11.373,
+					"opsPerSecond": 88
+				},
+				{
+					"operation": "verify",
+					"p50Ms": 0.708,
+					"p95Ms": 0.828,
+					"p99Ms": 0.84,
+					"meanMs": 0.736,
+					"opsPerSecond": 1358
+				}
+			],
+			"coldStart": {
+				"operation": "keygen",
+				"firstNMs": [0.574, 0.55, 0.578, 0.561, 0.517],
+				"firstCallMs": 0.574,
+				"warmupMedianMs": 0.561,
+				"coldToWarmRatio": 1.182
+			},
+			"memoryFootprint": {
+				"batchSize": 200,
+				"baselineRssBytes": 168804352,
+				"postBatchRssBytes": 168820736,
+				"perInstanceRssBytes": 82,
+				"v8HeapDeltaBytes": 276440,
+				"perInstanceHeapBytes": 1382
+			},
+			"concurrency": [
+				{
+					"workers": 1,
+					"operation": "keygen",
+					"totalOps": 50,
+					"durationMs": 24.4,
+					"opsPerSecond": 2049,
+					"scalingEfficiency": 0.994
+				},
+				{
+					"workers": 2,
+					"operation": "keygen",
+					"totalOps": 100,
+					"durationMs": 49.473,
+					"opsPerSecond": 2021,
+					"scalingEfficiency": 0.49
+				},
+				{
+					"workers": 4,
+					"operation": "keygen",
+					"totalOps": 200,
+					"durationMs": 96.993,
+					"opsPerSecond": 2062,
+					"scalingEfficiency": 0.25
+				},
+				{
+					"workers": 8,
+					"operation": "keygen",
+					"totalOps": 400,
+					"durationMs": 194.815,
+					"opsPerSecond": 2053,
+					"scalingEfficiency": 0.124
+				},
+				{
+					"workers": 16,
+					"operation": "keygen",
+					"totalOps": 800,
+					"durationMs": 388.359,
+					"opsPerSecond": 2060,
+					"scalingEfficiency": 0.062
+				}
+			],
+			"multiProcessConcurrency": [
+				{
+					"processes": 1,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 100,
+					"durationMs": 94.05,
+					"opsPerSecond": 1063,
+					"scalingEfficiency": 0.516
+				},
+				{
+					"processes": 2,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 200,
+					"durationMs": 96.699,
+					"opsPerSecond": 2068,
+					"scalingEfficiency": 0.501
+				},
+				{
+					"processes": 4,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 400,
+					"durationMs": 99.887,
+					"opsPerSecond": 4005,
+					"scalingEfficiency": 0.486
+				},
+				{
+					"processes": 8,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 800,
+					"durationMs": 107.175,
+					"opsPerSecond": 7464,
+					"scalingEfficiency": 0.452
+				}
+			],
+			"nobleComparison": {
+				"liboqsKeygenP50Ms": 0.485,
+				"nobleKeygenP50Ms": 1.941,
+				"liboqsKeygenOpsPerSecond": 2062,
+				"nobleKeygenOpsPerSecond": 499,
+				"speedupRatio": 4.002
+			}
+		},
+		{
+			"algorithm": "SLH-DSA-SHA2-256f",
+			"fipsStandard": "FIPS 205",
+			"securityCategory": 5,
+			"publicKeyBytes": 64,
+			"secretKeyBytes": 128,
+			"signatureBytes": 49856,
+			"messageBytes": 177,
+			"iterations": 10,
+			"operations": [
+				{
+					"operation": "keygen",
+					"p50Ms": 1.884,
+					"p95Ms": 1.952,
+					"p99Ms": 1.952,
+					"meanMs": 1.891,
+					"opsPerSecond": 529
+				},
+				{
+					"operation": "sign",
+					"p50Ms": 38.409,
+					"p95Ms": 39.068,
+					"p99Ms": 39.068,
+					"meanMs": 38.131,
+					"opsPerSecond": 26
+				},
+				{
+					"operation": "verify",
+					"p50Ms": 1.038,
+					"p95Ms": 1.06,
+					"p99Ms": 1.06,
+					"meanMs": 1.03,
+					"opsPerSecond": 971
+				}
+			],
+			"coldStart": {
+				"operation": "keygen",
+				"firstNMs": [1.924, 1.972, 1.997, 1.947, 1.944],
+				"firstCallMs": 1.924,
+				"warmupMedianMs": 1.972,
+				"coldToWarmRatio": 1.021
+			},
+			"memoryFootprint": {
+				"batchSize": 200,
+				"baselineRssBytes": 169967616,
+				"postBatchRssBytes": 169984000,
+				"perInstanceRssBytes": 82,
+				"v8HeapDeltaBytes": 276472,
+				"perInstanceHeapBytes": 1382
+			},
+			"concurrency": [
+				{
+					"workers": 1,
+					"operation": "keygen",
+					"totalOps": 50,
+					"durationMs": 94.811,
+					"opsPerSecond": 527,
+					"scalingEfficiency": 0.996
+				},
+				{
+					"workers": 2,
+					"operation": "keygen",
+					"totalOps": 100,
+					"durationMs": 187.121,
+					"opsPerSecond": 534,
+					"scalingEfficiency": 0.505
+				},
+				{
+					"workers": 4,
+					"operation": "keygen",
+					"totalOps": 200,
+					"durationMs": 374.392,
+					"opsPerSecond": 534,
+					"scalingEfficiency": 0.252
+				},
+				{
+					"workers": 8,
+					"operation": "keygen",
+					"totalOps": 400,
+					"durationMs": 748.697,
+					"opsPerSecond": 534,
+					"scalingEfficiency": 0.126
+				},
+				{
+					"workers": 16,
+					"operation": "keygen",
+					"totalOps": 800,
+					"durationMs": 1489.143,
+					"opsPerSecond": 537,
+					"scalingEfficiency": 0.063
+				}
+			],
+			"multiProcessConcurrency": [
+				{
+					"processes": 1,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 100,
+					"durationMs": 232.507,
+					"opsPerSecond": 430,
+					"scalingEfficiency": 0.813
+				},
+				{
+					"processes": 2,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 200,
+					"durationMs": 235.515,
+					"opsPerSecond": 849,
+					"scalingEfficiency": 0.802
+				},
+				{
+					"processes": 4,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 400,
+					"durationMs": 240.901,
+					"opsPerSecond": 1660,
+					"scalingEfficiency": 0.784
+				},
+				{
+					"processes": 8,
+					"operation": "keygen",
+					"opsPerProcess": 100,
+					"totalOps": 800,
+					"durationMs": 247.326,
+					"opsPerSecond": 3235,
+					"scalingEfficiency": 0.764
+				}
+			],
+			"nobleComparison": {
+				"liboqsKeygenP50Ms": 1.884,
+				"nobleKeygenP50Ms": 7.645,
+				"liboqsKeygenOpsPerSecond": 529,
+				"nobleKeygenOpsPerSecond": 129,
+				"speedupRatio": 4.058
+			}
+		}
+	]
+}

@@ -48,7 +48,7 @@ The local ML-KEM/ML-DSA round-trip and tamper tests are recorded in
 `docs/quality/client-operation-surface-2026-10-04.md`; distribution and platform
 acceptance remain NOT VERIFIED.
 
-The manifest declares Rust 1.75 as its minimum version. The current local checks
+The manifest declares Rust 1.99 as its minimum version. The current local checks
 use the installed nightly toolchain; minimum-version and distribution-matrix
 acceptance remain NOT VERIFIED. The async client uses `tokio`.
 
@@ -158,11 +158,11 @@ The verifier runs HMAC comparison in constant time, rejects timestamps older tha
 
 All errors flow through `qnsi::Error`:
 
-| Variant | When |
-| --- | --- |
-| `qnsi::Error::Network(_)` | DNS, TLS, timeout, or connection failure |
-| `qnsi::Error::Auth(_)` | API key rejected at activation |
-| `qnsi::Error::Api(_)` | A service returned 4xx/5xx with a structured body |
+| Variant                   | When                                                   |
+| ------------------------- | ------------------------------------------------------ |
+| `qnsi::Error::Network(_)` | DNS, TLS, timeout, or connection failure               |
+| `qnsi::Error::Auth(_)`    | API key rejected at activation                         |
+| `qnsi::Error::Api(_)`     | A service returned 4xx/5xx with a structured body      |
 | `qnsi::Error::Webhook(_)` | HMAC mismatch, expired timestamp, malformed body, etc. |
 
 ```rust
@@ -191,7 +191,6 @@ If the activation token is rotated server-side, the SDK invalidates its cache an
 ## What's covered today
 
 Convenience modules expose the following subsets of service contracts:
-
 - `qnsi::vault` - secret creation, retrieval, version history, rotation, soft deletion, dynamic engine/configuration catalogs, credential issuance, lease listing/renewal/revocation and measured dynamic-secret statistics - wraps `apps/vault-service`
 - `qnsi::kms` - `create_key`, `list_keys`, `get_key`, `rotate_key`, `delete_key`, `sign`, `verify`, `wrap`, `unwrap_` - wraps `apps/kms-service`
 - `qnsi::audit` - `log_event`, `ingest_events` (batch), `list_events` - wraps `apps/audit-service`
@@ -205,8 +204,7 @@ Convenience modules expose the following subsets of service contracts:
 - `qnsi::ai` - `register_model`, model lifecycle, `submit_workload`, `invoke_inference`, `register_artifact` - wraps `apps/ai-orchestrator`
 
 Local primitives + integration:
-
-- `qnsi::crypto` (feature-gated on `crypto`) - algorithm resolvers for ML-KEM, ML-DSA, historical SPHINCS+ names, Falcon, BIKE, FrodoKEM, Classic-McEliece, MAYO and CROSS. Resolver names and historical aliases do not establish FIPS conformance or execution of every algorithm.
+- `qnsi::crypto` (feature-gated on `crypto`) - algorithm resolvers for ML-KEM, ML-DSA, historical SPHINCS+ names, Falcon, BIKE, FrodoKEM, Classic-McEliece and MAYO. Resolver names and historical aliases do not establish FIPS conformance or execution of every algorithm. (CROSS was removed outright on 2026-11-05.)
 - `qnsi::parse_webhook` / `qnsi::verify_webhook_signature` - HMAC-SHA-256 signature verification + typed `qnsi::WebhookEvent`
 - `qnsi::Client::new` - API-key activation against `/billing/v1/sdk/activate` with caching and 401 retry
 

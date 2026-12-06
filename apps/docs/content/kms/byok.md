@@ -1,9 +1,11 @@
 ---
+
 title: Bring Your Own Key (BYOK)
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: 2025 HEOSSI. All rights reserved.
 ---
+
 # Bring Your Own Key (BYOK)
 
 BYOK allows customers to import their own key material into QNSI KMS.
@@ -18,6 +20,7 @@ BYOK allows customers to import their own key material into QNSI KMS.
 ## Import process
 
 ### Import wrapped key
+
 ```
 POST /kms/v1/byok/import
 {
@@ -43,6 +46,7 @@ POST /kms/v1/byok/import
 ## Key lifecycle
 
 Imported keys follow normal lifecycle:
+
 - Rotation (re-import new material)
 - Revocation
 - Destruction

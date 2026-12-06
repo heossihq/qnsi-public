@@ -474,19 +474,6 @@ export class BillingSurfaceClient {
 	}
 
 	/**
-	 * DELETE /billing/v1/admin/tier/:tenantId -
-	 * Classification: PROTECTED.
-	 */
-	async deleteAdminTierTenantId(tenantId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"DELETE",
-			`${PATH_PREFIX}/v1/admin/tier/${encodePathSegment(tenantId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
 	 * GET /addons/:tenantId/:addonId -
 	 * Classification: PROTECTED.
 	 */
@@ -530,32 +517,6 @@ export class BillingSurfaceClient {
 		return this.internal.request(
 			"GET",
 			`${PATH_PREFIX}/api/marketplace/azure/entitlement/${encodePathSegment(subscriptionId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * GET /api/marketplace/vercel/oauth/callback -
-	 * Classification: PROTECTED.
-	 */
-	async getApiMarketplaceVercelOauthCallback(opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/api/marketplace/vercel/oauth/callback`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * GET /api/marketplace/vercel/sso -
-	 * Classification: PROTECTED.
-	 */
-	async getApiMarketplaceVercelSso(opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/api/marketplace/vercel/sso`,
 			undefined,
 			opts,
 		);
@@ -680,27 +641,6 @@ export class BillingSurfaceClient {
 	}
 
 	/**
-	 * GET /billing/v1/admin/funnel -
-	 * Classification: PROTECTED.
-	 */
-	async getAdminFunnel(opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("GET", `${PATH_PREFIX}/v1/admin/funnel`, undefined, opts);
-	}
-
-	/**
-	 * GET /billing/v1/admin/tier/:tenantId -
-	 * Classification: PROTECTED.
-	 */
-	async getAdminTierTenantId(tenantId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/v1/admin/tier/${encodePathSegment(tenantId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
 	 * GET /billing/v1/conformance/active-tenants -
 	 * Classification: PROTECTED.
 	 */
@@ -809,14 +749,6 @@ export class BillingSurfaceClient {
 	}
 
 	/**
-	 * GET /billing/v1/signup/status -
-	 * Classification: PROTECTED.
-	 */
-	async getSignupStatus(opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("GET", `${PATH_PREFIX}/v1/signup/status`, undefined, opts);
-	}
-
-	/**
 	 * GET /billing/v1/stripe/grace-period/:tenantId -
 	 * Classification: PROTECTED.
 	 */
@@ -888,6 +820,19 @@ export class BillingSurfaceClient {
 	}
 
 	/**
+	 * GET /billing/v1/tenant-capacity/:tenantId -
+	 * Classification: PROTECTED.
+	 */
+	async getTenantCapacityTenantId(tenantId: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/tenant-capacity/${encodePathSegment(tenantId)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
 	 * GET /billing/v1/tenant-usage/:tenantId -
 	 * Classification: PROTECTED.
 	 */
@@ -895,19 +840,6 @@ export class BillingSurfaceClient {
 		return this.internal.request(
 			"GET",
 			`${PATH_PREFIX}/v1/tenant-usage/${encodePathSegment(tenantId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * GET /billing/v1/tenants/:tenantId/access -
-	 * Classification: PROTECTED.
-	 */
-	async getTenantsTenantIdAccess(tenantId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(tenantId)}/access`,
 			undefined,
 			opts,
 		);
@@ -1130,14 +1062,6 @@ export class BillingSurfaceClient {
 	}
 
 	/**
-	 * POST /api/marketplace/aws/webhook -
-	 * Classification: PROTECTED.
-	 */
-	async postApiMarketplaceAwsWebhook(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/api/marketplace/aws/webhook`, body, opts);
-	}
-
-	/**
 	 * POST /api/marketplace/azure/activate -
 	 * Classification: PROTECTED.
 	 */
@@ -1177,19 +1101,6 @@ export class BillingSurfaceClient {
 	}
 
 	/**
-	 * POST /api/marketplace/azure/webhook -
-	 * Classification: PROTECTED.
-	 */
-	async postApiMarketplaceAzureWebhook(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/api/marketplace/azure/webhook`,
-			body,
-			opts,
-		);
-	}
-
-	/**
 	 * POST /api/marketplace/vercel/v1/installations/:installationId/resources -
 	 * Classification: PROTECTED.
 	 */
@@ -1201,19 +1112,6 @@ export class BillingSurfaceClient {
 		return this.internal.request(
 			"POST",
 			`${PATH_PREFIX}/api/marketplace/vercel/v1/installations/${encodePathSegment(installationId)}/resources`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /api/marketplace/vercel/webhook -
-	 * Classification: PROTECTED.
-	 */
-	async postApiMarketplaceVercelWebhook(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/api/marketplace/vercel/webhook`,
 			body,
 			opts,
 		);
@@ -1241,72 +1139,6 @@ export class BillingSurfaceClient {
 	 */
 	async postFeatureFlagsEffectiveBulk(body?: unknown, opts?: RequestOptions): Promise<unknown> {
 		return this.internal.request("POST", `${PATH_PREFIX}/feature-flags/effective-bulk`, body, opts);
-	}
-
-	/**
-	 * POST /billing/v1/admin/addons/enable -
-	 * Classification: PROTECTED.
-	 */
-	async postAdminAddonsEnable(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/admin/addons/enable`, body, opts);
-	}
-
-	/**
-	 * POST /billing/v1/admin/addons/requests/complete -
-	 * Classification: PROTECTED.
-	 */
-	async postAdminAddonsRequestsComplete(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/admin/addons/requests/complete`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /billing/v1/admin/provision-tier -
-	 * Classification: PROTECTED.
-	 */
-	async postAdminProvisionTier(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/admin/provision-tier`, body, opts);
-	}
-
-	/**
-	 * POST /billing/v1/admin/signup/cleanup -
-	 * Classification: PROTECTED.
-	 */
-	async postAdminSignupCleanup(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/admin/signup/cleanup`, body, opts);
-	}
-
-	/**
-	 * POST /billing/v1/admin/signup/complete-provisioning -
-	 * Classification: PROTECTED.
-	 */
-	async postAdminSignupCompleteProvisioning(
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/admin/signup/complete-provisioning`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /billing/v1/admin/signup/retry-provisioning -
-	 * Classification: PROTECTED.
-	 */
-	async postAdminSignupRetryProvisioning(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/admin/signup/retry-provisioning`,
-			body,
-			opts,
-		);
 	}
 
 	/**
@@ -1413,48 +1245,11 @@ export class BillingSurfaceClient {
 	}
 
 	/**
-	 * POST /billing/v1/marketplace/gcp/webhook -
-	 * Classification: PROTECTED.
-	 */
-	async postMarketplaceGcpWebhook(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/marketplace/gcp/webhook`, body, opts);
-	}
-
-	/**
-	 * POST /billing/v1/marketplace/github/webhook -
-	 * Classification: PROTECTED.
-	 */
-	async postMarketplaceGithubWebhook(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/marketplace/github/webhook`,
-			body,
-			opts,
-		);
-	}
-
-	/**
 	 * POST /billing/v1/meters -
 	 * Classification: PROTECTED.
 	 */
 	async postMeters(body?: unknown, opts?: RequestOptions): Promise<unknown> {
 		return this.internal.request("POST", `${PATH_PREFIX}/v1/meters`, body, opts);
-	}
-
-	/**
-	 * POST /billing/v1/signup/init -
-	 * Classification: PROTECTED.
-	 */
-	async postSignupInit(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/signup/init`, body, opts);
-	}
-
-	/**
-	 * POST /billing/v1/signup/oauth -
-	 * Classification: PROTECTED.
-	 */
-	async postSignupOauth(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/signup/oauth`, body, opts);
 	}
 
 	/**
@@ -1509,90 +1304,6 @@ export class BillingSurfaceClient {
 	}
 
 	/**
-	 * POST /billing/v1/stripe/webhooks -
-	 * Classification: PROTECTED.
-	 */
-	async postStripeWebhooks(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/stripe/webhooks`, body, opts);
-	}
-
-	/**
-	 * POST /billing/v1/sync/verify-all -
-	 * Classification: PROTECTED.
-	 */
-	async postSyncVerifyAll(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/sync/verify-all`, body, opts);
-	}
-
-	/**
-	 * POST /billing/v1/sync/verify/:tenantId -
-	 * Classification: PROTECTED.
-	 */
-	async postSyncVerifyTenantId(
-		tenantId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/sync/verify/${encodePathSegment(tenantId)}`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /billing/v1/tenants/:tenantId/access/activate -
-	 * Classification: PROTECTED.
-	 */
-	async postTenantsTenantIdAccessActivate(
-		tenantId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(tenantId)}/access/activate`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /billing/v1/tenants/:tenantId/access/block -
-	 * Classification: PROTECTED.
-	 */
-	async postTenantsTenantIdAccessBlock(
-		tenantId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(tenantId)}/access/block`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /billing/v1/tenants/:tenantId/access/unblock -
-	 * Classification: PROTECTED.
-	 */
-	async postTenantsTenantIdAccessUnblock(
-		tenantId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(tenantId)}/access/unblock`,
-			body,
-			opts,
-		);
-	}
-
-	/**
 	 * POST /billing/v1/tier-change/preview -
 	 * Classification: PROTECTED.
 	 */
@@ -1638,23 +1349,6 @@ export class BillingSurfaceClient {
 	 */
 	async postFeatureFlagsEnable(body?: unknown, opts?: RequestOptions): Promise<unknown> {
 		return this.internal.request("POST", `${PATH_PREFIX}/feature-flags/enable`, body, opts);
-	}
-
-	/**
-	 * POST /feature-flags/sync/:tenantId -
-	 * Classification: PROTECTED.
-	 */
-	async postFeatureFlagsSyncTenantId(
-		tenantId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/feature-flags/sync/${encodePathSegment(tenantId)}`,
-			body,
-			opts,
-		);
 	}
 
 	/**
@@ -1782,19 +1476,6 @@ export class BillingSurfaceClient {
 	}
 
 	/**
-	 * DELETE /billing/v1/internal/tenant/:tenantId - Internal: purge all tenant data for workspace deletion (token-gated, crypto-erase)
-	 * Classification: PROTECTED.
-	 */
-	async deleteInternalTenantTenantId(tenantId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"DELETE",
-			`${PATH_PREFIX}/v1/internal/tenant/${encodePathSegment(tenantId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
 	 * GET /infrastructure/v1/activations - List tenant infrastructure activations
 	 * Classification: PROTECTED.
 	 */
@@ -1878,120 +1559,6 @@ export class BillingSurfaceClient {
 			"POST",
 			`${PATH_PREFIX}/infrastructure/v1/activations/${encodePathSegment(activationId)}/deactivate`,
 			body,
-			opts,
-		);
-	}
-
-	/**
-	 * GET /infrastructure/v1/admin/pending-approvals - List pending infrastructure approvals (ops)
-	 * Classification: PROTECTED.
-	 */
-	async getInfrastructureV1AdminPendingApprovals(opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/infrastructure/v1/admin/pending-approvals`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /infrastructure/v1/admin/activations/:activationId/approve - Approve infrastructure activation (ops tier of 2-tier approval)
-	 * Classification: PROTECTED.
-	 */
-	async postInfrastructureV1AdminActivationsActivationIdApprove(
-		activationId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/infrastructure/v1/admin/activations/${encodePathSegment(activationId)}/approve`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /infrastructure/v1/admin/activations/:activationId/reject - Reject infrastructure activation (ops)
-	 * Classification: PROTECTED.
-	 */
-	async postInfrastructureV1AdminActivationsActivationIdReject(
-		activationId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/infrastructure/v1/admin/activations/${encodePathSegment(activationId)}/reject`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /infrastructure/v1/admin/activations/:activationId/verify-payment - Verify payment for infrastructure activation (ops)
-	 * Classification: PROTECTED.
-	 */
-	async postInfrastructureV1AdminActivationsActivationIdVerifyPayment(
-		activationId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/infrastructure/v1/admin/activations/${encodePathSegment(activationId)}/verify-payment`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /infrastructure/v1/admin/activations/:activationId/provision - Mark infrastructure activation provisioned (ops)
-	 * Classification: PROTECTED.
-	 */
-	async postInfrastructureV1AdminActivationsActivationIdProvision(
-		activationId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/infrastructure/v1/admin/activations/${encodePathSegment(activationId)}/provision`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /infrastructure/v1/admin/activations/:activationId/activate - Activate provisioned infrastructure feature (ops)
-	 * Classification: PROTECTED.
-	 */
-	async postInfrastructureV1AdminActivationsActivationIdActivate(
-		activationId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/infrastructure/v1/admin/activations/${encodePathSegment(activationId)}/activate`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * GET /infrastructure/v1/admin/activations/:activationId/verify-audit - Verify infrastructure activation audit chain (ops)
-	 * Classification: PROTECTED.
-	 */
-	async getInfrastructureV1AdminActivationsActivationIdVerifyAudit(
-		activationId: string,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/infrastructure/v1/admin/activations/${encodePathSegment(activationId)}/verify-audit`,
-			undefined,
 			opts,
 		);
 	}

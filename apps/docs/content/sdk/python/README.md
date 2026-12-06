@@ -1,9 +1,11 @@
 ---
+
 title: Python SDK
 version: 0.4.2
 last_updated: 2026-07-20
 copyright: © 2025-2026 HEOSSI. All rights reserved.
 ---
+
 # Python SDK
 
 Single `qnsi` package on PyPI ([source](https://github.com/heossihq/qnsi-public/tree/main/sdks/python/qnsi), [changelog](https://github.com/heossihq/qnsi-public/blob/main/sdks/python/qnsi/CHANGELOG.md)).
@@ -22,11 +24,11 @@ pip install 'qnsi[crypto]'
 
 `liboqs-python` requires the `liboqs` C library:
 
-| Platform | Command |
-| --- | --- |
-| macOS | `brew install liboqs` |
-| Debian/Ubuntu | `apt install liboqs-dev` |
-| From source | <https://github.com/open-quantum-safe/liboqs> |
+| Platform      | Command                                       |
+| ------------- | --------------------------------------------- |
+| macOS         | `brew install liboqs`                         |
+| Debian/Ubuntu | `apt install liboqs-dev`                      |
+| From source   | <https://github.com/open-quantum-safe/liboqs> |
 
 Requires Python 3.10+. Tested on CPython 3.10, 3.11, 3.12, 3.13.
 
@@ -92,7 +94,7 @@ qnsi.has_feature("sseEnabled")
 
 ## What's covered today
 
-- `qnsi.crypto` - ML-KEM, HQC, ML-DSA, SLH-DSA, Falcon/FN-DSA, BIKE, FrodoKEM, Classic McEliece, MAYO, CROSS (liboqs 0.16 identifiers with liboqs-python 0.12.0 binding) - see [`src/qnsi/crypto/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/python/qnsi/src/qnsi/crypto)
+- `qnsi.crypto` - ML-KEM, HQC, ML-DSA, SLH-DSA, Falcon/FN-DSA, BIKE, FrodoKEM, Classic McEliece, MAYO (liboqs 0.16 identifiers with liboqs-python 0.12.0 binding) - see [`src/qnsi/crypto/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/python/qnsi/src/qnsi/crypto)
 - `qnsi.vault` - [`src/qnsi/vault.py`](https://github.com/heossihq/qnsi-public/blob/main/sdks/python/qnsi/src/qnsi/vault.py)
 - `qnsi.kms` - [`src/qnsi/kms.py`](https://github.com/heossihq/qnsi-public/blob/main/sdks/python/qnsi/src/qnsi/kms.py)
 - `qnsi.audit` - [`src/qnsi/audit.py`](https://github.com/heossihq/qnsi-public/blob/main/sdks/python/qnsi/src/qnsi/audit.py)

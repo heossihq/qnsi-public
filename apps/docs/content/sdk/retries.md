@@ -1,4 +1,5 @@
 ---
+
 title: SDK Retries
 version: 0.0.1
 last_updated: 2026-04-23
@@ -29,12 +30,14 @@ Some SDKs implement automatic retry with exponential backoff.
 ## Retryable conditions
 
 ### HTTP status codes
+
 - 429: Rate limited
 - 502: Bad gateway
 - 503: Service unavailable
 - 504: Gateway timeout
 
 ### Network errors
+
 - Connection refused
 - Connection reset
 - DNS resolution failure
@@ -43,6 +46,7 @@ Some SDKs implement automatic retry with exponential backoff.
 ## Configuration
 
 ### Node.js
+
 ```typescript
 import { AuthClient } from "@heossihq/qnsi";
 
@@ -57,11 +61,13 @@ const client = new AuthClient({
 ## Rate limit handling
 
 When rate limited (429):
+
 1. Check `Retry-After` header
 2. Wait specified duration
 3. Retry request
 
 SDKs that implement retries will:
+
 1. Read `Retry-After` (if present)
 2. Delay and retry up to `maxRetries`
 

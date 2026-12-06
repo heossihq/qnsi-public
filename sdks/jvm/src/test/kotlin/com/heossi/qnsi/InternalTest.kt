@@ -50,6 +50,7 @@ class InternalTest {
         // The activated tenantId is injected into every GET query (systemic query-tenantId fix).
         assertEquals("/kms/v1/keys?tenantId=11111111-1111-1111-1111-111111111111", req.path)
         assertEquals("Bearer key_test", req.getHeader("authorization"))
+        assertEquals("qnsi-jvm/${Internal.SDK_VERSION}", req.getHeader("user-agent"))
     }
 
     @Test

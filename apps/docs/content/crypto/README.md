@@ -1,11 +1,10 @@
 ---
+
 title: Cryptography
 description: Cryptographic primitives - algorithm agility, policy tiers, cross-verification, and PQC migration.
 ---
 
 # Cryptography
-
-Cryptographic primitives - algorithm agility, policy tiers, cross-verification, and PQC migration.
 
 Start here to decide which part of the cryptographic lifecycle you are
 changing. Algorithm selection alone is not a migration plan: inventory,

@@ -1,18 +1,21 @@
 ---
+
 title: SDK Overview
-version: 0.6.0
-last_updated: 2026-07-20
+version: 0.7.0
+last_updated: 2026-11-03
 copyright: © 2025-2026 HEOSSI. All rights reserved.
 license: Apache-2.0
 source_files:
-  - /packages/qnsi/package.json
-  - /packages/qnsi/src/client.ts
-  - /packages/qnsi/src/browser/index.ts
-  - /packages/qnsi/src/code-scan/index.ts
-  - /packages/mcp-server/package.json
-  - /sdks/python/qnsi/pyproject.toml
-  - /sdks/go/qnsi/go.mod
-  - /sdks/rust/qnsi/Cargo.toml
+
+- /packages/qnsi/package.json
+- /packages/qnsi/src/client.ts
+- /packages/qnsi/src/browser/index.ts
+- /packages/qnsi/src/code-scan/index.ts
+- /packages/mcp-server/package.json
+- /sdks/python/qnsi/pyproject.toml
+- /sdks/go/qnsi/go.mod
+- /sdks/rust/qnsi/Cargo.toml
+
 ---
 
 > **Note** - As of 2026-04-30, the per-service `@heossihq/qnsi-auth-sdk` package is consolidated into the unified `@heossihq/qnsi` SDK (one package per language). New integrations should use:
@@ -24,7 +27,6 @@ source_files:
 > ```
 >
 > See [SDK overview](../sdk/) for the consolidated package. The per-service shapes documented below remain accurate at the wire level (REST/gRPC) and are kept for reference.
-
 
 # SDK Overview
 
@@ -38,13 +40,13 @@ For migration work, the SDKs are the application cutover surface. Discovery typi
 
 ## Single-package SDKs (recommended for all languages)
 
-| Language | Package | Version | Source | Activation `sdkId` |
-|---|---|---|---|---|
-| TypeScript / Node.js | [`@heossihq/qnsi`](https://www.npmjs.com/package/@heossihq/qnsi) | 0.6.0 | [`packages/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/packages/qnsi) | `qnsi` |
-| Python | [`qnsi`](https://pypi.org/project/qnsi/) | 0.4.3 | [`sdks/python/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/python/qnsi) | `qnsi-python` |
-| Go | `github.com/heossihq/qnsi-public/sdks/go/qnsi` | latest module revision | [`sdks/go/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/go/qnsi) | `qnsi-go` |
-| Rust | [`qnsi`](https://crates.io/crates/qnsi) | 0.3.1 | [`sdks/rust/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/rust/qnsi) | `qnsi-rust` |
-| JVM / Android (Kotlin + Java) | [`com.heossi:qnsi`](https://central.sonatype.com/artifact/com.heossi/qnsi) | 0.4.0 | [`sdks/jvm/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/jvm) | `qnsi-jvm` |
+| Language                      | Package                                                                    | Version                | Source                                                                                    | Activation `sdkId` |
+| ----------------------------- | -------------------------------------------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------- | ------------------ |
+| TypeScript / Node.js          | [`@heossihq/qnsi`](https://www.npmjs.com/package/@heossihq/qnsi)           | 0.7.0                  | [`packages/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/packages/qnsi)       | `qnsi`             |
+| Python                        | [`qnsi`](https://pypi.org/project/qnsi/)                                   | 0.4.3                  | [`sdks/python/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/python/qnsi) | `qnsi-python`      |
+| Go                            | `github.com/heossihq/qnsi-public/sdks/go/qnsi`                             | latest module revision | [`sdks/go/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/go/qnsi)         | `qnsi-go`          |
+| Rust                          | [`qnsi`](https://crates.io/crates/qnsi)                                    | 0.3.1                  | [`sdks/rust/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/rust/qnsi)     | `qnsi-rust`        |
+| JVM / Android (Kotlin + Java) | [`com.heossi:qnsi`](https://central.sonatype.com/artifact/com.heossi/qnsi) | 0.4.0                  | [`sdks/jvm/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/jvm)                 | `qnsi-jvm`         |
 
 Each package exposes the same 11 service modules - vault, kms, audit, auth, tenant, access, billing, crypto-inventory, storage, search, ai - plus webhook signature verification and (where the language supports it) local PQC primitives via the language's liboqs binding.
 
@@ -52,28 +54,29 @@ Each package exposes the same 11 service modules - vault, kms, audit, auth, tena
 
 These were the original split before consolidation. They remain installable for transitional purposes; new code should use `@heossihq/qnsi` directly.
 
-| Package | Last version | Status |
-|---------|---|---|
-| `@heossihq/qnsi-auth-sdk` | 0.3.6 | Deprecated → `@heossihq/qnsi.auth` |
-| `@heossihq/qnsi-vault-sdk` | 0.3.9 | Deprecated → `@heossihq/qnsi.vault` |
-| `@heossihq/qnsi-kms-client` | 0.2.6 | Deprecated → `@heossihq/qnsi.kms` |
-| `@heossihq/qnsi-storage-sdk` | 0.3.6 | Deprecated → `@heossihq/qnsi.storage` |
-| `@heossihq/qnsi-audit-sdk` | 0.3.6 | Deprecated → `@heossihq/qnsi.audit` |
-| `@heossihq/qnsi-access-control-sdk` | 0.3.6 | Deprecated → `@heossihq/qnsi.access` |
-| `@heossihq/qnsi-billing-sdk` | 0.2.6 | Deprecated → `@heossihq/qnsi.billing` |
-| `@heossihq/qnsi-search-sdk` | 0.2.10 | Deprecated → `@heossihq/qnsi.search` |
-| `@heossihq/qnsi-tenant-sdk` | 0.3.6 | Deprecated → `@heossihq/qnsi.tenant` |
-| `@heossihq/qnsi-ai-sdk` | 0.1.11 | Deprecated → `@heossihq/qnsi.ai` |
-| `@heossihq/qnsi-crypto-inventory-sdk` | 0.3.6 | Deprecated → `@heossihq/qnsi.cryptoInventory` |
+| Package                               | Last version | Status                                        |
+| ------------------------------------- | ------------ | --------------------------------------------- |
+| `@heossihq/qnsi-auth-sdk`             | 0.3.6        | Deprecated → `@heossihq/qnsi.auth`            |
+| `@heossihq/qnsi-vault-sdk`            | 0.3.9        | Deprecated → `@heossihq/qnsi.vault`           |
+| `@heossihq/qnsi-kms-client`           | 0.2.6        | Deprecated → `@heossihq/qnsi.kms`             |
+| `@heossihq/qnsi-storage-sdk`          | 0.3.6        | Deprecated → `@heossihq/qnsi.storage`         |
+| `@heossihq/qnsi-audit-sdk`            | 0.3.6        | Deprecated → `@heossihq/qnsi.audit`           |
+| `@heossihq/qnsi-access-control-sdk`   | 0.3.6        | Deprecated → `@heossihq/qnsi.access`          |
+| `@heossihq/qnsi-billing-sdk`          | 0.2.6        | Deprecated → `@heossihq/qnsi.billing`         |
+| `@heossihq/qnsi-search-sdk`           | 0.2.10       | Deprecated → `@heossihq/qnsi.search`          |
+| `@heossihq/qnsi-tenant-sdk`           | 0.3.6        | Deprecated → `@heossihq/qnsi.tenant`          |
+| `@heossihq/qnsi-ai-sdk`               | 0.1.11       | Deprecated → `@heossihq/qnsi.ai`              |
+| `@heossihq/qnsi-crypto-inventory-sdk` | 0.3.6        | Deprecated → `@heossihq/qnsi.cryptoInventory` |
 
 ## Developer tooling
 
 The published npm integration tooling is:
 
-| Package | Version | Description |
-|---------|---------|-------------|
-| `@heossihq/qnsi` | 0.6.0 | Unified Node.js SDK and `qnsi` CLI for automation, source scanning, and CI/CD |
-| `@heossihq/qnsi-mcp` | 0.4.0 | Official MCP server for AI assistants using QNSI tools |
+| Package              | Version | Description                                                                   |
+| -------------------- | ------- | ----------------------------------------------------------------------------- |
+| `@heossihq/qnsi`     | 0.7.0   | Unified Node.js SDK and `qnsi` CLI for automation, source scanning, and CI/CD |
+
+The MCP server for AI assistants is hosted at `https://cloud.qnsi.heossi.com/api/mcp` (bearer API key); see [MCP Server](./mcp-server). The npm package `@heossihq/qnsi-mcp` 0.4.0 does not install and is not offered.
 
 The TypeScript package also exports `@heossihq/qnsi/browser`, `@heossihq/qnsi/langchain`, `@heossihq/qnsi/llamaindex`, `@heossihq/qnsi/autogen`, `@heossihq/qnsi/activation`, and `@heossihq/qnsi/code-scan`. Install `@heossihq/qnsi` once, then import the required subpath; these are not separate packages.
 
@@ -105,12 +108,12 @@ If workloads are still calling the old KMS, old secret store, or old certificate
 - [`@heossihq/qnsi-tenant-sdk`](./tenant-sdk) - Health dashboard, quota forecasting
 - [`@heossihq/qnsi-ai-sdk`](./ai-sdk) - Model registry, bias monitoring, prompt injection
 - [`@heossihq/qnsi-crypto-inventory-sdk`](./crypto-inventory-sdk) - Certificate lifecycle, PQC readiness
-- [`@heossihq/qnsi-mcp`](./mcp-server) - MCP integration for AI assistants
+- [Hosted MCP server](./mcp-server) - MCP integration for AI assistants
 - [`@heossihq/qnsi-resilience`](./resilience) - Shared resilience primitives used by QNSI clients
 
 ## Requirements
 
-- **Node.js**: 24.18.0
+- **Node.js**: 26.13.1
 - **License**: Apache-2.0
 
 ## Features
@@ -126,28 +129,33 @@ SDKs provide type-safe interfaces and consistent error handling. All SDKs includ
 ## Installation
 
 ### Node.js
+
 ```bash
 pnpm add @heossihq/qnsi
 ```
 
 ### Python
+
 ```bash
 pip install qnsi                # base
 pip install 'qnsi[crypto]'      # with local PQC primitives via liboqs-python
 ```
 
 ### Go
+
 ```bash
 go get github.com/heossihq/qnsi-public/sdks/go/qnsi@latest
 ```
 
 ### Rust
+
 ```bash
 cargo add qnsi                  # base
 cargo add qnsi --features crypto   # with local PQC primitives via oqs 0.11
 ```
 
 ### JVM / Android
+
 ```kotlin
 // Gradle (Kotlin DSL) - JVM (Spring/Java/Kotlin) + Android (API 21+)
 implementation("com.heossi:qnsi:0.4.0")
@@ -174,7 +182,7 @@ await qnsi.vault.createSecret({
 });
 
 await qnsi.kms.createKey({ algorithm: "ml-dsa-65", purpose: "signing" });
-await qnsi.audit.logEvent({ eventType: "model.inference", payload: { modelId: "gpt-4o" } });
+const events = await qnsi.audit.listEvents({ limit: 20 }); // recorded by QNSI; needs read:audit
 ```
 
 Same shape in Python, Go, Rust, and JVM/Android:
@@ -247,12 +255,12 @@ This runs `scripts/monitoring/sdk-smoke.mjs`.
 
 ## SDK vs REST API
 
-| Aspect | SDK | REST API |
-|--------|-----|----------|
-| Auth handling | Provided by caller | Manual |
-| Retries | Built-in | Manual |
-| Type safety | Yes | No |
-| Complexity | Lower | Higher |
+| Aspect        | SDK                | REST API |
+| ------------- | ------------------ | -------- |
+| Auth handling | Provided by caller | Manual   |
+| Retries       | Built-in           | Manual   |
+| Type safety   | Yes                | No       |
+| Complexity    | Lower              | Higher   |
 
 ## Crypto Policy Integration
 
@@ -264,7 +272,7 @@ All SDKs now support tenant crypto policy integration. This allows services to:
 
 ### Algorithm Name Conversion
 
-All SDKs export the NIST name mapping covering 14 PQC families: ML-KEM (FIPS 203), HQC, ML-DSA (FIPS 204), SLH-DSA (FIPS 205), FN-DSA (FIPS 206 draft), BIKE, Classic McEliece, FrodoKEM, NTRU, NTRU-Prime, MAYO, CROSS, UOV, and SNOVA.
+All SDKs export the NIST name mapping covering 13 PQC families: ML-KEM (FIPS 203), HQC, ML-DSA (FIPS 204), SLH-DSA (FIPS 205), FN-DSA (FIPS 206, not yet published), BIKE, Classic McEliece, FrodoKEM, NTRU, NTRU-Prime, MAYO, UOV, and SNOVA.
 
 ```typescript
 import { toNistAlgorithmName, ALGORITHM_TO_NIST } from "@heossihq/qnsi";
@@ -273,7 +281,7 @@ import { toNistAlgorithmName, ALGORITHM_TO_NIST } from "@heossihq/qnsi";
 const nistName = toNistAlgorithmName("kyber-768"); // "ML-KEM-768"
 const sigName = toNistAlgorithmName("dilithium-3"); // "ML-DSA-65"
 
-// Full mapping covers all 90 PQC algorithms. Representative entries:
+// Full mapping covers all 72 PQC algorithms. Representative entries:
 console.log(ALGORITHM_TO_NIST);
 // {
 //   "kyber-512": "ML-KEM-512",        // FIPS 203
@@ -284,29 +292,29 @@ console.log(ALGORITHM_TO_NIST);
 //   "dilithium-5": "ML-DSA-87",
 //   "sphincs-sha2-128f-simple": "SLH-DSA-SHA2-128f",  // FIPS 205
 //   "sphincs-shake-256f-simple": "SLH-DSA-SHAKE-256f",
-//   "falcon-512": "FN-DSA-512",       // FIPS 206 (draft)
+//   "falcon-512": "FN-DSA-512",       // FIPS 206 (not yet published)
 //   "falcon-1024": "FN-DSA-1024",
 //   "bike-l1": "BIKE-L1",             // NIST Round 4
-//   "mceliece-348864": "Classic-McEliece-348864",  // ISO standard
+//   "mceliece-348864": "Classic-McEliece-348864",  // ISO/IEC 18033-2 Amd 2:2026
 //   "frodokem-640-aes": "FrodoKEM-640-AES",        // ISO standard
 //   "ntru-hps-2048-509": "NTRU-HPS-2048-509",      // liboqs 0.15
 //   "sntrup761": "sntrup761",          // NTRU-Prime
 //   "mayo-1": "MAYO-1",               // NIST Additional Signatures
-//   "cross-rsdp-128-balanced": "CROSS-RSDP-128-balanced",
+//   // CROSS removed by HEOSSI product decision (2026-11-04)
 //   "ov-Is": "UOV-Is",
 //   "snova-24-5-4": "SNOVA-24-5-4",
-//   ... // 90 algorithms total
+//   ... // 72 algorithms total
 // }
 ```
 
 ### Policy Tiers
 
-| Tier | KEM Algorithms | Signature Algorithms |
-|------|----------------|---------------------|
-| `default` | kyber-512, kyber-768, kyber-1024 | dilithium-2, dilithium-3, dilithium-5 |
-| `strict` | kyber-768, kyber-1024 | dilithium-3, dilithium-5, falcon-1024 |
-| `maximum` | kyber-1024 | dilithium-5, falcon-1024, sphincs-shake-256f-simple |
-| `government` | kyber-1024 | dilithium-5, sphincs-shake-256f-simple |
+| Tier         | KEM Algorithms                   | Signature Algorithms                                |
+| ------------ | -------------------------------- | --------------------------------------------------- |
+| `default`    | kyber-512, kyber-768, kyber-1024 | dilithium-2, dilithium-3, dilithium-5               |
+| `strict`     | kyber-768, kyber-1024            | dilithium-3, dilithium-5, falcon-1024               |
+| `maximum`    | kyber-1024                       | dilithium-5, falcon-1024, sphincs-shake-256f-simple |
+| `government` | kyber-1024                       | dilithium-5, sphincs-shake-256f-simple              |
 
 See the [Tenant Crypto Policy Guide](/architecture/tenant-crypto-policy) for detailed documentation.
 
@@ -324,7 +332,7 @@ See the [Tenant Crypto Policy Guide](/architecture/tenant-crypto-policy) for det
 - **BYOHSM** (`@heossihq/qnsi-kms-client`): Connect external HSMs via PKCS#11
 - **Key Escrow** (`@heossihq/qnsi-kms-client`): M-of-N threshold recovery schemes
 - **Dynamic Secrets** (`@heossihq/qnsi-vault-sdk`): On-demand credential generation
-- **Leakage Detection** (`@heossihq/qnsi-vault-sdk`): Real-time scanning for exposed secrets
+- **Leakage Detection** (`@heossihq/qnsi-vault-sdk`): Incident records for exposed secrets your scanners report
 
 ### AI & ML Operations
 
@@ -335,7 +343,7 @@ See the [Tenant Crypto Policy Guide](/architecture/tenant-crypto-policy) for det
 
 ### AI Tooling & Automation
 
-- **MCP Server** (`@heossihq/qnsi-mcp`): Expose tenant-scoped QNSI tools to AI assistants
+- **MCP Server** (hosted at `https://cloud.qnsi.heossi.com/api/mcp`): Expose tenant-scoped QNSI tools to AI assistants
 - **CLI Automation** (`@heossihq/qnsi`): Script CI/CD workflows, scan source code, and perform operational tasks with the bundled `qnsi` binary
 - **Framework Integrations**: Connect through the MCP server or the unified language SDK for agent-framework workflows
 
@@ -344,4 +352,4 @@ See the [Tenant Crypto Policy Guide](/architecture/tenant-crypto-policy) for det
 - **Revenue Analytics** (`@heossihq/qnsi-billing-sdk`): Real-time dashboards by tenant/product
 - **Usage Forecasting** (`@heossihq/qnsi-billing-sdk`): ML-powered consumption predictions
 - **Health Dashboard** (`@heossihq/qnsi-tenant-sdk`): Consolidated tenant health metrics
-- **Isolation Audit** (`@heossihq/qnsi-tenant-sdk`): Continuous verification of data isolation
+- **Isolation Audit** (`@heossihq/qnsi-tenant-sdk`): Isolation audit requests, results and findings

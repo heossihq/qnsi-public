@@ -1,9 +1,11 @@
 ---
+
 title: Health Checks
 version: 0.0.2
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # Health Checks
 
 QNSI services expose health endpoints for monitoring.
@@ -20,6 +22,7 @@ GET /edge/<service>/health
 ```
 
 Example health checks:
+
 ```bash
 # Check platform-api health
 curl https://api.qnsi.heossi.com/proxy/platform/health
@@ -37,61 +40,66 @@ GET /health
 ```
 
 Returns 200 if service is running:
+
 ```json
 {
-  "status": "ok",
-  "timestamp": "2024-01-15T10:30:00Z"
+	"status": "ok",
+	"timestamp": "2024-01-15T10:30:00Z"
 }
 ```
 
 ### Readiness
+
 ```
 GET /health/ready
 ```
 
 Returns 200 if service can handle requests:
+
 ```json
 {
-  "status": "ready",
-  "checks": {
-    "database": "ok",
-    "cache": "ok",
-    "hsm": "ok"
-  }
+	"status": "ready",
+	"checks": {
+		"database": "ok",
+		"cache": "ok",
+		"hsm": "ok"
+	}
 }
 ```
 
 ### Detailed health
+
 ```
 GET /health/detailed
 ```
 
 Requires authentication:
+
 ```json
 {
-  "status": "healthy",
-  "version": "1.2.3",
-  "uptime": "72h15m",
-  "checks": {
-    "database": {
-      "status": "ok",
-      "latency": "5ms"
-    },
-    "cache": {
-      "status": "ok",
-      "hitRate": "0.95"
-    }
-  }
+	"status": "healthy",
+	"version": "1.2.3",
+	"uptime": "72h15m",
+	"checks": {
+		"database": {
+			"status": "ok",
+			"latency": "5ms"
+		},
+		"cache": {
+			"status": "ok",
+			"hitRate": "0.95"
+		}
+	}
 }
 ```
 
 ## Health status codes
 
-| Status | HTTP Code | Meaning |
-|--------|-----------|---------|
-| ok | 200 | Fully healthy |
-| degraded | 200 | Partially healthy |
-| unhealthy | 503 | Not healthy |
+| Status    | HTTP Code | Meaning           |
+| --------- | --------- | ----------------- |
+| ok        | 200       | Fully healthy     |
+| degraded  | 200       | Partially healthy |
+| unhealthy | 503       | Not healthy       |
 
 ## Kubernetes probes
 
@@ -114,6 +122,7 @@ readinessProbe:
 ## Dependency health
 
 Services check dependencies:
+
 - Database connectivity
 - Cache availability
 - HSM connectivity

@@ -3,7 +3,9 @@
 All notable changes to the QNSI Go SDK (`github.com/heossihq/qnsi-public/sdks/go/qnsi`) will be documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows [Semantic Versioning](https://semver.org/).
 
 ## [0.4.0] - 2026-07-06
+
 ### Changed
+
 - **Module path** is now `github.com/heossihq/qnsi-public/sdks/go/qnsi` (GitHub org renamed `heossi-hq` → `heossihq`). Consumers on the old import path must update; old imports fail Go's module-path check.
 - First tagged release on the refreshed public mirror. Verified: clean-room `go get …@v0.4.0` + real prod activation against `api.qnsi.heossi.com` (canary tenant, `tier=free`).
 

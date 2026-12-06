@@ -70,7 +70,8 @@ export const VULN_RULES: readonly VulnRule[] = [
 	},
 	{
 		id: "DSA",
-		pattern: "\\bDSA\\b(?!-DSA|-SHA)",
+		// Classical DSA only: ML-DSA, SLH-DSA, HashML-DSA and FN-DSA are the post-quantum standards.
+		pattern: "(?<![A-Za-z0-9]-)\\bDSA\\b",
 		flags: "g",
 		urgency: "critical",
 		recommend: "ML-DSA-65",
@@ -79,8 +80,17 @@ export const VULN_RULES: readonly VulnRule[] = [
 	// ── Classically broken / weak ────────────────────────────────────────────
 	{
 		id: "3DES/DES",
-		pattern: "\\b(3des|triple-?des|des-ede3?|desede|des)\\b",
+		pattern: "\\b(3des|triple-?des|des-(ede3?|cbc|ecb)|desede)\\b",
 		flags: "gi",
+		urgency: "high",
+		recommend: "AES-256-GCM",
+		reason: "DES/3DES are deprecated and broken; do not use for new data.",
+	},
+	{
+		// Case-sensitive: "des" is an ordinary word in several languages.
+		id: "3DES/DES",
+		pattern: "\\bDES\\b(?!-)",
+		flags: "g",
 		urgency: "high",
 		recommend: "AES-256-GCM",
 		reason: "DES/3DES are deprecated and broken; do not use for new data.",

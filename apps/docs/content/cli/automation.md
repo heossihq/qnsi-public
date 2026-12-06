@@ -1,10 +1,12 @@
 ---
+
 title: CLI Automation
 version: 0.0.1
 last_updated: 2026-04-23
 description: Run the QNSI CLI in automated pipelines using non-interactive mode, environment-based credentials, machine-readable JSON output, and documented exit codes.
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # CLI Automation
 
 Using QNSI CLI in automated environments.
@@ -12,6 +14,7 @@ Using QNSI CLI in automated environments.
 ## Non-interactive mode
 
 Ensure the CLI doesn't prompt:
+
 ```bash
 export QNSI_SERVICE_ID="your-service-id"
 export QNSI_SERVICE_SECRET="your-service-secret"
@@ -24,22 +27,23 @@ qnsi kms keys list
 ## JSON output
 
 Machine-readable output:
+
 ```bash
 qnsi kms keys list --output json | jq '.items[] | .keyId'
 ```
 
 ## Exit codes
 
-| Code | Meaning |
-|------|---------|
-| 0 | Success |
-| 1 | General error |
-| 2 | Invalid arguments |
-| 3 | Authentication error |
-| 4 | Authorization error |
-| 5 | Resource not found |
-| 6 | Rate limited |
-| 7 | Network error |
+| Code | Meaning              |
+| ---- | -------------------- |
+| 0    | Success              |
+| 1    | General error        |
+| 2    | Invalid arguments    |
+| 3    | Authentication error |
+| 4    | Authorization error  |
+| 5    | Resource not found   |
+| 6    | Rate limited         |
+| 7    | Network error        |
 
 ## Error handling
 
@@ -75,6 +79,7 @@ done
 ## Secrets in scripts
 
 Never hardcode secrets:
+
 ```bash
 # Good: environment variable
 export QNSI_SERVICE_SECRET=$(vault read -field=secret qnsi/service)
@@ -87,6 +92,7 @@ qnsi auth token --service-secret "hardcoded-secret"  # DON'T DO THIS
 ## Logging
 
 Enable verbose logging:
+
 ```bash
 QNSI_VERBOSE=true qnsi kms keys list
 ```

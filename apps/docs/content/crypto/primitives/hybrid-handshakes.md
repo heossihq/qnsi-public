@@ -1,9 +1,11 @@
 ---
+
 title: Hybrid Handshakes
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # Hybrid Handshakes
 
 QNSI implements hybrid key exchange combining classical and PQC algorithms.
@@ -19,6 +21,7 @@ QNSI implements hybrid key exchange combining classical and PQC algorithms.
 QNSI supports hybrid key exchange in TLS 1.3:
 
 ### Supported groups
+
 - `x25519_kyber768` (recommended)
 - `secp384r1_kyber768`
 - `x25519_kyber512`

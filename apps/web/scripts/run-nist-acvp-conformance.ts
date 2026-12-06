@@ -46,6 +46,15 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 
+import { sha224, sha256, sha384, sha512, sha512_224, sha512_256 } from "@noble/hashes/sha2.js";
+import {
+	sha3_224,
+	sha3_256,
+	sha3_384,
+	sha3_512,
+	shake128_32,
+	shake256_64,
+} from "@noble/hashes/sha3.js";
 import { ml_dsa44, ml_dsa65, ml_dsa87 } from "@noble/post-quantum/ml-dsa.js";
 import { ml_kem512, ml_kem768, ml_kem1024 } from "@noble/post-quantum/ml-kem.js";
 
@@ -251,6 +260,8 @@ interface PerGroupResult {
 	readonly failed: number;
 	readonly skipped: number;
 	readonly firstFailure: { tcId: number; reason: string } | undefined;
+	/** Why tests in this group were skipped (for example a provider policy refusal). */
+	readonly skipReason?: string;
 }
 
 interface PerOperationResult {
@@ -737,6 +748,320 @@ function runSlhDsaKeyGen(prompt: VectorFile, expected: VectorFile): PerOperation
  * SLH-DSA. Upstream PR proposed against open-quantum-safe/liboqs to add
  * this; meanwhile signature-keyGen tests are deferred against liboqs.
  */
+// ─────────────────────────────────────────────────────────────────────
+//   FIPS 204 / FIPS 205 signature generation and verification (noble)
+// ─────────────────────────────────────────────────────────────────────
+//
+// ACVP sigGen and sigVer cover three signing interfaces per parameter set:
+//   - internal            ML-DSA.Sign_internal / SLH-DSA internal, optionally with an
+//                         externally supplied mu (ML-DSA only)
+//   - external, pure      FIPS 204 / 205 "pure" signing with a context string
+//   - external, preHash   HashML-DSA / HashSLH-DSA with the named pre-hash function
+// Randomised sigGen supplies the signing randomness (rnd / additionalRandomness), so
+// every generated signature is compared byte for byte, like the deterministic case.
+//
+// noble refuses, by design, to pre-hash with a hash function weaker than the parameter
+// set (for example SHA2-224 with ML-DSA-87). The NIST vector set includes those
+// combinations. They are recorded as skipped with PREHASH_POLICY_SKIP_REASON, never
+// as passed, and they do not count as attempted in the published pass figures.
+
+interface NobleSignerSurface {
+	sign(msg: Uint8Array, secretKey: Uint8Array, opts?: Record<string, unknown>): Uint8Array;
+	verify(
+		sig: Uint8Array,
+		msg: Uint8Array,
+		publicKey: Uint8Array,
+		opts?: Record<string, unknown>,
+	): boolean;
+}
+
+interface NobleDsaSurface extends NobleSignerSurface {
+	keygen(seed?: Uint8Array): { publicKey: Uint8Array; secretKey: Uint8Array };
+	internal: NobleSignerSurface;
+	prehash(hash: unknown): NobleSignerSurface;
+}
+
+const PREHASH_BY_NAME: Record<string, unknown> = {
+	"SHA2-224": sha224,
+	"SHA2-256": sha256,
+	"SHA2-384": sha384,
+	"SHA2-512": sha512,
+	"SHA2-512/224": sha512_224,
+	"SHA2-512/256": sha512_256,
+	"SHA3-224": sha3_224,
+	"SHA3-256": sha3_256,
+	"SHA3-384": sha3_384,
+	"SHA3-512": sha3_512,
+	// FIPS 204 Section 5.4 and FIPS 205 Section 10.2: SHAKE128 pre-hash output is
+	// 256 bits and SHAKE256 is 512 bits.
+	"SHAKE-128": shake128_32,
+	"SHAKE-256": shake256_64,
+};
+
+const PREHASH_POLICY_SKIP_REASON =
+	"provider policy: pre-hash security strength below the parameter set (not supported by QNSI)";
+const PREHASH_POLICY_ERROR = /security strength too low/;
+
+function nobleDsaFor(parameterSet: string): NobleDsaSurface | undefined {
+	const impl = parameterSet.startsWith("ML-DSA-")
+		? ML_DSA_BY_PARAMSET[parameterSet]
+		: SLH_DSA_BY_PARAMSET[parameterSet];
+	return impl as unknown as NobleDsaSurface | undefined;
+}
+
+interface SignatureGroupFields {
+	readonly signatureInterface?: string;
+	readonly preHash?: string;
+	readonly externalMu?: boolean;
+	readonly deterministic?: boolean;
+	readonly keyFormat?: string;
+}
+
+function signatureCall(
+	impl: NobleDsaSurface,
+	group: SignatureGroupFields,
+	test: VectorTest,
+): { signer: NobleSignerSurface; message: Uint8Array; opts: Record<string, unknown> } {
+	if (group.signatureInterface === "internal") {
+		return group.externalMu
+			? {
+					signer: impl.internal,
+					message: hexToBytes(String(test["mu"])),
+					opts: { externalMu: true },
+				}
+			: { signer: impl.internal, message: hexToBytes(String(test["message"])), opts: {} };
+	}
+	const opts = { context: hexToBytes(String(test["context"] ?? "")) };
+	if (group.preHash === "preHash") {
+		const hashName = String(test["hashAlg"]);
+		const hash = PREHASH_BY_NAME[hashName];
+		if (!hash) throw new Error(`unsupported pre-hash ${hashName}`);
+		return { signer: impl.prehash(hash), message: hexToBytes(String(test["message"])), opts };
+	}
+	return { signer: impl, message: hexToBytes(String(test["message"])), opts };
+}
+
+function runSignatureOperation(
+	algorithm: "ML-DSA" | "SLH-DSA",
+	operation: "sigGen" | "sigVer",
+	vectorDirectory: string,
+	prompt: VectorFile,
+	expected: VectorFile,
+): PerOperationResult {
+	const t0 = Date.now();
+	const groups: PerGroupResult[] = [];
+	let total = 0;
+	let passed = 0;
+	let failed = 0;
+	let skipped = 0;
+
+	for (let gi = 0; gi < prompt.testGroups.length; gi++) {
+		const pg = prompt.testGroups[gi];
+		const eg = expected.testGroups[gi];
+		if (!pg || !eg) continue;
+		const fields = pg as VectorGroup & SignatureGroupFields;
+		const parameterSet = pg.parameterSet ?? "?";
+		const impl = nobleDsaFor(parameterSet);
+		let gPassed = 0;
+		let gFailed = 0;
+		let gSkipped = 0;
+		let skipReason: string | undefined;
+		let firstFailure: { tcId: number; reason: string } | undefined;
+		const testsToRun = FAST ? pg.tests.slice(0, 1) : pg.tests;
+
+		for (let ti = 0; ti < testsToRun.length; ti++) {
+			const pt = testsToRun[ti] as VectorTest;
+			const et = eg.tests[ti] as VectorTest;
+			if (!impl || !et) {
+				gSkipped++;
+				skipReason ??= impl ? "missing expected result" : `no implementation for ${parameterSet}`;
+				continue;
+			}
+			try {
+				const { signer, message, opts } = signatureCall(impl, fields, pt);
+				let ok: boolean;
+				let reason = "";
+				if (operation === "sigVer") {
+					const got = signer.verify(
+						hexToBytes(String(pt["signature"])),
+						message,
+						hexToBytes(String(pt["pk"])),
+						opts,
+					);
+					ok = got === et["testPassed"];
+					reason = `expected testPassed=${String(et["testPassed"])}, got ${got}`;
+				} else {
+					const secretKey =
+						fields.keyFormat === "seed"
+							? impl.keygen(hexToBytes(String(pt["seed"]))).secretKey
+							: hexToBytes(String(pt["sk"]));
+					const entropy = fields.deterministic
+						? false
+						: hexToBytes(String(pt["rnd"] ?? pt["additionalRandomness"]));
+					const signature = signer.sign(message, secretKey, { ...opts, extraEntropy: entropy });
+					ok = bytesEqual(signature, hexToBytes(String(et["signature"])));
+					reason = "signature mismatch";
+				}
+				if (ok) gPassed++;
+				else {
+					gFailed++;
+					firstFailure ??= { tcId: pt.tcId, reason };
+				}
+			} catch (err) {
+				const message = err instanceof Error ? err.message : String(err);
+				if (PREHASH_POLICY_ERROR.test(message)) {
+					gSkipped++;
+					skipReason = PREHASH_POLICY_SKIP_REASON;
+					continue;
+				}
+				gFailed++;
+				firstFailure ??= { tcId: pt.tcId, reason: message };
+			}
+		}
+
+		const skippedByFast = FAST ? pg.tests.length - testsToRun.length : 0;
+		groups.push({
+			tgId: pg.tgId,
+			parameterSet,
+			testType: pg.testType,
+			totalTests: pg.tests.length,
+			passed: gPassed,
+			failed: gFailed,
+			skipped: gSkipped + skippedByFast,
+			firstFailure,
+			...(skipReason ? { skipReason } : {}),
+		});
+		total += pg.tests.length;
+		passed += gPassed;
+		failed += gFailed;
+		skipped += gSkipped + skippedByFast;
+	}
+
+	return {
+		algorithm,
+		operation,
+		vectorDirectory,
+		groups,
+		totalTests: total,
+		passed,
+		failed,
+		skipped,
+		durationMs: Date.now() - t0,
+	};
+}
+
+// FIPS203-tr1 adds a keyFormat per group: "seed" supplies (d, z) instead of an
+// expanded decapsulation key, so the key is derived with ML-KEM.KeyGen_internal.
+function runMlKemEncapDecapTr1(prompt: VectorFile, expected: VectorFile): PerOperationResult {
+	const t0 = Date.now();
+	const groups: PerGroupResult[] = [];
+	let total = 0;
+	let passed = 0;
+	let failed = 0;
+
+	for (let gi = 0; gi < prompt.testGroups.length; gi++) {
+		const pg = prompt.testGroups[gi];
+		const eg = expected.testGroups[gi];
+		if (!pg || !eg) continue;
+		const parameterSet = pg.parameterSet ?? "?";
+		const impl = ML_KEM_BY_PARAMSET[parameterSet];
+		const keyFormat = (pg as VectorGroup & SignatureGroupFields).keyFormat;
+		let gPassed = 0;
+		let gFailed = 0;
+		let firstFailure: { tcId: number; reason: string } | undefined;
+
+		for (let ti = 0; ti < pg.tests.length; ti++) {
+			const pt = pg.tests[ti] as VectorTest;
+			const et = eg.tests[ti] as VectorTest;
+			try {
+				if (!impl || !et)
+					throw new Error(`no implementation or expected result for ${parameterSet}`);
+				const decapsulationKey = (): Uint8Array =>
+					keyFormat === "seed"
+						? impl.keygen(
+								new Uint8Array([...hexToBytes(String(pt["d"])), ...hexToBytes(String(pt["z"]))]),
+							).secretKey
+						: hexToBytes(String(pt["dk"]));
+				let ok: boolean;
+				if (pg.function === "encapsulation") {
+					const { cipherText, sharedSecret } = impl.encapsulate(
+						hexToBytes(String(pt["ek"])),
+						hexToBytes(String(pt["m"])),
+					);
+					ok =
+						bytesEqual(cipherText, hexToBytes(String(et["c"]))) &&
+						bytesEqual(sharedSecret, hexToBytes(String(et["k"])));
+				} else if (pg.function === "decapsulation") {
+					ok = bytesEqual(
+						impl.decapsulate(hexToBytes(String(pt["c"])), decapsulationKey()),
+						hexToBytes(String(et["k"])),
+					);
+				} else if (pg.function === "encapsulationKeyCheck") {
+					let accepted = true;
+					try {
+						impl.encapsulate(hexToBytes(String(pt["ek"])), new Uint8Array(32));
+					} catch {
+						accepted = false;
+					}
+					ok = accepted === et["testPassed"];
+				} else if (pg.function === "decapsulationKeyCheck") {
+					let accepted = true;
+					try {
+						impl.decapsulate(
+							new Uint8Array(
+								(impl as unknown as { lengths: { cipherText?: number } }).lengths.cipherText ?? 0,
+							),
+							decapsulationKey(),
+						);
+					} catch {
+						accepted = false;
+					}
+					ok = accepted === et["testPassed"];
+				} else {
+					throw new Error(`unknown ML-KEM function ${String(pg.function)}`);
+				}
+				if (ok) gPassed++;
+				else {
+					gFailed++;
+					firstFailure ??= { tcId: pt.tcId, reason: `${pg.function} mismatch` };
+				}
+			} catch (err) {
+				gFailed++;
+				firstFailure ??= {
+					tcId: pt.tcId,
+					reason: err instanceof Error ? err.message : String(err),
+				};
+			}
+		}
+
+		groups.push({
+			tgId: pg.tgId,
+			parameterSet,
+			testType: pg.testType,
+			totalTests: pg.tests.length,
+			passed: gPassed,
+			failed: gFailed,
+			skipped: 0,
+			firstFailure,
+		});
+		total += pg.tests.length;
+		passed += gPassed;
+		failed += gFailed;
+	}
+
+	return {
+		algorithm: "ML-KEM",
+		operation: "encapDecap-tr1",
+		vectorDirectory: "ML-KEM-encapDecap-FIPS203-tr1",
+		groups,
+		totalTests: total,
+		passed,
+		failed,
+		skipped: 0,
+		durationMs: Date.now() - t0,
+	};
+}
+
 const LIBOQS_SIG_DERAND_GAP_MSG =
 	"liboqs 0.16.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA " +
 	"keypair generation in liboqs uses internal randombytes(); there is no " +
@@ -1104,6 +1429,25 @@ interface AcvpEvidence {
 	readonly digest: string;
 }
 
+/**
+ * Project the evidence onto its claim-bearing fields for digesting.
+ * Volatile by design: generatedAt, durationMs, and the environment block.
+ */
+function stripVolatile<T>(value: T): T {
+	if (Array.isArray(value)) {
+		return value.map((entry) => stripVolatile(entry)) as unknown as T;
+	}
+	if (value && typeof value === "object") {
+		const out: Record<string, unknown> = {};
+		for (const [key, entry] of Object.entries(value as Record<string, unknown>)) {
+			if (key === "generatedAt" || key === "durationMs" || key === "environment") continue;
+			out[key] = stripVolatile(entry);
+		}
+		return out as unknown as T;
+	}
+	return value;
+}
+
 // ─────────────────────────────────────────────────────────────────────
 //             Audit-service POST (optional, behind flag)
 // ─────────────────────────────────────────────────────────────────────
@@ -1295,6 +1639,32 @@ async function main(): Promise<void> {
 	const mlKemEncapDecapVec = wantsFips203 ? await loadAlgorithm("ML-KEM-encapDecap-FIPS203") : null;
 	const mlDsaKeyGenVec = wantsFips204 ? await loadAlgorithm("ML-DSA-keyGen-FIPS204") : null;
 	const slhDsaKeyGenVec = wantsFips205 ? await loadAlgorithm("SLH-DSA-keyGen-FIPS205") : null;
+	const mlKemEncapDecapTr1Vec = wantsFips203
+		? await loadAlgorithm("ML-KEM-encapDecap-FIPS203-tr1")
+		: null;
+	const signatureSets = [
+		...(wantsFips204
+			? ([
+					["ML-DSA", "sigVer", "ML-DSA-sigVer-FIPS204"],
+					["ML-DSA", "sigGen", "ML-DSA-sigGen-FIPS204"],
+					["ML-DSA", "sigGen", "ML-DSA-sigGen-FIPS204-tr1"],
+				] as const)
+			: []),
+		...(wantsFips205
+			? ([
+					["SLH-DSA", "sigVer", "SLH-DSA-sigVer-FIPS205"],
+					["SLH-DSA", "sigGen", "SLH-DSA-sigGen-FIPS205"],
+				] as const)
+			: []),
+	];
+	const signatureVecs = await Promise.all(
+		signatureSets.map(async ([algorithm, operation, dir]) => ({
+			algorithm,
+			operation,
+			dir,
+			vec: await loadAlgorithm(dir),
+		})),
+	);
 
 	// ─── Noble provider (reference / browser SDK / cross-verification) ───
 	const nobleResults: PerOperationResult[] = [];
@@ -1326,6 +1696,22 @@ async function main(): Promise<void> {
 			const r = nobleResults[nobleResults.length - 1];
 			console.log(
 				`   ${r?.passed}/${r?.totalTests} passed, ${r?.skipped} skipped (${r?.durationMs}ms)`,
+			);
+		}
+		if (mlKemEncapDecapTr1Vec) {
+			console.log("─ FIPS 203 (ML-KEM) encapDecap FIPS203-tr1 (seed and expanded keys)…");
+			nobleResults.push(
+				runMlKemEncapDecapTr1(mlKemEncapDecapTr1Vec.prompt, mlKemEncapDecapTr1Vec.expected),
+			);
+			const r = nobleResults[nobleResults.length - 1];
+			console.log(`   ${r?.passed}/${r?.totalTests} passed (${r?.durationMs}ms)`);
+		}
+		for (const { algorithm, operation, dir, vec } of signatureVecs) {
+			console.log(`─ ${algorithm} ${operation} (${dir})${FAST ? " (FAST)" : ""}…`);
+			nobleResults.push(runSignatureOperation(algorithm, operation, dir, vec.prompt, vec.expected));
+			const r = nobleResults[nobleResults.length - 1];
+			console.log(
+				`   ${r?.passed} passed / ${r?.failed} failed / ${r?.skipped} skipped of ${r?.totalTests} (${r?.durationMs}ms)`,
 			);
 		}
 	}
@@ -1368,6 +1754,9 @@ async function main(): Promise<void> {
 			liboqsResults.push(
 				buildLiboqsSkippedOp("SLH-DSA", "keyGen", "SLH-DSA-keyGen-FIPS205", slhDsaKeyGenVec.prompt),
 			);
+		}
+		if (signatureVecs.length || mlKemEncapDecapTr1Vec) {
+			console.log("─ Signature sigGen/sigVer and FIPS203-tr1 - not run on liboqs (see scopeNotes)");
 		}
 	}
 
@@ -1424,6 +1813,7 @@ async function main(): Promise<void> {
 			"@heossihq/liboqs-native 0.16.0 binds OQS_KEM_keypair_derand and OQS_KEM_encaps_derand for ML-KEM ACVP coverage: keyGen (75/75) and encapsulation AFT (75/75) now run deterministically against the production engine, matching the noble figure for ML-KEM.",
 			"ACVP signature keyGen tests (ML-DSA, SLH-DSA) remain deferred because liboqs 0.16.0 upstream does NOT expose OQS_SIG_keypair_derand - the pqcrystals_ml_dsa and slh_dsa_c reference implementations only ship crypto_sign_keypair(pk, sk) using internal randombytes(). Closing this gap requires an upstream PR against github.com/open-quantum-safe/liboqs to add the seed-controlled keypair API.",
 			"The liboqs C library's own ACVP test record is maintained upstream by the Open Quantum Safe project at github.com/open-quantum-safe/liboqs.",
+			"ML-DSA and SLH-DSA sigGen/sigVer and ML-KEM FIPS203-tr1 vector sets are run on the noble provider only. The liboqs binding exposes neither the internal or external-mu signing interfaces nor seed-format ML-KEM decapsulation keys that those groups exercise.",
 		],
 	};
 
@@ -1453,13 +1843,42 @@ async function main(): Promise<void> {
 		},
 	};
 
-	// SHA-3-256 digest binds the evidence bytes for tamper-detection.
-	const json = JSON.stringify(evidence);
-	const digest = createHash("sha3-256").update(json).digest("hex");
+	// SHA-3-256 digest binds the CLAIMS, not the clock.
+	//
+	// The digest used to cover the whole document, which included generatedAt, the
+	// per-operation durationMs and the runtime environment. Those change on every
+	// run, so identical results produced a different digest on every build: a
+	// reader holding yesterday's digest could not tell "rebuilt" from "altered"
+	// without diffing every count by hand.
+	//
+	// The projection below keeps everything the document asserts - schema version,
+	// provider versions, vector source, per-group pass/fail/skip counts and the
+	// summaries - and drops the fields that vary between identical runs. Same
+	// results, same digest; different results, different digest.
+	const digest = createHash("sha3-256")
+		.update(JSON.stringify(stripVolatile(evidence)))
+		.digest("hex");
 	const finalEvidence: AcvpEvidence = { ...evidence, digest };
 
+	// Do not rewrite the committed artifact when the claims are identical. The
+	// digest is stable now, so a rebuild that re-runs the same vectors would only
+	// churn generatedAt and the per-operation timings, leaving the working tree
+	// dirty after every build for no change in what the document asserts.
 	mkdirSync(dirname(EVIDENCE_OUT), { recursive: true });
-	writeFileSync(EVIDENCE_OUT, `${JSON.stringify(finalEvidence, null, 2)}\n`);
+	// Tab indentation matches the repository formatter (biome), so a regenerated artifact passes lint.
+	const serialized = `${JSON.stringify(finalEvidence, null, "\t")}\n`;
+	const existing = existsSync(EVIDENCE_OUT) ? readFileSync(EVIDENCE_OUT, "utf8") : "";
+	let existingDigest: string | undefined;
+	try {
+		existingDigest = (JSON.parse(existing) as { digest?: string }).digest;
+	} catch {
+		existingDigest = undefined;
+	}
+	if (existingDigest === digest) {
+		console.log(`   Evidence unchanged (digest ${digest.slice(0, 16)}); file left as committed.`);
+	} else {
+		writeFileSync(EVIDENCE_OUT, serialized);
+	}
 
 	console.log("");
 	console.log("─ Summary (per provider)");

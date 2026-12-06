@@ -1,3 +1,4 @@
+import { getAlgorithmLifecycle } from "./algorithm-lifecycle.js";
 import type { PqcAlgorithm } from "./provider.js";
 
 /**
@@ -20,11 +21,11 @@ export const PQC_KEM_ALGORITHMS = [
 	"hqc-128",
 	"hqc-192",
 	"hqc-256",
-	// BIKE (NIST Round 4 candidate)
+	// BIKE (NIST Round 4, not selected (NIST IR 8545))
 	"bike-l1",
 	"bike-l3",
 	"bike-l5",
-	// Classic McEliece (ISO standard)
+	// Classic McEliece (ISO/IEC 18033-2:2006/Amd 2:2026; BSI advises against new use since 2026-10-01)
 	"mceliece-348864",
 	"mceliece-460896",
 	"mceliece-6688128",
@@ -50,15 +51,22 @@ export const PQC_KEM_ALGORITHMS = [
 export type PqcKemAlgorithm = (typeof PQC_KEM_ALGORITHMS)[number];
 
 /**
- * Core NIST-finalized PQC signature algorithms (FIPS 204/205 - ML-DSA, SLH-DSA).
- * These are the primary production-enforced signatures.
+ * Core NIST-finalized PQC signature algorithms: ML-DSA (FIPS 204) and SLH-DSA
+ * (FIPS 205). These are the primary production-enforced signatures.
+ *
+ * Falcon / FN-DSA is intentionally NOT in this set. FN-DSA is standardized under
+ * FIPS 206, which NIST issued only as an Initial Public Draft (submitted August
+ * 2025) with the final standard expected in 2026-2027; it is pre-standard, not
+ * finalized. Listing it as a "core NIST-finalized" signature would be a false
+ * standardization claim. Its pre-standard status is tracked in
+ * ALGORITHM_LIFECYCLE_REGISTRY (status NIST_DRAFT, "FIPS 206 (not yet published)") in
+ * algorithm-lifecycle.ts, verified against csrc.nist.gov on
+ * STANDARDS_BASELINE_VERIFIED_AT.
  */
 export const PQC_CORE_SIGNATURE_ALGORITHMS = [
 	"dilithium-2",
 	"dilithium-3",
 	"dilithium-5",
-	"falcon-512",
-	"falcon-1024",
 	"sphincs-shake-128f-simple",
 	"sphincs-shake-256f-simple",
 ] as const;
@@ -86,7 +94,7 @@ export const PQC_SIGNATURE_ALGORITHMS = [
 	"sphincs-shake-192s-simple",
 	"sphincs-shake-256f-simple",
 	"sphincs-shake-256s-simple",
-	// FN-DSA / Falcon (FIPS 206 draft)
+	// FN-DSA / Falcon (FIPS 206, not yet published)
 	"falcon-512",
 	"falcon-1024",
 	// MAYO (NIST Additional Signatures Round 2)
@@ -94,25 +102,12 @@ export const PQC_SIGNATURE_ALGORITHMS = [
 	"mayo-2",
 	"mayo-3",
 	"mayo-5",
-	// CROSS (NIST Additional Signatures Round 2)
-	"cross-rsdp-128-balanced",
-	"cross-rsdp-128-fast",
-	"cross-rsdp-128-small",
-	"cross-rsdp-192-balanced",
-	"cross-rsdp-192-fast",
-	"cross-rsdp-192-small",
-	"cross-rsdp-256-balanced",
-	"cross-rsdp-256-fast",
-	"cross-rsdp-256-small",
-	"cross-rsdpg-128-balanced",
-	"cross-rsdpg-128-fast",
-	"cross-rsdpg-128-small",
-	"cross-rsdpg-192-balanced",
-	"cross-rsdpg-192-fast",
-	"cross-rsdpg-192-small",
-	"cross-rsdpg-256-balanced",
-	"cross-rsdpg-256-fast",
-	"cross-rsdpg-256-small",
+	// CROSS removed by HEOSSI product decision (2026-11-04): QNSI has no external
+	// tenants requiring it. CROSS is an active NIST Additional Digital Signature
+	// Schemes (onramp) Round 2 candidate (code-based, NIST IR 8528); it is not
+	// NIST-standardized and was never a QNSI default or an enforced tier algorithm.
+	// Source: https://csrc.nist.gov/projects/pqc-dig-sig/round-2-additional-signatures
+	// (verified 2026-11-05).
 	// UOV (NIST Additional Signatures Round 2)
 	"ov-Is",
 	"ov-Ip",
@@ -139,8 +134,62 @@ export const PQC_SIGNATURE_ALGORITHMS = [
 	"snova-49-11-3",
 	"snova-60-10-4",
 	"snova-29-6-5",
+	// MQOM (MQ on my Mind) - NIST Additional Digital Signature Schemes Round 3
+	// candidate (NIST IR 8610, selected 2026-05-14). Multivariate-quadratic based.
+	// Available in the pinned liboqs 0.16.0 build (sig_mqom.h; MQOMv2 Round 2
+	// implementation, upstream commit ec6b7fa). Registered as status NIST_DRAFT in
+	// algorithm-lifecycle.ts so it sits in the extended pool only: it never
+	// satisfies the standardized pool, is never a default, and requires a
+	// time-bounded DraftOptIn to be admitted (assurance-resolver.ts in
+	// @heossihq/qnsi-security). Claimed NIST category per the MQOM v2 specification
+	// (cat1 -> level 1, cat3 -> level 3, cat5 -> level 5).
+	// Sources: https://csrc.nist.gov/Projects/pqc-dig-sig/round-3-additional-signatures
+	// and https://csrc.nist.gov/pubs/ir/8610/final (candidate list) and
+	// https://openquantumsafe.org/liboqs/algorithms/sig/mqom (parameter sets /
+	// claimed levels), all verified 2026-11-05.
+	"mqom2-cat1-gf16-fast-r3",
+	"mqom2-cat1-gf16-fast-r5",
+	"mqom2-cat1-gf16-short-r3",
+	"mqom2-cat1-gf16-short-r5",
+	"mqom2-cat3-gf16-fast-r3",
+	"mqom2-cat3-gf16-fast-r5",
+	"mqom2-cat3-gf16-short-r3",
+	"mqom2-cat3-gf16-short-r5",
+	"mqom2-cat5-gf16-fast-r3",
+	"mqom2-cat5-gf16-fast-r5",
+	"mqom2-cat5-gf16-short-r3",
+	"mqom2-cat5-gf16-short-r5",
 ] as const;
 export type PqcSignatureAlgorithm = (typeof PQC_SIGNATURE_ALGORITHMS)[number];
+
+/**
+ * Ascon lightweight symmetric family (NIST SP 800-232, final 2025-08-13).
+ *
+ * These are symmetric AEAD / hash / XOF primitives, NOT post-quantum KEMs or
+ * signatures, so they are kept in their own list and are deliberately absent from
+ * PQC_KEM_ALGORITHMS / PQC_SIGNATURE_ALGORITHMS and from the 72-algorithm PQC
+ * catalog count. They are tagged `lightweight`, OFF by default in policy tiers,
+ * and opt-in for constrained (IoT / OT) use. Verified against the official NIST
+ * KATs; implemented in packages/cryptography/src/ascon. Not CMVP validated.
+ * Source: https://csrc.nist.gov/pubs/sp/800/232/final (verified 2026-11-05).
+ */
+export const ASCON_LIGHTWEIGHT_ALGORITHMS = [
+	"ascon-aead128",
+	"ascon-hash256",
+	"ascon-xof128",
+	"ascon-cxof128",
+] as const;
+export type AsconLightweightAlgorithm = (typeof ASCON_LIGHTWEIGHT_ALGORITHMS)[number];
+
+/** Tag for the Ascon family; `lightweight` per SP 800-232 (constrained devices). */
+export const ASCON_ALGORITHM_TAG = "lightweight" as const;
+
+/** Ascon is opt-in: never enabled by default in any policy tier. */
+export const ASCON_ENABLED_BY_DEFAULT = false;
+
+export function isAsconLightweightAlgorithm(value: string): value is AsconLightweightAlgorithm {
+	return (ASCON_LIGHTWEIGHT_ALGORITHMS as readonly string[]).includes(value);
+}
 
 export function isPqcKemAlgorithm(value: string): value is PqcKemAlgorithm {
 	return (PQC_KEM_ALGORITHMS as readonly string[]).includes(value);
@@ -162,6 +211,32 @@ export function isCoreKemAlgorithm(value: string): boolean {
  */
 export function isCoreSignatureAlgorithm(value: string): boolean {
 	return (PQC_CORE_SIGNATURE_ALGORITHMS as readonly string[]).includes(value);
+}
+
+/**
+ * Whether an algorithm is pre-standard: NIST has selected or drafted it but has
+ * not published a final standard for it. This is the single truthful gate for
+ * keeping pre-standard algorithms out of any tier or posture that claims to be
+ * standardized-only.
+ *
+ * As of STANDARDS_BASELINE_VERIFIED_AT (see algorithm-lifecycle.ts, verified
+ * against csrc.nist.gov) this is true for Falcon / FN-DSA (FIPS 206 Initial
+ * Public Draft, submitted August 2025, final expected 2026-2027) and for the
+ * HQC parameter sets (NIST-selected March 2025, draft standard pending), as
+ * well as every other NIST_DRAFT entry. It derives from
+ * ALGORITHM_LIFECYCLE_REGISTRY so the classification cannot drift from the
+ * dated lifecycle metadata.
+ *
+ * An unknown identifier is treated as pre-standard (fail closed): an algorithm
+ * NIST has not finalized must never be admitted to a standardized-only tier.
+ * Classical finalized algorithms (for example RSA or ECDSA) are standardized -
+ * their quantum-deprecation is a separate axis handled by
+ * isAlgorithmDeprecated - so they are not reported as pre-standard here.
+ */
+export function isPreStandardPqcAlgorithm(value: string): boolean {
+	const lifecycle = getAlgorithmLifecycle(value);
+	if (!lifecycle) return true;
+	return lifecycle.status === "NIST_DRAFT";
 }
 
 export type PqcAlgorithmKind = "kem" | "signature";

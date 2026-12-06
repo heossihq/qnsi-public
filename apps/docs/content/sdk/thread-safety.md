@@ -1,4 +1,5 @@
 ---
+
 title: Thread Safety
 version: 0.2.0
 last_updated: 2026-04-30
@@ -28,17 +29,27 @@ QNSI ships SDKs in five languages: TypeScript/Node.js, Python, Go, Rust, and JVM
 import { VaultClient } from "@heossihq/qnsi";
 
 // Good: shared client
-const client = new VaultClient({ baseUrl: "https://api.qnsi.heossi.com/proxy/vault", apiKey: "<token>" });
+const client = new VaultClient({
+	baseUrl: "https://api.qnsi.heossi.com/proxy/vault",
+	apiKey: "<token>",
+});
 
-async function handler1() { await client.createSecret({ tenantId: "<uuid>", name: "s1", payload: "<base64>" }); }
-async function handler2() { await client.createSecret({ tenantId: "<uuid>", name: "s2", payload: "<base64>" }); }
+async function handler1() {
+	await client.createSecret({ tenantId: "<uuid>", name: "s1", payload: "<base64>" });
+}
+async function handler2() {
+	await client.createSecret({ tenantId: "<uuid>", name: "s2", payload: "<base64>" });
+}
 ```
 
 ```typescript
 // Bad: new client per request - wastes connections
 async function handler() {
-  const client = new VaultClient({ baseUrl: "https://api.qnsi.heossi.com/proxy/vault", apiKey: "<token>" });
-  await client.createSecret({ tenantId: "<uuid>", name: "s", payload: "<base64>" });
+	const client = new VaultClient({
+		baseUrl: "https://api.qnsi.heossi.com/proxy/vault",
+		apiKey: "<token>",
+	});
+	await client.createSecret({ tenantId: "<uuid>", name: "s", payload: "<base64>" });
 }
 ```
 

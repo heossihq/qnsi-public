@@ -12,10 +12,10 @@
 
 ### Coverage Requirements
 
-| Service Category | Lines | Branches | Functions | Statements |
-|------------------|-------|----------|-----------|------------|
-| Security-critical | 80% | 80% | 80% | 80% |
-| All others | 70% | 70% | 70% | 70% |
+| Service Category  | Lines | Branches | Functions | Statements |
+| ----------------- | ----- | -------- | --------- | ---------- |
+| Security-critical | 80%   | 80%      | 80%       | 80%        |
+| All others        | 70%   | 70%      | 70%       | 70%        |
 
 Security-critical services: `auth-service`, `vault-service`, `kms-service`, `access-control-service`, `crypto-inventory-service`, `security-monitoring-service`
 
@@ -56,12 +56,12 @@ Changes to `scripts/coverage-baseline.json` require `@heossihq/platform-leads` a
 
 All services must follow enterprise error semantics:
 
-| Status | When to use |
-|--------|-------------|
+| Status  | When to use                                             |
+| ------- | ------------------------------------------------------- |
 | **400** | Malformed request, invalid UUID, Zod validation failure |
-| **401** | Missing/invalid/expired token, authentication failed |
-| **403** | Valid token but insufficient permissions |
-| **404** | Resource not found |
+| **401** | Missing/invalid/expired token, authentication failed    |
+| **403** | Valid token but insufficient permissions                |
+| **404** | Resource not found                                      |
 | **500** | Only for true internal faults (DB down, crypto failure) |
 
 **Critical:** Client errors (invalid input, bad tokens) must **never** return 500.

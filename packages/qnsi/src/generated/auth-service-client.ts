@@ -31,14 +31,6 @@ export class AuthSurfaceClient {
 	}
 
 	/**
-	 * POST /auth/token/refresh - Refresh access token
-	 * Classification: PROTECTED.
-	 */
-	async postTokenRefresh(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/token/refresh`, body, opts);
-	}
-
-	/**
 	 * POST /auth/token/revoke - Revoke access token
 	 * Classification: PROTECTED.
 	 */
@@ -100,27 +92,11 @@ export class AuthSurfaceClient {
 	}
 
 	/**
-	 * POST /auth/login - User login
-	 * Classification: PROTECTED.
-	 */
-	async postLogin(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/login`, body, opts);
-	}
-
-	/**
 	 * POST /auth/login-identity - Identity-first login that returns either a tenant-scoped session or a workspace-selection continuation
 	 * Classification: PROTECTED.
 	 */
 	async postLoginIdentity(body?: unknown, opts?: RequestOptions): Promise<unknown> {
 		return this.internal.request("POST", `${PATH_PREFIX}/login-identity`, body, opts);
-	}
-
-	/**
-	 * POST /auth/login/select-tenant - Complete identity login by selecting an allowed workspace from a signed continuation token
-	 * Classification: PROTECTED.
-	 */
-	async postLoginSelectTenant(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/login/select-tenant`, body, opts);
 	}
 
 	/**
@@ -235,104 +211,6 @@ export class AuthSurfaceClient {
 	}
 
 	/**
-	 * POST /auth/webauthn/register/start - Start WebAuthn passkey registration
-	 * Classification: PROTECTED.
-	 */
-	async postWebauthnRegisterStart(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/webauthn/register/start`, body, opts);
-	}
-
-	/**
-	 * POST /auth/webauthn/register/complete - Complete WebAuthn passkey registration
-	 * Classification: PROTECTED.
-	 */
-	async postWebauthnRegisterComplete(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/webauthn/register/complete`, body, opts);
-	}
-
-	/**
-	 * POST /auth/webauthn/authenticate/start - Start WebAuthn passkey authentication
-	 * Classification: PROTECTED.
-	 */
-	async postWebauthnAuthenticateStart(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/webauthn/authenticate/start`, body, opts);
-	}
-
-	/**
-	 * POST /auth/webauthn/authenticate/complete - Complete WebAuthn passkey authentication
-	 * Classification: PROTECTED.
-	 */
-	async postWebauthnAuthenticateComplete(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/webauthn/authenticate/complete`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * GET /auth/webauthn/credentials/:userId - List a user's WebAuthn credentials
-	 * Classification: PROTECTED.
-	 */
-	async getWebauthnCredentialsUserId(userId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/webauthn/credentials/${encodePathSegment(userId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * DELETE /auth/webauthn/credentials/:credentialId - Delete a WebAuthn credential
-	 * Classification: PROTECTED.
-	 */
-	async deleteWebauthnCredentialsCredentialId(
-		credentialId: string,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"DELETE",
-			`${PATH_PREFIX}/webauthn/credentials/${encodePathSegment(credentialId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /auth/mfa/challenge - Start an MFA challenge
-	 * Classification: PROTECTED.
-	 */
-	async postMfaChallenge(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/mfa/challenge`, body, opts);
-	}
-
-	/**
-	 * POST /auth/mfa/verify - Verify an MFA challenge
-	 * Classification: PROTECTED.
-	 */
-	async postMfaVerify(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/mfa/verify`, body, opts);
-	}
-
-	/**
-	 * POST /auth/federation/saml/assertion - Process a SAML federation assertion
-	 * Classification: PROTECTED.
-	 */
-	async postFederationSamlAssertion(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/federation/saml/assertion`, body, opts);
-	}
-
-	/**
-	 * POST /auth/federation/oidc/callback - Process an OIDC federation callback
-	 * Classification: PROTECTED.
-	 */
-	async postFederationOidcCallback(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/federation/oidc/callback`, body, opts);
-	}
-
-	/**
 	 * POST /auth/risk/evaluate - Evaluate authentication risk score
 	 * Classification: PROTECTED.
 	 */
@@ -439,19 +317,6 @@ export class AuthSurfaceClient {
 	}
 
 	/**
-	 * GET /auth/federation/audit/cross-tenant - Operator-only cross-tenant federation activity
-	 * Classification: PROTECTED.
-	 */
-	async getFederationAuditCrossTenant(opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/federation/audit/cross-tenant`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
 	 * POST /auth/federation/audit/events - Log federation audit event
 	 * Classification: PROTECTED.
 	 */
@@ -460,14 +325,204 @@ export class AuthSurfaceClient {
 	}
 
 	/**
-	 * DELETE /auth/v1/internal/tenant/:tenantId - Internal: purge all tenant data for workspace deletion (token-gated, crypto-erase)
+	 * GET /auth/federation/providers - List federation providers (workspace administrator)
 	 * Classification: PROTECTED.
 	 */
-	async deleteInternalTenantTenantId(tenantId: string, opts?: RequestOptions): Promise<unknown> {
+	async getFederationProviders(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/federation/providers`, undefined, opts);
+	}
+
+	/**
+	 * GET /auth/federation/config/:providerId - Read a federation provider configuration with secrets redacted
+	 * Classification: PROTECTED.
+	 */
+	async getFederationConfigProviderId(providerId: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/federation/config/${encodePathSegment(providerId)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /auth/federation/config - Create a federation provider configuration
+	 * Classification: PROTECTED.
+	 */
+	async postFederationConfig(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/federation/config`, body, opts);
+	}
+
+	/**
+	 * PUT /auth/federation/config/:providerId - Update a federation provider configuration
+	 * Classification: PROTECTED.
+	 */
+	async putFederationConfigProviderId(
+		providerId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"PUT",
+			`${PATH_PREFIX}/federation/config/${encodePathSegment(providerId)}`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * DELETE /auth/federation/config/:providerId - Delete a federation provider configuration
+	 * Classification: PROTECTED.
+	 */
+	async deleteFederationConfigProviderId(
+		providerId: string,
+		opts?: RequestOptions,
+	): Promise<unknown> {
 		return this.internal.request(
 			"DELETE",
-			`${PATH_PREFIX}/v1/internal/tenant/${encodePathSegment(tenantId)}`,
+			`${PATH_PREFIX}/federation/config/${encodePathSegment(providerId)}`,
 			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /auth/federation/config/:providerId/refresh-metadata - Refresh SAML provider metadata
+	 * Classification: PROTECTED.
+	 */
+	async postFederationConfigProviderIdRefreshMetadata(
+		providerId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/federation/config/${encodePathSegment(providerId)}/refresh-metadata`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /auth/federation/oidc/start - Build an OIDC authorization URL (workspace administrator)
+	 * Classification: PROTECTED.
+	 */
+	async postFederationOidcStart(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/federation/oidc/start`, body, opts);
+	}
+
+	/**
+	 * POST /auth/federation/saml/start - Build a SAML redirect URL (workspace administrator)
+	 * Classification: PROTECTED.
+	 */
+	async postFederationSamlStart(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/federation/saml/start`, body, opts);
+	}
+
+	/**
+	 * POST /auth/federation/scim/:providerId/rotate-token - Rotate the SCIM bearer token
+	 * Classification: PROTECTED.
+	 */
+	async postFederationScimProviderIdRotateToken(
+		providerId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/federation/scim/${encodePathSegment(providerId)}/rotate-token`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /auth/federation/scim/:providerId/metadata - Read SCIM endpoint metadata (workspace administrator)
+	 * Classification: PROTECTED.
+	 */
+	async getFederationScimProviderIdMetadata(
+		providerId: string,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/federation/scim/${encodePathSegment(providerId)}/metadata`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /auth/v1/nhi/identities - List the workspace's machine identities
+	 * Classification: PROTECTED.
+	 */
+	async getNhiIdentities(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/nhi/identities`, undefined, opts);
+	}
+
+	/**
+	 * GET /auth/v1/nhi/discovery - Discover the workspace's machine identities
+	 * Classification: PROTECTED.
+	 */
+	async getNhiDiscovery(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/nhi/discovery`, undefined, opts);
+	}
+
+	/**
+	 * POST /auth/v1/service-accounts - Create a workspace service account (workspace administrator)
+	 * Classification: PROTECTED.
+	 */
+	async postServiceAccounts(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/service-accounts`, body, opts);
+	}
+
+	/**
+	 * POST /auth/v1/service-accounts/:serviceAccountId/keys - Issue a service-account key (workspace administrator)
+	 * Classification: PROTECTED.
+	 */
+	async postServiceAccountsServiceAccountIdKeys(
+		serviceAccountId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/service-accounts/${encodePathSegment(serviceAccountId)}/keys`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /auth/v1/service-accounts/:serviceAccountId/rotate-secret - Rotate a service-account secret (workspace administrator)
+	 * Classification: PROTECTED.
+	 */
+	async postServiceAccountsServiceAccountIdRotateSecret(
+		serviceAccountId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/service-accounts/${encodePathSegment(serviceAccountId)}/rotate-secret`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * PATCH /auth/v1/service-accounts/:serviceAccountId/status - Change a service account's status (workspace administrator)
+	 * Classification: PROTECTED.
+	 */
+	async patchServiceAccountsServiceAccountIdStatus(
+		serviceAccountId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"PATCH",
+			`${PATH_PREFIX}/v1/service-accounts/${encodePathSegment(serviceAccountId)}/status`,
+			body,
 			opts,
 		);
 	}

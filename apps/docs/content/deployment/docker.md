@@ -1,12 +1,15 @@
 ---
+
 title: Docker Deployment
 version: 0.0.2
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
-  - /docker-compose.yml
-  - /apps/*/src/config/env.ts
+
+- /docker-compose.yml
+- /apps/*/src/config/env.ts
+
 ---
 
 # Docker Deployment
@@ -17,17 +20,17 @@ Run QNSI services with Docker for development and testing.
 
 From `apps/*/src/config/env.ts`:
 
-| Service | Default Port |
-|---------|-------------|
-| edge-gateway | 8107 |
-| auth-service | 8081 |
-| platform-api | 8080 |
-| vault-service | 8090 |
-| storage-service | 8092 |
-| kms-service | 8095 |
-| audit-service | 8103 |
-| observability-service | 8105 |
-| crypto-inventory-service | 8115 |
+| Service                  | Default Port |
+| ------------------------ | ------------ |
+| edge-gateway             | 8107         |
+| auth-service             | 8081         |
+| platform-api             | 8080         |
+| vault-service            | 8090         |
+| storage-service          | 8092         |
+| kms-service              | 8095         |
+| audit-service            | 8103         |
+| observability-service    | 8105         |
+| crypto-inventory-service | 8115         |
 
 ## Docker Compose
 
@@ -96,6 +99,7 @@ docker compose down
 ## Starting services
 
 The docker compose file provides infra (Postgres, Redis, ClamAV). Start the Node services from the repo root:
+
 ```bash
 node scripts/dev/start-backend-cluster.mjs
 ```
@@ -103,6 +107,7 @@ node scripts/dev/start-backend-cluster.mjs
 ## Limitations
 
 Docker deployment is for:
+
 - Development
 - Testing
 - Demos
@@ -110,6 +115,7 @@ Docker deployment is for:
 **Not for production use.**
 
 Production requires:
+
 - Kubernetes deployment
 - HSM integration
 - High availability

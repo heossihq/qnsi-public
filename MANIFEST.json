@@ -4,7 +4,7 @@
       "algorithm": "SHA-256",
       "file": "SHA256SUMS"
     },
-    "fileCount": 996,
+    "fileCount": 1011,
     "generatedFiles": [
       "MANIFEST.json",
       "PACKAGE-INDEX.json",
@@ -25,7 +25,6 @@
       "liboqs-native",
       "mcp-server",
       "observability",
-      "product-facts-schema",
       "qnsi",
       "resilience",
       "sdk-activation",
@@ -37,8 +36,8 @@
     ]
   },
   "source": {
-    "generatedAt": "2026-10-21T10:00:08.977315+00:00",
+    "generatedAt": "2026-12-06T17:26:32.435391+00:00",
     "repo": "heossihq/qnsi",
-    "sha": "d1f4566b38fcf14b6b3b2d5bb4a080adba1c2309"
+    "sha": "133f15d8efc62d97db28bca4d460484729827bbc"
   }
 }

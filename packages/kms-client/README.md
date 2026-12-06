@@ -15,21 +15,18 @@ pnpm add @heossihq/qnsi-kms-client
 ```typescript
 import { HttpKmsServiceClient } from "@heossihq/qnsi-kms-client";
 
-const kms = new HttpKmsServiceClient(
-  "https://api.qnsi.heossi.com",
-  "YOUR_API_KEY",
-);
+const kms = new HttpKmsServiceClient("https://api.qnsi.heossi.com", "YOUR_API_KEY");
 
 const wrapped = await kms.wrapKey({
-  tenantId: "your-tenant-id",
-  dataKey: btoa("my-data-encryption-key"),
-  keyId: "your-kms-key-id",
+	tenantId: "your-tenant-id",
+	dataKey: btoa("my-data-encryption-key"),
+	keyId: "your-kms-key-id",
 });
 
 const unwrapped = await kms.unwrapKey({
-  tenantId: "your-tenant-id",
-  wrappedKey: wrapped.wrappedKey,
-  keyId: wrapped.keyId,
+	tenantId: "your-tenant-id",
+	wrappedKey: wrapped.wrappedKey,
+	keyId: wrapped.keyId,
 });
 ```
 
@@ -50,7 +47,7 @@ unreleased until deployment and release checks are completed.
 
 ## Requirements
 
-- Node.js >= 24.18.0 (`engines` in `package.json`; QNSI monorepo baseline)
+- Node.js >= 26.13.1 (`engines` in `package.json`; QNSI monorepo baseline)
 - A QNSI account and API key - [sign up free](https://cloud.qnsi.heossi.com/auth) with GitHub, Google, or email
 
 ## License

@@ -203,11 +203,11 @@ export const CRYPTO_POLICY_ALGORITHMS: Record<CryptoPolicyTier, TierAlgorithmCon
 			"hqc-128",
 			"hqc-192",
 			"hqc-256",
-			// BIKE (NIST Round 4 candidate)
+			// BIKE (NIST Round 4, not selected (NIST IR 8545))
 			"bike-l1",
 			"bike-l3",
 			"bike-l5",
-			// Classic McEliece (ISO standard)
+			// Classic McEliece (ISO/IEC 18033-2:2006/Amd 2:2026; BSI advises against new use since 2026-10-01)
 			"mceliece-348864",
 			"mceliece-460896",
 			"mceliece-6688128",
@@ -249,7 +249,7 @@ export const CRYPTO_POLICY_ALGORITHMS: Record<CryptoPolicyTier, TierAlgorithmCon
 			"sphincs-shake-192s-simple",
 			"sphincs-shake-256f-simple",
 			"sphincs-shake-256s-simple",
-			// FN-DSA / Falcon (FIPS 206 draft)
+			// FN-DSA / Falcon (FIPS 206, not yet published)
 			"falcon-512",
 			"falcon-1024",
 			// MAYO (NIST Additional Signatures Round 2)
@@ -257,25 +257,8 @@ export const CRYPTO_POLICY_ALGORITHMS: Record<CryptoPolicyTier, TierAlgorithmCon
 			"mayo-2",
 			"mayo-3",
 			"mayo-5",
-			// CROSS (NIST Additional Signatures Round 2)
-			"cross-rsdp-128-balanced",
-			"cross-rsdp-128-fast",
-			"cross-rsdp-128-small",
-			"cross-rsdp-192-balanced",
-			"cross-rsdp-192-fast",
-			"cross-rsdp-192-small",
-			"cross-rsdp-256-balanced",
-			"cross-rsdp-256-fast",
-			"cross-rsdp-256-small",
-			"cross-rsdpg-128-balanced",
-			"cross-rsdpg-128-fast",
-			"cross-rsdpg-128-small",
-			"cross-rsdpg-192-balanced",
-			"cross-rsdpg-192-fast",
-			"cross-rsdpg-192-small",
-			"cross-rsdpg-256-balanced",
-			"cross-rsdpg-256-fast",
-			"cross-rsdpg-256-small",
+			// CROSS removed by HEOSSI product decision (2026-11-04); see
+			// @heossihq/qnsi-cryptography pqc-standards.ts.
 			// UOV (NIST Additional Signatures Round 2)
 			"ov-Is",
 			"ov-Ip",
@@ -341,7 +324,7 @@ export const CRYPTO_POLICY_ALGORITHMS: Record<CryptoPolicyTier, TierAlgorithmCon
 
 /**
  * Mapping from internal algorithm names to NIST/standards display names.
- * Covers all 90 runtime-supported PQC algorithms (27 KEMs + 63 signatures).
+ * Covers all 72 runtime-supported PQC algorithms (27 KEMs + 45 signatures).
  * Canonical source: @heossihq/qnsi-cryptography pqc-standards.ts ALGORITHM_NIST_NAMES
  */
 export const ALGORITHM_TO_NIST: Record<string, string> = {
@@ -367,7 +350,7 @@ export const ALGORITHM_TO_NIST: Record<string, string> = {
 	"sphincs-shake-192s-simple": "SLH-DSA-SHAKE-192s",
 	"sphincs-shake-256f-simple": "SLH-DSA-SHAKE-256f",
 	"sphincs-shake-256s-simple": "SLH-DSA-SHAKE-256s",
-	// FN-DSA (FIPS 206 draft)
+	// FN-DSA (FIPS 206, not yet published)
 	"falcon-512": "FN-DSA-512",
 	"falcon-1024": "FN-DSA-1024",
 	// HQC (NIST selected March 2025; liboqs 0.16.0 updated to the 20250822 spec)
@@ -378,7 +361,7 @@ export const ALGORITHM_TO_NIST: Record<string, string> = {
 	"bike-l1": "BIKE-L1",
 	"bike-l3": "BIKE-L3",
 	"bike-l5": "BIKE-L5",
-	// Classic McEliece (ISO standard)
+	// Classic McEliece (ISO/IEC 18033-2:2006/Amd 2:2026; BSI advises against new use since 2026-10-01)
 	"mceliece-348864": "Classic-McEliece-348864",
 	"mceliece-460896": "Classic-McEliece-460896",
 	"mceliece-6688128": "Classic-McEliece-6688128",
@@ -405,25 +388,8 @@ export const ALGORITHM_TO_NIST: Record<string, string> = {
 	"mayo-2": "MAYO-2",
 	"mayo-3": "MAYO-3",
 	"mayo-5": "MAYO-5",
-	// CROSS (NIST Additional Signatures Round 2)
-	"cross-rsdp-128-balanced": "CROSS-RSDP-128-balanced",
-	"cross-rsdp-128-fast": "CROSS-RSDP-128-fast",
-	"cross-rsdp-128-small": "CROSS-RSDP-128-small",
-	"cross-rsdp-192-balanced": "CROSS-RSDP-192-balanced",
-	"cross-rsdp-192-fast": "CROSS-RSDP-192-fast",
-	"cross-rsdp-192-small": "CROSS-RSDP-192-small",
-	"cross-rsdp-256-balanced": "CROSS-RSDP-256-balanced",
-	"cross-rsdp-256-fast": "CROSS-RSDP-256-fast",
-	"cross-rsdp-256-small": "CROSS-RSDP-256-small",
-	"cross-rsdpg-128-balanced": "CROSS-RSDPG-128-balanced",
-	"cross-rsdpg-128-fast": "CROSS-RSDPG-128-fast",
-	"cross-rsdpg-128-small": "CROSS-RSDPG-128-small",
-	"cross-rsdpg-192-balanced": "CROSS-RSDPG-192-balanced",
-	"cross-rsdpg-192-fast": "CROSS-RSDPG-192-fast",
-	"cross-rsdpg-192-small": "CROSS-RSDPG-192-small",
-	"cross-rsdpg-256-balanced": "CROSS-RSDPG-256-balanced",
-	"cross-rsdpg-256-fast": "CROSS-RSDPG-256-fast",
-	"cross-rsdpg-256-small": "CROSS-RSDPG-256-small",
+	// CROSS removed by HEOSSI product decision (2026-11-04); see
+	// @heossihq/qnsi-cryptography pqc-standards.ts.
 	// UOV (NIST Additional Signatures Round 2)
 	"ov-Is": "UOV-Is",
 	"ov-Ip": "UOV-Ip",

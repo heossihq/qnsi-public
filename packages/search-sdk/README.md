@@ -16,12 +16,12 @@ pnpm add @heossihq/qnsi-search-sdk
 import { SearchClient } from "@heossihq/qnsi-search-sdk";
 
 const search = new SearchClient({
-  baseUrl: "https://api.qnsi.heossi.com",
-  apiKey: "YOUR_API_KEY",
+	baseUrl: "https://api.qnsi.heossi.com",
+	apiKey: "YOUR_API_KEY",
 });
 
 await search.indexDocuments("my-index", [
-  { id: "doc-1", content: "quantum-safe storage overview" },
+	{ id: "doc-1", content: "quantum-safe storage overview" },
 ]);
 
 const results = await search.query("my-index", { text: "post-quantum encryption" });
@@ -35,7 +35,7 @@ const results = await search.query("my-index", { text: "post-quantum encryption"
 
 ## Requirements
 
-- Node.js >= 24.18.0 (`engines` in `package.json`; QNSI monorepo baseline)
+- Node.js >= 26.13.1 (`engines` in `package.json`; QNSI monorepo baseline)
 - A QNSI account and API key - [sign up free](https://cloud.qnsi.heossi.com/auth) with GitHub, Google, or email
 
 ## License

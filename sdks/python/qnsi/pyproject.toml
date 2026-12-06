@@ -8,7 +8,7 @@ version = "0.4.3"
 description = "Official Python SDK for the QNSI Quantum-Native Security Infrastructure - post-quantum cryptography (ML-KEM, ML-DSA, SLH-DSA, Falcon via liboqs), PQC-encrypted vault, KMS, and immutable audit trails. Mirrors the @heossihq/qnsi-* TypeScript SDKs."
 readme = "README.md"
 license = { text = "Apache-2.0" }
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [
   { name = "HEOSSI (PTE.) LTD" },
 ]
@@ -40,10 +40,11 @@ classifiers = [
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Topic :: Security :: Cryptography",
   "Topic :: Software Development :: Libraries :: Python Modules",
   "Typing :: Typed",
@@ -60,9 +61,9 @@ dependencies = [
 #   - macOS:   brew install liboqs   &&  pip install 'qnsi[crypto]'
 #   - Debian:  apt install liboqs-dev && pip install 'qnsi[crypto]'
 #   - Other:   build liboqs from source (see https://github.com/open-quantum-safe/liboqs)
-# 0.16.0.1 fixes GHSA-pw23-r5gj-42g8 and declares Python >=3.10 support.
+# 0.16.0.1 fixed GHSA-pw23-r5gj-42g8 (0.16.0.2 is current) and declares Python >=3.10 support.
 crypto = [
-  "liboqs-python==0.16.0.1",
+  "liboqs-python==0.16.0.2",
 ]
 dev = [
   "pytest>=8.0",

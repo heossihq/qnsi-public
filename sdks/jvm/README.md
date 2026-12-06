@@ -50,13 +50,13 @@ Get a free API key at <https://cloud.qnsi.heossi.com/auth>.
 
 ## Design
 
-| Concern | Choice |
-|---|---|
-| Source language | Kotlin, with a Java-interop-clean public API (`@JvmStatic` / `@JvmOverloads`) |
-| Transport | OkHttp 4.12 (JVM **and** Android 21+) |
-| JSON | kotlinx.serialization (compile-time, no reflection → R8/ProGuard-clean) |
-| Errors | unchecked `QnsiException` hierarchy (no checked-exception noise for Java) |
-| Crypto | **not in this SDK** - server-side KMS does PQC; on-device stays Bouncy Castle / OS-native |
+| Concern         | Choice                                                                                    |
+| --------------- | ----------------------------------------------------------------------------------------- |
+| Source language | Kotlin, with a Java-interop-clean public API (`@JvmStatic` / `@JvmOverloads`)             |
+| Transport       | OkHttp 5.5 (JVM **and** Android 21+)                                                      |
+| JSON            | kotlinx.serialization (compile-time, no reflection → R8/ProGuard-clean)                   |
+| Errors          | unchecked `QnsiException` hierarchy (no checked-exception noise for Java)                 |
+| Crypto          | **not in this SDK** - server-side KMS does PQC; on-device stays Bouncy Castle / OS-native |
 
 ## Usage
 
@@ -99,7 +99,6 @@ The SDK calls `POST /billing/v1/sdk/activate` with
 repository activation enums. Live enrollment and authentication still require
 independent acceptance against the deployed billing-service; source enum
 membership alone does not establish that a published client can authenticate:
-
 - `packages/sdk-activation/src/types.ts`
 - `packages/qnsi/src/_activation/types.ts`
 - `apps/billing-service/src/routes/sdk-activation-schemas.ts`

@@ -122,7 +122,7 @@ def test_missing_optional_binding_fails_with_install_hint(monkeypatch):
         return real_import(name, *args, **kwargs)
 
     monkeypatch.setattr(builtins, "__import__", missing)
-    with pytest.raises(ModuleNotFoundError, match=r"0\.16\.0\.1"):
+    with pytest.raises(ModuleNotFoundError, match=r"0\.16\.0\.2"):
         _import_oqs()
 
 

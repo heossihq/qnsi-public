@@ -1,9 +1,11 @@
 ---
+
 title: Index Encryption
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # Index Encryption
 
 Search indexes are encrypted to protect query patterns.
@@ -20,6 +22,7 @@ Encrypted Index Entry:
 ## Token generation
 
 Search tokens derived using:
+
 ```
 token = HMAC-SHA3-256(index_key, term)
 ```
@@ -31,6 +34,7 @@ token = HMAC-SHA3-256(index_key, term)
 ## Index key management
 
 ### Key hierarchy
+
 ```
 Tenant KEK
     ↓
@@ -40,6 +44,7 @@ Per-Index Key
 ```
 
 ### Rotation
+
 - Generate new index key
 - Re-index documents (background)
 - Old tokens invalidated
@@ -47,10 +52,12 @@ Per-Index Key
 ## Query privacy
 
 ### What server learns
+
 - Number of matching documents
 - Access pattern (which tokens queried)
 
 ### What server doesn't learn
+
 - Plaintext query terms
 - Document contents
 - Non-matching terms
@@ -58,17 +65,19 @@ Per-Index Key
 ## Leakage mitigation
 
 ### Padding
+
 - Fixed-size tokens
 - Dummy entries
 
 ### Obfuscation
+
 - Query batching
 - Decoy queries
 
 ## Performance
 
-| Operation | Overhead |
-|-----------|----------|
-| Index write | ~5ms per term |
-| Index read | ~2ms per token |
+| Operation   | Overhead                             |
+| ----------- | ------------------------------------ |
+| Index write | ~5ms per term                        |
+| Index read  | ~2ms per token                       |
 | Re-indexing | Background, hours for large datasets |

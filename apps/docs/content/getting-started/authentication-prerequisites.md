@@ -1,9 +1,11 @@
 ---
+
 title: Authentication Prerequisites
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # Authentication Prerequisites
 
 Most protected QNSI endpoints require authentication via a Bearer token.
@@ -40,6 +42,7 @@ Access tokens are typically PQC-signed JWTs containing:
 ## Required headers
 
 For tenant-scoped API calls through the edge-gateway:
+
 ```
 Authorization: Bearer <access_token>
 x-qnsp-tenant: <tenant_uuid>
@@ -49,6 +52,7 @@ Content-Type: application/json
 Tenant scoping is service-specific. Through the edge-gateway, many routes also accept `tenantId` as a query parameter.
 
 Some services also require a service-specific tenant header. For example, `storage-service` expects:
+
 ```
 x-tenant-id: <tenant_uuid>
 ```

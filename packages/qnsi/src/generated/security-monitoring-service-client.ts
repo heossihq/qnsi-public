@@ -23,61 +23,7 @@ export class SecurityMonitoringSurfaceClient {
 	}
 
 	/**
-	 * GET /v1/threats/:threatId - Get threat details
-	 * Classification: PROTECTED.
-	 */
-	async getThreatsThreatId(threatId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/v1/threats/${encodePathSegment(threatId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /v1/threats/:threatId/acknowledge - Acknowledge threat
-	 * Classification: PROTECTED.
-	 */
-	async postThreatsThreatIdAcknowledge(
-		threatId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/threats/${encodePathSegment(threatId)}/acknowledge`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * GET /v1/anomalies - List anomalies
-	 * Classification: PROTECTED.
-	 */
-	async getAnomalies(opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("GET", `${PATH_PREFIX}/v1/anomalies`, undefined, opts);
-	}
-
-	/**
-	 * GET /v1/security-posture - Get security posture
-	 * Classification: PROTECTED.
-	 */
-	async getSecurityPosture(opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("GET", `${PATH_PREFIX}/v1/security-posture`, undefined, opts);
-	}
-
-	/**
-	 * POST /v1/events - Ingest security event
-	 * Classification: PROTECTED.
-	 */
-	async postEvents(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/events`, body, opts);
-	}
-
-	/**
-	 * GET /security/v1/siem/destinations - List SIEM destinations (requires integration-pack addon)
+	 * GET /security/v1/siem/destinations - List SIEM destinations (Integration Pack or Security Webhooks add-on)
 	 * Classification: PROTECTED.
 	 */
 	async getSiemDestinations(opts?: RequestOptions): Promise<unknown> {
@@ -85,7 +31,7 @@ export class SecurityMonitoringSurfaceClient {
 	}
 
 	/**
-	 * POST /security/v1/siem/destinations - Register SIEM destination (requires integration-pack addon)
+	 * POST /security/v1/siem/destinations - Register SIEM destination (Integration Pack or Security Webhooks add-on)
 	 * Classification: PROTECTED.
 	 */
 	async postSiemDestinations(body?: unknown, opts?: RequestOptions): Promise<unknown> {
@@ -93,7 +39,7 @@ export class SecurityMonitoringSurfaceClient {
 	}
 
 	/**
-	 * DELETE /security/v1/siem/destinations/:destinationId - Remove SIEM destination (requires integration-pack addon)
+	 * DELETE /security/v1/siem/destinations/:destinationId - Remove SIEM destination (Integration Pack or Security Webhooks add-on)
 	 * Classification: PROTECTED.
 	 */
 	async deleteSiemDestinationsDestinationId(
@@ -109,7 +55,7 @@ export class SecurityMonitoringSurfaceClient {
 	}
 
 	/**
-	 * POST /security/v1/siem/dispatch - Dispatch security event to SIEM (requires integration-pack addon)
+	 * POST /security/v1/siem/dispatch - Dispatch security event to SIEM (Integration Pack or Security Webhooks add-on)
 	 * Classification: PROTECTED.
 	 */
 	async postSiemDispatch(body?: unknown, opts?: RequestOptions): Promise<unknown> {
@@ -117,7 +63,7 @@ export class SecurityMonitoringSurfaceClient {
 	}
 
 	/**
-	 * POST /security/v1/siem/format - Format security event for SIEM output (requires integration-pack addon)
+	 * POST /security/v1/siem/format - Format security event for SIEM output (Integration Pack or Security Webhooks add-on)
 	 * Classification: PROTECTED.
 	 */
 	async postSiemFormat(body?: unknown, opts?: RequestOptions): Promise<unknown> {
@@ -541,5 +487,245 @@ export class SecurityMonitoringSurfaceClient {
 			undefined,
 			opts,
 		);
+	}
+
+	/**
+	 * GET /security/v1/alerts - List alerts
+	 * Classification: PROTECTED.
+	 */
+	async getAlerts(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/alerts`, undefined, opts);
+	}
+
+	/**
+	 * GET /security/v1/breaches - List breaches
+	 * Classification: PROTECTED.
+	 */
+	async getBreaches(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/breaches`, undefined, opts);
+	}
+
+	/**
+	 * GET /security/v1/breaches/:id/notification-requirements - Read a breach's notification requirements
+	 * Classification: PROTECTED.
+	 */
+	async getBreachesIdNotificationRequirements(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/breaches/${encodePathSegment(id)}/notification-requirements`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /security/v1/breaches - Record a breach
+	 * Classification: PROTECTED.
+	 */
+	async postBreaches(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/breaches`, body, opts);
+	}
+
+	/**
+	 * POST /security/v1/breaches/:id/notify - Record a breach notification
+	 * Classification: PROTECTED.
+	 */
+	async postBreachesIdNotify(id: string, body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/breaches/${encodePathSegment(id)}/notify`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /security/v1/crypto-monitoring/alerts - List cryptographic alerts
+	 * Classification: PROTECTED.
+	 */
+	async getCryptoMonitoringAlerts(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/crypto-monitoring/alerts`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /security/v1/crypto-monitoring/stats - Read cryptographic monitoring statistics
+	 * Classification: PROTECTED.
+	 */
+	async getCryptoMonitoringStats(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/crypto-monitoring/stats`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /security/v1/detections - Record detections
+	 * Classification: PROTECTED.
+	 */
+	async postDetections(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/detections`, body, opts);
+	}
+
+	/**
+	 * GET /security/v1/playbooks/executions/:executionId - Read a playbook execution
+	 * Classification: PROTECTED.
+	 */
+	async getPlaybooksExecutionsExecutionId(
+		executionId: string,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/playbooks/executions/${encodePathSegment(executionId)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /security/v1/remediation/executions - List remediation executions
+	 * Classification: PROTECTED.
+	 */
+	async getRemediationExecutions(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/remediation/executions`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /security/v1/remediation/rules - List remediation rules
+	 * Classification: PROTECTED.
+	 */
+	async getRemediationRules(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/remediation/rules`, undefined, opts);
+	}
+
+	/**
+	 * POST /security/v1/remediation/rules - Create a remediation rule
+	 * Classification: PROTECTED.
+	 */
+	async postRemediationRules(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/remediation/rules`, body, opts);
+	}
+
+	/**
+	 * GET /security/v1/siem/stats - Read SIEM delivery statistics
+	 * Classification: PROTECTED.
+	 */
+	async getSiemStats(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/siem/stats`, undefined, opts);
+	}
+
+	/**
+	 * PATCH /security/v1/siem/destinations/:destinationId - Update a SIEM destination
+	 * Classification: PROTECTED.
+	 */
+	async patchSiemDestinationsDestinationId(
+		destinationId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"PATCH",
+			`${PATH_PREFIX}/v1/siem/destinations/${encodePathSegment(destinationId)}`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /security/v1/status - Read the workspace security status
+	 * Classification: PROTECTED.
+	 */
+	async getStatus(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/status`, undefined, opts);
+	}
+
+	/**
+	 * GET /security/v1/threat-intel/feeds - List threat-intelligence feeds
+	 * Classification: PROTECTED.
+	 */
+	async getThreatIntelFeeds(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/threat-intel/feeds`, undefined, opts);
+	}
+
+	/**
+	 * POST /security/v1/threat-intel/feeds - Add a threat-intelligence feed
+	 * Classification: PROTECTED.
+	 */
+	async postThreatIntelFeeds(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/threat-intel/feeds`, body, opts);
+	}
+
+	/**
+	 * POST /security/v1/threat-intel/feeds/:feedId/refresh - Refresh a threat-intelligence feed
+	 * Classification: PROTECTED.
+	 */
+	async postThreatIntelFeedsFeedIdRefresh(
+		feedId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/threat-intel/feeds/${encodePathSegment(feedId)}/refresh`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /security/v1/threat-intel/indicators - List threat indicators
+	 * Classification: PROTECTED.
+	 */
+	async getThreatIntelIndicators(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/threat-intel/indicators`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /security/v1/threat-intel/indicators - Add threat indicators
+	 * Classification: PROTECTED.
+	 */
+	async postThreatIntelIndicators(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/threat-intel/indicators`, body, opts);
+	}
+
+	/**
+	 * GET /security/v1/threat-intel/stats - Read threat-intelligence statistics
+	 * Classification: PROTECTED.
+	 */
+	async getThreatIntelStats(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/threat-intel/stats`, undefined, opts);
+	}
+
+	/**
+	 * POST /security/v1/threat-intel/check - Check one indicator
+	 * Classification: PROTECTED.
+	 */
+	async postThreatIntelCheck(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/threat-intel/check`, body, opts);
+	}
+
+	/**
+	 * POST /security/v1/threat-intel/bulk-check - Check many indicators
+	 * Classification: PROTECTED.
+	 */
+	async postThreatIntelBulkCheck(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/threat-intel/bulk-check`, body, opts);
 	}
 }

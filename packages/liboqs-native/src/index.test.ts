@@ -30,6 +30,27 @@ describe("liboqs native binding", () => {
 		expect(liboqs.hasOpenSslErrorQueueEntries()).toBe(false);
 	});
 
+	it("reports enabled stateful signatures and their verify-only capability", () => {
+		const statefulAlgorithms = liboqs.getSupportedStatefulSignatures();
+		expect(statefulAlgorithms.length).toBeGreaterThan(0);
+		expect(liboqs.statefulKeygenAndSignSupported()).toBe(false);
+
+		for (const algorithm of statefulAlgorithms) {
+			expect(liboqs.isStatefulSignatureSupported(algorithm)).toBe(true);
+		}
+
+		const verifier = new liboqs.SigStfl(statefulAlgorithms[0]!);
+		try {
+			const details = verifier.details();
+			expect(statefulAlgorithms).toContain(details.name);
+			expect(details.keygenAndSignSupported).toBe(false);
+			expect(details.lengthPublicKey).toBeGreaterThan(0);
+			expect(details.lengthSignature).toBeGreaterThan(0);
+		} finally {
+			verifier.free();
+		}
+	});
+
 	it("performs real ML-KEM key generation, encapsulation, and decapsulation", () => {
 		const kem = new liboqs.KEM(ML_KEM_ALGORITHM);
 

@@ -37,7 +37,6 @@
 ### Minor Changes
 
 - Enforce mandatory API key at SDK construction time (BREAKING)
-
   - All SDK clients (except @heossihq/qnsi-browser) now require `apiKey` at
     construction time. Constructors throw a clear error with signup URL,
     free tier details, and documentation link if apiKey is missing or empty.
@@ -63,7 +62,6 @@
 - be1dd80: Automated changeset generated for staged code updates to keep release workflows fully synchronized.
 - 4315709: Automated changeset generated for staged code updates to keep release workflows fully synchronized.
 - Enterprise-grade SDK hardening across all API-calling SDKs:
-
   1. **Constructor validation**: Runtime guards for required API key/token with developer-friendly error messages
   2. **HTTPS enforcement**: All SDKs reject non-HTTPS baseUrl in production (HTTP allowed only for localhost in development/test)
   3. **Rate limiting with retry**: 429 handling with Retry-After header support, exponential backoff (2^attempt \* baseDelay, capped 30s), configurable maxRetries (default 3) and retryDelayMs (default 1000)
@@ -85,7 +83,6 @@
 - New SDK: @heossihq/qnsi-crypto-inventory-sdk
 
   TypeScript client for the crypto-inventory-service API. Provides:
-
   - Cryptographic asset discovery and inventory management
   - PQC migration status tracking
   - Asset statistics and filtering
@@ -93,7 +90,6 @@
   - NIST algorithm name conversion utilities
 
   Key APIs:
-
   - `listAssets()` - List assets with filters
   - `getAsset()` - Get asset details
   - `getAssetStats()` - Get aggregated statistics

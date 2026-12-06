@@ -1,12 +1,15 @@
 ---
+
 title: Source-Code Cryptography Scanning
 description: Find classical, post-quantum, and hybrid cryptography usage without uploading source code.
-last_updated: 2026-07-20
+last_updated: 2026-11-03
 source_files:
-  - /packages/qnsi/src/code-scan/
-  - /packages/qnsi/src/cli/commands/crypto-scan.ts
-  - /apps/crypto-inventory-service/src/routes/code-scan-reports.ts
-  - /apps/crypto-inventory-service/src/connectors/code-repo-connector.ts
+
+- /packages/qnsi/src/code-scan/
+- /packages/qnsi/src/cli/commands/crypto-scan.ts
+- /apps/crypto-inventory-service/src/routes/code-scan-reports.ts
+- /apps/crypto-inventory-service/src/connectors/code-repo-connector.ts
+
 ---
 
 # Source-Code Cryptography Scanning
@@ -25,7 +28,7 @@ contents or matched source lines.
 Install the published QNSI SDK/CLI:
 
 ```bash
-pnpm add -g @heossihq/qnsi@0.6.0
+pnpm add -g @heossihq/qnsi@0.7.0
 qnsi crypto scan ./ --format table
 ```
 

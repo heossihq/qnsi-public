@@ -37,7 +37,6 @@
 ### Minor Changes
 
 - Enforce mandatory API key at SDK construction time (BREAKING)
-
   - All SDK clients (except @heossihq/qnsi-browser) now require `apiKey` at
     construction time. Constructors throw a clear error with signup URL,
     free tier details, and documentation link if apiKey is missing or empty.
@@ -61,7 +60,6 @@
 - a0ccc65: feat: implement @heossihq/qnsi-browser with browser-side PQC encryption
 
   Phase 1-2 of browser-side PQC encryption implementation:
-
   - Noble PQC provider (packages/cryptography/src/providers/noble.ts): pure JS implementation
     supporting 18 FIPS algorithms (ML-KEM, ML-DSA, SLH-DSA) via @noble/post-quantum
   - Browser SDK (packages/browser-sdk): client-side encryption (CSE) with ML-KEM + AES-256-GCM,
@@ -73,7 +71,6 @@
 - b7599c7: Automated changeset generated for staged code updates to keep release workflows fully synchronized.
 - be1dd80: Automated changeset generated for staged code updates to keep release workflows fully synchronized.
 - Enterprise-grade SDK hardening across all API-calling SDKs:
-
   1. **Constructor validation**: Runtime guards for required API key/token with developer-friendly error messages
   2. **HTTPS enforcement**: All SDKs reject non-HTTPS baseUrl in production (HTTP allowed only for localhost in development/test)
   3. **Rate limiting with retry**: 429 handling with Retry-After header support, exponential backoff (2^attempt \* baseDelay, capped 30s), configurable maxRetries (default 3) and retryDelayMs (default 1000)
@@ -94,44 +91,36 @@
 - Add tenant crypto policy integration and PQC algorithm utilities to all SDKs.
 
   ### @heossihq/qnsi-tenant-sdk
-
   - Added crypto policy management APIs: `getTenantCryptoPolicy()`, `upsertTenantCryptoPolicy()`
   - Added algorithm query methods: `getAllowedKemAlgorithms()`, `getAllowedSignatureAlgorithms()`, `getDefaultKemAlgorithm()`, `getDefaultSignatureAlgorithm()`
   - Added `CRYPTO_POLICY_ALGORITHMS` tier configurations
   - Added `toNistAlgorithmName()` and `ALGORITHM_TO_NIST` utilities
 
   ### @heossihq/qnsi-storage-sdk
-
   - Added `PqcMetadata` interface with `algorithmNist` field
   - `initiateUpload()` now returns NIST algorithm name
   - Added `toNistAlgorithmName()` utility
 
   ### @heossihq/qnsi-auth-sdk
-
   - Added `PqcSignatureMetadata` interface
   - Added `toNistAlgorithmName()` and `ALGORITHM_TO_NIST` for signature algorithms
 
   ### @heossihq/qnsi-vault-sdk
-
   - Enhanced `VaultSecretPqcMetadata` with `algorithmNist` field
   - Added `toNistAlgorithmName()` utility
 
   ### @heossihq/qnsi-kms-client
-
   - Added `KmsPqcMetadata` interface
   - `wrapKey()` now returns `algorithmNist` field
   - Added `toNistAlgorithmName()` utility
 
   ### @heossihq/qnsi-audit-sdk
-
   - Added `toNistAlgorithmName()` and `ALGORITHM_TO_NIST` for signature algorithms
 
   ### @heossihq/qnsi-access-control-sdk
-
   - Added `toNistAlgorithmName()` and `ALGORITHM_TO_NIST` for signature algorithms
 
   ### Documentation
-
   - Updated all SDK documentation with crypto policy integration examples
   - Added algorithm naming conventions (internal vs NIST)
 

@@ -113,14 +113,6 @@ export class VaultSurfaceClient {
 	}
 
 	/**
-	 * GET /v1/stats - Get usage stats
-	 * Classification: PROTECTED.
-	 */
-	async getStats(opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("GET", `${PATH_PREFIX}/v1/stats`, undefined, opts);
-	}
-
-	/**
 	 * POST /v1/dynamic-secrets/configs - Create dynamic secret configuration
 	 * Classification: PROTECTED.
 	 */
@@ -554,45 +546,6 @@ export class VaultSurfaceClient {
 	}
 
 	/**
-	 * GET /vault/internal/v2/recipients/active - Internal: return the active public Storage recipient descriptor
-	 * Classification: PROTECTED.
-	 */
-	async getInternalV2RecipientsActive(opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/internal/v2/recipients/active`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /vault/internal/v2/recipients/unwrap - Internal: unwrap a Storage recipient-envelope v2 data key
-	 * Classification: PROTECTED.
-	 */
-	async postInternalV2RecipientsUnwrap(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/internal/v2/recipients/unwrap`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * DELETE /vault/v1/internal/tenant/:tenantId - Internal: purge all tenant data for workspace deletion (token-gated, crypto-erase)
-	 * Classification: PROTECTED.
-	 */
-	async deleteInternalTenantTenantId(tenantId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"DELETE",
-			`${PATH_PREFIX}/v1/internal/tenant/${encodePathSegment(tenantId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
 	 * GET /vault/v1/secrets/:id/versions -
 	 * Classification: PROTECTED.
 	 */
@@ -601,6 +554,109 @@ export class VaultSurfaceClient {
 			"GET",
 			`${PATH_PREFIX}/v1/secrets/${encodePathSegment(id)}/versions`,
 			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * DELETE /vault/v1/versioned-secrets/retention-policies/:policyId - Delete versioned secrets retention policies policyId
+	 * Classification: PROTECTED.
+	 */
+	async deleteVersionedSecretsRetentionPoliciesPolicyId(
+		policyId: string,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"DELETE",
+			`${PATH_PREFIX}/v1/versioned-secrets/retention-policies/${encodePathSegment(policyId)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /vault/v1/secrets/:id/leases - Read secrets id leases
+	 * Classification: PROTECTED.
+	 */
+	async getSecretsIdLeases(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/secrets/${encodePathSegment(id)}/leases`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /vault/v1/secrets/stats - Read secrets stats
+	 * Classification: PROTECTED.
+	 */
+	async getSecretsStats(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/secrets/stats`, undefined, opts);
+	}
+
+	/**
+	 * GET /vault/v1/versioned-secrets - Read versioned secrets
+	 * Classification: PROTECTED.
+	 */
+	async getVersionedSecrets(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/versioned-secrets`, undefined, opts);
+	}
+
+	/**
+	 * GET /vault/v1/versioned-secrets/retention-policies - Read versioned secrets retention policies
+	 * Classification: PROTECTED.
+	 */
+	async getVersionedSecretsRetentionPolicies(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/versioned-secrets/retention-policies`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /vault/v1/leases/renew - Submit leases renew
+	 * Classification: PROTECTED.
+	 */
+	async postLeasesRenew(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/leases/renew`, body, opts);
+	}
+
+	/**
+	 * POST /vault/v1/leases/revoke - Submit leases revoke
+	 * Classification: PROTECTED.
+	 */
+	async postLeasesRevoke(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/leases/revoke`, body, opts);
+	}
+
+	/**
+	 * POST /vault/v1/secrets/:id/leases - Submit secrets id leases
+	 * Classification: PROTECTED.
+	 */
+	async postSecretsIdLeases(id: string, body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/secrets/${encodePathSegment(id)}/leases`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /vault/v1/versioned-secrets/retention-policies - Submit versioned secrets retention policies
+	 * Classification: PROTECTED.
+	 */
+	async postVersionedSecretsRetentionPolicies(
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/versioned-secrets/retention-policies`,
+			body,
 			opts,
 		);
 	}

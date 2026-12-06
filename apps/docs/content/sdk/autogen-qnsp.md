@@ -1,13 +1,16 @@
 ---
+
 title: AutoGen Integration (@heossihq/qnsi/autogen)
-version: 0.6.0
-last_updated: 2026-07-20
+version: 0.7.0
+last_updated: 2026-11-03
 copyright: © 2025-2026 HEOSSI. All rights reserved.
 license: Apache-2.0
 source_files:
-  - /packages/qnsi/package.json
-  - /packages/qnsi/src/autogen/index.ts
-  - /packages/qnsi/src/autogen/executor.ts
+
+- /packages/qnsi/package.json
+- /packages/qnsi/src/autogen/index.ts
+- /packages/qnsi/src/autogen/executor.ts
+
 ---
 
 # AutoGen Integration (`@heossihq/qnsi/autogen`)

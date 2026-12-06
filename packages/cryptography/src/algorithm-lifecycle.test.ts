@@ -96,15 +96,21 @@ describe("standards provenance", () => {
 	});
 
 	it("keeps the NIST extra-signature rounds straight as of October 2026", () => {
-		// NIST IR 8610 selected 9 Round 3 candidates; CROSS did not advance.
 		for (const algorithm of ["mayo-1", "ov-Is", "snova-24-5-4"]) {
 			expect(getAlgorithmLifecycle(algorithm)?.processStage).toContain("Round 3");
 		}
-		expect(getAlgorithmLifecycle("cross-rsdp-128-balanced")?.processStage).toContain(
-			"not advanced to Round 3",
-		);
 		expect(getAlgorithmLifecycle("falcon-1024")?.processStage).toContain("FIPS 206");
 		expect(getAlgorithmLifecycle("hqc-128")?.processStage).toContain("draft standard pending");
+	});
+
+	it("no longer carries any CROSS variant (removed by HEOSSI product decision)", () => {
+		// CROSS is an active NIST Additional Digital Signature Schemes (onramp)
+		// Round 2 candidate (NIST IR 8528); QNSI chooses not to carry it. A removed
+		// name must have no lifecycle metadata, so posture/policy fail closed on it.
+		// Source: https://csrc.nist.gov/projects/pqc-dig-sig/round-2-additional-signatures
+		for (const algorithm of ["cross-rsdp-128-balanced", "cross-rsdpg-256-small"]) {
+			expect(getAlgorithmLifecycle(algorithm)).toBeNull();
+		}
 	});
 
 	it("applies the NIST IR 8547 deprecation and removal schedule to classical algorithms", () => {
@@ -169,5 +175,23 @@ describe("NIST IR 8547 schedule helpers", () => {
 	it("removes classical algorithms after 2035 through the public check", () => {
 		const at = new Date("2035-06-01T00:00:00.000Z");
 		expect(isAlgorithmRemovedAt("rsa-2048", at)).toBe(true);
+	});
+});
+
+describe("replacement recommendations", () => {
+	it("send every deprecated classical algorithm to a parameter set at a recommended level", () => {
+		// The platform recommends categories 1, 3 and 5. ML-DSA-44 (category 2) stays supported
+		// for existing signatures but is never what a migration recommends.
+		const classical = Object.entries(ALGORITHM_LIFECYCLE_REGISTRY).filter(
+			([, entry]) => entry.replacementAlgorithm !== undefined,
+		);
+		expect(classical.length).toBeGreaterThan(0);
+		for (const [name, entry] of classical) {
+			const replacement = ALGORITHM_LIFECYCLE_REGISTRY[entry.replacementAlgorithm as string];
+			expect(replacement, `${name} replacement must be a registered algorithm`).toBeDefined();
+			expect([1, 3, 5], `${name} -> ${entry.replacementAlgorithm}`).toContain(
+				replacement?.securityLevel,
+			);
+		}
 	});
 });

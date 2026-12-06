@@ -7,7 +7,7 @@
       "registryUrl": "https://www.npmjs.com/package/@heossihq/qnsi",
       "role": "primary-sdk-and-cli",
       "source": "packages/qnsi",
-      "version": "0.7.0"
+      "version": "0.8.0"
     },
     {
       "ecosystem": "PyPI",
@@ -70,7 +70,7 @@
       "registryUrl": "https://www.npmjs.com/package/@heossihq/qnsi-mcp",
       "role": "integration-server",
       "source": "packages/mcp-server",
-      "version": "0.4.1"
+      "version": "0.5.0"
     },
     {
       "ecosystem": "npm",
@@ -79,16 +79,7 @@
       "registryUrl": "https://www.npmjs.com/package/@heossihq/qnsi-agent",
       "role": "discovery-agent",
       "source": "apps/qnsp-agent",
-      "version": "0.1.2"
-    },
-    {
-      "ecosystem": "npm",
-      "install": "pnpm add @heossihq/product-facts-schema",
-      "name": "@heossihq/product-facts-schema",
-      "registryUrl": "https://www.npmjs.com/package/@heossihq/product-facts-schema",
-      "role": "supporting-protocol",
-      "source": "packages/product-facts-schema",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ],
   "canonicalSource": "https://github.com/heossihq/qnsi-public",

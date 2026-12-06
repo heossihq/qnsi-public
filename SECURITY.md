@@ -9,7 +9,6 @@ For private/VPC/sovereign deployments, support status is defined by your contrac
 ## Reporting a Vulnerability
 
 Please report security vulnerabilities privately to:
-
 - Email: qnsi-security@heossi.com
 
 ### What to include
@@ -31,7 +30,6 @@ Please report security vulnerabilities privately to:
 ## Safe Harbor (Summary)
 
 We support good-faith security research. We will not pursue legal action against researchers who:
-
 - Test only systems they own or have explicit permission to test
 - Avoid privacy violations and accessing/modifying customer data
 - Do not perform denial-of-service (DoS) testing

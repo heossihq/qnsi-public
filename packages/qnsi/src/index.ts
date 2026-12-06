@@ -68,7 +68,16 @@ export {
 	/** @deprecated Use `QnsiClientOptions`. */
 	type QnsiClientOptions as QnspClientOptions,
 } from "./client.js";
-export { CryptoInventoryClient, type DiscoverAssetsRequest } from "./crypto-inventory.js";
+export {
+	type CreateCaRequest,
+	CryptoInventoryClient,
+	type DiscoverAssetsRequest,
+	type IssueCertificateRequest,
+	type IssueHybridCertificateRequest,
+	type PkiArtifactOptions,
+	type PkiSubjectKey,
+	type RevokeCertificateRequest,
+} from "./crypto-inventory.js";
 export {
 	QnsiApiError,
 	/** @deprecated Use `QnsiApiError`. */

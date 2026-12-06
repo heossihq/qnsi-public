@@ -17,7 +17,7 @@ import { validateKeyCustodyResource, validateUUID } from "./validation.js";
 
 /**
  * Mapping from internal algorithm names to NIST/standards display names.
- * Covers all 90 runtime-supported PQC algorithms (27 KEMs + 63 signatures).
+ * Covers all 72 runtime-supported PQC algorithms (27 KEMs + 45 signatures).
  * Canonical source: @heossihq/qnsi-cryptography pqc-standards.ts ALGORITHM_NIST_NAMES
  */
 export const ALGORITHM_TO_NIST: Record<string, string> = {
@@ -43,7 +43,7 @@ export const ALGORITHM_TO_NIST: Record<string, string> = {
 	"sphincs-shake-192s-simple": "SLH-DSA-SHAKE-192s",
 	"sphincs-shake-256f-simple": "SLH-DSA-SHAKE-256f",
 	"sphincs-shake-256s-simple": "SLH-DSA-SHAKE-256s",
-	// FN-DSA (FIPS 206 draft)
+	// FN-DSA (FIPS 206, not yet published)
 	"falcon-512": "FN-DSA-512",
 	"falcon-1024": "FN-DSA-1024",
 	// HQC (NIST selected March 2025; liboqs 0.16.0 updated to the 20250822 spec)
@@ -54,7 +54,7 @@ export const ALGORITHM_TO_NIST: Record<string, string> = {
 	"bike-l1": "BIKE-L1",
 	"bike-l3": "BIKE-L3",
 	"bike-l5": "BIKE-L5",
-	// Classic McEliece (ISO standard)
+	// Classic McEliece (ISO/IEC 18033-2:2006/Amd 2:2026; BSI advises against new use since 2026-10-01)
 	"mceliece-348864": "Classic-McEliece-348864",
 	"mceliece-460896": "Classic-McEliece-460896",
 	"mceliece-6688128": "Classic-McEliece-6688128",
@@ -81,25 +81,8 @@ export const ALGORITHM_TO_NIST: Record<string, string> = {
 	"mayo-2": "MAYO-2",
 	"mayo-3": "MAYO-3",
 	"mayo-5": "MAYO-5",
-	// CROSS (NIST Additional Signatures Round 2)
-	"cross-rsdp-128-balanced": "CROSS-RSDP-128-balanced",
-	"cross-rsdp-128-fast": "CROSS-RSDP-128-fast",
-	"cross-rsdp-128-small": "CROSS-RSDP-128-small",
-	"cross-rsdp-192-balanced": "CROSS-RSDP-192-balanced",
-	"cross-rsdp-192-fast": "CROSS-RSDP-192-fast",
-	"cross-rsdp-192-small": "CROSS-RSDP-192-small",
-	"cross-rsdp-256-balanced": "CROSS-RSDP-256-balanced",
-	"cross-rsdp-256-fast": "CROSS-RSDP-256-fast",
-	"cross-rsdp-256-small": "CROSS-RSDP-256-small",
-	"cross-rsdpg-128-balanced": "CROSS-RSDPG-128-balanced",
-	"cross-rsdpg-128-fast": "CROSS-RSDPG-128-fast",
-	"cross-rsdpg-128-small": "CROSS-RSDPG-128-small",
-	"cross-rsdpg-192-balanced": "CROSS-RSDPG-192-balanced",
-	"cross-rsdpg-192-fast": "CROSS-RSDPG-192-fast",
-	"cross-rsdpg-192-small": "CROSS-RSDPG-192-small",
-	"cross-rsdpg-256-balanced": "CROSS-RSDPG-256-balanced",
-	"cross-rsdpg-256-fast": "CROSS-RSDPG-256-fast",
-	"cross-rsdpg-256-small": "CROSS-RSDPG-256-small",
+	// CROSS removed by HEOSSI product decision (2026-11-04); see
+	// @heossihq/qnsi-cryptography pqc-standards.ts.
 	// UOV (NIST Additional Signatures Round 2)
 	"ov-Is": "UOV-Is",
 	"ov-Ip": "UOV-Ip",
@@ -172,6 +155,8 @@ export interface KmsServiceClient {
 		algorithm: string;
 		algorithmNist: string;
 		provider: string;
+		/** Version of the wrapping key that wrapped the DEK (tenant wrapping keys only). */
+		keyVersion?: number;
 	}>;
 	unwrapKey(input: {
 		tenantId: string;
@@ -197,6 +182,24 @@ export interface KmsClientOptions {
 	readonly maxRetries?: number;
 	readonly retryDelayMs?: number;
 	readonly requestTimeoutMs?: number;
+}
+
+const KMS_ERROR_CODE = /^[A-Z_]{1,64}$/u;
+
+/**
+ * A non-2xx kms-service answer to unwrapKey. `status` is the HTTP status and `code`
+ * the service's upper-case error code when it sent one (otherwise null), so callers
+ * can tell a permanent refusal from an outage. The message is unchanged.
+ */
+export class KmsApiError extends Error {
+	override readonly name = "KmsApiError";
+	constructor(
+		readonly status: number,
+		readonly code: string | null,
+		message: string,
+	) {
+		super(message);
+	}
 }
 
 export class HttpKmsServiceClient implements KmsServiceClient {
@@ -420,6 +423,7 @@ export class HttpKmsServiceClient implements KmsServiceClient {
 		algorithm: string;
 		algorithmNist: string;
 		provider: string;
+		keyVersion?: number;
 	}> {
 		validateUUID(input.tenantId, "tenantId");
 		await this.ensureActivated();
@@ -473,6 +477,7 @@ export class HttpKmsServiceClient implements KmsServiceClient {
 				wrappedKey: string;
 				algorithm: string;
 				provider: string;
+				keyVersion?: number;
 			};
 
 			return {
@@ -556,7 +561,12 @@ export class HttpKmsServiceClient implements KmsServiceClient {
 			if (!response.ok) {
 				status = "error";
 				errorMessage = `HTTP ${response.status}`;
-				throw new Error(`KMS API error: ${response.status} ${response.statusText}`);
+				const body = (await response.json().catch(() => null)) as { error?: unknown } | null;
+				throw new KmsApiError(
+					response.status,
+					typeof body?.error === "string" && KMS_ERROR_CODE.test(body.error) ? body.error : null,
+					`KMS API error: ${response.status} ${response.statusText}`,
+				);
 			}
 
 			return (await response.json()) as { dataKey: string };

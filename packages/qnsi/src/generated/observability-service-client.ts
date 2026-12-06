@@ -23,54 +23,6 @@ export class ObservabilitySurfaceClient {
 	}
 
 	/**
-	 * POST /otlp/v1/metrics - Ingest OTLP metrics
-	 * Classification: PROTECTED.
-	 */
-	async postOtlpV1Metrics(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/otlp/v1/metrics`, body, opts);
-	}
-
-	/**
-	 * POST /otlp/v1/traces - Ingest OTLP traces
-	 * Classification: PROTECTED.
-	 */
-	async postOtlpV1Traces(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/otlp/v1/traces`, body, opts);
-	}
-
-	/**
-	 * POST /otlp/v1/logs - Ingest OTLP logs
-	 * Classification: PROTECTED.
-	 */
-	async postOtlpV1Logs(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/otlp/v1/logs`, body, opts);
-	}
-
-	/**
-	 * GET /v1/metrics - Query metrics
-	 * Classification: PROTECTED.
-	 */
-	async getMetrics(opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("GET", `${PATH_PREFIX}/v1/metrics`, undefined, opts);
-	}
-
-	/**
-	 * GET /v1/traces - Query traces
-	 * Classification: PROTECTED.
-	 */
-	async getTraces(opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("GET", `${PATH_PREFIX}/v1/traces`, undefined, opts);
-	}
-
-	/**
-	 * GET /v1/alerts - List alerts
-	 * Classification: PROTECTED.
-	 */
-	async getAlerts(opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("GET", `${PATH_PREFIX}/v1/alerts`, undefined, opts);
-	}
-
-	/**
 	 * POST /observability/v1/costs/allocations - Record cost allocation
 	 * Classification: PROTECTED.
 	 */
@@ -597,5 +549,110 @@ export class ObservabilitySurfaceClient {
 	 */
 	async postDashboardsClone(body?: unknown, opts?: RequestOptions): Promise<unknown> {
 		return this.internal.request("POST", `${PATH_PREFIX}/v1/dashboards/clone`, body, opts);
+	}
+
+	/**
+	 * GET /observability/v1/slos - List service-level objectives
+	 * Classification: PROTECTED.
+	 */
+	async getSlos(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/slos`, undefined, opts);
+	}
+
+	/**
+	 * GET /observability/v1/slos/summary - Read SLO compliance
+	 * Classification: PROTECTED.
+	 */
+	async getSlosSummary(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/slos/summary`, undefined, opts);
+	}
+
+	/**
+	 * GET /observability/v1/slo-definitions - List the workspace's SLO definitions
+	 * Classification: PROTECTED.
+	 */
+	async getSloDefinitions(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/slo-definitions`, undefined, opts);
+	}
+
+	/**
+	 * POST /observability/v1/slo-definitions - Create an SLO definition
+	 * Classification: PROTECTED.
+	 */
+	async postSloDefinitions(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/slo-definitions`, body, opts);
+	}
+
+	/**
+	 * GET /observability/v1/slo-definitions/:sloId - Read an SLO definition
+	 * Classification: PROTECTED.
+	 */
+	async getSloDefinitionsSloId(sloId: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/slo-definitions/${encodePathSegment(sloId)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * PATCH /observability/v1/slo-definitions/:sloId - Update an SLO definition
+	 * Classification: PROTECTED.
+	 */
+	async patchSloDefinitionsSloId(
+		sloId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"PATCH",
+			`${PATH_PREFIX}/v1/slo-definitions/${encodePathSegment(sloId)}`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * DELETE /observability/v1/slo-definitions/:sloId - Delete an SLO definition
+	 * Classification: PROTECTED.
+	 */
+	async deleteSloDefinitionsSloId(sloId: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"DELETE",
+			`${PATH_PREFIX}/v1/slo-definitions/${encodePathSegment(sloId)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /observability/v1/slo-definitions/:sloId/measurements - List SLO measurements
+	 * Classification: PROTECTED.
+	 */
+	async getSloDefinitionsSloIdMeasurements(sloId: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/slo-definitions/${encodePathSegment(sloId)}/measurements`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /observability/v1/slo-definitions/:sloId/measurements - Record an SLO measurement
+	 * Classification: PROTECTED.
+	 */
+	async postSloDefinitionsSloIdMeasurements(
+		sloId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/slo-definitions/${encodePathSegment(sloId)}/measurements`,
+			body,
+			opts,
+		);
 	}
 }

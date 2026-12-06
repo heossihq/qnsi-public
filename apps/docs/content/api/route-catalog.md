@@ -1,5 +1,6 @@
 ---
 title: API Route Catalog
+description: "Source-level index of every QNSI API route, with method, path and handler comment, generated from service source files."
 version: 0.1.0
 last_updated: 2026-07-20
 copyright: © 2026 HEOSSI. All rights reserved.
@@ -126,8 +127,6 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | GET | `/access/v1/reviews/campaigns` | List access review campaigns |
 | POST | `/access/v1/reviews/campaigns` | Create a new access review campaign |
 | POST | `/access/v1/reviews/campaigns/:campaignId/complete` | Complete a review campaign |
-| GET | `/access/v1/reviews/campaigns/:campaignId/items` | Get review items for a campaign |
-| POST | `/access/v1/reviews/campaigns/:campaignId/items/:itemId/decision` | Submit a review decision for an item |
 | POST | `/access/v1/reviews/campaigns/:campaignId/start` | Start a review campaign (generates review items) |
 | GET | `/access/v1/reviews/stats` | Get access review statistics |
 | POST | `/access/v1/role-assignments` | Assign a role to a subject |
@@ -143,17 +142,19 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | POST | `/access/v1/simulate/impact` | Impact analysis for policy changes |
 | GET | `/access/v1/tenants/:tenantId/policies` |  |
 | GET | `/access/v1/zero-trust/status` |  |
+| GET | `/test/tenant` |  |
 
 ## Audit
 
 | Method | Path | Description |
 |--------|------|-------------|
+| GET | `/audit/v1/admin/events` |  |
 | POST | `/audit/v1/chain/verify` |  |
 | GET | `/audit/v1/checkpoints` |  |
 | GET | `/audit/v1/checkpoints/:id/proofs/public` | Public, receipt-facing inclusion proof. The proof contains only hashes and the signed checkpoint metadata; it never exposes event payloads. |
 | GET | `/audit/v1/checkpoints/:id/verify` |  |
 | GET | `/audit/v1/checkpoints/latest` |  |
-| GET | `/audit/v1/checkpoints/latest/public` | are exposed; internal event IDs, counts of per-tenant events, and chain-state cursors are NOT included. |
+| GET | `/audit/v1/checkpoints/latest/public` | fields, so it cannot be checked from outside; `publicStatement` covers only what is shown here and can be. |
 | GET | `/audit/v1/compliance/frameworks` |  |
 | GET | `/audit/v1/compliance/frameworks/:frameworkId` |  |
 | GET | `/audit/v1/compliance/reports` |  |
@@ -202,6 +203,10 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 
 | Method | Path | Description |
 |--------|------|-------------|
+| GET | `/auth/admin/session` |  |
+| GET | `/auth/admin/user-actions/:commandId` |  |
+| GET | `/auth/admin/users` |  |
+| PATCH | `/auth/admin/users/:userId/status` |  |
 | POST | `/auth/analytics/events` |  |
 | GET | `/auth/analytics/risk-report` |  |
 | GET | `/auth/analytics/sessions` |  |
@@ -212,8 +217,6 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | POST | `/auth/email/team-invitation` |  |
 | POST | `/auth/email/welcome` | Send welcome email to newly registered user. Called by billing-service after successful signup provisioning. |
 | GET | `/auth/federation/:providerId/metadata` | Get federation metadata |
-| GET | `/auth/federation/audit/activity` | Federation activity bound to the authenticated workspace |
-| GET | `/auth/federation/audit/cross-tenant` | Cross-tenant federation activity (verified human ops_admin only) |
 | POST | `/auth/federation/audit/query` | Query federated audit events |
 | GET | `/auth/federation/audit/reports` | List generated reports |
 | POST | `/auth/federation/audit/reports` | Generate compliance report |
@@ -265,6 +268,9 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | POST | `/auth/risk/signals` | Report threat signal |
 | GET | `/auth/risk/stats` | Get risk statistics |
 | GET | `/auth/risk/users/:userId/signals` | Get risk signals for a user |
+| GET | `/auth/session` |  |
+| POST | `/auth/token` |  |
+| POST | `/auth/token/revoke` |  |
 | DELETE | `/auth/v1/internal/tenant/:tenantId` |  |
 | GET | `/auth/v1/nhi/discovery` |  |
 | GET | `/auth/v1/nhi/identities` |  |
@@ -286,6 +292,7 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | GET | `/api/marketplace/aws/entitlement/:customerIdentifier` | Verify customer subscription Used by other services to verify AWS Marketplace subscriptions |
 | POST | `/api/marketplace/aws/resolve-customer` | AWS Marketplace. The registration token is passed as a query parameter by AWS Marketplace to the fulfillment URL. |
 | POST | `/api/marketplace/aws/webhook` | AWS Marketplace webhook endpoint Handles subscription events from AWS Marketplace |
+| POST | `/api/marketplace/azure/activate` | Activate a subscription after the landing page flow. POST /api/marketplace/azure/activate |
 | GET | `/api/marketplace/azure/entitlement/:subscriptionId` | Get subscription entitlement by Azure subscription ID. GET /api/marketplace/azure/entitlement/:subscriptionId |
 | POST | `/api/marketplace/azure/resolve` | Called when a customer clicks through from Azure Marketplace to the QNSI landing page. The marketplace token is passed as a query parameter. |
 | POST | `/api/marketplace/azure/webhook` | Must respond with HTTP 200 to acknowledge receipt. For ChangePlan/ChangeQuantity, must PATCH the operation within 10 seconds. |
@@ -334,12 +341,18 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | POST | `/billing/v1/credits/process-expirations` | Process expired credits (cron endpoint) POST /billing/v1/credits/process-expirations |
 | POST | `/billing/v1/credits/transfer` | Transfer credits between tenants POST /billing/v1/credits/transfer |
 | POST | `/billing/v1/credits/void` | Void/cancel a credit POST /billing/v1/credits/void |
+| GET | `/billing/v1/customer-credits/:tenantId` |  |
+| GET | `/billing/v1/customer/account` |  |
+| GET | `/billing/v1/customer/catalog` |  |
 | POST | `/billing/v1/dunning/escalate` | Create an escalation for a failed payment POST /billing/v1/dunning/escalate |
 | GET | `/billing/v1/dunning/failed-payments` | List all failed payments across tenants GET /billing/v1/dunning/failed-payments |
 | GET | `/billing/v1/dunning/metrics` | Get dunning metrics/dashboard data GET /billing/v1/dunning/metrics |
+| POST | `/billing/v1/dunning/operator-actions` |  |
+| GET | `/billing/v1/dunning/payments` |  |
+| POST | `/billing/v1/dunning/payments/:commandId/reconcile` |  |
 | POST | `/billing/v1/dunning/process` | Process scheduled dunning actions (cron endpoint) POST /billing/v1/dunning/process |
-| POST | `/billing/v1/dunning/resolve` | Manually resolve a failed payment POST /billing/v1/dunning/resolve |
-| POST | `/billing/v1/dunning/retry` | Manually retry a failed payment POST /billing/v1/dunning/retry |
+| POST | `/billing/v1/dunning/resolve` | Legacy tenant-wide resolution could conceal unresolved invoices. Use the atomic invoice-scoped operator command with actor, reason and evidence instead. |
+| POST | `/billing/v1/dunning/retry` |  |
 | POST | `/billing/v1/dunning/schedule` | Configure dunning schedule for a tenant POST /billing/v1/dunning/schedule |
 | GET | `/billing/v1/dunning/schedule/:tenantId` | Get dunning schedule for a tenant GET /billing/v1/dunning/schedule/:tenantId |
 | GET | `/billing/v1/dunning/status/:tenantId` | Get dunning status for a tenant GET /billing/v1/dunning/status/:tenantId |
@@ -354,11 +367,16 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | POST | `/billing/v1/invoices` |  |
 | GET | `/billing/v1/invoices/:invoiceId` |  |
 | POST | `/billing/v1/invoices/generate` |  |
+| POST | `/billing/v1/marketplace/gcp/activate` | Google's signed token proves the purchase and the session decides the workspace; neither the purchase nor the workspace is taken from the request body. |
 | GET | `/billing/v1/marketplace/gcp/entitlement/:entitlementId` | Get entitlement details by GCP entitlement ID. GET /api/marketplace/gcp/entitlement/:entitlementId |
 | POST | `/billing/v1/marketplace/gcp/resolve` | Resolve a GCP Marketplace procurement token from the landing page. POST /api/marketplace/gcp/resolve |
 | POST | `/billing/v1/marketplace/gcp/webhook` | Receives subscription lifecycle events from GCP via Pub/Sub push. Must respond with HTTP 200 to acknowledge receipt (non-200 triggers retry). |
 | POST | `/billing/v1/marketplace/github/webhook` |  |
 | POST | `/billing/v1/meters` |  |
+| GET | `/billing/v1/operator/entitlements` |  |
+| GET | `/billing/v1/operator/tiers` |  |
+| POST | `/billing/v1/operator/tiers` |  |
+| POST | `/billing/v1/operator/tiers/:operationId/reconcile` |  |
 | GET | `/billing/v1/promotions` | List available promotions GET /billing/v1/promotions |
 | POST | `/billing/v1/promotions` | Create a promotion/coupon code POST /billing/v1/promotions |
 | POST | `/billing/v1/promotions/redeem` | Redeem a promotion code POST /billing/v1/promotions/redeem |
@@ -378,6 +396,7 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | POST | `/billing/v1/stripe/webhooks` | Note: This endpoint requires raw body for signature verification. Configure Fastify to pass raw body for this route. |
 | POST | `/billing/v1/sync/verify-all` | This endpoint should be called by a scheduled job (e.g., every 15 minutes) to verify that all databases are in sync and automatically sync any that are out of sync. |
 | POST | `/billing/v1/sync/verify/:tenantId` | POST /billing/v1/sync/verify/:tenantId Useful for manual verification or testing. |
+| GET | `/billing/v1/tenant-capacity/:tenantId` | cannot answer. The bonus counts only active add-ons valid for the tenant's tier, so it is 0 for Free and after a downgrade. |
 | GET | `/billing/v1/tenant-usage/:tenantId` | Quotas/limits come from entitlement feature-flags. Dashboard and all consumers should call this endpoint exclusively. |
 | GET | `/billing/v1/tenants/:tenantId/access` |  |
 | POST | `/billing/v1/tenants/:tenantId/access/activate` | - paidThroughDays: days from now for paid_through (default: 365, max: 3650) - note: optional audit note |
@@ -398,12 +417,13 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | GET | `/infrastructure/v1/activations/:featureType` | Get activation for a specific feature GET /infrastructure/v1/activations/:featureType |
 | PUT | `/infrastructure/v1/activations/:featureType/configuration` | Save configuration (draft - no approval needed) PUT /infrastructure/v1/activations/:featureType/configuration |
 | POST | `/infrastructure/v1/activations/:featureType/request` | Customer requests activation (triggers 2-tier approval) POST /infrastructure/v1/activations/:featureType/request |
-| POST | `/infrastructure/v1/admin/activations/:activationId/activate` | Mark activation as active (called when provisioning completes) POST /infrastructure/v1/admin/activations/:activationId/activate |
-| POST | `/infrastructure/v1/admin/activations/:activationId/approve` | Ops approves activation POST /infrastructure/v1/admin/activations/:activationId/approve |
-| POST | `/infrastructure/v1/admin/activations/:activationId/provision` | Trigger provisioning for activation POST /infrastructure/v1/admin/activations/:activationId/provision |
+| GET | `/infrastructure/v1/admin/activations/:activationId` | Read an exact activation after it leaves the pending queue. |
+| POST | `/infrastructure/v1/admin/activations/:activationId/activate` |  |
+| POST | `/infrastructure/v1/admin/activations/:activationId/approve` |  |
+| POST | `/infrastructure/v1/admin/activations/:activationId/provision` |  |
 | POST | `/infrastructure/v1/admin/activations/:activationId/reject` | Ops rejects activation POST /infrastructure/v1/admin/activations/:activationId/reject |
 | GET | `/infrastructure/v1/admin/activations/:activationId/verify-audit` |  |
-| POST | `/infrastructure/v1/admin/activations/:activationId/verify-payment` | Verify payment for activation POST /infrastructure/v1/admin/activations/:activationId/verify-payment |
+| POST | `/infrastructure/v1/admin/activations/:activationId/verify-payment` |  |
 | GET | `/infrastructure/v1/admin/pending-approvals` | Get all pending ops approvals GET /infrastructure/v1/admin/pending-approvals |
 | GET | `/infrastructure/v1/status` | Get infrastructure status summary GET /infrastructure/v1/status |
 
@@ -429,12 +449,14 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | POST | `/crypto/v1/assets/import` |  |
 | POST | `/crypto/v1/assets/rotate-bulk` |  |
 | GET | `/crypto/v1/assets/stats` |  |
-| GET | `/crypto/v1/cbom` | KMS, Vault, Edge Gateway, external, host agents, etc. Requires at least tenant_viewer role. |
+| GET | `/crypto/v1/cbom` | the legacy keys must accept both the old and new values. Requires at least tenant_viewer role. |
+| GET | `/crypto/v1/cbom/cyclonedx` | auditor without further transformation. Requires at least tenant_viewer role. |
 | GET | `/crypto/v1/certificates/expiring` |  |
 | GET | `/crypto/v1/certificates/expiry` |  |
 | POST | `/crypto/v1/certificates/renew` |  |
 | POST | `/crypto/v1/code-scan-reports` |  |
 | GET | `/crypto/v1/code-scan-reports/status` |  |
+| POST | `/crypto/v1/compliance/csa-pilot-report-pack` |  |
 | GET | `/crypto/v1/compliance/nist-report` | - periodStart (optional): ISO date string for report period start - periodEnd (optional): ISO date string for report period end |
 | GET | `/crypto/v1/connected-sources` | Returns a summary of all configured discovery connectors for the tenant, including last sync status, asset counts per source, and coverage gaps. |
 | GET | `/crypto/v1/connector-configs` | GET /crypto/v1/connector-configs List all connector configs for the tenant. Configs are redacted. |
@@ -492,6 +514,16 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | GET | `/crypto/v1/migration/executions/:id/waves` |  |
 | GET | `/crypto/v1/observations/tls/aggregates` |  |
 | POST | `/crypto/v1/observations/tls/aggregates` |  |
+| POST | `/crypto/v1/pki/acme/eab-credentials` | Single-use external-account-binding credential for ACME clients. The HMAC key is returned once, never logged and never part of the audit summary. |
+| GET | `/crypto/v1/pki/authorities` |  |
+| POST | `/crypto/v1/pki/authorities` |  |
+| GET | `/crypto/v1/pki/certificates` |  |
+| POST | `/crypto/v1/pki/certificates` |  |
+| GET | `/crypto/v1/pki/certificates/:serialNumber` |  |
+| POST | `/crypto/v1/pki/certificates/:serialNumber/revoke` |  |
+| GET | `/crypto/v1/pki/certificates/expiring` |  |
+| POST | `/crypto/v1/pki/certificates/hybrid` |  |
+| POST | `/crypto/v1/pki/crl/publish` |  |
 | GET | `/crypto/v1/policies` |  |
 | POST | `/crypto/v1/policies` |  |
 | DELETE | `/crypto/v1/policies/:id` |  |
@@ -518,6 +550,11 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | GET | `/crypto/v1/violations` | Violations |
 | POST | `/crypto/v1/violations/:id/acknowledge` |  |
 | POST | `/crypto/v1/violations/:id/exception` |  |
+| GET | `/pki/:tenantId/ca.pem` |  |
+| GET | `/pki/:tenantId/crl.der` |  |
+| GET | `/pki/:tenantId/crl.pem` |  |
+| POST | `/pki/:tenantId/ocsp` |  |
+| GET | `/pki/:tenantId/trust.json` |  |
 
 ## Edge Gateway
 
@@ -526,6 +563,12 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | GET | `/api/marketplace/aws/entitlement/:customerIdentifier` | GET /api/marketplace/aws/entitlement/:customerIdentifier Proxies AWS Marketplace entitlement verification to the internal billing service. |
 | POST | `/api/marketplace/aws/metering` | Proxies usage metering requests to the internal billing service. Used for reporting consumption-based usage to AWS Marketplace. |
 | POST | `/api/marketplace/aws/resolve-customer` | POST /api/marketplace/aws/resolve-customer Proxies customer resolution requests from the fulfillment page to billing service. |
+| POST | `/api/v1/admin/billing/tiers/:operationId/reconcile` |  |
+| GET | `/api/v1/admin/infrastructure/activations/:activationId` |  |
+| POST | `/api/v1/admin/infrastructure/activations/:activationId/:action` |  |
+| GET | `/api/v1/admin/infrastructure/pending-approvals` |  |
+| GET | `/api/v1/admin/users` |  |
+| PATCH | `/api/v1/admin/users/:userId/status` | this route the mutation fell through the generic service proxy, where the enforcement hook answered FORBIDDEN and account governance was unusable. |
 | GET | `/api/v1/tenants/:tenantId/infrastructure/activations` | Get all infrastructure activations for a tenant GET /api/v1/tenants/:tenantId/infrastructure/activations |
 | GET | `/api/v1/tenants/:tenantId/infrastructure/status` | Get infrastructure status for a tenant GET /api/v1/tenants/:tenantId/infrastructure/status |
 | POST | `/edge/auth/federation/oidc/callback` |  |
@@ -577,6 +620,11 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | GET | `/evidence/transport-security` |  |
 | GET | `/oauth/vercel/callback` |  |
 | GET | `/oauth/vercel/sso` |  |
+| GET | `/pki/:tenantId/ca.pem` |  |
+| GET | `/pki/:tenantId/crl.der` |  |
+| GET | `/pki/:tenantId/crl.pem` |  |
+| POST | `/pki/:tenantId/ocsp` |  |
+| GET | `/pki/:tenantId/trust.json` |  |
 | POST | `/platform/v1/conformance/sign-evidence-pack` | Response: signature block compatible with attaching as a W3C DataIntegrityProof. |
 | GET | `/platform/v1/crypto/algorithms` | GET /platform/v1/crypto/algorithms List all known algorithms with their metadata and lifecycle status. |
 | GET | `/platform/v1/crypto/algorithms/:algorithm` | GET /platform/v1/crypto/algorithms/:algorithm Get metadata for a specific algorithm. |
@@ -603,7 +651,7 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | GET | `/public/tenant-by-domain/:domain` |  |
 | GET | `/public/tenant-by-slug/:slug` | This is used by the login flow to resolve tenant slugs to UUIDs |
 | POST | `/v1/ws/publish` | HTTP endpoint for internal services to publish WebSocket messages |
-| GET | `/v1/ws/stats` | WebSocket stats endpoint (admin only) |
+| GET | `/v1/ws/stats` | WebSocket statistics are limited to the cryptographically verified tenant. |
 | POST | `/webhooks/aws-marketplace` | Proxies AWS Marketplace subscription events to the internal billing service. No authentication required - AWS Marketplace uses signature verification. |
 | POST | `/webhooks/azure-marketplace` | The raw body is forwarded verbatim so any downstream payload integrity checks remain valid. |
 | POST | `/webhooks/gcp-marketplace` | that depends on byte-for-byte content (signature, checksum, base64 of Pub/Sub message.data) continues to work. |
@@ -642,10 +690,13 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | POST | `/kms/v1/byohsm/wrap` |  |
 | GET | `/kms/v1/byok/:keyId` | Get BYOK key |
 | POST | `/kms/v1/byok/import` | Import BYOK |
+| POST | `/kms/v1/ca-signing-keys/rebind` | guard grants no principal kms:ManagePolicy on a CA key, and this route can only move the fixed CA policy to the creator configured for the key's purpose. |
 | GET | `/kms/v1/crypto-agility/migration-plans` |  |
 | POST | `/kms/v1/crypto-agility/migration-plans` |  |
 | GET | `/kms/v1/crypto-agility/migration-plans/:planId` |  |
 | PATCH | `/kms/v1/crypto-agility/migration-plans/:planId` |  |
+| POST | `/kms/v1/designated-grants/enrollments` |  |
+| POST | `/kms/v1/designated-grants/keys` |  |
 | POST | `/kms/v1/escrow/keys` |  |
 | GET | `/kms/v1/escrow/policies` |  |
 | POST | `/kms/v1/escrow/policies` |  |
@@ -658,17 +709,21 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | POST | `/kms/v1/escrow/recovery/submit-share` |  |
 | GET | `/kms/v1/health` |  |
 | DELETE | `/kms/v1/internal/tenant/:tenantId` |  |
-| GET | `/kms/v1/keys` | List keys |
+| GET | `/kms/v1/keys` | List keys. Query-string values arrive as strings, so limit is parsed here: comparing the raw "2" with a page length never matched, and nextCursor was never offered for a small page. |
 | POST | `/kms/v1/keys` | Create key |
-| DELETE | `/kms/v1/keys/:keyId` | for those, a non-delegated caller gets 202 + a dual-control approval request; a second distinct principal must approve (below) before the revoke executes. |
-| GET | `/kms/v1/keys/:keyId` | Get key by ID |
-| GET | `/kms/v1/keys/:keyId/approvals/:approvalId` | the approve path dispatches the side effect by the request's resourceType so future gated KMS operations (e.g. escrow release) can reuse it. |
+| DELETE | `/kms/v1/keys/:keyId` | callers here left such keys revocable with neither control (found 2026-11-25). Tenant purge does not use this route (internal-tenant-purge.ts). |
+| GET | `/kms/v1/keys/:keyId` |  |
+| POST | `/kms/v1/keys/:keyId/adopt-workspace-default` |  |
+| GET | `/kms/v1/keys/:keyId/approvals/:approvalId` |  |
 | POST | `/kms/v1/keys/:keyId/approvals/:approvalId/approve` | Checker approves. On quorum the gated operation executes exactly once, dispatched by resourceType (maker != checker enforced by the gate). |
 | POST | `/kms/v1/keys/:keyId/approvals/:approvalId/reject` |  |
+| GET | `/kms/v1/keys/:keyId/approvals/pending` | the approve path dispatches the side effect by the request's resourceType so future gated KMS operations (e.g. escrow release) can reuse it. |
+| POST | `/kms/v1/keys/:keyId/export` | Get key by ID |
 | DELETE | `/kms/v1/keys/:keyId/policy` |  |
 | GET | `/kms/v1/keys/:keyId/policy` |  |
 | PUT | `/kms/v1/keys/:keyId/policy` |  |
-| GET | `/kms/v1/keys/:keyId/public-key` | and is never returned. Enables publishing/verifying signatures made by KMS-held signing keys (e.g. the PQ coverage register online-downgrade signer). |
+| GET | `/kms/v1/keys/:keyId/public-key` | hardware non-exportability not verified) and is never returned. Enables publishing/verifying signatures made by KMS-held signing keys (e.g. the PQ coverage register online-downgrade signer). |
+| POST | `/kms/v1/keys/:keyId/retire` |  |
 | POST | `/kms/v1/keys/:keyId/rotate` | Rotate key |
 | POST | `/kms/v1/keys/:keyId/sign` | Sign data with a PQC signature key (ML-DSA / FN-DSA / SLH-DSA) Billable operation: kms.code.sign - gated by pqc-code-signing addon |
 | POST | `/kms/v1/keys/:keyId/unwrap` | Unwrap key |
@@ -717,6 +772,7 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | DELETE | `/observability/v1/costs/budgets/:budgetId` | Delete budget |
 | GET | `/observability/v1/costs/budgets/:budgetId` | Get budget with current spend |
 | PATCH | `/observability/v1/costs/budgets/:budgetId` | Update budget |
+| GET | `/observability/v1/costs/reports` | List generated cost reports |
 | POST | `/observability/v1/costs/reports` | Generate cost report |
 | GET | `/observability/v1/costs/summary` | Get cost summary (quick overview) |
 | POST | `/observability/v1/dashboards` | Create dashboard |
@@ -746,8 +802,6 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 
 ## Search
 
-The index telemetry API is versioned separately at `/search/v2/health`. Version 1 health paths are retired and return `410 API_VERSION_RETIRED` because that contract represented client reports as measured operational health.
-
 | Method | Path | Description |
 |--------|------|-------------|
 | POST | `/search/v1/analytics/feedback` |  |
@@ -760,18 +814,6 @@ The index telemetry API is versioned separately at `/search/v2/health`. Version 
 | GET | `/search/v1/analytics/summary` |  |
 | GET | `/search/v1/documents` |  |
 | POST | `/search/v1/documents/index` | both redundant and wrong for api-key callers - their tenant is in x-qnsp-api-key-* headers, not a JWT - sweep 2026-06-13 F40.) |
-| POST | `/search/v2/health/alerts` | Record an unverified client-reported alert. |
-| GET | `/search/v2/health/alerts` | List unverified client-reported alerts using an opaque keyset cursor. |
-| POST | `/search/v2/health/alerts/:alertId/acknowledge` | Acknowledge a reported alert as the authenticated actor. |
-| POST | `/search/v2/health/alerts/:alertId/resolve` | Resolve a reported alert as the authenticated actor. |
-| GET | `/search/v2/health/current` | Get current reported assessments; actual health is unknown. |
-| GET | `/search/v2/health/indices/:indexName/trends` | Get unverified client-reported observation trends. |
-| POST | `/search/v2/health/maintenance` | Create a schedule record; maintenance execution is unavailable. |
-| GET | `/search/v2/health/maintenance` | List schedule records using an opaque keyset cursor. |
-| DELETE | `/search/v2/health/maintenance/:windowId` | Cancel a schedule record as the authenticated actor. |
-| GET | `/search/v2/health/snapshots` | List unverified client-reported observations. |
-| POST | `/search/v2/health/snapshots` | Record an unverified client-reported observation. |
-| GET | `/search/v2/health/summary` | Summarize reported data; actual health and uptime are unavailable. |
 | GET | `/search/v1/indexes` |  |
 | POST | `/search/v1/indexes` |  |
 | DELETE | `/search/v1/indexes/:indexName` |  |
@@ -780,6 +822,7 @@ The index telemetry API is versioned separately at `/search/v2/health`. Version 
 | DELETE | `/search/v1/internal/tenant/:tenantId` |  |
 | GET | `/search/v1/isolation/audit` |  |
 | POST | `/search/v1/isolation/audit` |  |
+| GET | `/search/v1/isolation/policies` |  |
 | POST | `/search/v1/isolation/policies` |  |
 | DELETE | `/search/v1/isolation/policies/:policyId` |  |
 | GET | `/search/v1/isolation/policies/:policyId` |  |
@@ -787,6 +830,7 @@ The index telemetry API is versioned separately at `/search/v2/health`. Version 
 | GET | `/search/v1/isolation/summary` |  |
 | GET | `/search/v1/isolation/verifications` |  |
 | POST | `/search/v1/isolation/verify` |  |
+| GET | `/search/v1/isolation/violations` |  |
 | POST | `/search/v1/isolation/violations` |  |
 | POST | `/search/v1/isolation/violations/:violationId/investigate` |  |
 | POST | `/search/v1/isolation/violations/:violationId/resolve` |  |
@@ -804,11 +848,24 @@ The index telemetry API is versioned separately at `/search/v2/health`. Version 
 | GET | `/search/v1/synonyms/export` |  |
 | POST | `/search/v1/synonyms/import` |  |
 | GET | `/search/v1/synonyms/statistics` |  |
+| GET | `/search/v2/health/alerts` |  |
+| POST | `/search/v2/health/alerts` |  |
+| POST | `/search/v2/health/alerts/:alertId/acknowledge` |  |
+| POST | `/search/v2/health/alerts/:alertId/resolve` |  |
+| GET | `/search/v2/health/current` |  |
+| GET | `/search/v2/health/indices/:indexName/trends` |  |
+| GET | `/search/v2/health/maintenance` |  |
+| POST | `/search/v2/health/maintenance` |  |
+| DELETE | `/search/v2/health/maintenance/:windowId` |  |
+| GET | `/search/v2/health/snapshots` |  |
+| POST | `/search/v2/health/snapshots` |  |
+| GET | `/search/v2/health/summary` |  |
 
 ## Security Monitoring
 
 | Method | Path | Description |
 |--------|------|-------------|
+| GET | `/security/v1/admin/alerts` |  |
 | GET | `/security/v1/alerts` | - Avoid verbs like /resolve, /ack, /mute in path names - Remain read-only for observability purposes |
 | POST | `/security/v1/attack-surface/analyze` |  |
 | POST | `/security/v1/attack-surface/assets` |  |
@@ -914,6 +971,7 @@ The index telemetry API is versioned separately at `/search/v2/health`. Version 
 | POST | `/storage/v1/documents/:documentId/lifecycle/transitions` |  |
 | GET | `/storage/v1/documents/:documentId/policies` |  |
 | PATCH | `/storage/v1/documents/:documentId/policies` |  |
+| GET | `/storage/v1/documents/:documentId/versions` |  |
 | GET | `/storage/v1/documents/:documentId/versions/:version/annotations` | List annotations for a document version. GET /storage/v1/documents/:documentId/versions/:version/annotations |
 | GET | `/storage/v1/documents/:documentId/versions/:version/comments` | List comments for a document version. GET /storage/v1/documents/:documentId/versions/:version/comments |
 | GET | `/storage/v1/documents/:documentId/versions/:version/content` |  |
@@ -943,7 +1001,7 @@ The index telemetry API is versioned separately at `/search/v2/health`. Version 
 | POST | `/storage/v1/retention/deletions` | Schedule deletion |
 | POST | `/storage/v1/retention/deletions/:deletionId/approve` | Approve/deny deletion |
 | POST | `/storage/v1/retention/deletions/:deletionId/cancel` | Cancel scheduled deletion |
-| POST | `/storage/v1/retention/evaluate` | Evaluate retention for an object |
+| POST | `/storage/v1/retention/evaluate` | Read-only evaluation of a tenant-owned stored document, not caller-supplied metadata. |
 | GET | `/storage/v1/retention/holds` | List legal holds |
 | POST | `/storage/v1/retention/holds` | Create legal hold |
 | POST | `/storage/v1/retention/holds/:holdId/release` | Release legal hold |
@@ -1010,7 +1068,19 @@ The index telemetry API is versioned separately at `/search/v2/health`. Version 
 | GET | `/tenant/v1/quotas/thresholds` |  |
 | PUT | `/tenant/v1/quotas/thresholds/:quotaType/:quotaName` |  |
 | POST | `/tenant/v1/quotas/usage` |  |
-| GET | `/tenant/v1/tenants` |  |
+| GET | `/tenant/v1/records/entities` |  |
+| POST | `/tenant/v1/records/entities` |  |
+| GET | `/tenant/v1/records/entities/:id` |  |
+| PATCH | `/tenant/v1/records/entities/:id` |  |
+| GET | `/tenant/v1/records/listings` |  |
+| POST | `/tenant/v1/records/listings` |  |
+| PATCH | `/tenant/v1/records/listings/:id` |  |
+| GET | `/tenant/v1/records/relationship-types` |  |
+| GET | `/tenant/v1/records/relationships` |  |
+| POST | `/tenant/v1/records/relationships` |  |
+| PATCH | `/tenant/v1/records/relationships/:id` |  |
+| GET | `/tenant/v1/records/summary` |  |
+| GET | `/tenant/v1/tenants` | Every workspace for QNSI's control plane and its operators; a customer sees only its own. Until 2026-11-30 any customer credential listed every workspace. |
 | POST | `/tenant/v1/tenants` |  |
 | DELETE | `/tenant/v1/tenants/:id` | primitive - used by the purge worker (after cross-service purge) and by billing orphan-tenant cleanup. Irreversible. |
 | GET | `/tenant/v1/tenants/:id` |  |
@@ -1042,7 +1112,7 @@ The index telemetry API is versioned separately at `/search/v2/health`. Version 
 | GET | `/tenant/v1/tenants/:id/join-requests` |  |
 | POST | `/tenant/v1/tenants/:id/join-requests` |  |
 | POST | `/tenant/v1/tenants/:id/join-requests/:requestId/review` |  |
-| POST | `/tenant/v1/tenants/:id/schedule-deletion` | crypto-erase purge). Owner-only is enforced at the cloud BFF; the JWT/edge scope the caller to their own tenant. Status flips to pending_deletion (suspends access). |
+| POST | `/tenant/v1/tenants/:id/schedule-deletion` | crypto-erase purge). Owner-only, and the caller's own tenant only, are enforced by the workspace preHandler in server.ts. Status flips to pending_deletion (suspends access). |
 | GET | `/tenant/v1/tenants/:id/session-settings` | Get session security settings for a tenant. Returns default settings if none are configured. |
 | PUT | `/tenant/v1/tenants/:id/session-settings` | Update session security settings for a tenant. Allows configuring session timeout, idle warnings, tenant switch behavior, etc. |
 
@@ -1074,9 +1144,7 @@ The index telemetry API is versioned separately at `/search/v2/health`. Version 
 | POST | `/vault/v1/versioned-secrets` |  |
 | GET | `/vault/v1/versioned-secrets/:secretId/audit` |  |
 | POST | `/vault/v1/versioned-secrets/:secretId/compare` |  |
-| POST | `/vault/v1/versioned-secrets/:secretId/enforce-retention` |  |
 | GET | `/vault/v1/versioned-secrets/:secretId/history` |  |
-| PUT | `/vault/v1/versioned-secrets/:secretId/retention-policy` |  |
 | POST | `/vault/v1/versioned-secrets/:secretId/rollback` |  |
 | GET | `/vault/v1/versioned-secrets/:secretId/versions/:version` |  |
 | PATCH | `/vault/v1/versioned-secrets/:secretId/versions/:version/state` |  |

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 const { access } = require("node:fs/promises");
 const { spawn } = require("node:child_process");
-const { resolve } = require("node:path");
+const { dirname, resolve } = require("node:path");
 
 async function fileExists(path) {
 	try {
@@ -121,6 +121,9 @@ async function run() {
 					...process.env,
 					OQS_INCLUDE_PATH: process.env.OQS_INCLUDE_PATH,
 					OQS_LIB_PATH: process.env.OQS_LIB_PATH,
+					// Same headers as tools/build.js: never node-gyp's tar download.
+					npm_config_nodedir:
+						process.env.npm_config_nodedir ?? resolve(dirname(process.execPath), ".."),
 				},
 			});
 

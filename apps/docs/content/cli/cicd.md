@@ -1,9 +1,11 @@
 ---
+
 title: CLI in CI/CD
 version: 0.0.1
-last_updated: 2026-04-23
+last_updated: 2026-11-03
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # CLI in CI/CD
 
 Using QNSI CLI in CI/CD pipelines.
@@ -20,10 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Install QNSI CLI
         run: pnpm add -g @heossihq/qnsi
-      
+
       - name: Configure QNSI
         env:
           QNSI_TENANT_ID: ${{ secrets.QNSI_TENANT_ID }}
@@ -32,7 +34,7 @@ jobs:
         run: |
           # Optional: explicitly request a token (most commands will do this automatically)
           qnsi auth token --service-id $QNSI_SERVICE_ID --service-secret $QNSI_SERVICE_SECRET --output json
-      
+
       - name: Fetch secrets
         run: |
           qnsi vault secrets get $QNSI_SECRET_ID --output json > db-password.json
@@ -42,9 +44,9 @@ jobs:
 
 ```yaml
 deploy:
-  image: node:20
+  image: node:26.13.1
   before_script:
-    - corepack enable && corepack prepare pnpm@10.25.0 --activate && pnpm add -g @heossihq/qnsi
+    - npm install -g pnpm@12.21.0 && pnpm add -g @heossihq/qnsi
   script:
     - qnsi vault secrets get $QNSI_SECRET_ID --output json > api-key.json
   variables:
@@ -64,7 +66,7 @@ pipeline {
     stages {
         stage('Setup') {
             steps {
-                sh 'corepack enable && corepack prepare pnpm@10.25.0 --activate'
+                sh 'npm install -g pnpm@12.21.0'
                 sh 'pnpm add -g @heossihq/qnsi'
                 sh 'qnsi auth token --service-id $QNSI_SERVICE_ID --service-secret $QNSI_SERVICE_SECRET --output json'
             }
@@ -86,14 +88,13 @@ version: 2.1
 jobs:
   deploy:
     docker:
-      - image: cimg/node:20.0
+      - image: cimg/node:26.13.1
     steps:
       - checkout
       - run:
           name: Install QNSI CLI
           command: |
-            corepack enable
-            corepack prepare pnpm@10.25.0 --activate
+            npm install -g pnpm@12.21.0
             pnpm add -g @heossihq/qnsi
       - run:
           name: Fetch secrets

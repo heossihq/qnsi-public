@@ -1,4 +1,5 @@
 ---
+
 title: SDK Authentication
 version: 0.0.1
 last_updated: 2026-04-23
@@ -22,6 +23,7 @@ SDKs authenticate by sending `Authorization: Bearer <token>`.
 ## Credential types
 
 ### User login (auth-service)
+
 Use `@heossihq/qnsi-auth-sdk` to obtain an access token.
 
 ```typescript
@@ -40,15 +42,18 @@ const token = await auth.login({
 ```
 
 ### Tenant API keys
+
 Use tenant API keys for workload and data-plane access only: SDKs, CI jobs, agents, and backend
 services calling product APIs such as Vault, KMS, Storage, Audit, Search, and AI. Do not use
 tenant API keys for billing, identity, or tenant administration.
 
 ### Personal access tokens (PATs)
+
 Use PATs when a human is acting programmatically as themselves from the CLI, local scripts, or
 debugging workflows. PATs are user-scoped, revocable, auditable, and should be short-lived.
 
 ### Service token (service accounts)
+
 For server-to-server integrations that need a durable machine identity, request a service token and
 use it as a Bearer token.
 

@@ -10,6 +10,7 @@ import {
 	APPROVED_PQC_ALGORITHMS,
 	getDefaultSecurityProfile,
 	getRecommendedPqcAlgorithm,
+	PQC_ALGORITHM_NIST_CATEGORY,
 	validatePqcAlgorithm,
 	validateSecurityProfile,
 } from "./pqc-validator.js";
@@ -41,7 +42,7 @@ describe("pqc-validator", () => {
 	});
 
 	it("recommends by security level for both families", () => {
-		expect(getRecommendedPqcAlgorithm(1, "signature")).toBe("dilithium-2");
+		expect(getRecommendedPqcAlgorithm(1, "signature")).toBe("sphincs-sha2-128f");
 		expect(getRecommendedPqcAlgorithm(3, "signature")).toBe("dilithium-3");
 		expect(getRecommendedPqcAlgorithm(5, "signature")).toBe("dilithium-5");
 		expect(getRecommendedPqcAlgorithm(1, "kem")).toBe("kyber-512");
@@ -49,6 +50,53 @@ describe("pqc-validator", () => {
 		expect(getRecommendedPqcAlgorithm(5, "kem")).toBe("kyber-1024");
 	});
 
+	it("recommends only algorithms whose NIST category meets the requested level", () => {
+		for (const level of [1, 3, 5] as const) {
+			for (const type of ["signature", "kem"] as const) {
+				const algorithm = getRecommendedPqcAlgorithm(
+					level,
+					type,
+				) as keyof typeof PQC_ALGORITHM_NIST_CATEGORY;
+				expect(PQC_ALGORITHM_NIST_CATEGORY[algorithm]).toBe(level);
+			}
+		}
+	});
+	it("labels ML-DSA-44 as category 2 and never as level 1, while keeping it supported", () => {
+		expect(PQC_ALGORITHM_NIST_CATEGORY["dilithium-2"]).toBe(2);
+		expect(validatePqcAlgorithm("dilithium-2", "signature")).toBe(true);
+		expect(getRecommendedPqcAlgorithm(1, "signature")).not.toBe("dilithium-2");
+		// It still exceeds level 1, so a level-1 profile may use it; it cannot satisfy level 3.
+		expect(
+			validateSecurityProfile({
+				signatureAlgorithm: "dilithium-2",
+				kemAlgorithm: "kyber-512",
+				securityLevel: 1,
+			}),
+		).toEqual([]);
+		expect(
+			validateSecurityProfile({
+				signatureAlgorithm: "dilithium-2",
+				kemAlgorithm: "kyber-768",
+				securityLevel: 3,
+			}),
+		).toEqual(["dilithium-2 is NIST category 2, below the declared security level 3."]);
+	});
+	it("reports an unapproved algorithm once and skips category checks for it", () => {
+		expect(
+			validateSecurityProfile({ signatureAlgorithm: "rsa-2048" as never, securityLevel: 3 }),
+		).toEqual([
+			"Invalid signature algorithm: rsa-2048. Approved: dilithium-2, dilithium-3, dilithium-5, falcon-512, falcon-1024, sphincs-sha2-128f",
+		]);
+	});
+	it("default profile algorithms meet its declared level", () => {
+		const profile = getDefaultSecurityProfile();
+		expect(PQC_ALGORITHM_NIST_CATEGORY[profile.signatureAlgorithm]).toBeGreaterThanOrEqual(
+			profile.securityLevel,
+		);
+		expect(PQC_ALGORITHM_NIST_CATEGORY[profile.kemAlgorithm]).toBeGreaterThanOrEqual(
+			profile.securityLevel,
+		);
+	});
 	it("default profile validates cleanly; invalid fields produce named errors", () => {
 		expect(validateSecurityProfile(getDefaultSecurityProfile())).toEqual([]);
 		const errors = validateSecurityProfile({

@@ -23,8 +23,8 @@ describe("isCrossVerifiable", () => {
 		expect(isCrossVerifiable("sphincs-sha2-256f-simple")).toBe(true);
 	});
 
-	it("returns false for falcon-512", () => {
-		expect(isCrossVerifiable("falcon-512")).toBe(false);
+	it("returns true for falcon-512 (noble ships Falcon)", () => {
+		expect(isCrossVerifiable("falcon-512")).toBe(true);
 	});
 
 	it("returns false for hqc-256", () => {
@@ -96,15 +96,15 @@ describe("isCrossVerifiableSignature", () => {
 		expect(isCrossVerifiableSignature("kyber-768")).toBe(false);
 	});
 
-	it("returns false for falcon-512", () => {
-		expect(isCrossVerifiableSignature("falcon-512")).toBe(false);
+	it("returns true for falcon-512 as a signature algorithm", () => {
+		expect(isCrossVerifiableSignature("falcon-512")).toBe(true);
 	});
 });
 
 describe("getCrossVerifiableAlgorithms", () => {
-	it("returns exactly 18 algorithms", () => {
+	it("returns exactly 20 algorithms", () => {
 		const algorithms = getCrossVerifiableAlgorithms();
-		expect(algorithms).toHaveLength(18);
+		expect(algorithms).toHaveLength(20);
 	});
 
 	it("includes all 3 KEM algorithms", () => {
@@ -193,7 +193,7 @@ describe("CrossVerificationService", () => {
 		});
 
 		it("returns verified=false with error for non-cross-verifiable algorithm", async () => {
-			const algorithm = "falcon-512" satisfies PqcAlgorithm;
+			const algorithm = "bike-l3" satisfies PqcAlgorithm;
 			const data = new TextEncoder().encode("test-data");
 
 			const result = await service.crossVerifySignature({
@@ -328,7 +328,7 @@ describe("CrossVerificationService", () => {
 		});
 
 		it("returns verified=false with error for non-cross-verifiable algorithm", async () => {
-			const algorithm = "falcon-512" satisfies PqcAlgorithm;
+			const algorithm = "bike-l3" satisfies PqcAlgorithm;
 			const data = new TextEncoder().encode("verify-unsupported-data");
 
 			const result = await service.crossVerifyVerification({

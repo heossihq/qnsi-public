@@ -1,7 +1,8 @@
 ---
+
 title: Supported Languages
-version: 0.6.0
-last_updated: 2026-07-20
+version: 0.7.0
+last_updated: 2026-11-03
 copyright: © 2025-2026 HEOSSI. All rights reserved.
 ---
 
@@ -19,13 +20,13 @@ copyright: © 2025-2026 HEOSSI. All rights reserved.
 
 QNSI ships first-party SDKs for **TypeScript / Node.js**, **Python**, **Go**, **Rust**, and **JVM / Android** (Kotlin + Java). All five share the same wire contracts, the same algorithm names, and the same FIPS 203 / 204 / 205 posture - pick whichever fits your stack and the byte-for-byte outputs round-trip.
 
-| Language | Package | Where it lives | Activation SDK ID |
-|---|---|---|---|
-| TypeScript / Node.js | `@heossihq/qnsi` (single package) | [`packages/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/packages/qnsi) | `qnsi` |
-| Python | `qnsi` (single package) | [`sdks/python/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/python/qnsi) | `qnsi-python` |
-| Go | `github.com/heossihq/qnsi-public/sdks/go/qnsi` | [`sdks/go/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/go/qnsi) | `qnsi-go` |
-| Rust | `qnsi` on crates.io | [`sdks/rust/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/rust/qnsi) | `qnsi-rust` |
-| JVM / Android (Kotlin + Java) | `com.heossi:qnsi` on Maven Central | [`sdks/jvm/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/jvm) | `qnsi-jvm` |
+| Language                      | Package                                        | Where it lives                                                                            | Activation SDK ID |
+| ----------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------- |
+| TypeScript / Node.js          | `@heossihq/qnsi` (single package)              | [`packages/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/packages/qnsi)       | `qnsi`            |
+| Python                        | `qnsi` (single package)                        | [`sdks/python/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/python/qnsi) | `qnsi-python`     |
+| Go                            | `github.com/heossihq/qnsi-public/sdks/go/qnsi` | [`sdks/go/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/go/qnsi)         | `qnsi-go`         |
+| Rust                          | `qnsi` on crates.io                            | [`sdks/rust/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/rust/qnsi)     | `qnsi-rust`       |
+| JVM / Android (Kotlin + Java) | `com.heossi:qnsi` on Maven Central             | [`sdks/jvm/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/jvm)                 | `qnsi-jvm`        |
 
 > **TypeScript SDK consolidated 2026-04-30.** The previous 11 per-service `@heossihq/qnsi-*-sdk` packages on npm are deprecated in favour of `@heossihq/qnsi`. They continue to install and work, but new code should use the unified package. See [migration guide](https://github.com/heossihq/qnsi-public/blob/main/packages/qnsi/README.md#migration-from-per-service-sdks).
 
@@ -43,12 +44,12 @@ import { QnsiClient } from "@heossihq/qnsi";
 const qnsi = new QnsiClient({ apiKey: process.env.QNSI_API_KEY! });
 await qnsi.vault.createSecret({ name: "openai-key", payloadB64: "..." });
 const key = await qnsi.kms.createKey({ algorithm: "ml-dsa-65", purpose: "signing" });
-await qnsi.audit.logEvent({ eventType: "model.inference", payload: { modelId: "gpt-4o" } });
+const events = await qnsi.audit.listEvents({ limit: 20 }); // recorded by QNSI; needs read:audit
 ```
 
 - TypeScript native, strict mode
 - ESM (CommonJS consumers can `await import("@heossihq/qnsi")`)
-- Node.js ≥ 24.18.0
+- Node.js ≥ 26.13.1
 - One activation handshake on first call, shared across all 11 sub-clients
 - One `npm install` line, one version, one CHANGELOG, one telemetry surface
 
@@ -142,21 +143,21 @@ Built on OkHttp; Java-interop-clean API (from Java: `qnsi.getVault()...`). On-de
 
 All SDKs cover the same set of customer-facing services. Module names differ slightly per language (snake_case vs camelCase vs PascalCase) but the wire contract is identical.
 
-| Service | TypeScript | Python | Go | Rust | JVM / Android |
-|---|---|---|---|---|---|
-| Vault (`/vault/v1`) | `@heossihq/qnsi-vault-sdk` | `qnsi.vault` | `qnsi/vault` | `qnsi::vault` | `qnsi.vault` |
-| KMS (`/kms/v1`) | `@heossihq/qnsi-kms-client` | `qnsi.kms` | `qnsi/kms` | `qnsi::kms` | `qnsi.kms` |
-| Audit (`/audit/v1`) | `@heossihq/qnsi-audit-sdk` | `qnsi.audit` | `qnsi/audit` | `qnsi::audit` | `qnsi.audit` |
-| Auth (`/auth/v1`) | `@heossihq/qnsi-auth-sdk` | `qnsi.auth` | `qnsi/auth` | `qnsi::auth` | `qnsi.auth` |
-| Tenant (`/tenant/v1`) | `@heossihq/qnsi-tenant-sdk` | `qnsi.tenant` | `qnsi/tenant` | `qnsi::tenant` | `qnsi.tenant` |
-| Access (`/access/v1`) | `@heossihq/qnsi-access-control-sdk` | `qnsi.access` | `qnsi/access` | `qnsi::access` | `qnsi.access` |
-| Billing (`/billing/v1`) | `@heossihq/qnsi-billing-sdk` | `qnsi.billing` | `qnsi/billing` | `qnsi::billing` | `qnsi.billing` |
-| Crypto Inventory (`/crypto/v1`) | `@heossihq/qnsi-crypto-inventory-sdk` | `qnsi.crypto_inventory` | `qnsi/cryptoinventory` | `qnsi::crypto_inventory` | `qnsi.cryptoInventory` |
-| Storage (`/storage/v1`) | `@heossihq/qnsi-storage-sdk` | `qnsi.storage` | `qnsi/storage` | `qnsi::storage` | `qnsi.storage` |
-| Search (`/search/v1`) | `@heossihq/qnsi-search-sdk` | `qnsi.search` | `qnsi/search` | `qnsi::search` | `qnsi.search` |
-| AI Orchestrator (`/ai/v1`) | `@heossihq/qnsi-ai-sdk` | `qnsi.ai` | `qnsi/ai` | `qnsi::ai` | `qnsi.ai` |
-| Local PQC primitives | `@heossihq/qnsi-cryptography` (via `@heossihq/liboqs-native`) | `qnsi.crypto` (via `liboqs-python`) | `qnsi/crypto` (via `liboqs-go`) | `qnsi::crypto` (via `oqs` 0.11) | Bouncy Castle / OS-native |
-| Webhook signature verify + parse | per-service | `qnsi.parse_qnsi_webhook` | `qnsi.ParseWebhook` | `qnsi::parse_webhook` | `QnsiWebhooks` |
+| Service                          | TypeScript                                                    | Python                              | Go                              | Rust                            | JVM / Android             |
+| -------------------------------- | ------------------------------------------------------------- | ----------------------------------- | ------------------------------- | ------------------------------- | ------------------------- |
+| Vault (`/vault/v1`)              | `@heossihq/qnsi-vault-sdk`                                    | `qnsi.vault`                        | `qnsi/vault`                    | `qnsi::vault`                   | `qnsi.vault`              |
+| KMS (`/kms/v1`)                  | `@heossihq/qnsi-kms-client`                                   | `qnsi.kms`                          | `qnsi/kms`                      | `qnsi::kms`                     | `qnsi.kms`                |
+| Audit (`/audit/v1`)              | `@heossihq/qnsi-audit-sdk`                                    | `qnsi.audit`                        | `qnsi/audit`                    | `qnsi::audit`                   | `qnsi.audit`              |
+| Auth (`/auth/v1`)                | `@heossihq/qnsi-auth-sdk`                                     | `qnsi.auth`                         | `qnsi/auth`                     | `qnsi::auth`                    | `qnsi.auth`               |
+| Tenant (`/tenant/v1`)            | `@heossihq/qnsi-tenant-sdk`                                   | `qnsi.tenant`                       | `qnsi/tenant`                   | `qnsi::tenant`                  | `qnsi.tenant`             |
+| Access (`/access/v1`)            | `@heossihq/qnsi-access-control-sdk`                           | `qnsi.access`                       | `qnsi/access`                   | `qnsi::access`                  | `qnsi.access`             |
+| Billing (`/billing/v1`)          | `@heossihq/qnsi-billing-sdk`                                  | `qnsi.billing`                      | `qnsi/billing`                  | `qnsi::billing`                 | `qnsi.billing`            |
+| Crypto Inventory (`/crypto/v1`)  | `@heossihq/qnsi-crypto-inventory-sdk`                         | `qnsi.crypto_inventory`             | `qnsi/cryptoinventory`          | `qnsi::crypto_inventory`        | `qnsi.cryptoInventory`    |
+| Storage (`/storage/v1`)          | `@heossihq/qnsi-storage-sdk`                                  | `qnsi.storage`                      | `qnsi/storage`                  | `qnsi::storage`                 | `qnsi.storage`            |
+| Search (`/search/v1`)            | `@heossihq/qnsi-search-sdk`                                   | `qnsi.search`                       | `qnsi/search`                   | `qnsi::search`                  | `qnsi.search`             |
+| AI Orchestrator (`/ai/v1`)       | `@heossihq/qnsi-ai-sdk`                                       | `qnsi.ai`                           | `qnsi/ai`                       | `qnsi::ai`                      | `qnsi.ai`                 |
+| Local PQC primitives             | `@heossihq/qnsi-cryptography` (via `@heossihq/liboqs-native`) | `qnsi.crypto` (via `liboqs-python`) | `qnsi/crypto` (via `liboqs-go`) | `qnsi::crypto` (via `oqs` 0.11) | Bouncy Castle / OS-native |
+| Webhook signature verify + parse | per-service                                                   | `qnsi.parse_qnsi_webhook`           | `qnsi.ParseWebhook`             | `qnsi::parse_webhook`           | `QnsiWebhooks`            |
 
 All SDKs ship the same **11 customer-facing service modules** plus local PQC primitives and webhook verification. Current published releases are tracked in [SDK Overview](./overview); registry verification is run before customer-facing version claims are updated.
 

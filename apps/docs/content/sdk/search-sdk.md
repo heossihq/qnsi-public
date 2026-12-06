@@ -1,12 +1,15 @@
 ---
+
 title: Search SDK (qnsi.search)
 version: 0.2.10
 last_updated: 2026-04-30
 copyright: © 2025 HEOSSI. All rights reserved.
 license: Apache-2.0
 source_files:
-  - /packages/search-sdk/src/client.ts
-  - /packages/search-sdk/src/types.ts
+
+- /packages/search-sdk/src/client.ts
+- /packages/search-sdk/src/types.ts
+
 ---
 
 > **Note** - As of 2026-04-30, the per-service `@heossihq/qnsi-search-sdk` package is consolidated into the unified `@heossihq/qnsi` SDK (one package per language). New integrations should use:
@@ -18,7 +21,6 @@ source_files:
 > ```
 >
 > See [SDK overview](../sdk/) for the consolidated package. The per-service shapes documented below remain accurate at the wire level (REST/gRPC) and are kept for reference.
-
 
 # Search SDK (`qnsi.search`)
 
@@ -59,8 +61,8 @@ await search.indexDocument({
 
 // Batch index multiple documents
 await search.batchIndexDocuments([
-	{ tenantId: "...", documentId: "...", /* ... */ },
-	{ tenantId: "...", documentId: "...", /* ... */ },
+	{ tenantId: "...", documentId: "..." /* ... */ },
+	{ tenantId: "...", documentId: "..." /* ... */ },
 ]);
 
 // Index with automatic SSE token derivation
@@ -232,35 +234,13 @@ await search.createMaintenanceWindow({
 
 ## Tenant Isolation
 
-Verify and enforce tenant data boundaries:
+Record isolation policies and report violations. The service states on each policy whether it enforces it:
 
 ```ts
-// Create an isolation policy
-const policy = await search.createIsolationPolicy({
-	tenantId: "<tenant_uuid>",
-	name: "Strict Tenant Isolation",
-	level: "strict",
-	rules: [
-		{
-			field: "tenantId",
-			operator: "equals",
-			value: "<tenant_uuid>",
-		},
-	],
-	enforcementMode: "enforce",
-});
-
 // List isolation policies
 const policies = await search.listIsolationPolicies({
 	tenantId: "<tenant_uuid>",
 });
-
-// Run isolation verification
-const result = await search.runIsolationVerification({
-	tenantId: "<tenant_uuid>",
-	sampleSize: 1000,
-});
-console.log(result.passedChecks, result.failedChecks);
 
 // Report a violation
 await search.reportViolation({
@@ -304,21 +284,25 @@ const queryTokens = search.deriveQuerySseTokens("quarterly report");
 ## Key APIs
 
 ### Indexing
+
 - `SearchClient.indexDocument(input)` - Index single document
 - `SearchClient.batchIndexDocuments(documents)` - Batch index
 - `SearchClient.indexDocumentWithAutoSse(document)` - Index with auto SSE
 
 ### Querying
+
 - `SearchClient.search(params)` - Search with filters
 - `SearchClient.searchWithAutoSse(params)` - Search with auto SSE
 
 ### Query Analytics
+
 - `SearchClient.recordQuery(input)` - Record query for analytics
 - `SearchClient.getQueryMetrics(params?)` - Get query performance metrics
 - `SearchClient.getSearchQuality(params?)` - Get search quality metrics
 - `SearchClient.getTopQueries(params?)` - Get top/zero-result queries
 
 ### Synonym Management
+
 - `SearchClient.createSynonymGroup(input)` - Create synonym group
 - `SearchClient.listSynonymGroups(params)` - List synonym groups
 - `SearchClient.updateSynonymGroup(groupId, input)` - Update group
@@ -328,6 +312,7 @@ const queryTokens = search.deriveQuerySseTokens("quarterly report");
 - `SearchClient.exportSynonyms(params)` - Export to CSV/JSON/Solr
 
 ### Index Health
+
 - `SearchClient.recordHealthSnapshot(input)` - Record health metrics
 - `SearchClient.getIndexHealth(params)` - Get current health status
 - `SearchClient.listHealthAlerts(params?)` - List health alerts
@@ -335,12 +320,14 @@ const queryTokens = search.deriveQuerySseTokens("quarterly report");
 - `SearchClient.createMaintenanceWindow(input)` - Schedule maintenance
 
 ### Isolation
+
 - `SearchClient.createIsolationPolicy(input)` - Create isolation policy
 - `SearchClient.listIsolationPolicies(params?)` - List policies
 - `SearchClient.reportViolation(input)` - Report isolation violation
-- `SearchClient.runIsolationVerification(input)` - Verify tenant boundaries
+- `SearchClient.runIsolationVerification(input)` - Not available: the service answers 501 and makes no claim about your boundaries
 
 ### SSE Utilities
+
 - `SearchClient.createSseToken(value)` - Create encrypted token
 - `SearchClient.deriveDocumentSseTokens(document)` - Derive index tokens
 - `SearchClient.deriveQuerySseTokens(query)` - Derive query tokens

@@ -1,4 +1,5 @@
 ---
+
 title: "QNSI API Quickstart with curl"
 version: 0.0.2
 last_updated: 2026-07-31
@@ -6,9 +7,12 @@ description: "Make your first QNSI API call in under 10 minutes using curl: obta
 copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
-  - /apps/auth-service/src/server.ts
-  - /apps/kms-service/src/config/env.ts
+
+- /apps/auth-service/src/server.ts
+- /apps/kms-service/src/config/env.ts
+
 ---
+
 # QNSI API Quickstart with curl
 
 This guide gets you to a successful API call in under 10 minutes.
@@ -59,6 +63,7 @@ curl -sS https://api.qnsi.heossi.com/proxy/billing/health | jq
 ```
 
 The `/proxy/health` endpoint returns the health status of all services:
+
 ```json
 {
   "status": "healthy",

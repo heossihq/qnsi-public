@@ -1,11 +1,10 @@
 ---
+
 title: Observability
 description: Telemetry - metrics, traces, logs, alerts, dashboards, and SLOs.
 ---
 
 # Observability
-
-Telemetry - metrics, traces, logs, alerts, dashboards, and SLOs.
 
 ## Pages
 

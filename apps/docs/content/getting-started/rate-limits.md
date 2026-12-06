@@ -1,4 +1,5 @@
 ---
+
 title: Rate Limits Overview
 version: 0.0.1
 last_updated: 2026-04-23
@@ -6,8 +7,10 @@ description: How QNSI enforces rate limits at the edge gateway using per-tenant,
 copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
-  - /apps/edge-gateway/src/config/env.ts
-  - /apps/edge-gateway/src/routes/proxy.ts
+
+- /apps/edge-gateway/src/config/env.ts
+- /apps/edge-gateway/src/routes/proxy.ts
+
 ---
 
 # Rate Limits Overview
@@ -18,8 +21,8 @@ QNSI enforces rate limits at the edge gateway to protect platform stability.
 
 From `apps/edge-gateway/src/config/env.ts`:
 
-| Setting | Environment Variable | Default |
-|---------|---------------------|---------|
+| Setting           | Environment Variable  | Default   |
+| ----------------- | --------------------- | --------- |
 | Global rate limit | `EDGE_RATE_LIMIT_RPS` | 5,000 RPS |
 
 ## How Rate Limiting Works
@@ -40,11 +43,11 @@ X-RateLimit-Remaining: 45
 X-RateLimit-Reset: 1703424900
 ```
 
-| Header | Description |
-|--------|-------------|
-| `X-RateLimit-Limit` | Configured RPS for this route |
-| `X-RateLimit-Remaining` | Tokens remaining in bucket |
-| `X-RateLimit-Reset` | Unix timestamp when bucket refills |
+| Header                  | Description                        |
+| ----------------------- | ---------------------------------- |
+| `X-RateLimit-Limit`     | Configured RPS for this route      |
+| `X-RateLimit-Remaining` | Tokens remaining in bucket         |
+| `X-RateLimit-Reset`     | Unix timestamp when bucket refills |
 
 ## Rate Limited Response
 
@@ -52,14 +55,14 @@ HTTP `429 Too Many Requests`:
 
 ```json
 {
-  "statusCode": 429,
-  "error": "TOO_MANY_REQUESTS",
-  "message": "Rate limit exceeded",
-  "details": {
-    "routeId": "<route-id>",
-    "limit": 50,
-    "retryAfter": 2
-  }
+	"statusCode": 429,
+	"error": "TOO_MANY_REQUESTS",
+	"message": "Rate limit exceeded",
+	"details": {
+		"routeId": "<route-id>",
+		"limit": 50,
+		"retryAfter": 2
+	}
 }
 ```
 
@@ -72,9 +75,9 @@ Rate limit events are tracked via telemetry:
 ```typescript
 // From edge-gateway/src/routes/proxy.ts
 telemetry.metrics.blockedRequestsTotal.add(1, {
-  tenant_id: effectiveTenantId,
-  reason: "rate_limit_exceeded",
-  route_id: matchingRoute.id,
+	tenant_id: effectiveTenantId,
+	reason: "rate_limit_exceeded",
+	route_id: matchingRoute.id,
 });
 ```
 

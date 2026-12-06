@@ -1,10 +1,12 @@
 ---
+
 title: JVM / Android SDK
 version: 0.4.0
 last_updated: 2026-07-20
 copyright: © 2025-2026 HEOSSI. All rights reserved.
 license: Apache-2.0
 ---
+
 # JVM / Android SDK
 
 QNSI ships a first-party **JVM / Android SDK** - `com.heossi:qnsi` on Maven
@@ -73,7 +75,7 @@ APIs (Android Keystore PQC, available from Android 17). The byte-for-byte
 algorithm-name surface matches the other SDKs:
 
 - KEMs: `ML-KEM-512`, `ML-KEM-768`, `ML-KEM-1024`, `Kyber512..1024`, `BIKE-L1..L5`, `FrodoKEM-{640,976,1344}-{AES,SHAKE}`, `Classic-McEliece-*`, `sntrup761`
-- Signatures: `ML-DSA-{44,65,87}`, `Dilithium{2,3,5}`, `Falcon-{512,1024}`, `SLH-DSA-{SHA2,SHAKE}-{128,192,256}{f,s}`, `MAYO-{1,2,3,5}`, `cross-rsdp{,g}-{128,192,256}-{balanced,fast,small}`
+- Signatures: `ML-DSA-{44,65,87}`, `Dilithium{2,3,5}`, `Falcon-{512,1024}`, `SLH-DSA-{SHA2,SHAKE}-{128,192,256}{f,s}`, `MAYO-{1,2,3,5}` (CROSS removed by HEOSSI product decision 2026-11-04)
 
 ## Source & support
 

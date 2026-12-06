@@ -8,7 +8,7 @@ import {
 	getCachedActivation,
 	SdkActivationError_,
 } from "./_activation/index.js";
-import { Internal, SDK_ID, SDK_VERSION } from "./_internal.js";
+import { Internal, isBrowserRuntime, SDK_ID, SDK_VERSION } from "./_internal.js";
 import { SDK_PACKAGE_VERSION } from "./browser/sdk-package-version.js";
 import { QnsiClient } from "./client.js";
 import {
@@ -270,6 +270,32 @@ describe("Internal", () => {
 		vi.stubGlobal("fetch", fetchMock);
 		return fetchMock;
 	}
+
+	it("identifies itself with qnsi-typescript/<version> outside a browser only", async () => {
+		const headersOf = async () => {
+			const fetchMock = stubFetch([() => Response.json({})]);
+			await makeInternal().request("GET", "/kms/v1/keys");
+			const call = fetchMock.mock.calls.find(([url]) => !String(url).includes("/sdk/activate"));
+			if (!call) throw new Error("no API request was sent");
+			return (call[1] as RequestInit).headers as Record<string, string>;
+		};
+		expect(isBrowserRuntime()).toBe(false);
+		expect((await headersOf())["user-agent"]).toBe(`qnsi-typescript/${SDK_VERSION}`);
+		// Browser main thread: no user-agent header (it would force a CORS preflight).
+		vi.stubGlobal("window", {});
+		vi.stubGlobal("document", {});
+		expect(isBrowserRuntime()).toBe(true);
+		expect((await headersOf())["user-agent"]).toBeUndefined();
+		vi.unstubAllGlobals();
+		// Web worker.
+		vi.stubGlobal("WorkerGlobalScope", function WorkerGlobalScope() {});
+		expect(isBrowserRuntime()).toBe(true);
+		vi.unstubAllGlobals();
+		// A window without a document (some server shims) is not a browser.
+		vi.stubGlobal("window", {});
+		expect(isBrowserRuntime()).toBe(false);
+		vi.unstubAllGlobals();
+	});
 
 	it("requires an api key and applies option defaults", () => {
 		expect(() => new Internal({ apiKey: " " })).toThrow(QnsiAuthError);

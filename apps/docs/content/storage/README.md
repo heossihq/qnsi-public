@@ -1,11 +1,10 @@
 ---
+
 title: Storage Service
 description: Quantum-safe object storage - server-side encryption with extended PQC (SSE-X), lifecycle, and replication.
 ---
 
 # Storage Service
-
-Quantum-safe object storage - server-side encryption with extended PQC (SSE-X), lifecycle, and replication.
 
 ## Pages
 
@@ -18,4 +17,3 @@ Quantum-safe object storage - server-side encryption with extended PQC (SSE-X), 
 - [Query Flow](./query-flow)
 - [Searchable Encryption](./searchable-encryption)
 - [Storage Trade-offs](./tradeoffs)
-

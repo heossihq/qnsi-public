@@ -19,7 +19,7 @@ import { createSecretCommand, revealSecretCommand, VaultTreeProvider } from "./v
 
 const sdk = {
 	kms: { listKeys: vi.fn(), createKey: vi.fn(), rotateKey: vi.fn() },
-	vault: { createSecret: vi.fn(), getSecret: vi.fn() },
+	vault: { createSecret: vi.fn(), getSecretValue: vi.fn(), listSecrets: vi.fn() },
 	ensureActivated: vi.fn(),
 };
 
@@ -184,17 +184,37 @@ describe("copyKeyIdCommand", () => {
 });
 
 describe("VaultTreeProvider + commands", () => {
-	it("tracks minted secrets in workspaceState and renders items", async () => {
-		const ctx = context();
-		const tree = new VaultTreeProvider(ctx);
-		expect(tree.getChildren()).toEqual([]);
-		await tree.add({ id: "sec-1", name: "db-password" });
-		await tree.add({ id: "sec-1", name: "db-password (renamed)" });
-		expect(tree.getChildren()).toHaveLength(1);
-		const item = tree.getTreeItem({ id: "sec-1", name: "db-password" });
-		expect(item.description).toBe("sec-1");
+	it("lists the workspace's secrets and renders items", async () => {
+		const tree = new VaultTreeProvider(context());
+		// The shape production returns (GET /vault/v1/secrets): metadata only.
+		sdk.vault.listSecrets.mockResolvedValueOnce({
+			secrets: [{ id: "sec-1", name: "db-password" }, { id: "sec-2" }, { name: "no id" }],
+		});
+		await tree.refresh();
+		expect(tree.getChildren()).toEqual([
+			{ id: "sec-1", name: "db-password" },
+			{ id: "sec-2", name: "sec-2" },
+		]);
+		expect(tree.getTreeItem({ id: "sec-1", name: "db-password" }).description).toBe("sec-1");
 		expect(tree.getTreeItem({ id: "sec-2", name: "" }).label).toBe("sec-2");
-		tree.refresh();
+		sdk.vault.listSecrets.mockResolvedValueOnce({});
+		await tree.refresh();
+		expect(tree.getChildren()).toEqual([]);
+	});
+
+	it("keeps quiet signed out and reports a listing failure", async () => {
+		vscode.window.showWarningMessage.mockResolvedValue(undefined);
+		const signedOut = new VaultTreeProvider(context(""));
+		await signedOut.refresh();
+		expect(signedOut.getChildren()).toEqual([]);
+		const tree = new VaultTreeProvider(context());
+		for (const failure of [new Error("missing scope"), "missing scope"]) {
+			sdk.vault.listSecrets.mockRejectedValueOnce(failure);
+			await tree.refresh();
+			expect(vscode.window.showErrorMessage).toHaveBeenLastCalledWith(
+				expect.stringContaining("missing scope"),
+			);
+		}
 	});
 
 	it("creates a secret end to end, aborting on cancelled prompts", async () => {
@@ -209,7 +229,8 @@ describe("VaultTreeProvider + commands", () => {
 
 		vscode.window.showInputBox.mockResolvedValueOnce("db-password");
 		vscode.window.showInputBox.mockResolvedValueOnce("hunter2");
-		sdk.vault.createSecret.mockResolvedValueOnce({ secretId: "sec-9" });
+		sdk.vault.createSecret.mockResolvedValueOnce({ id: "sec-9", version: 1 });
+		sdk.vault.listSecrets.mockResolvedValue({ secrets: [{ id: "sec-9", name: "db-password" }] });
 		await createSecretCommand(ctx, tree);
 		expect(sdk.vault.createSecret).toHaveBeenCalledWith({
 			name: "db-password",
@@ -237,33 +258,29 @@ describe("VaultTreeProvider + commands", () => {
 		vscode.window.showInputBox.mockResolvedValueOnce("v");
 		sdk.vault.createSecret.mockResolvedValueOnce({ odd: true });
 		await createSecretCommand(ctx, tree);
-		expect(tree.getChildren()[0]?.id).toBe("(created)");
+		expect(vscode.window.showInformationMessage).toHaveBeenLastCalledWith(
+			expect.stringContaining("(created)"),
+		);
 	});
 
-	it("reveals a secret to the clipboard with base64 and fallback decoding", async () => {
+	it("reveals a secret to the clipboard as the decrypted value", async () => {
 		const ctx = context();
 		await revealSecretCommand(ctx, undefined);
-		expect(sdk.vault.getSecret).not.toHaveBeenCalled();
+		expect(sdk.vault.getSecretValue).not.toHaveBeenCalled();
 
-		sdk.vault.getSecret.mockResolvedValueOnce({
-			payloadB64: Buffer.from("s3cret", "utf8").toString("base64"),
+		sdk.vault.getSecretValue.mockResolvedValueOnce({
+			value: "s3cret",
 		});
 		await revealSecretCommand(ctx, { id: "sec-1", name: "db" });
 		expect(vscode.env.clipboard.writeText).toHaveBeenCalledWith("s3cret");
 
-		sdk.vault.getSecret.mockResolvedValueOnce({ nothing: true });
-		await revealSecretCommand(ctx, { id: "sec-2", name: "empty" });
-		expect(vscode.window.showWarningMessage).toHaveBeenCalledWith(
-			"QNSI: secret has no readable payload field.",
-		);
-
-		sdk.vault.getSecret.mockRejectedValueOnce(new Error("not found"));
+		sdk.vault.getSecretValue.mockRejectedValueOnce(new Error("not found"));
 		await revealSecretCommand(ctx, { id: "sec-3", name: "gone" });
 		expect(vscode.window.showErrorMessage).toHaveBeenCalledWith(
 			expect.stringContaining("not found"),
 		);
 
-		sdk.vault.getSecret.mockRejectedValueOnce("raw reveal failure");
+		sdk.vault.getSecretValue.mockRejectedValueOnce("raw reveal failure");
 		await revealSecretCommand(ctx, { id: "sec-4", name: "gone" });
 		expect(vscode.window.showErrorMessage).toHaveBeenCalledWith(
 			expect.stringContaining("raw reveal failure"),

@@ -1,12 +1,15 @@
 ---
+
 title: Cryptographic Trust Model
 version: 0.0.1
 last_updated: 2026-07-28
 copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
-  - /apps/kms-service/src/config/env.ts
-  - /apps/vault-service/src/config/env.ts
+
+- /apps/kms-service/src/config/env.ts
+- /apps/vault-service/src/config/env.ts
+
 ---
 
 # Cryptographic Trust Model
@@ -40,12 +43,14 @@ the configured KMS provider rather than a customer HSM.
 ## Trust assumptions
 
 ### What we trust
+
 - The selected and qualified KMS or HSM provider
 - Attestation verifiers and pinned trust anchors, when configured
 - Cryptographic primitives (post-quantum and classical)
 - Authenticated tenant and policy context supplied to the operation
 
 ### What we don't trust
+
 - Application input without authentication and authorization
 - Network (encrypted in transit)
 - Storage (encrypted at rest)
@@ -58,6 +63,7 @@ zero-knowledge claim.
 ## Verification
 
 Trust is verified via:
+
 - HSM metadata or attestation reports where the selected device exposes them
 - Enclave quotes where an enclave deployment is actually configured
 - Certificate chains
@@ -71,6 +77,7 @@ qualification of the exact product and mechanism.
 ## Compromise recovery
 
 If a key is compromised:
+
 1. Revoke affected keys
 2. Re-encrypt with new keys
 3. Audit access during exposure window
@@ -84,14 +91,14 @@ preserved for incident reporting.
 
 For each production key class, document:
 
-| Question | Required evidence |
-|---|---|
-| Who controls the root credential? | Provider and tenant configuration |
-| Where can plaintext key material exist? | Mechanism and data-flow review |
-| Which policy authorizes use? | Versioned policy and decision record |
-| How is the provider authenticated? | Pinned endpoint and credential source |
-| What proves the operation occurred? | Returned record and audit event |
-| How is compromise contained? | Revocation, rotation and recovery procedure |
+| Question                                | Required evidence                           |
+| --------------------------------------- | ------------------------------------------- |
+| Who controls the root credential?       | Provider and tenant configuration           |
+| Where can plaintext key material exist? | Mechanism and data-flow review              |
+| Which policy authorizes use?            | Versioned policy and decision record        |
+| How is the provider authenticated?      | Pinned endpoint and credential source       |
+| What proves the operation occurred?     | Returned record and audit event             |
+| How is compromise contained?            | Revocation, rotation and recovery procedure |
 
 Run the review again after provider, firmware, mechanism or deployment changes.
 See [Key Hierarchy](./key-hierarchy), [Key Storage](./key-storage),

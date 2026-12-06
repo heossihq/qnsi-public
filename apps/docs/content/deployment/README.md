@@ -1,11 +1,10 @@
 ---
+
 title: Deployment
 description: Deployment topologies - managed cloud, VPC, on-prem, air-gapped.
 ---
 
 # Deployment
-
-Deployment topologies - managed cloud, VPC, on-prem, air-gapped.
 
 ## Pages
 
@@ -15,4 +14,3 @@ Deployment topologies - managed cloud, VPC, on-prem, air-gapped.
 - [Environment Variables](./environment-variables)
 - [Kubernetes Deployment](./kubernetes)
 - [On-Premises Deployment](./on-premises)
-

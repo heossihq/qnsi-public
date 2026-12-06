@@ -6,6 +6,7 @@
  *   - ML-KEM (FIPS 203): kyber-512, kyber-768, kyber-1024
  *   - ML-DSA (FIPS 204): dilithium-2, dilithium-3, dilithium-5
  *   - SLH-DSA (FIPS 205): all 12 parameter sets (SHA-2 and SHAKE variants)
+ *   - FN-DSA (FIPS 206, not yet published): falcon-512, falcon-1024
  *
  * No native dependencies. No node: imports. Works in browsers, Deno, Bun, and Node.js.
  * Designed to be the browser-side counterpart to the liboqs provider (server-side).
@@ -15,6 +16,7 @@
 
 import { sha256, sha512 } from "@noble/hashes/sha2.js";
 import { sha3_256, sha3_512 } from "@noble/hashes/sha3.js";
+import { falcon512, falcon1024 } from "@noble/post-quantum/falcon.js";
 import { ml_dsa44, ml_dsa65, ml_dsa87 } from "@noble/post-quantum/ml-dsa.js";
 import { ml_kem512, ml_kem768, ml_kem1024 } from "@noble/post-quantum/ml-kem.js";
 import {
@@ -92,11 +94,18 @@ const SIG_INSTANCES = {
 	"sphincs-shake-192s-simple": slh_dsa_shake_192s,
 	"sphincs-shake-256f-simple": slh_dsa_shake_256f,
 	"sphincs-shake-256s-simple": slh_dsa_shake_256s,
+	// FN-DSA / Falcon. FIPS 206 is not published; these target the Falcon
+	// submission and exist so the second provider can independently verify
+	// liboqs output. Admission is controlled by tenant policy, not by this list.
+	"falcon-512": falcon512,
+	"falcon-1024": falcon1024,
 } as const satisfies Readonly<Record<string, NobleSigInstance>>;
 
 /**
  * All algorithms supported by the noble provider.
- * 3 KEM + 15 signature = 18 algorithms covering all NIST FIPS finalized standards.
+ * 3 KEM + 17 signature = 20 algorithms: the 18 NIST-final parameter sets plus
+ * the two Falcon (FN-DSA) sets, which noble ships and which the cross-verifier
+ * uses even though FIPS 206 is not yet published.
  */
 const NOBLE_SUPPORTED_ALGORITHMS: readonly PqcAlgorithm[] = [
 	...Object.keys(KEM_INSTANCES),

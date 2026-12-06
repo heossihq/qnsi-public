@@ -72,7 +72,7 @@ export async function browseOperationsCommand(context: vscode.ExtensionContext):
 			operation,
 		})),
 		{
-			title: "QNSI manifest operations (live availability NOT VERIFIED)",
+			title: "QNSI API operations",
 			matchOnDescription: true,
 			matchOnDetail: true,
 		},

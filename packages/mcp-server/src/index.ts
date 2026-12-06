@@ -16,8 +16,6 @@
  *   Platform-URL compatibility variable - Optional. Defaults to https://api.qnsi.heossi.com
  */
 
-import { createRequire } from "node:module";
-
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 
@@ -26,23 +24,9 @@ import { SessionManager } from "./session.js";
 import type { ToolContext } from "./tools.js";
 import * as tools from "./tools.js";
 
-/**
- * The version this server ACTUALLY is, read from its own package.json.
- *
- * It was hand-typed as "0.1.0" while the package was 0.1.6 - so `initialize` told every AI
- * client the wrong version, and nothing could catch it because a hand-typed number agrees
- * with nothing by construction. (The Python SDK had the identical drift: one package
- * carrying three different versions. See .claude/rules/sdk-wire-contract.md.)
- */
-export const PACKAGE_VERSION: string = (() => {
-	try {
-		const require = createRequire(import.meta.url);
-		const pkg = require("../package.json") as { version?: string };
-		return pkg.version ?? "0.0.0+unknown";
-	} catch {
-		return "0.0.0+unknown";
-	}
-})();
+export { PACKAGE_VERSION } from "./version.js";
+
+import { PACKAGE_VERSION } from "./version.js";
 
 export function registerTools(server: McpServer, ctx: ToolContext): void {
 	server.tool(
@@ -59,10 +43,12 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
 	);
 	server.tool(
 		"qnsp_kms_generate_key",
-		// The catalog is 90 algorithms (27 KEMs + 63 signatures across 14 families) - this said
-		// 93. An MCP tool description is a PUBLIC, machine-readable surface: it is exactly what
-		// an AI agent reads to decide what QNSI can do, and then repeats to a user.
-		"Generate a new post-quantum cryptographic key pair. Supports the tenant-enabled 90-algorithm QNSI PQC catalog, including ML-KEM, HQC, BIKE, FrodoKEM, Classic McEliece, ML-DSA, SLH-DSA, MAYO, CROSS, and Falcon/FN-DSA.",
+		// The catalog is 72 algorithms (27 KEMs + 45 signatures across 13 families).
+		// CROSS (18 parameter sets, 1 family) was removed by HEOSSI product decision
+		// (2026-11-04). An MCP tool description is a PUBLIC, machine-readable surface:
+		// it is exactly what an AI agent reads to decide what QNSI can do, and then
+		// repeats to a user, so the count must stay true.
+		"Generate a new post-quantum cryptographic key pair. Key-encapsulation keys are ML-KEM or FrodoKEM (other KEMs are refused); signature keys are ML-DSA, SLH-DSA, FN-DSA (Falcon), MAYO, UOV or SNOVA, as the tenant's crypto policy allows.",
 		{
 			algorithm: tools.kmsGenerateKeySchema.shape.algorithm,
 			label: tools.kmsGenerateKeySchema.shape.label,

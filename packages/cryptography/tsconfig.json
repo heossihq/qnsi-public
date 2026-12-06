@@ -3,6 +3,7 @@
 	"compilerOptions": {
 		"ignoreDeprecations": "6.0",
 		"rootDir": "src",
+		"outDir": "dist",
 		"composite": true,
 		"tsBuildInfoFile": "tsconfig.tsbuildinfo"
 	},

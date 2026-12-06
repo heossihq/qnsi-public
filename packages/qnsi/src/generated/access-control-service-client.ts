@@ -23,14 +23,6 @@ export class AccessControlSurfaceClient {
 	}
 
 	/**
-	 * POST /v1/batch-check - Batch check permissions
-	 * Classification: PROTECTED.
-	 */
-	async postBatchCheck(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/batch-check`, body, opts);
-	}
-
-	/**
 	 * GET /access/v1/roles - List roles
 	 * Classification: PROTECTED.
 	 */
@@ -104,46 +96,6 @@ export class AccessControlSurfaceClient {
 		return this.internal.request(
 			"DELETE",
 			`${PATH_PREFIX}/v1/role-assignments/${encodePathSegment(assignmentId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /v1/assignments - Create role assignment
-	 * Classification: PROTECTED.
-	 */
-	async postAssignments(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/assignments`, body, opts);
-	}
-
-	/**
-	 * DELETE /v1/assignments/:assignmentId - Delete role assignment
-	 * Classification: PROTECTED.
-	 */
-	async deleteAssignmentsAssignmentId(
-		assignmentId: string,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"DELETE",
-			`${PATH_PREFIX}/v1/assignments/${encodePathSegment(assignmentId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * GET /v1/principals/:principalId/permissions - List principal permissions
-	 * Classification: PROTECTED.
-	 */
-	async getPrincipalsPrincipalIdPermissions(
-		principalId: string,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/v1/principals/${encodePathSegment(principalId)}/permissions`,
 			undefined,
 			opts,
 		);
@@ -369,89 +321,115 @@ export class AccessControlSurfaceClient {
 	}
 
 	/**
-	 * POST /access/v1/cross-tenant/overview - Cross-tenant access overview
+	 * GET /access/v1/ai/content-policy/:tenantId - Read the workspace AI content policy
 	 * Classification: PROTECTED.
 	 */
-	async postCrossTenantOverview(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/cross-tenant/overview`, body, opts);
-	}
-
-	/**
-	 * POST /access/v1/cross-tenant/compare - Compare policies across tenants
-	 * Classification: PROTECTED.
-	 */
-	async postCrossTenantCompare(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/cross-tenant/compare`, body, opts);
-	}
-
-	/**
-	 * POST /access/v1/cross-tenant/anomalies - Query access anomalies
-	 * Classification: PROTECTED.
-	 */
-	async postCrossTenantAnomalies(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/cross-tenant/anomalies`, body, opts);
-	}
-
-	/**
-	 * GET /access/v1/cross-tenant/graph - Get cross-tenant access graph
-	 * Classification: PROTECTED.
-	 */
-	async getCrossTenantGraph(opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("GET", `${PATH_PREFIX}/v1/cross-tenant/graph`, undefined, opts);
-	}
-
-	/**
-	 * GET /access/v1/cross-tenant/isolation-audit - Tenant isolation audit
-	 * Classification: PROTECTED.
-	 */
-	async getCrossTenantIsolationAudit(opts?: RequestOptions): Promise<unknown> {
+	async getAiContentPolicyTenantId(tenantId: string, opts?: RequestOptions): Promise<unknown> {
 		return this.internal.request(
 			"GET",
-			`${PATH_PREFIX}/v1/cross-tenant/isolation-audit`,
+			`${PATH_PREFIX}/v1/ai/content-policy/${encodePathSegment(tenantId)}`,
 			undefined,
 			opts,
 		);
 	}
 
 	/**
-	 * POST /access/v1/capabilities/revoke-by-criteria - Internal: idempotently revoke active tenant capabilities by authoritative criteria
+	 * PUT /access/v1/ai/content-policy/:tenantId - Replace the workspace AI content policy
 	 * Classification: PROTECTED.
 	 */
-	async postCapabilitiesRevokeByCriteria(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+	async putAiContentPolicyTenantId(
+		tenantId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
 		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/capabilities/revoke-by-criteria`,
+			"PUT",
+			`${PATH_PREFIX}/v1/ai/content-policy/${encodePathSegment(tenantId)}`,
 			body,
 			opts,
 		);
 	}
 
 	/**
-	 * GET /access/v1/capabilities/revocation-operations/:operationId - Internal: independently re-read and verify a capability revocation effect
+	 * GET /access/v1/policies/:policyId - Read an access policy
 	 * Classification: PROTECTED.
 	 */
-	async getCapabilitiesRevocationOperationsOperationId(
-		operationId: string,
-		opts?: RequestOptions,
-	): Promise<unknown> {
+	async getPoliciesPolicyId(policyId: string, opts?: RequestOptions): Promise<unknown> {
 		return this.internal.request(
 			"GET",
-			`${PATH_PREFIX}/v1/capabilities/revocation-operations/${encodePathSegment(operationId)}`,
+			`${PATH_PREFIX}/v1/policies/${encodePathSegment(policyId)}`,
 			undefined,
 			opts,
 		);
 	}
 
 	/**
-	 * DELETE /access/v1/internal/tenant/:tenantId - Internal: purge all tenant data for workspace deletion (token-gated, crypto-erase)
+	 * POST /access/v1/policies - Create an access policy (workspace administrator)
 	 * Classification: PROTECTED.
 	 */
-	async deleteInternalTenantTenantId(tenantId: string, opts?: RequestOptions): Promise<unknown> {
+	async postPolicies(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/policies`, body, opts);
+	}
+
+	/**
+	 * GET /access/v1/tenants/:tenantId/policies - List the workspace's access policies
+	 * Classification: PROTECTED.
+	 */
+	async getTenantsTenantIdPolicies(tenantId: string, opts?: RequestOptions): Promise<unknown> {
 		return this.internal.request(
-			"DELETE",
-			`${PATH_PREFIX}/v1/internal/tenant/${encodePathSegment(tenantId)}`,
+			"GET",
+			`${PATH_PREFIX}/v1/tenants/${encodePathSegment(tenantId)}/policies`,
 			undefined,
 			opts,
 		);
+	}
+
+	/**
+	 * POST /access/v1/evaluate - Evaluate an access request
+	 * Classification: PROTECTED.
+	 */
+	async postEvaluate(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/evaluate`, body, opts);
+	}
+
+	/**
+	 * GET /access/v1/zero-trust/status - Read whether zero-trust policies are enforced
+	 * Classification: PROTECTED.
+	 */
+	async getZeroTrustStatus(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/zero-trust/status`, undefined, opts);
+	}
+
+	/**
+	 * POST /access/v1/capabilities - Issue a capability token (workspace administrator)
+	 * Classification: PROTECTED.
+	 */
+	async postCapabilities(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/capabilities`, body, opts);
+	}
+
+	/**
+	 * POST /access/v1/capabilities/:tokenId/revoke - Revoke a capability token (workspace administrator)
+	 * Classification: PROTECTED.
+	 */
+	async postCapabilitiesTokenIdRevoke(
+		tokenId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/capabilities/${encodePathSegment(tokenId)}/revoke`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /access/v1/capabilities/introspect - Introspect a capability token
+	 * Classification: PROTECTED.
+	 */
+	async postCapabilitiesIntrospect(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/capabilities/introspect`, body, opts);
 	}
 }

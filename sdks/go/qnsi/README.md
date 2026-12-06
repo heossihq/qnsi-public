@@ -29,13 +29,13 @@ The base module pulls in only the standard library (`net/http`, `crypto/hmac`, e
 
 To use the `qnsi/crypto` subpackage you need `liboqs` available at link time:
 
-| Platform | Command |
-| --- | --- |
-| macOS | `brew install liboqs` |
-| Debian/Ubuntu | `apt install liboqs-dev` |
-| From source | `cmake -DBUILD_SHARED_LIBS=ON ...` - see <https://github.com/open-quantum-safe/liboqs> |
+| Platform      | Command                                                                                |
+| ------------- | -------------------------------------------------------------------------------------- |
+| macOS         | `brew install liboqs`                                                                  |
+| Debian/Ubuntu | `apt install liboqs-dev`                                                               |
+| From source   | `cmake -DBUILD_SHARED_LIBS=ON ...` - see <https://github.com/open-quantum-safe/liboqs> |
 
-Requires Go 1.22+.
+Requires Go 1.27.0 or newer. The SDK was verified with Go 1.27.3.
 
 The upstream Go binding also requires a `liboqs-go.pc` configuration, not just
 `liboqs.pc`. This SDK provides `crypto/pkgconfig/liboqs-go.pc`, which requires
@@ -146,11 +146,11 @@ func handle(w http.ResponseWriter, r *http.Request) {
 
 All errors implement the `qnsp.Error` interface and one of the concrete types below:
 
-| Type | When |
-| --- | --- |
-| `*qnsp.NetworkError` | DNS, TLS, timeout, or connection failure |
-| `*qnsp.AuthError` | API key rejected at activation |
-| `*qnsp.APIError` | A service returned 4xx/5xx with a structured body |
+| Type                 | When                                                   |
+| -------------------- | ------------------------------------------------------ |
+| `*qnsp.NetworkError` | DNS, TLS, timeout, or connection failure               |
+| `*qnsp.AuthError`    | API key rejected at activation                         |
+| `*qnsp.APIError`     | A service returned 4xx/5xx with a structured body      |
 | `*qnsp.WebhookError` | HMAC mismatch, expired timestamp, malformed body, etc. |
 
 ```go
@@ -180,7 +180,6 @@ If the activation token is rotated server-side, the SDK invalidates its cache an
 ## What's covered today
 
 Convenience modules expose the following subsets of service contracts:
-
 - `qnsi/vault` - secret lifecycle, dynamic engine catalog/configuration, provider credentials, lease lifecycle and measured statistics - wraps `apps/vault-service`
 - `qnsi/kms` - `CreateKey`, `ListKeys`, `GetKey`, `RotateKey`, `DeleteKey`, `Sign`, `Verify`, `Wrap`, `Unwrap` - wraps `apps/kms-service`
 - `qnsi/audit` - `LogEvent`, `IngestEvents` (batch), `ListEvents` - wraps `apps/audit-service`
@@ -194,8 +193,7 @@ Convenience modules expose the following subsets of service contracts:
 - `qnsi/ai` - `RegisterModel`, model lifecycle, `SubmitWorkload`, `InvokeInference`, `RegisterArtifact` - wraps `apps/ai-orchestrator`
 
 Local primitives + integration:
-
-- `qnsi/crypto` (requires liboqs at link time) - ML-KEM (512/768/1024), HQC (1/3/5), ML-DSA (44/65/87), SLH-DSA (12 variants using liboqs 0.16 `SLH_DSA_*` identifiers), Falcon/FN-DSA (512/1024), plus BIKE, FrodoKEM, Classic-McEliece, MAYO, CROSS - the current liboqs-go 0.16.0 surface exposed through QNSI names
+- `qnsi/crypto` (requires liboqs at link time) - ML-KEM (512/768/1024), HQC (1/3/5), ML-DSA (44/65/87), SLH-DSA (12 variants using liboqs 0.16 `SLH_DSA_*` identifiers), Falcon/FN-DSA (512/1024), plus BIKE, FrodoKEM, Classic-McEliece, MAYO - the current liboqs-go 0.16.0 surface exposed through QNSI names (CROSS was removed outright on 2026-11-05)
 - `qnsp.ParseWebhook` / `qnsp.VerifyWebhookSignature` - HMAC-SHA-256 signature verification + typed `qnsp.WebhookEvent`
 - `qnsp.NewClient` - API-key activation against `/billing/v1/sdk/activate` with caching and 401 retry
 

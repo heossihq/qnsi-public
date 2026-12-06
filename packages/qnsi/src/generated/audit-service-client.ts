@@ -15,40 +15,11 @@ export class AuditSurfaceClient {
 	constructor(private readonly internal: Internal) {}
 
 	/**
-	 * POST /v1/intents -
-	 * Classification: PROTECTED.
-	 */
-	async postIntents(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/intents`, body, opts);
-	}
-
-	/**
-	 * POST /v1/events -
-	 * Classification: PROTECTED.
-	 */
-	async postEvents(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/events`, body, opts);
-	}
-
-	/**
 	 * GET /v1/events -
 	 * Classification: PROTECTED.
 	 */
 	async getEvents(opts?: RequestOptions): Promise<unknown> {
 		return this.internal.request("GET", `${PATH_PREFIX}/v1/events`, undefined, opts);
-	}
-
-	/**
-	 * GET /v1/receipts/:receiptId -
-	 * Classification: PROTECTED.
-	 */
-	async getReceiptsReceiptId(receiptId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/v1/receipts/${encodePathSegment(receiptId)}`,
-			undefined,
-			opts,
-		);
 	}
 
 	/**
@@ -59,27 +30,6 @@ export class AuditSurfaceClient {
 		return this.internal.request(
 			"GET",
 			`${PATH_PREFIX}/v1/receipts/${encodePathSegment(receiptId)}/verify`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * GET /v1/audit-logs -
-	 * Classification: PROTECTED.
-	 */
-	async getAuditLogs(opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("GET", `${PATH_PREFIX}/v1/audit-logs`, undefined, opts);
-	}
-
-	/**
-	 * GET /v1/audit-logs/:eventId -
-	 * Classification: PROTECTED.
-	 */
-	async getAuditLogsEventId(eventId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/v1/audit-logs/${encodePathSegment(eventId)}`,
 			undefined,
 			opts,
 		);
@@ -125,48 +75,6 @@ export class AuditSurfaceClient {
 		return this.internal.request(
 			"POST",
 			`${PATH_PREFIX}/v1/compliance/reports/generate`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /v1/conformance/runs -
-	 * Classification: PROTECTED.
-	 */
-	async postConformanceRuns(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/conformance/runs`, body, opts);
-	}
-
-	/**
-	 * POST /v1/conformance/runs/:runId/results -
-	 * Classification: PROTECTED.
-	 */
-	async postConformanceRunsRunIdResults(
-		runId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/conformance/runs/${encodePathSegment(runId)}/results`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * PATCH /v1/conformance/runs/:runId -
-	 * Classification: PROTECTED.
-	 */
-	async patchConformanceRunsRunId(
-		runId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"PATCH",
-			`${PATH_PREFIX}/v1/conformance/runs/${encodePathSegment(runId)}`,
 			body,
 			opts,
 		);
@@ -387,7 +295,7 @@ export class AuditSurfaceClient {
 	}
 
 	/**
-	 * POST /v1/retention/cleanup - Execute manual retention cleanup
+	 * POST /v1/retention/cleanup - Count the records a retention rule covers (dryRun); deletion is refused, audit records are append-only
 	 * Classification: PROTECTED.
 	 */
 	async postRetentionCleanup(body?: unknown, opts?: RequestOptions): Promise<unknown> {
@@ -416,5 +324,138 @@ export class AuditSurfaceClient {
 	 */
 	async postRetentionPreview(body?: unknown, opts?: RequestOptions): Promise<unknown> {
 		return this.internal.request("POST", `${PATH_PREFIX}/v1/retention/preview`, body, opts);
+	}
+
+	/**
+	 * GET /audit/v1/checkpoints - Read checkpoints
+	 * Classification: PROTECTED.
+	 */
+	async getCheckpoints(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/checkpoints`, undefined, opts);
+	}
+
+	/**
+	 * GET /audit/v1/checkpoints/:id/verify - Read checkpoints id verify
+	 * Classification: PROTECTED.
+	 */
+	async getCheckpointsIdVerify(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/checkpoints/${encodePathSegment(id)}/verify`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /audit/v1/checkpoints/latest - Read checkpoints latest
+	 * Classification: PROTECTED.
+	 */
+	async getCheckpointsLatest(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/checkpoints/latest`, undefined, opts);
+	}
+
+	/**
+	 * GET /audit/v1/hipaa/incidents - Read hipaa incidents
+	 * Classification: PROTECTED.
+	 */
+	async getHipaaIncidents(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/hipaa/incidents`, undefined, opts);
+	}
+
+	/**
+	 * GET /audit/v1/hipaa/incidents/:id - Read hipaa incidents id
+	 * Classification: PROTECTED.
+	 */
+	async getHipaaIncidentsId(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/hipaa/incidents/${encodePathSegment(id)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /audit/v1/stats - Read stats
+	 * Classification: PROTECTED.
+	 */
+	async getStats(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/stats`, undefined, opts);
+	}
+
+	/**
+	 * PATCH /audit/v1/hipaa/incidents/:id/status - Change hipaa incidents id status
+	 * Classification: PROTECTED.
+	 */
+	async patchHipaaIncidentsIdStatus(
+		id: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"PATCH",
+			`${PATH_PREFIX}/v1/hipaa/incidents/${encodePathSegment(id)}/status`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /audit/v1/chain/verify - Submit chain verify
+	 * Classification: PROTECTED.
+	 */
+	async postChainVerify(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/chain/verify`, body, opts);
+	}
+
+	/**
+	 * POST /audit/v1/hipaa/incidents - Submit hipaa incidents
+	 * Classification: PROTECTED.
+	 */
+	async postHipaaIncidents(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/hipaa/incidents`, body, opts);
+	}
+
+	/**
+	 * POST /audit/v1/hipaa/incidents/:id/customer-notify - Submit hipaa incidents id customer notify
+	 * Classification: PROTECTED.
+	 */
+	async postHipaaIncidentsIdCustomerNotify(
+		id: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/hipaa/incidents/${encodePathSegment(id)}/customer-notify`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /audit/v1/hipaa/incidents/:id/hhs-report - Submit hipaa incidents id hhs report
+	 * Classification: PROTECTED.
+	 */
+	async postHipaaIncidentsIdHhsReport(
+		id: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/hipaa/incidents/${encodePathSegment(id)}/hhs-report`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /audit/v1/receipts - Submit receipts
+	 * Classification: PROTECTED.
+	 */
+	async postReceipts(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/receipts`, body, opts);
 	}
 }

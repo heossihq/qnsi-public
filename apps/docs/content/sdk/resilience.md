@@ -1,13 +1,16 @@
 ---
+
 title: Resilience Utilities (internal - not published)
 version: 0.1.1
 last_updated: 2026-04-23
 copyright: © 2025-2026 HEOSSI. All rights reserved.
 license: Apache-2.0
 source_files:
-  - /packages/resilience/package.json
-  - /packages/resilience/src/index.ts
-  - /packages/resilience/src/circuit-breaker.ts
+
+- /packages/resilience/package.json
+- /packages/resilience/src/index.ts
+- /packages/resilience/src/circuit-breaker.ts
+
 ---
 
 # Resilience Utilities (`internal - not published`)
@@ -29,8 +32,8 @@ retries on every call, and you configure them on the client:
 import { QnsiClient } from "@heossihq/qnsi";
 
 const qnsi = new QnsiClient({
-  apiKey: process.env.QNSI_API_KEY!,
-  timeoutMs: 15_000, // per-request timeout; defaults to 15 000
+	apiKey: process.env.QNSI_API_KEY!,
+	timeoutMs: 15_000, // per-request timeout; defaults to 15 000
 });
 ```
 

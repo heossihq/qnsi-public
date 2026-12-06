@@ -1,60 +1,56 @@
 ---
+
 title: PQC Primitives Overview
 version: 0.0.1
-last_updated: 2026-04-23
+last_updated: 2026-12-07
 copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
-  - /packages/cryptography/src/provider.ts
-  - /packages/shared-kernel/src/jwt.ts
+
+- /packages/cryptography/src/provider.ts
+- /packages/shared-kernel/src/jwt.ts
+- /apps/kms-service/src/modules/keys/kem-envelope.ts
+
 ---
 
 # PQC Primitives Overview
 
-QNSI implements NIST-standardized post-quantum cryptographic primitives via the `@heossihq/qnsi-cryptography` package.
+QNSI implements the NIST post-quantum standards ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) through the `@heossihq/qnsi-cryptography` package. API parameters, configuration values and JWT headers use the algorithm identifiers below, which keep the pre-standard family names (Kyber, Dilithium, SPHINCS+, Falcon). Each row gives the standard name the identifier stands for.
 
 ## Supported Algorithms
 
-The `PqcAlgorithm` type defines all supported algorithms:
+The `PqcAlgorithm` type in `packages/cryptography/src/provider.ts` names every algorithm the provider can run. Which of them a workspace may use is set by its crypto policy. KMS keys are narrower: key-encapsulation keys are ML-KEM or FrodoKEM only, and HQC, BIKE, NTRU, sntrup761 and Classic McEliece are refused.
 
-```typescript
-// Source: packages/cryptography/src/provider.ts
-type PqcAlgorithm =
-  | "kyber-512" | "kyber-768" | "kyber-1024"      // KEM
-  | "dilithium-2" | "dilithium-3" | "dilithium-5" // Signatures
-  | "falcon-512" | "falcon-1024"                   // Signatures
-  | "sphincs-shake-128f-simple"                    // Hash-based
-  | "sphincs-shake-256f-simple";
-```
+## Key Encapsulation (KEM): ML-KEM, FIPS 203
+
+| Identifier   | Standard name | NIST category | Use case            |
+| ------------ | ------------- | ------------- | ------------------- |
+| `kyber-512`  | ML-KEM-512    | 1             | Development/testing |
+| `kyber-768`  | ML-KEM-768    | 3             | Production default  |
+| `kyber-1024` | ML-KEM-1024   | 5             | Maximum security    |
 
 ## Signature Algorithms
 
-| Algorithm | JWT Header | NIST Level | Use Case |
-|-----------|------------|------------|----------|
-| `dilithium-2` | `Dilithium2` | 2 | JWT signing (default) |
-| `dilithium-3` | `Dilithium3` | 3 | High-security tokens |
-| `dilithium-5` | `Dilithium5` | 5 | Maximum security |
-| `falcon-512` | `Falcon512` | 1 | Size-constrained |
-| `falcon-1024` | `Falcon1024` | 5 | Size-constrained, high security |
-| `sphincs-shake-128f-simple` | `SPHINCS+-SHAKE-128f-simple` | 1 | Stateless hash-based |
-| `sphincs-shake-256f-simple` | `SPHINCS+-SHAKE-256f-simple` | 5 | Stateless hash-based |
+| Identifier                  | Standard name                     | JWT header                   | NIST category | Use case                        |
+| --------------------------- | --------------------------------- | ---------------------------- | ------------- | ------------------------------- |
+| `dilithium-2`               | ML-DSA-44 (FIPS 204)              | `Dilithium2`                 | 2             | JWT signing (default)           |
+| `dilithium-3`               | ML-DSA-65 (FIPS 204)              | `Dilithium3`                 | 3             | High-security tokens            |
+| `dilithium-5`               | ML-DSA-87 (FIPS 204)              | `Dilithium5`                 | 5             | Maximum security                |
+| `sphincs-shake-128f-simple` | SLH-DSA-SHAKE-128f (FIPS 205)     | `SPHINCS+-SHAKE-128f-simple` | 1             | Stateless hash-based            |
+| `sphincs-shake-256f-simple` | SLH-DSA-SHAKE-256f (FIPS 205)     | `SPHINCS+-SHAKE-256f-simple` | 5             | Stateless hash-based            |
+| `falcon-512`                | FN-DSA-512 (FIPS 206, unpublished) | `Falcon512`                  | 1             | Size-constrained                |
+| `falcon-1024`               | FN-DSA-1024 (FIPS 206, unpublished)| `Falcon1024`                 | 5             | Size-constrained, high security |
 
-## Key Encapsulation (KEM)
-
-| Algorithm | NIST Level | Use Case |
-|-----------|------------|----------|
-| `kyber-512` | 1 | Development/testing |
-| `kyber-768` | 3 | Production default |
-| `kyber-1024` | 5 | Maximum security |
+The provider also accepts the other SLH-DSA parameter sets (SHA2 and SHAKE, 128/192/256, fast `f` and small `s`) under the same `sphincs-<hash>-<level><f|s>-simple` pattern. FN-DSA is not yet a standard: NIST selected Falcon and is still writing FIPS 206, which has not been published.
 
 ## QNSI Defaults
 
 From `apps/auth-service/src/config/env.ts`:
 
-| Setting | Default Value |
-|---------|---------------|
-| `JWT_SIGNING_ALGORITHM` | `dilithium-2` |
-| `AUTH_PQC_TLS_KEM_ALGORITHM` | `kyber-768` |
+| Setting                            | Default Value |
+| ---------------------------------- | ------------- |
+| `JWT_SIGNING_ALGORITHM`            | `dilithium-2` |
+| `AUTH_PQC_TLS_KEM_ALGORITHM`       | `kyber-768`   |
 | `AUTH_PQC_TLS_SIGNATURE_ALGORITHM` | `dilithium-2` |
 
 ## Provider Interface
@@ -62,13 +58,13 @@ From `apps/auth-service/src/config/env.ts`:
 ```typescript
 // Source: packages/cryptography/src/provider.ts
 interface PqcProvider {
-  readonly name: string;
-  generateKeyPair(options: GenerateKeyPairOptions): Promise<{ keyPair: PqcKeyPair }>;
-  encapsulate(options: EncapsulateOptions): Promise<EncapsulationResult>;
-  decapsulate(options: DecapsulateOptions): Promise<Uint8Array>;
-  sign(options: SignOptions): Promise<SignatureResult>;
-  verify(options: VerifyOptions): Promise<boolean>;
-  hash(data: Uint8Array, algorithm?: string): Promise<HashResult>;
+	readonly name: string;
+	generateKeyPair(options: GenerateKeyPairOptions): Promise<{ keyPair: PqcKeyPair }>;
+	encapsulate(options: EncapsulateOptions): Promise<EncapsulationResult>;
+	decapsulate(options: DecapsulateOptions): Promise<Uint8Array>;
+	sign(options: SignOptions): Promise<SignatureResult>;
+	verify(options: VerifyOptions): Promise<boolean>;
+	hash(data: Uint8Array, algorithm?: string): Promise<HashResult>;
 }
 ```
 
@@ -83,9 +79,11 @@ interface PqcProvider {
 
 ## NIST ACVP conformance evidence
 
-- **noble** (cross-verification reference): 435/435 ACVP test cases passed - full coverage of FIPS 203 (ML-KEM keyGen + encapDecap including §7.2/§7.3 input validation), FIPS 204 (ML-DSA keyGen), FIPS 205 (SLH-DSA keyGen, all 12 parameter sets).
-- **liboqs** (primary production engine): 240/240 ML-KEM ACVP test cases passed via `OQS_KEM_keypair_derand` and `OQS_KEM_encaps_derand` bindings shipped in `@heossihq/liboqs-native` 0.15.1. The remaining 195 signature-keyGen tests (ML-DSA + SLH-DSA) are deferred upstream because liboqs C library 0.15.0 does not yet expose `OQS_SIG_keypair_derand` - a PR is pending against [open-quantum-safe/liboqs](https://github.com/open-quantum-safe/liboqs).
+- **noble** 0.7.1 (cross-verification reference): every ML-KEM, ML-DSA and SLH-DSA vector set in NIST ACVP-Server v1.1.0.43, including ML-KEM encapsulation/decapsulation with the §7.2/§7.3 input checks, the FIPS 203 and FIPS 204 tr1 revisions, and ML-DSA and SLH-DSA signature generation and verification: 2,613 passed, 0 failed. 405 vectors are recorded as not applicable, not passed: they ask for external pre-hash modes that QNSI policy refuses (a pre-hash weaker than the parameter set).
+- **liboqs** 0.16.0 (primary production engine): 240/240 ML-KEM ACVP test cases passed via the `OQS_KEM_keypair_derand` and `OQS_KEM_encaps_derand` bindings in `@heossihq/liboqs-native`. The 195 signature key-generation tests (ML-DSA, SLH-DSA) are deferred, not failed, because liboqs does not yet expose `OQS_SIG_keypair_derand`; a change is proposed upstream at [open-quantum-safe/liboqs](https://github.com/open-quantum-safe/liboqs).
 - Live evidence renders at [https://qnsi.heossi.com/verify/conformance](https://qnsi.heossi.com/verify/conformance) with a SHA-3-256 tamper digest binding the evidence JSON.
+- **Attack and edge-case vectors**: the noble provider is also tested against the C2SP [Wycheproof](https://github.com/C2SP/wycheproof) and [CCTV](https://github.com/C2SP/CCTV) vectors for ML-KEM and ML-DSA (malformed keys, invalid ciphertexts, signature edge cases), pinned by commit: 5,467 passed, 0 failed, 3 not applicable (CCTV key-generation cases written for the FIPS 203 initial public draft). Evidence: [wycheproof-cctv-latest.json](https://qnsi.heossi.com/pqc-evidence/wycheproof-cctv-latest.json), section [Attack vectors](https://qnsi.heossi.com/verify/conformance#attack-vectors).
+- These are self-run results against public vectors. They are not a CAVP certificate.
 
 ## Entropy chain
 

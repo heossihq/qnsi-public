@@ -1,4 +1,5 @@
 ---
+
 title: PQC-Signed JWT Access and Refresh Token Model
 version: 0.0.1
 last_updated: 2026-07-31
@@ -6,10 +7,12 @@ description: QNSI uses a two-token model with PQC-signed JWT access tokens and r
 copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
-  - /packages/shared-kernel/src/constants.ts
-  - /packages/shared-kernel/src/auth.ts
-  - /packages/shared-kernel/src/jwt.ts
-  - /apps/auth-service/src/config/env.ts
+
+- /packages/shared-kernel/src/constants.ts
+- /packages/shared-kernel/src/auth.ts
+- /packages/shared-kernel/src/jwt.ts
+- /apps/auth-service/src/config/env.ts
+
 ---
 
 # PQC-Signed JWT Access and Refresh Token Model
@@ -22,17 +25,17 @@ From `packages/shared-kernel/src/constants.ts`:
 
 ```typescript
 export const TOKEN_AUDIENCES = {
-  PLATFORM: "platform",
-  INTERNAL_SERVICE: "internal-service",
-  EXTERNAL_API: "external-api",
+	PLATFORM: "platform",
+	INTERNAL_SERVICE: "internal-service",
+	EXTERNAL_API: "external-api",
 } as const;
 ```
 
-| Audience | Use Case |
-|----------|----------|
-| `platform` | General platform access (default) |
-| `internal-service` | Service-to-service communication |
-| `external-api` | External API integrations |
+| Audience           | Use Case                          |
+| ------------------ | --------------------------------- |
+| `platform`         | General platform access (default) |
+| `internal-service` | Service-to-service communication  |
+| `external-api`     | External API integrations         |
 
 ## Access Tokens (JWT)
 
@@ -46,14 +49,14 @@ From `packages/shared-kernel/src/auth.ts`:
 ```typescript
 // JWT payload structure
 interface JwtPayload {
-  jti: string;      // Token ID (UUID)
-  sub: string;      // Subject ID (user/service UUID)
-  iat: number;      // Issued at (Unix timestamp)
-  exp: number;      // Expiration (Unix timestamp)
-  aud: TokenAudience;  // Audience
-  iss?: string;     // Issuer (optional)
-  tenant_id?: string;  // Tenant ID (optional)
-  roles?: string[]; // Roles (optional)
+	jti: string; // Token ID (UUID)
+	sub: string; // Subject ID (user/service UUID)
+	iat: number; // Issued at (Unix timestamp)
+	exp: number; // Expiration (Unix timestamp)
+	aud: TokenAudience; // Audience
+	iss?: string; // Issuer (optional)
+	tenant_id?: string; // Tenant ID (optional)
+	roles?: string[]; // Roles (optional)
 }
 ```
 
@@ -61,11 +64,11 @@ interface JwtPayload {
 
 From `apps/auth-service/src/config/env.ts`:
 
-| Setting | Default | Description |
-|---------|---------|-------------|
-| `ACCESS_TOKEN_TTL_SECONDS` | 900 (15 min) | Access token lifetime |
-| `REFRESH_TOKEN_TTL_SECONDS` | 2,592,000 (30 days) | Refresh token lifetime |
-| `DEFAULT_TOKEN_TTL_SECONDS` | 900 (15 min) | Fallback from constants.ts |
+| Setting                     | Default             | Description                |
+| --------------------------- | ------------------- | -------------------------- |
+| `ACCESS_TOKEN_TTL_SECONDS`  | 900 (15 min)        | Access token lifetime      |
+| `REFRESH_TOKEN_TTL_SECONDS` | 2,592,000 (30 days) | Refresh token lifetime     |
+| `DEFAULT_TOKEN_TTL_SECONDS` | 900 (15 min)        | Fallback from constants.ts |
 
 ### JWT Signing Algorithms
 
@@ -93,6 +96,7 @@ const REFRESH_TOKEN_DELIMITER = ".";
 ### Rotation
 
 Refresh tokens rotate on use:
+
 1. Client presents refresh token
 2. Server validates and issues new access + refresh tokens
 3. Old refresh token is revoked
@@ -107,6 +111,7 @@ Content-Type: application/json
 ```
 
 Or by token ID:
+
 ```http
 POST /auth/token/revoke
 Content-Type: application/json

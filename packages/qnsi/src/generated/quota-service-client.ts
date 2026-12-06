@@ -15,64 +15,6 @@ export class QuotaSurfaceClient {
 	constructor(private readonly internal: Internal) {}
 
 	/**
-	 * POST /v1/check - Check quota availability without consuming
-	 * Classification: PROTECTED.
-	 */
-	async postCheck(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/check`, body, opts);
-	}
-
-	/**
-	 * POST /v1/consume - Atomically consume quota
-	 * Classification: PROTECTED.
-	 */
-	async postConsume(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/consume`, body, opts);
-	}
-
-	/**
-	 * POST /v1/lease - Acquire quota lease
-	 * Classification: PROTECTED.
-	 */
-	async postLease(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/lease`, body, opts);
-	}
-
-	/**
-	 * POST /v1/lease/:leaseId/commit - Commit lease consumption
-	 * Classification: PROTECTED.
-	 */
-	async postLeaseLeaseIdCommit(
-		leaseId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/lease/${encodePathSegment(leaseId)}/commit`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /v1/lease/:leaseId/release - Release lease without consumption
-	 * Classification: PROTECTED.
-	 */
-	async postLeaseLeaseIdRelease(
-		leaseId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/lease/${encodePathSegment(leaseId)}/release`,
-			body,
-			opts,
-		);
-	}
-
-	/**
 	 * GET /v1/usage/:tenantId - Get tenant quota usage
 	 * Classification: PROTECTED.
 	 */

@@ -1,6 +1,6 @@
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { downloadAndUnzipVSCode, runTests } from "@vscode/test-electron";
 
@@ -22,10 +22,7 @@ delete process.env.ELECTRON_RUN_AS_NODE;
 const here = fileURLToPath(new URL(".", import.meta.url));
 const extensionDevelopmentPath = `${here}..`;
 const extensionTestsPath = `${here}../dist/test/suite/index.cjs`;
-// Keep Electron Unix sockets below the OS pathname limit even in long worktrees.
-const runtimeRoot = mkdtempSync(
-	resolve(process.platform === "win32" ? tmpdir() : "/tmp", "qnsi-vscode-"),
-);
+const _testRoot = resolve(here, "../.vscode-test");
 
 try {
 	let vscodeExecutablePath = await downloadAndUnzipVSCode();
@@ -52,17 +49,20 @@ try {
 			"--no-sandbox",
 			"--skip-release-notes",
 			"--skip-welcome",
+			// VS Code opens a Unix domain socket inside the user-data dir and fails
+			// with EINVAL when the path exceeds 103 characters. Repository worktrees
+			// can be deep, so keep the socket under the (short) system temp dir.
 			"--user-data-dir",
-			resolve(runtimeRoot, "user-data"),
+			process.env.QNSI_VSCODE_TEST_USER_DATA_DIR ??
+				join(tmpdir(), `qnsi-vscode-${process.pid}`, "user-data"),
 			"--extensions-dir",
-			resolve(runtimeRoot, "extensions"),
+			process.env.QNSI_VSCODE_TEST_EXTENSIONS_DIR ??
+				join(tmpdir(), `qnsi-vscode-${process.pid}`, "extensions"),
 		],
 		vscodeExecutablePath,
 	});
 	console.log("RUNTIME TESTS: PASS");
 } catch (err) {
 	console.error("RUNTIME TESTS: FAIL", err);
-	process.exitCode = 1;
-} finally {
-	rmSync(runtimeRoot, { recursive: true, force: true });
+	process.exit(1);
 }

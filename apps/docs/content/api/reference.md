@@ -1,4 +1,6 @@
 ---
+
+description: "QNSI API reference: authenticated endpoints for keys, secrets, storage, search, audit and inventory, with request and response shapes."
 title: API Reference
 version: 0.1.1
 last_updated: 2026-04-23
@@ -46,39 +48,41 @@ Evaluate authentication risk score for a login attempt.
 **Billable Operation:** `auth.risk_evaluation`
 
 **Request Body:**
+
 ```json
 {
-  "userId": "string",
-  "ipAddress": "string",
-  "userAgent": "string",
-  "geoLocation": {
-    "country": "string",
-    "city": "string",
-    "latitude": "number",
-    "longitude": "number"
-  },
-  "deviceFingerprint": "string",
-  "sessionContext": {
-    "previousLoginAt": "string (ISO 8601)",
-    "failedAttempts": "number"
-  }
+	"userId": "string",
+	"ipAddress": "string",
+	"userAgent": "string",
+	"geoLocation": {
+		"country": "string",
+		"city": "string",
+		"latitude": "number",
+		"longitude": "number"
+	},
+	"deviceFingerprint": "string",
+	"sessionContext": {
+		"previousLoginAt": "string (ISO 8601)",
+		"failedAttempts": "number"
+	}
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "riskScore": "number (0-100)",
-  "riskLevel": "low | medium | high | critical",
-  "factors": [
-    {
-      "name": "string",
-      "score": "number",
-      "reason": "string"
-    }
-  ],
-  "recommendation": "allow | challenge | deny",
-  "challengeType": "mfa | captcha | email_verification | null"
+	"riskScore": "number (0-100)",
+	"riskLevel": "low | medium | high | critical",
+	"factors": [
+		{
+			"name": "string",
+			"score": "number",
+			"reason": "string"
+		}
+	],
+	"recommendation": "allow | challenge | deny",
+	"challengeType": "mfa | captcha | email_verification | null"
 }
 ```
 
@@ -90,33 +94,35 @@ Create a risk-based authentication policy.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "description": "string",
-  "conditions": {
-    "riskScoreThreshold": "number",
-    "geoRestrictions": ["string"],
-    "timeRestrictions": {
-      "allowedHours": { "start": "number", "end": "number" },
-      "timezone": "string"
-    }
-  },
-  "actions": {
-    "onHighRisk": "challenge | deny",
-    "challengeType": "mfa | captcha | email_verification"
-  },
-  "enabled": "boolean"
+	"name": "string",
+	"description": "string",
+	"conditions": {
+		"riskScoreThreshold": "number",
+		"geoRestrictions": ["string"],
+		"timeRestrictions": {
+			"allowedHours": { "start": "number", "end": "number" },
+			"timezone": "string"
+		}
+	},
+	"actions": {
+		"onHighRisk": "challenge | deny",
+		"challengeType": "mfa | captcha | email_verification"
+	},
+	"enabled": "boolean"
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "policyId": "string (UUID)",
-  "name": "string",
-  "createdAt": "string (ISO 8601)",
-  "enabled": "boolean"
+	"policyId": "string (UUID)",
+	"name": "string",
+	"createdAt": "string (ISO 8601)",
+	"enabled": "boolean"
 }
 ```
 
@@ -128,27 +134,29 @@ List all risk policies for the tenant.
 **Required Controls:** `entitlements`, `audit`
 
 **Query Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `limit` | number | Max results (default: 50) |
-| `offset` | number | Pagination offset |
-| `enabled` | boolean | Filter by enabled status |
+
+| Parameter | Type    | Description               |
+| --------- | ------- | ------------------------- |
+| `limit`   | number  | Max results (default: 50) |
+| `offset`  | number  | Pagination offset         |
+| `enabled` | boolean | Filter by enabled status  |
 
 **Response (200):**
+
 ```json
 {
-  "policies": [
-    {
-      "policyId": "string",
-      "name": "string",
-      "enabled": "boolean",
-      "createdAt": "string",
-      "updatedAt": "string"
-    }
-  ],
-  "total": "number",
-  "limit": "number",
-  "offset": "number"
+	"policies": [
+		{
+			"policyId": "string",
+			"name": "string",
+			"enabled": "boolean",
+			"createdAt": "string",
+			"updatedAt": "string"
+		}
+	],
+	"total": "number",
+	"limit": "number",
+	"offset": "number"
 }
 ```
 
@@ -160,24 +168,26 @@ Report a threat signal for risk analysis.
 **Required Controls:** `audit`
 
 **Request Body:**
+
 ```json
 {
-  "userId": "string",
-  "signalType": "suspicious_login | credential_stuffing | brute_force | impossible_travel | new_device",
-  "severity": "low | medium | high | critical",
-  "metadata": {
-    "ipAddress": "string",
-    "userAgent": "string",
-    "details": "object"
-  }
+	"userId": "string",
+	"signalType": "suspicious_login | credential_stuffing | brute_force | impossible_travel | new_device",
+	"severity": "low | medium | high | critical",
+	"metadata": {
+		"ipAddress": "string",
+		"userAgent": "string",
+		"details": "object"
+	}
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "signalId": "string",
-  "recordedAt": "string (ISO 8601)"
+	"signalId": "string",
+	"recordedAt": "string (ISO 8601)"
 }
 ```
 
@@ -189,29 +199,32 @@ Get risk signals for a specific user.
 **Required Controls:** `entitlements`, `audit`
 
 **Path Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `userId` | string | User UUID |
+
+| Parameter | Type   | Description |
+| --------- | ------ | ----------- |
+| `userId`  | string | User UUID   |
 
 **Query Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `since` | string | ISO 8601 timestamp |
-| `limit` | number | Max results |
+
+| Parameter | Type   | Description        |
+| --------- | ------ | ------------------ |
+| `since`   | string | ISO 8601 timestamp |
+| `limit`   | number | Max results        |
 
 **Response (200):**
+
 ```json
 {
-  "signals": [
-    {
-      "signalId": "string",
-      "signalType": "string",
-      "severity": "string",
-      "recordedAt": "string",
-      "metadata": "object"
-    }
-  ],
-  "total": "number"
+	"signals": [
+		{
+			"signalId": "string",
+			"signalType": "string",
+			"severity": "string",
+			"recordedAt": "string",
+			"metadata": "object"
+		}
+	],
+	"total": "number"
 }
 ```
 
@@ -223,26 +236,26 @@ Get risk statistics for the tenant.
 **Required Controls:** `entitlements`, `audit`
 
 **Query Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `period` | string | `1h`, `24h`, `7d`, `30d` |
+
+| Parameter | Type   | Description              |
+| --------- | ------ | ------------------------ |
+| `period`  | string | `1h`, `24h`, `7d`, `30d` |
 
 **Response (200):**
+
 ```json
 {
-  "period": "string",
-  "totalEvaluations": "number",
-  "riskDistribution": {
-    "low": "number",
-    "medium": "number",
-    "high": "number",
-    "critical": "number"
-  },
-  "topRiskFactors": [
-    { "factor": "string", "count": "number" }
-  ],
-  "challengeRate": "number",
-  "denyRate": "number"
+	"period": "string",
+	"totalEvaluations": "number",
+	"riskDistribution": {
+		"low": "number",
+		"medium": "number",
+		"high": "number",
+		"critical": "number"
+	},
+	"topRiskFactors": [{ "factor": "string", "count": "number" }],
+	"challengeRate": "number",
+	"denyRate": "number"
 }
 ```
 
@@ -256,34 +269,36 @@ Query federated audit events across identity providers.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "startTime": "string (ISO 8601)",
-  "endTime": "string (ISO 8601)",
-  "eventTypes": ["login", "logout", "token_refresh", "mfa_challenge"],
-  "providers": ["string"],
-  "userIds": ["string"],
-  "limit": "number",
-  "cursor": "string"
+	"startTime": "string (ISO 8601)",
+	"endTime": "string (ISO 8601)",
+	"eventTypes": ["login", "logout", "token_refresh", "mfa_challenge"],
+	"providers": ["string"],
+	"userIds": ["string"],
+	"limit": "number",
+	"cursor": "string"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "events": [
-    {
-      "eventId": "string",
-      "eventType": "string",
-      "provider": "string",
-      "userId": "string",
-      "timestamp": "string",
-      "metadata": "object",
-      "outcome": "success | failure"
-    }
-  ],
-  "nextCursor": "string | null",
-  "total": "number"
+	"events": [
+		{
+			"eventId": "string",
+			"eventType": "string",
+			"provider": "string",
+			"userId": "string",
+			"timestamp": "string",
+			"metadata": "object",
+			"outcome": "success | failure"
+		}
+	],
+	"nextCursor": "string | null",
+	"total": "number"
 }
 ```
 
@@ -295,22 +310,24 @@ Generate a federation compliance report.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "reportType": "compliance | activity | security",
-  "startDate": "string (ISO 8601)",
-  "endDate": "string (ISO 8601)",
-  "providers": ["string"],
-  "format": "json | pdf | csv"
+	"reportType": "compliance | activity | security",
+	"startDate": "string (ISO 8601)",
+	"endDate": "string (ISO 8601)",
+	"providers": ["string"],
+	"format": "json | pdf | csv"
 }
 ```
 
 **Response (202):**
+
 ```json
 {
-  "reportId": "string",
-  "status": "pending",
-  "estimatedCompletionAt": "string (ISO 8601)"
+	"reportId": "string",
+	"status": "pending",
+	"estimatedCompletionAt": "string (ISO 8601)"
 }
 ```
 
@@ -322,17 +339,18 @@ List federation audit reports.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "reports": [
-    {
-      "reportId": "string",
-      "reportType": "string",
-      "status": "pending | completed | failed",
-      "createdAt": "string",
-      "completedAt": "string | null"
-    }
-  ]
+	"reports": [
+		{
+			"reportId": "string",
+			"reportType": "string",
+			"status": "pending | completed | failed",
+			"createdAt": "string",
+			"completedAt": "string | null"
+		}
+	]
 }
 ```
 
@@ -344,15 +362,16 @@ Get a specific federation audit report.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "reportId": "string",
-  "reportType": "string",
-  "status": "string",
-  "data": "object | null",
-  "downloadUrl": "string | null",
-  "createdAt": "string",
-  "completedAt": "string | null"
+	"reportId": "string",
+	"reportType": "string",
+	"status": "string",
+	"data": "object | null",
+	"downloadUrl": "string | null",
+	"createdAt": "string",
+	"completedAt": "string | null"
 }
 ```
 
@@ -369,22 +388,24 @@ supplied by the caller. Both endpoints accept integer `hours` from 1 through 168
 **Required Controls:** `entitlements`, `audit`
 
 **Query Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `period` | string | Time period |
+
+| Parameter   | Type     | Description          |
+| ----------- | -------- | -------------------- |
+| `period`    | string   | Time period          |
 | `tenantIds` | string[] | Filter by tenant IDs |
 
 **Response (200):**
+
 ```json
 {
-  "activity": [
-    {
-      "sourceTenantId": "string",
-      "targetTenantId": "string",
-      "eventCount": "number",
-      "lastActivityAt": "string"
-    }
-  ]
+	"activity": [
+		{
+			"sourceTenantId": "string",
+			"targetTenantId": "string",
+			"eventCount": "number",
+			"lastActivityAt": "string"
+		}
+	]
 }
 ```
 
@@ -396,21 +417,23 @@ Log a federation audit event.
 **Required Controls:** `audit`
 
 **Request Body:**
+
 ```json
 {
-  "eventType": "string",
-  "provider": "string",
-  "userId": "string",
-  "outcome": "success | failure",
-  "metadata": "object"
+	"eventType": "string",
+	"provider": "string",
+	"userId": "string",
+	"outcome": "success | failure",
+	"metadata": "object"
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "eventId": "string",
-  "recordedAt": "string"
+	"eventId": "string",
+	"recordedAt": "string"
 }
 ```
 
@@ -430,39 +453,41 @@ Simulate a policy access request without making actual changes.
 **Required Controls:** `audit`
 
 **Request Body:**
+
 ```json
 {
-  "principal": {
-    "type": "user | service | group",
-    "id": "string"
-  },
-  "resource": {
-    "type": "string",
-    "id": "string",
-    "attributes": "object"
-  },
-  "action": "string",
-  "context": {
-    "environment": "object",
-    "timestamp": "string (ISO 8601)"
-  }
+	"principal": {
+		"type": "user | service | group",
+		"id": "string"
+	},
+	"resource": {
+		"type": "string",
+		"id": "string",
+		"attributes": "object"
+	},
+	"action": "string",
+	"context": {
+		"environment": "object",
+		"timestamp": "string (ISO 8601)"
+	}
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "decision": "allow | deny",
-  "reasons": [
-    {
-      "policyId": "string",
-      "policyName": "string",
-      "effect": "allow | deny",
-      "matchedConditions": ["string"]
-    }
-  ],
-  "effectivePolicies": ["string"],
-  "simulatedAt": "string"
+	"decision": "allow | deny",
+	"reasons": [
+		{
+			"policyId": "string",
+			"policyName": "string",
+			"effect": "allow | deny",
+			"matchedConditions": ["string"]
+		}
+	],
+	"effectivePolicies": ["string"],
+	"simulatedAt": "string"
 }
 ```
 
@@ -474,34 +499,36 @@ Batch simulate multiple policy requests.
 **Required Controls:** `audit`
 
 **Request Body:**
+
 ```json
 {
-  "requests": [
-    {
-      "requestId": "string",
-      "principal": { "type": "string", "id": "string" },
-      "resource": { "type": "string", "id": "string" },
-      "action": "string"
-    }
-  ]
+	"requests": [
+		{
+			"requestId": "string",
+			"principal": { "type": "string", "id": "string" },
+			"resource": { "type": "string", "id": "string" },
+			"action": "string"
+		}
+	]
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "results": [
-    {
-      "requestId": "string",
-      "decision": "allow | deny",
-      "reasons": ["object"]
-    }
-  ],
-  "summary": {
-    "total": "number",
-    "allowed": "number",
-    "denied": "number"
-  }
+	"results": [
+		{
+			"requestId": "string",
+			"decision": "allow | deny",
+			"reasons": ["object"]
+		}
+	],
+	"summary": {
+		"total": "number",
+		"allowed": "number",
+		"denied": "number"
+	}
 }
 ```
 
@@ -514,44 +541,46 @@ Analyze the impact of a policy change before applying it.
 **Billable Operation:** `access.policy_simulation`
 
 **Request Body:**
+
 ```json
 {
-  "policyChange": {
-    "type": "create | update | delete",
-    "policyId": "string | null",
-    "newPolicy": {
-      "name": "string",
-      "effect": "allow | deny",
-      "principals": ["string"],
-      "resources": ["string"],
-      "actions": ["string"],
-      "conditions": "object"
-    }
-  },
-  "sampleSize": "number"
+	"policyChange": {
+		"type": "create | update | delete",
+		"policyId": "string | null",
+		"newPolicy": {
+			"name": "string",
+			"effect": "allow | deny",
+			"principals": ["string"],
+			"resources": ["string"],
+			"actions": ["string"],
+			"conditions": "object"
+		}
+	},
+	"sampleSize": "number"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "impactSummary": {
-    "affectedPrincipals": "number",
-    "affectedResources": "number",
-    "permissionsGranted": "number",
-    "permissionsRevoked": "number"
-  },
-  "samples": [
-    {
-      "principal": "string",
-      "resource": "string",
-      "action": "string",
-      "currentDecision": "allow | deny",
-      "newDecision": "allow | deny"
-    }
-  ],
-  "warnings": ["string"],
-  "analysisId": "string"
+	"impactSummary": {
+		"affectedPrincipals": "number",
+		"affectedResources": "number",
+		"permissionsGranted": "number",
+		"permissionsRevoked": "number"
+	},
+	"samples": [
+		{
+			"principal": "string",
+			"resource": "string",
+			"action": "string",
+			"currentDecision": "allow | deny",
+			"newDecision": "allow | deny"
+		}
+	],
+	"warnings": ["string"],
+	"analysisId": "string"
 }
 ```
 
@@ -563,25 +592,27 @@ Get simulation history.
 **Required Controls:** `audit`
 
 **Query Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `limit` | number | Max results |
-| `offset` | number | Pagination offset |
-| `since` | string | ISO 8601 timestamp |
+
+| Parameter | Type   | Description        |
+| --------- | ------ | ------------------ |
+| `limit`   | number | Max results        |
+| `offset`  | number | Pagination offset  |
+| `since`   | string | ISO 8601 timestamp |
 
 **Response (200):**
+
 ```json
 {
-  "simulations": [
-    {
-      "simulationId": "string",
-      "type": "single | batch | impact",
-      "requestedBy": "string",
-      "requestedAt": "string",
-      "summary": "object"
-    }
-  ],
-  "total": "number"
+	"simulations": [
+		{
+			"simulationId": "string",
+			"type": "single | batch | impact",
+			"requestedBy": "string",
+			"requestedAt": "string",
+			"summary": "object"
+		}
+	],
+	"total": "number"
 }
 ```
 
@@ -596,25 +627,27 @@ Request just-in-time elevated access.
 **Billable Operation:** `access.jit_request`
 
 **Request Body:**
+
 ```json
 {
-  "resourceType": "string",
-  "resourceId": "string",
-  "permissions": ["string"],
-  "justification": "string",
-  "duration": "number (minutes)",
-  "ticketReference": "string | null"
+	"resourceType": "string",
+	"resourceId": "string",
+	"permissions": ["string"],
+	"justification": "string",
+	"duration": "number (minutes)",
+	"ticketReference": "string | null"
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "requestId": "string",
-  "status": "pending | approved | denied",
-  "requestedAt": "string",
-  "expiresAt": "string | null",
-  "approvers": ["string"]
+	"requestId": "string",
+	"status": "pending | approved | denied",
+	"requestedAt": "string",
+	"expiresAt": "string | null",
+	"approvers": ["string"]
 }
 ```
 
@@ -626,27 +659,29 @@ List JIT access requests.
 **Required Controls:** `audit`
 
 **Query Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `status` | string | Filter by status |
+
+| Parameter     | Type   | Description         |
+| ------------- | ------ | ------------------- |
+| `status`      | string | Filter by status    |
 | `requesterId` | string | Filter by requester |
-| `limit` | number | Max results |
-| `offset` | number | Pagination offset |
+| `limit`       | number | Max results         |
+| `offset`      | number | Pagination offset   |
 
 **Response (200):**
+
 ```json
 {
-  "requests": [
-    {
-      "requestId": "string",
-      "requesterId": "string",
-      "resourceType": "string",
-      "resourceId": "string",
-      "status": "string",
-      "requestedAt": "string"
-    }
-  ],
-  "total": "number"
+	"requests": [
+		{
+			"requestId": "string",
+			"requesterId": "string",
+			"resourceType": "string",
+			"resourceId": "string",
+			"status": "string",
+			"requestedAt": "string"
+		}
+	],
+	"total": "number"
 }
 ```
 
@@ -658,27 +693,30 @@ Approve or deny a JIT access request.
 **Required Controls:** `entitlements`, `audit`
 
 **Path Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
+
+| Parameter   | Type   | Description  |
+| ----------- | ------ | ------------ |
 | `requestId` | string | Request UUID |
 
 **Request Body:**
+
 ```json
 {
-  "decision": "approve | deny",
-  "reason": "string",
-  "modifiedDuration": "number | null"
+	"decision": "approve | deny",
+	"reason": "string",
+	"modifiedDuration": "number | null"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "requestId": "string",
-  "status": "approved | denied",
-  "processedBy": "string",
-  "processedAt": "string",
-  "grantId": "string | null"
+	"requestId": "string",
+	"status": "approved | denied",
+	"processedBy": "string",
+	"processedAt": "string",
+	"grantId": "string | null"
 }
 ```
 
@@ -690,18 +728,19 @@ Get active JIT grants for a user.
 **Required Controls:** `audit`
 
 **Response (200):**
+
 ```json
 {
-  "grants": [
-    {
-      "grantId": "string",
-      "resourceType": "string",
-      "resourceId": "string",
-      "permissions": ["string"],
-      "grantedAt": "string",
-      "expiresAt": "string"
-    }
-  ]
+	"grants": [
+		{
+			"grantId": "string",
+			"resourceType": "string",
+			"resourceId": "string",
+			"permissions": ["string"],
+			"grantedAt": "string",
+			"expiresAt": "string"
+		}
+	]
 }
 ```
 
@@ -713,21 +752,23 @@ Check if a principal has active JIT access.
 **Required Controls:** `audit`
 
 **Request Body:**
+
 ```json
 {
-  "principalId": "string",
-  "resourceType": "string",
-  "resourceId": "string",
-  "permission": "string"
+	"principalId": "string",
+	"resourceType": "string",
+	"resourceId": "string",
+	"permission": "string"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "hasAccess": "boolean",
-  "grantId": "string | null",
-  "expiresAt": "string | null"
+	"hasAccess": "boolean",
+	"grantId": "string | null",
+	"expiresAt": "string | null"
 }
 ```
 
@@ -739,18 +780,20 @@ Revoke an active JIT grant.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "reason": "string"
+	"reason": "string"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "grantId": "string",
-  "revokedAt": "string",
-  "revokedBy": "string"
+	"grantId": "string",
+	"revokedAt": "string",
+	"revokedBy": "string"
 }
 ```
 
@@ -762,27 +805,29 @@ Create a JIT access policy.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "description": "string",
-  "resourceTypes": ["string"],
-  "maxDuration": "number (minutes)",
-  "requireApproval": "boolean",
-  "approverRoles": ["string"],
-  "autoApproveConditions": {
-    "timeWindow": { "start": "string", "end": "string" },
-    "maxRiskScore": "number"
-  }
+	"name": "string",
+	"description": "string",
+	"resourceTypes": ["string"],
+	"maxDuration": "number (minutes)",
+	"requireApproval": "boolean",
+	"approverRoles": ["string"],
+	"autoApproveConditions": {
+		"timeWindow": { "start": "string", "end": "string" },
+		"maxRiskScore": "number"
+	}
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "policyId": "string",
-  "name": "string",
-  "createdAt": "string"
+	"policyId": "string",
+	"name": "string",
+	"createdAt": "string"
 }
 ```
 
@@ -794,16 +839,17 @@ List JIT policies.
 **Required Controls:** `audit`
 
 **Response (200):**
+
 ```json
 {
-  "policies": [
-    {
-      "policyId": "string",
-      "name": "string",
-      "resourceTypes": ["string"],
-      "requireApproval": "boolean"
-    }
-  ]
+	"policies": [
+		{
+			"policyId": "string",
+			"name": "string",
+			"resourceTypes": ["string"],
+			"requireApproval": "boolean"
+		}
+	]
 }
 ```
 
@@ -815,17 +861,16 @@ Get JIT access statistics.
 **Required Controls:** `audit`
 
 **Response (200):**
+
 ```json
 {
-  "period": "string",
-  "totalRequests": "number",
-  "approvedRequests": "number",
-  "deniedRequests": "number",
-  "averageApprovalTime": "number (seconds)",
-  "activeGrants": "number",
-  "topResources": [
-    { "resourceType": "string", "count": "number" }
-  ]
+	"period": "string",
+	"totalRequests": "number",
+	"approvedRequests": "number",
+	"deniedRequests": "number",
+	"averageApprovalTime": "number (seconds)",
+	"activeGrants": "number",
+	"topResources": [{ "resourceType": "string", "count": "number" }]
 }
 ```
 
@@ -839,32 +884,34 @@ Get cross-tenant access overview.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "tenantIds": ["string"],
-  "includeMetrics": "boolean"
+	"tenantIds": ["string"],
+	"includeMetrics": "boolean"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "tenants": [
-    {
-      "tenantId": "string",
-      "tenantName": "string",
-      "userCount": "number",
-      "roleCount": "number",
-      "policyCount": "number"
-    }
-  ],
-  "crossTenantAccess": [
-    {
-      "sourceTenant": "string",
-      "targetTenant": "string",
-      "accessCount": "number"
-    }
-  ]
+	"tenants": [
+		{
+			"tenantId": "string",
+			"tenantName": "string",
+			"userCount": "number",
+			"roleCount": "number",
+			"policyCount": "number"
+		}
+	],
+	"crossTenantAccess": [
+		{
+			"sourceTenant": "string",
+			"targetTenant": "string",
+			"accessCount": "number"
+		}
+	]
 }
 ```
 
@@ -876,29 +923,31 @@ Compare access policies across tenants.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "tenantIds": ["string"],
-  "comparisonType": "policies | roles | permissions",
-  "resourceTypes": ["string"]
+	"tenantIds": ["string"],
+	"comparisonType": "policies | roles | permissions",
+	"resourceTypes": ["string"]
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "comparison": {
-    "commonPolicies": ["string"],
-    "uniquePolicies": {
-      "<tenantId>": ["string"]
-    },
-    "differences": [
-      {
-        "policyName": "string",
-        "tenantDiffs": "object"
-      }
-    ]
-  }
+	"comparison": {
+		"commonPolicies": ["string"],
+		"uniquePolicies": {
+			"<tenantId>": ["string"]
+		},
+		"differences": [
+			{
+				"policyName": "string",
+				"tenantDiffs": "object"
+			}
+		]
+	}
 }
 ```
 
@@ -910,30 +959,32 @@ Query access anomalies across tenants.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "tenantIds": ["string"],
-  "anomalyTypes": ["unusual_access", "policy_drift", "privilege_escalation"],
-  "severity": "low | medium | high | critical",
-  "since": "string (ISO 8601)"
+	"tenantIds": ["string"],
+	"anomalyTypes": ["unusual_access", "policy_drift", "privilege_escalation"],
+	"severity": "low | medium | high | critical",
+	"since": "string (ISO 8601)"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "anomalies": [
-    {
-      "anomalyId": "string",
-      "tenantId": "string",
-      "type": "string",
-      "severity": "string",
-      "description": "string",
-      "detectedAt": "string",
-      "affectedResources": ["string"]
-    }
-  ],
-  "total": "number"
+	"anomalies": [
+		{
+			"anomalyId": "string",
+			"tenantId": "string",
+			"type": "string",
+			"severity": "string",
+			"description": "string",
+			"detectedAt": "string",
+			"affectedResources": ["string"]
+		}
+	],
+	"total": "number"
 }
 ```
 
@@ -945,24 +996,25 @@ Get cross-tenant access graph visualization data.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "nodes": [
-    {
-      "id": "string",
-      "type": "tenant | user | resource",
-      "label": "string",
-      "metadata": "object"
-    }
-  ],
-  "edges": [
-    {
-      "source": "string",
-      "target": "string",
-      "type": "access | membership",
-      "weight": "number"
-    }
-  ]
+	"nodes": [
+		{
+			"id": "string",
+			"type": "tenant | user | resource",
+			"label": "string",
+			"metadata": "object"
+		}
+	],
+	"edges": [
+		{
+			"source": "string",
+			"target": "string",
+			"type": "access | membership",
+			"weight": "number"
+		}
+	]
 }
 ```
 
@@ -974,26 +1026,27 @@ Run tenant isolation audit.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "auditId": "string",
-  "status": "passed | failed | warning",
-  "checks": [
-    {
-      "checkName": "string",
-      "status": "passed | failed",
-      "details": "string"
-    }
-  ],
-  "violations": [
-    {
-      "type": "string",
-      "severity": "string",
-      "description": "string",
-      "remediation": "string"
-    }
-  ],
-  "auditedAt": "string"
+	"auditId": "string",
+	"status": "passed | failed | warning",
+	"checks": [
+		{
+			"checkName": "string",
+			"status": "passed | failed",
+			"details": "string"
+		}
+	],
+	"violations": [
+		{
+			"type": "string",
+			"severity": "string",
+			"description": "string",
+			"remediation": "string"
+		}
+	],
+	"auditedAt": "string"
 }
 ```
 
@@ -1013,31 +1066,33 @@ Query key usage analytics over time.
 **Required Controls:** `entitlements`, `audit`
 
 **Query Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `keyId` | string | Filter by key ID |
-| `operation` | string | Filter by operation type |
-| `startTime` | string | ISO 8601 start time |
-| `endTime` | string | ISO 8601 end time |
-| `granularity` | string | `hour`, `day`, `week` |
+
+| Parameter     | Type   | Description              |
+| ------------- | ------ | ------------------------ |
+| `keyId`       | string | Filter by key ID         |
+| `operation`   | string | Filter by operation type |
+| `startTime`   | string | ISO 8601 start time      |
+| `endTime`     | string | ISO 8601 end time        |
+| `granularity` | string | `hour`, `day`, `week`    |
 
 **Response (200):**
+
 ```json
 {
-  "usage": [
-    {
-      "timestamp": "string",
-      "keyId": "string",
-      "operation": "encrypt | decrypt | sign | verify",
-      "count": "number",
-      "bytesProcessed": "number"
-    }
-  ],
-  "summary": {
-    "totalOperations": "number",
-    "totalBytesProcessed": "number",
-    "uniqueKeys": "number"
-  }
+	"usage": [
+		{
+			"timestamp": "string",
+			"keyId": "string",
+			"operation": "encrypt | decrypt | sign | verify",
+			"count": "number",
+			"bytesProcessed": "number"
+		}
+	],
+	"summary": {
+		"totalOperations": "number",
+		"totalBytesProcessed": "number",
+		"uniqueKeys": "number"
+	}
 }
 ```
 
@@ -1049,22 +1104,23 @@ List applications consuming keys.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "applications": [
-    {
-      "applicationId": "string",
-      "applicationName": "string",
-      "keysUsed": "number",
-      "lastAccessAt": "string",
-      "operationCounts": {
-        "encrypt": "number",
-        "decrypt": "number",
-        "sign": "number",
-        "verify": "number"
-      }
-    }
-  ]
+	"applications": [
+		{
+			"applicationId": "string",
+			"applicationName": "string",
+			"keysUsed": "number",
+			"lastAccessAt": "string",
+			"operationCounts": {
+				"encrypt": "number",
+				"decrypt": "number",
+				"sign": "number",
+				"verify": "number"
+			}
+		}
+	]
 }
 ```
 
@@ -1076,22 +1132,21 @@ Get usage summary for a specific key.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "keyId": "string",
-  "keyName": "string",
-  "algorithm": "string",
-  "totalOperations": "number",
-  "operationBreakdown": {
-    "encrypt": "number",
-    "decrypt": "number",
-    "sign": "number",
-    "verify": "number"
-  },
-  "topApplications": [
-    { "applicationId": "string", "count": "number" }
-  ],
-  "lastUsedAt": "string"
+	"keyId": "string",
+	"keyName": "string",
+	"algorithm": "string",
+	"totalOperations": "number",
+	"operationBreakdown": {
+		"encrypt": "number",
+		"decrypt": "number",
+		"sign": "number",
+		"verify": "number"
+	},
+	"topApplications": [{ "applicationId": "string", "count": "number" }],
+	"lastUsedAt": "string"
 }
 ```
 
@@ -1103,20 +1158,22 @@ Record application usage of a key.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "applicationId": "string",
-  "keyId": "string",
-  "operation": "encrypt | decrypt | sign | verify",
-  "bytesProcessed": "number"
+	"applicationId": "string",
+	"keyId": "string",
+	"operation": "encrypt | decrypt | sign | verify",
+	"bytesProcessed": "number"
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "recorded": true,
-  "timestamp": "string"
+	"recorded": true,
+	"timestamp": "string"
 }
 ```
 
@@ -1128,20 +1185,21 @@ List usage alerts.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "alerts": [
-    {
-      "alertId": "string",
-      "ruleId": "string",
-      "keyId": "string",
-      "alertType": "threshold_exceeded | unusual_pattern | compliance_violation",
-      "severity": "low | medium | high | critical",
-      "message": "string",
-      "triggeredAt": "string",
-      "acknowledged": "boolean"
-    }
-  ]
+	"alerts": [
+		{
+			"alertId": "string",
+			"ruleId": "string",
+			"keyId": "string",
+			"alertType": "threshold_exceeded | unusual_pattern | compliance_violation",
+			"severity": "low | medium | high | critical",
+			"message": "string",
+			"triggeredAt": "string",
+			"acknowledged": "boolean"
+		}
+	]
 }
 ```
 
@@ -1153,11 +1211,12 @@ Acknowledge a usage alert.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "alertId": "string",
-  "acknowledgedAt": "string",
-  "acknowledgedBy": "string"
+	"alertId": "string",
+	"acknowledgedAt": "string",
+	"acknowledgedBy": "string"
 }
 ```
 
@@ -1169,27 +1228,29 @@ Create a usage alert rule.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "keyIds": ["string"],
-  "condition": {
-    "metric": "operation_count | bytes_processed | error_rate",
-    "operator": "gt | lt | eq",
-    "threshold": "number",
-    "window": "string (e.g., 1h, 24h)"
-  },
-  "severity": "low | medium | high | critical",
-  "notificationChannels": ["string"]
+	"name": "string",
+	"keyIds": ["string"],
+	"condition": {
+		"metric": "operation_count | bytes_processed | error_rate",
+		"operator": "gt | lt | eq",
+		"threshold": "number",
+		"window": "string (e.g., 1h, 24h)"
+	},
+	"severity": "low | medium | high | critical",
+	"notificationChannels": ["string"]
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "ruleId": "string",
-  "name": "string",
-  "createdAt": "string"
+	"ruleId": "string",
+	"name": "string",
+	"createdAt": "string"
 }
 ```
 
@@ -1201,17 +1262,18 @@ List usage alert rules.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "rules": [
-    {
-      "ruleId": "string",
-      "name": "string",
-      "condition": "object",
-      "severity": "string",
-      "enabled": "boolean"
-    }
-  ]
+	"rules": [
+		{
+			"ruleId": "string",
+			"name": "string",
+			"condition": "object",
+			"severity": "string",
+			"enabled": "boolean"
+		}
+	]
 }
 ```
 
@@ -1223,20 +1285,22 @@ Update a usage alert rule.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "condition": "object",
-  "severity": "string",
-  "enabled": "boolean"
+	"name": "string",
+	"condition": "object",
+	"severity": "string",
+	"enabled": "boolean"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "ruleId": "string",
-  "updatedAt": "string"
+	"ruleId": "string",
+	"updatedAt": "string"
 }
 ```
 
@@ -1262,33 +1326,35 @@ Register an external HSM connection.
 **Required Add-on:** `byohsm`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "provider": "thales | safenet | aws_cloudhsm | azure_managed_hsm | google_cloud_hsm",
-  "connectionConfig": {
-    "endpoint": "string",
-    "port": "number",
-    "credentials": {
-      "type": "certificate | api_key | managed_identity",
-      "data": "object"
-    }
-  },
-  "metadata": {
-    "location": "string",
-    "purpose": "string"
-  }
+	"name": "string",
+	"provider": "thales | safenet | aws_cloudhsm | azure_managed_hsm | google_cloud_hsm",
+	"connectionConfig": {
+		"endpoint": "string",
+		"port": "number",
+		"credentials": {
+			"type": "certificate | api_key | managed_identity",
+			"data": "object"
+		}
+	},
+	"metadata": {
+		"location": "string",
+		"purpose": "string"
+	}
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "connectionId": "string",
-  "name": "string",
-  "provider": "string",
-  "status": "pending_validation",
-  "createdAt": "string"
+	"connectionId": "string",
+	"name": "string",
+	"provider": "string",
+	"status": "pending_validation",
+	"createdAt": "string"
 }
 ```
 
@@ -1301,17 +1367,18 @@ List HSM connections.
 **Required Add-on:** `byohsm`
 
 **Response (200):**
+
 ```json
 {
-  "connections": [
-    {
-      "connectionId": "string",
-      "name": "string",
-      "provider": "string",
-      "status": "active | inactive | error",
-      "lastHealthCheckAt": "string"
-    }
-  ]
+	"connections": [
+		{
+			"connectionId": "string",
+			"name": "string",
+			"provider": "string",
+			"status": "active | inactive | error",
+			"lastHealthCheckAt": "string"
+		}
+	]
 }
 ```
 
@@ -1324,23 +1391,24 @@ Get HSM connection details.
 **Required Add-on:** `byohsm`
 
 **Response (200):**
+
 ```json
 {
-  "connectionId": "string",
-  "name": "string",
-  "provider": "string",
-  "status": "string",
-  "connectionConfig": {
-    "endpoint": "string",
-    "port": "number"
-  },
-  "healthMetrics": {
-    "latencyMs": "number",
-    "errorRate": "number",
-    "lastSuccessfulOperation": "string"
-  },
-  "createdAt": "string",
-  "updatedAt": "string"
+	"connectionId": "string",
+	"name": "string",
+	"provider": "string",
+	"status": "string",
+	"connectionConfig": {
+		"endpoint": "string",
+		"port": "number"
+	},
+	"healthMetrics": {
+		"latencyMs": "number",
+		"errorRate": "number",
+		"lastSuccessfulOperation": "string"
+	},
+	"createdAt": "string",
+	"updatedAt": "string"
 }
 ```
 
@@ -1353,19 +1421,21 @@ Update an HSM connection.
 **Required Add-on:** `byohsm`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "connectionConfig": "object",
-  "metadata": "object"
+	"name": "string",
+	"connectionConfig": "object",
+	"metadata": "object"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "connectionId": "string",
-  "updatedAt": "string"
+	"connectionId": "string",
+	"updatedAt": "string"
 }
 ```
 
@@ -1388,17 +1458,18 @@ Validate an HSM connection.
 **Required Add-on:** `byohsm`
 
 **Response (200):**
+
 ```json
 {
-  "connectionId": "string",
-  "valid": "boolean",
-  "validatedAt": "string",
-  "details": {
-    "connectivity": "boolean",
-    "authentication": "boolean",
-    "capabilities": ["string"]
-  },
-  "errors": ["string"]
+	"connectionId": "string",
+	"valid": "boolean",
+	"validatedAt": "string",
+	"details": {
+		"connectivity": "boolean",
+		"authentication": "boolean",
+		"capabilities": ["string"]
+	},
+	"errors": ["string"]
 }
 ```
 
@@ -1412,28 +1483,30 @@ Create a key on external HSM.
 **Billable Operation:** `kms.hsm.key.create`
 
 **Request Body:**
+
 ```json
 {
-  "connectionId": "string",
-  "keyType": "aes | rsa | ec | pqc",
-  "keySize": "number",
-  "algorithm": "string",
-  "purpose": ["encrypt", "decrypt", "sign", "verify"],
-  "metadata": {
-    "name": "string",
-    "description": "string"
-  }
+	"connectionId": "string",
+	"keyType": "aes | rsa | ec | pqc",
+	"keySize": "number",
+	"algorithm": "string",
+	"purpose": ["encrypt", "decrypt", "sign", "verify"],
+	"metadata": {
+		"name": "string",
+		"description": "string"
+	}
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "keyId": "string",
-  "connectionId": "string",
-  "keyType": "string",
-  "algorithm": "string",
-  "createdAt": "string"
+	"keyId": "string",
+	"connectionId": "string",
+	"keyType": "string",
+	"algorithm": "string",
+	"createdAt": "string"
 }
 ```
 
@@ -1446,18 +1519,19 @@ List keys on external HSMs.
 **Required Add-on:** `byohsm`
 
 **Response (200):**
+
 ```json
 {
-  "keys": [
-    {
-      "keyId": "string",
-      "connectionId": "string",
-      "keyType": "string",
-      "algorithm": "string",
-      "purpose": ["string"],
-      "createdAt": "string"
-    }
-  ]
+	"keys": [
+		{
+			"keyId": "string",
+			"connectionId": "string",
+			"keyType": "string",
+			"algorithm": "string",
+			"purpose": ["string"],
+			"createdAt": "string"
+		}
+	]
 }
 ```
 
@@ -1471,20 +1545,22 @@ Wrap a key using external HSM.
 **Billable Operation:** `kms.hsm.wrap`
 
 **Request Body:**
+
 ```json
 {
-  "wrappingKeyId": "string",
-  "keyToWrap": "string (base64)",
-  "algorithm": "string"
+	"wrappingKeyId": "string",
+	"keyToWrap": "string (base64)",
+	"algorithm": "string"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "wrappedKey": "string (base64)",
-  "wrappingKeyId": "string",
-  "algorithm": "string"
+	"wrappedKey": "string (base64)",
+	"wrappingKeyId": "string",
+	"algorithm": "string"
 }
 ```
 
@@ -1498,18 +1574,20 @@ Unwrap a key using external HSM.
 **Billable Operation:** `kms.hsm.unwrap`
 
 **Request Body:**
+
 ```json
 {
-  "unwrappingKeyId": "string",
-  "wrappedKey": "string (base64)",
-  "algorithm": "string"
+	"unwrappingKeyId": "string",
+	"wrappedKey": "string (base64)",
+	"algorithm": "string"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "unwrappedKey": "string (base64)"
+	"unwrappedKey": "string (base64)"
 }
 ```
 
@@ -1523,20 +1601,22 @@ Sign data using external HSM.
 **Billable Operation:** `kms.hsm.sign`
 
 **Request Body:**
+
 ```json
 {
-  "keyId": "string",
-  "data": "string (base64)",
-  "algorithm": "string"
+	"keyId": "string",
+	"data": "string (base64)",
+	"algorithm": "string"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "signature": "string (base64)",
-  "keyId": "string",
-  "algorithm": "string"
+	"signature": "string (base64)",
+	"keyId": "string",
+	"algorithm": "string"
 }
 ```
 
@@ -1549,20 +1629,22 @@ Verify signature using external HSM.
 **Required Add-on:** `byohsm`
 
 **Request Body:**
+
 ```json
 {
-  "keyId": "string",
-  "data": "string (base64)",
-  "signature": "string (base64)",
-  "algorithm": "string"
+	"keyId": "string",
+	"data": "string (base64)",
+	"signature": "string (base64)",
+	"algorithm": "string"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "valid": "boolean",
-  "keyId": "string"
+	"valid": "boolean",
+	"keyId": "string"
 }
 ```
 
@@ -1575,18 +1657,19 @@ List operations on an HSM connection.
 **Required Add-on:** `byohsm`
 
 **Response (200):**
+
 ```json
 {
-  "operations": [
-    {
-      "operationId": "string",
-      "type": "string",
-      "keyId": "string",
-      "timestamp": "string",
-      "status": "success | failure",
-      "latencyMs": "number"
-    }
-  ]
+	"operations": [
+		{
+			"operationId": "string",
+			"type": "string",
+			"keyId": "string",
+			"timestamp": "string",
+			"status": "success | failure",
+			"latencyMs": "number"
+		}
+	]
 }
 ```
 
@@ -1607,33 +1690,35 @@ caller stores the returned `sealedKey`. `keyId` must reference an HSM RSA key wi
 **Required Add-on:** `byohsm`
 
 **Request Body:**
+
 ```json
 {
-  "tenantId": "uuid",
-  "connectionId": "uuid",
-  "keyId": "string (HSM RSA custody key, encrypt+decrypt usage)",
-  "algorithm": "ml-dsa-44 | ml-dsa-65 | ml-dsa-87 (default ml-dsa-65)",
-  "oaepHash": "sha256 | sha1 (default sha256; use sha1 only for HSMs that require it)"
+	"tenantId": "uuid",
+	"connectionId": "uuid",
+	"keyId": "string (HSM RSA custody key, encrypt+decrypt usage)",
+	"algorithm": "ml-dsa-44 | ml-dsa-65 | ml-dsa-87 (default ml-dsa-65)",
+	"oaepHash": "sha256 | sha1 (default sha256; use sha1 only for HSMs that require it)"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "algorithm": "ml-dsa-65",
-  "publicKey": "base64 (PQC public key)",
-  "sealedKey": {
-    "scheme": "hspk-hsm-cek-aes256gcm-v1",
-    "algorithm": "ml-dsa-65",
-    "hsmKeyId": "string",
-    "wrappedCek": "base64 (RSA-OAEP-wrapped content key)",
-    "iv": "base64",
-    "ciphertext": "base64 (AES-256-GCM sealed PQC private key)",
-    "authTag": "base64",
-    "publicKey": "base64",
-    "sealedAt": "ISO-8601"
-  },
-  "hsmKeyHandle": "string"
+	"algorithm": "ml-dsa-65",
+	"publicKey": "base64 (PQC public key)",
+	"sealedKey": {
+		"scheme": "hspk-hsm-cek-aes256gcm-v1",
+		"algorithm": "ml-dsa-65",
+		"hsmKeyId": "string",
+		"wrappedCek": "base64 (RSA-OAEP-wrapped content key)",
+		"iv": "base64",
+		"ciphertext": "base64 (AES-256-GCM sealed PQC private key)",
+		"authTag": "base64",
+		"publicKey": "base64",
+		"sealedAt": "ISO-8601"
+	},
+	"hsmKeyHandle": "string"
 }
 ```
 
@@ -1652,22 +1737,24 @@ key exists in plaintext only transiently in memory during the signature, then is
 **Required Add-on:** `byohsm`
 
 **Request Body:**
+
 ```json
 {
-  "tenantId": "uuid",
-  "connectionId": "uuid",
-  "keyId": "string (the same HSM RSA custody key used to seal)",
-  "sealedKey": { "scheme": "hspk-hsm-cek-aes256gcm-v1", "...": "the object returned by seal" },
-  "data": "base64 (message to sign)",
-  "oaepHash": "sha256 | sha1 (default sha256; must match the value used at seal)"
+	"tenantId": "uuid",
+	"connectionId": "uuid",
+	"keyId": "string (the same HSM RSA custody key used to seal)",
+	"sealedKey": { "scheme": "hspk-hsm-cek-aes256gcm-v1", "...": "the object returned by seal" },
+	"data": "base64 (message to sign)",
+	"oaepHash": "sha256 | sha1 (default sha256; must match the value used at seal)"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "algorithm": "ml-dsa-65",
-  "signature": "base64 (ML-DSA signature)"
+	"algorithm": "ml-dsa-65",
+	"signature": "base64 (ML-DSA signature)"
 }
 ```
 
@@ -1687,28 +1774,30 @@ Create a key escrow policy.
 **Required Add-on:** `key-escrow`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "description": "string",
-  "keyTypes": ["string"],
-  "escrowAgents": [
-    {
-      "agentId": "string",
-      "role": "primary | secondary | witness"
-    }
-  ],
-  "recoveryThreshold": "number",
-  "retentionPeriod": "string (ISO 8601 duration)"
+	"name": "string",
+	"description": "string",
+	"keyTypes": ["string"],
+	"escrowAgents": [
+		{
+			"agentId": "string",
+			"role": "primary | secondary | witness"
+		}
+	],
+	"recoveryThreshold": "number",
+	"retentionPeriod": "string (ISO 8601 duration)"
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "policyId": "string",
-  "name": "string",
-  "createdAt": "string"
+	"policyId": "string",
+	"name": "string",
+	"createdAt": "string"
 }
 ```
 
@@ -1721,16 +1810,17 @@ List key escrow policies.
 **Required Add-on:** `key-escrow`
 
 **Response (200):**
+
 ```json
 {
-  "policies": [
-    {
-      "policyId": "string",
-      "name": "string",
-      "keyTypes": ["string"],
-      "recoveryThreshold": "number"
-    }
-  ]
+	"policies": [
+		{
+			"policyId": "string",
+			"name": "string",
+			"keyTypes": ["string"],
+			"recoveryThreshold": "number"
+		}
+	]
 }
 ```
 
@@ -1743,17 +1833,18 @@ Get key escrow policy details.
 **Required Add-on:** `key-escrow`
 
 **Response (200):**
+
 ```json
 {
-  "policyId": "string",
-  "name": "string",
-  "description": "string",
-  "keyTypes": ["string"],
-  "escrowAgents": ["object"],
-  "recoveryThreshold": "number",
-  "retentionPeriod": "string",
-  "createdAt": "string",
-  "updatedAt": "string"
+	"policyId": "string",
+	"name": "string",
+	"description": "string",
+	"keyTypes": ["string"],
+	"escrowAgents": ["object"],
+	"recoveryThreshold": "number",
+	"retentionPeriod": "string",
+	"createdAt": "string",
+	"updatedAt": "string"
 }
 ```
 
@@ -1766,20 +1857,22 @@ Update a key escrow policy.
 **Required Add-on:** `key-escrow`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "description": "string",
-  "escrowAgents": ["object"],
-  "recoveryThreshold": "number"
+	"name": "string",
+	"description": "string",
+	"escrowAgents": ["object"],
+	"recoveryThreshold": "number"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "policyId": "string",
-  "updatedAt": "string"
+	"policyId": "string",
+	"updatedAt": "string"
 }
 ```
 
@@ -1793,25 +1886,27 @@ Create a key escrow.
 **Billable Operation:** `kms.escrow.create`
 
 **Request Body:**
+
 ```json
 {
-  "keyId": "string",
-  "policyId": "string",
-  "metadata": {
-    "reason": "string",
-    "expiresAt": "string (ISO 8601)"
-  }
+	"keyId": "string",
+	"policyId": "string",
+	"metadata": {
+		"reason": "string",
+		"expiresAt": "string (ISO 8601)"
+	}
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "escrowId": "string",
-  "keyId": "string",
-  "policyId": "string",
-  "status": "active",
-  "createdAt": "string"
+	"escrowId": "string",
+	"keyId": "string",
+	"policyId": "string",
+	"status": "active",
+	"createdAt": "string"
 }
 ```
 
@@ -1824,17 +1919,18 @@ List escrowed keys.
 **Required Add-on:** `key-escrow`
 
 **Response (200):**
+
 ```json
 {
-  "escrowedKeys": [
-    {
-      "escrowId": "string",
-      "keyId": "string",
-      "policyId": "string",
-      "status": "active | recovered | expired",
-      "createdAt": "string"
-    }
-  ]
+	"escrowedKeys": [
+		{
+			"escrowId": "string",
+			"keyId": "string",
+			"policyId": "string",
+			"status": "active | recovered | expired",
+			"createdAt": "string"
+		}
+	]
 }
 ```
 
@@ -1847,23 +1943,25 @@ Initiate key recovery from escrow.
 **Required Add-on:** `key-escrow`
 
 **Request Body:**
+
 ```json
 {
-  "escrowId": "string",
-  "reason": "string",
-  "urgency": "normal | urgent | emergency"
+	"escrowId": "string",
+	"reason": "string",
+	"urgency": "normal | urgent | emergency"
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "requestId": "string",
-  "escrowId": "string",
-  "status": "pending_shares",
-  "requiredShares": "number",
-  "submittedShares": "number",
-  "createdAt": "string"
+	"requestId": "string",
+	"escrowId": "string",
+	"status": "pending_shares",
+	"requiredShares": "number",
+	"submittedShares": "number",
+	"createdAt": "string"
 }
 ```
 
@@ -1876,21 +1974,23 @@ Submit a recovery share.
 **Required Add-on:** `key-escrow`
 
 **Request Body:**
+
 ```json
 {
-  "requestId": "string",
-  "share": "string (base64)",
-  "agentId": "string"
+	"requestId": "string",
+	"share": "string (base64)",
+	"agentId": "string"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "requestId": "string",
-  "submittedShares": "number",
-  "requiredShares": "number",
-  "status": "pending_shares | ready_for_approval | approved"
+	"requestId": "string",
+	"submittedShares": "number",
+	"requiredShares": "number",
+	"status": "pending_shares | ready_for_approval | approved"
 }
 ```
 
@@ -1903,21 +2003,23 @@ Approve a key recovery request.
 **Required Add-on:** `key-escrow`
 
 **Request Body:**
+
 ```json
 {
-  "requestId": "string",
-  "decision": "approve | deny",
-  "reason": "string"
+	"requestId": "string",
+	"decision": "approve | deny",
+	"reason": "string"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "requestId": "string",
-  "status": "approved | denied",
-  "decidedBy": "string",
-  "decidedAt": "string"
+	"requestId": "string",
+	"status": "approved | denied",
+	"decidedBy": "string",
+	"decidedAt": "string"
 }
 ```
 
@@ -1931,19 +2033,21 @@ Execute key recovery.
 **Billable Operation:** `kms.escrow.recover`
 
 **Request Body:**
+
 ```json
 {
-  "requestId": "string"
+	"requestId": "string"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "requestId": "string",
-  "keyId": "string",
-  "recoveredKey": "string (base64)",
-  "recoveredAt": "string"
+	"requestId": "string",
+	"keyId": "string",
+	"recoveredKey": "string (base64)",
+	"recoveredAt": "string"
 }
 ```
 
@@ -1956,15 +2060,16 @@ Get recovery request details.
 **Required Add-on:** `key-escrow`
 
 **Response (200):**
+
 ```json
 {
-  "requestId": "string",
-  "escrowId": "string",
-  "status": "string",
-  "requiredShares": "number",
-  "submittedShares": "number",
-  "approvals": ["object"],
-  "createdAt": "string"
+	"requestId": "string",
+	"escrowId": "string",
+	"status": "string",
+	"requiredShares": "number",
+	"submittedShares": "number",
+	"approvals": ["object"],
+	"createdAt": "string"
 }
 ```
 
@@ -1977,25 +2082,27 @@ Query escrow audit log.
 **Required Add-on:** `key-escrow`
 
 **Query Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `escrowId` | string | Filter by escrow ID |
+
+| Parameter   | Type   | Description          |
+| ----------- | ------ | -------------------- |
+| `escrowId`  | string | Filter by escrow ID  |
 | `eventType` | string | Filter by event type |
-| `since` | string | ISO 8601 timestamp |
+| `since`     | string | ISO 8601 timestamp   |
 
 **Response (200):**
+
 ```json
 {
-  "events": [
-    {
-      "eventId": "string",
-      "escrowId": "string",
-      "eventType": "created | share_submitted | approved | recovered",
-      "actor": "string",
-      "timestamp": "string",
-      "details": "object"
-    }
-  ]
+	"events": [
+		{
+			"eventId": "string",
+			"escrowId": "string",
+			"eventType": "created | share_submitted | approved | recovered",
+			"actor": "string",
+			"timestamp": "string",
+			"details": "object"
+		}
+	]
 }
 ```
 
@@ -2009,22 +2116,23 @@ Get algorithm usage report.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "algorithms": [
-    {
-      "algorithm": "string",
-      "category": "encryption | signing | key_exchange | hash",
-      "usageCount": "number",
-      "keyCount": "number",
-      "lastUsedAt": "string",
-      "status": "recommended | acceptable | deprecated | forbidden"
-    }
-  ],
-  "summary": {
-    "pqcAdoptionRate": "number",
-    "legacyAlgorithmUsage": "number"
-  }
+	"algorithms": [
+		{
+			"algorithm": "string",
+			"category": "encryption | signing | key_exchange | hash",
+			"usageCount": "number",
+			"keyCount": "number",
+			"lastUsedAt": "string",
+			"status": "recommended | acceptable | deprecated | forbidden"
+		}
+	],
+	"summary": {
+		"pqcAdoptionRate": "number",
+		"legacyAlgorithmUsage": "number"
+	}
 }
 ```
 
@@ -2036,24 +2144,25 @@ Assess PQC migration readiness.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "overallScore": "number (0-100)",
-  "categories": [
-    {
-      "category": "string",
-      "score": "number",
-      "status": "ready | partial | not_ready",
-      "blockers": ["string"],
-      "recommendations": ["string"]
-    }
-  ],
-  "keyMigrationStatus": {
-    "total": "number",
-    "migrated": "number",
-    "pendingMigration": "number",
-    "blocked": "number"
-  }
+	"overallScore": "number (0-100)",
+	"categories": [
+		{
+			"category": "string",
+			"score": "number",
+			"status": "ready | partial | not_ready",
+			"blockers": ["string"],
+			"recommendations": ["string"]
+		}
+	],
+	"keyMigrationStatus": {
+		"total": "number",
+		"migrated": "number",
+		"pendingMigration": "number",
+		"blocked": "number"
+	}
 }
 ```
 
@@ -2065,24 +2174,25 @@ Get PQC adoption metrics and trends.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "currentAdoption": {
-    "pqcKeys": "number",
-    "totalKeys": "number",
-    "adoptionRate": "number"
-  },
-  "trends": [
-    {
-      "date": "string",
-      "pqcOperations": "number",
-      "classicalOperations": "number"
-    }
-  ],
-  "byAlgorithm": {
-    "ML-KEM-768": "number",
-    "ML-DSA-65": "number"
-  }
+	"currentAdoption": {
+		"pqcKeys": "number",
+		"totalKeys": "number",
+		"adoptionRate": "number"
+	},
+	"trends": [
+		{
+			"date": "string",
+			"pqcOperations": "number",
+			"classicalOperations": "number"
+		}
+	],
+	"byAlgorithm": {
+		"ML-KEM-768": "number",
+		"ML-DSA-65": "number"
+	}
 }
 ```
 
@@ -2094,25 +2204,27 @@ Generate cryptographic compliance report.
 **Required Controls:** `entitlements`, `audit`
 
 **Query Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
+
+| Parameter   | Type   | Description                             |
+| ----------- | ------ | --------------------------------------- |
 | `framework` | string | Compliance framework (NIST, FIPS, etc.) |
 
 **Response (200):**
+
 ```json
 {
-  "framework": "string",
-  "complianceStatus": "compliant | partial | non_compliant",
-  "score": "number",
-  "controls": [
-    {
-      "controlId": "string",
-      "name": "string",
-      "status": "passed | failed | not_applicable",
-      "findings": ["string"]
-    }
-  ],
-  "generatedAt": "string"
+	"framework": "string",
+	"complianceStatus": "compliant | partial | non_compliant",
+	"score": "number",
+	"controls": [
+		{
+			"controlId": "string",
+			"name": "string",
+			"status": "passed | failed | not_applicable",
+			"findings": ["string"]
+		}
+	],
+	"generatedAt": "string"
 }
 ```
 
@@ -2124,39 +2236,41 @@ Create a migration plan.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "description": "string",
-  "targetAlgorithms": {
-    "encryption": "string",
-    "signing": "string",
-    "keyExchange": "string"
-  },
-  "scope": {
-    "keyIds": ["string"],
-    "keyTypes": ["string"]
-  },
-  "schedule": {
-    "startDate": "string (ISO 8601)",
-    "phases": [
-      {
-        "name": "string",
-        "duration": "string",
-        "actions": ["string"]
-      }
-    ]
-  }
+	"name": "string",
+	"description": "string",
+	"targetAlgorithms": {
+		"encryption": "string",
+		"signing": "string",
+		"keyExchange": "string"
+	},
+	"scope": {
+		"keyIds": ["string"],
+		"keyTypes": ["string"]
+	},
+	"schedule": {
+		"startDate": "string (ISO 8601)",
+		"phases": [
+			{
+				"name": "string",
+				"duration": "string",
+				"actions": ["string"]
+			}
+		]
+	}
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "planId": "string",
-  "name": "string",
-  "status": "draft",
-  "createdAt": "string"
+	"planId": "string",
+	"name": "string",
+	"status": "draft",
+	"createdAt": "string"
 }
 ```
 
@@ -2168,17 +2282,18 @@ List migration plans.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "plans": [
-    {
-      "planId": "string",
-      "name": "string",
-      "status": "draft | active | completed | cancelled",
-      "progress": "number",
-      "createdAt": "string"
-    }
-  ]
+	"plans": [
+		{
+			"planId": "string",
+			"name": "string",
+			"status": "draft | active | completed | cancelled",
+			"progress": "number",
+			"createdAt": "string"
+		}
+	]
 }
 ```
 
@@ -2190,22 +2305,23 @@ Get migration plan details.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "planId": "string",
-  "name": "string",
-  "description": "string",
-  "status": "string",
-  "targetAlgorithms": "object",
-  "scope": "object",
-  "schedule": "object",
-  "progress": {
-    "keysTotal": "number",
-    "keysMigrated": "number",
-    "currentPhase": "string"
-  },
-  "createdAt": "string",
-  "updatedAt": "string"
+	"planId": "string",
+	"name": "string",
+	"description": "string",
+	"status": "string",
+	"targetAlgorithms": "object",
+	"scope": "object",
+	"schedule": "object",
+	"progress": {
+		"keysTotal": "number",
+		"keysMigrated": "number",
+		"currentPhase": "string"
+	},
+	"createdAt": "string",
+	"updatedAt": "string"
 }
 ```
 
@@ -2217,20 +2333,22 @@ Update a migration plan.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "description": "string",
-  "status": "active | paused | cancelled",
-  "schedule": "object"
+	"name": "string",
+	"description": "string",
+	"status": "active | paused | cancelled",
+	"schedule": "object"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "planId": "string",
-  "updatedAt": "string"
+	"planId": "string",
+	"updatedAt": "string"
 }
 ```
 
@@ -2242,22 +2360,23 @@ Get quantum risk assessment for algorithms.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "overallRisk": "low | medium | high | critical",
-  "algorithms": [
-    {
-      "algorithm": "string",
-      "quantumRisk": "low | medium | high | critical",
-      "timeToQuantumThreat": "string",
-      "recommendation": "string",
-      "affectedKeys": "number"
-    }
-  ],
-  "assessment": {
-    "harvestNowDecryptLater": "boolean",
-    "longTermDataProtection": "boolean"
-  }
+	"overallRisk": "low | medium | high | critical",
+	"algorithms": [
+		{
+			"algorithm": "string",
+			"quantumRisk": "low | medium | high | critical",
+			"timeToQuantumThreat": "string",
+			"recommendation": "string",
+			"affectedKeys": "number"
+		}
+	],
+	"assessment": {
+		"harvestNowDecryptLater": "boolean",
+		"longTermDataProtection": "boolean"
+	}
 }
 ```
 
@@ -2277,33 +2396,35 @@ Create a dynamic secret configuration.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "type": "database | cloud_credentials | api_key | certificate",
-  "backend": {
-    "type": "postgres | mysql | mongodb | aws | azure | gcp",
-    "connectionString": "string",
-    "credentials": "object"
-  },
-  "template": {
-    "usernameTemplate": "string",
-    "roleTemplate": "string"
-  },
-  "ttl": {
-    "default": "string (ISO 8601 duration)",
-    "max": "string (ISO 8601 duration)"
-  }
+	"name": "string",
+	"type": "database | cloud_credentials | api_key | certificate",
+	"backend": {
+		"type": "postgres | mysql | mongodb | aws | azure | gcp",
+		"connectionString": "string",
+		"credentials": "object"
+	},
+	"template": {
+		"usernameTemplate": "string",
+		"roleTemplate": "string"
+	},
+	"ttl": {
+		"default": "string (ISO 8601 duration)",
+		"max": "string (ISO 8601 duration)"
+	}
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "configId": "string",
-  "name": "string",
-  "type": "string",
-  "createdAt": "string"
+	"configId": "string",
+	"name": "string",
+	"type": "string",
+	"createdAt": "string"
 }
 ```
 
@@ -2315,17 +2436,18 @@ List dynamic secret configurations.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "configs": [
-    {
-      "configId": "string",
-      "name": "string",
-      "type": "string",
-      "backend": "string",
-      "activeLeases": "number"
-    }
-  ]
+	"configs": [
+		{
+			"configId": "string",
+			"name": "string",
+			"type": "string",
+			"backend": "string",
+			"activeLeases": "number"
+		}
+	]
 }
 ```
 
@@ -2338,26 +2460,28 @@ Generate dynamic credentials.
 **Billable Operation:** `vault.dynamic_secret_generate`
 
 **Request Body:**
+
 ```json
 {
-  "ttl": "string (ISO 8601 duration)",
-  "metadata": {
-    "purpose": "string",
-    "requestedBy": "string"
-  }
+	"ttl": "string (ISO 8601 duration)",
+	"metadata": {
+		"purpose": "string",
+		"requestedBy": "string"
+	}
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "leaseId": "string",
-  "credentials": {
-    "username": "string",
-    "password": "string"
-  },
-  "expiresAt": "string",
-  "renewable": "boolean"
+	"leaseId": "string",
+	"credentials": {
+		"username": "string",
+		"password": "string"
+	},
+	"expiresAt": "string",
+	"renewable": "boolean"
 }
 ```
 
@@ -2369,16 +2493,17 @@ List dynamic secret leases.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "leases": [
-    {
-      "leaseId": "string",
-      "createdAt": "string",
-      "expiresAt": "string",
-      "status": "active | expired | revoked"
-    }
-  ]
+	"leases": [
+		{
+			"leaseId": "string",
+			"createdAt": "string",
+			"expiresAt": "string",
+			"status": "active | expired | revoked"
+		}
+	]
 }
 ```
 
@@ -2390,17 +2515,19 @@ Renew dynamic secret lease.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "ttl": "string (ISO 8601 duration)"
+	"ttl": "string (ISO 8601 duration)"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "leaseId": "string",
-  "expiresAt": "string"
+	"leaseId": "string",
+	"expiresAt": "string"
 }
 ```
 
@@ -2412,10 +2539,11 @@ Revoke dynamic secret lease.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "leaseId": "string",
-  "revokedAt": "string"
+	"leaseId": "string",
+	"revokedAt": "string"
 }
 ```
 
@@ -2427,16 +2555,17 @@ Get dynamic secrets statistics.
 **Required Controls:** `entitlements`
 
 **Response (200):**
+
 ```json
 {
-  "totalConfigs": "number",
-  "activeLeases": "number",
-  "expiredLeases": "number",
-  "revokedLeases": "number",
-  "byType": {
-    "database": "number",
-    "cloud_credentials": "number"
-  }
+	"totalConfigs": "number",
+	"activeLeases": "number",
+	"expiredLeases": "number",
+	"revokedLeases": "number",
+	"byType": {
+		"database": "number",
+		"cloud_credentials": "number"
+	}
 }
 ```
 
@@ -2450,31 +2579,33 @@ Create leakage detection policy.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "description": "string",
-  "secretPatterns": [
-    {
-      "type": "regex | keyword | entropy",
-      "pattern": "string",
-      "severity": "low | medium | high | critical"
-    }
-  ],
-  "scanTargets": ["github", "gitlab", "pastebin", "s3"],
-  "actions": {
-    "onDetection": "alert | rotate | revoke",
-    "notificationChannels": ["string"]
-  }
+	"name": "string",
+	"description": "string",
+	"secretPatterns": [
+		{
+			"type": "regex | keyword | entropy",
+			"pattern": "string",
+			"severity": "low | medium | high | critical"
+		}
+	],
+	"scanTargets": ["github", "gitlab", "pastebin", "s3"],
+	"actions": {
+		"onDetection": "alert | rotate | revoke",
+		"notificationChannels": ["string"]
+	}
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "policyId": "string",
-  "name": "string",
-  "createdAt": "string"
+	"policyId": "string",
+	"name": "string",
+	"createdAt": "string"
 }
 ```
 
@@ -2486,16 +2617,17 @@ List leakage detection policies.
 **Required Controls:** `entitlements`
 
 **Response (200):**
+
 ```json
 {
-  "policies": [
-    {
-      "policyId": "string",
-      "name": "string",
-      "enabled": "boolean",
-      "secretPatterns": "number"
-    }
-  ]
+	"policies": [
+		{
+			"policyId": "string",
+			"name": "string",
+			"enabled": "boolean",
+			"secretPatterns": "number"
+		}
+	]
 }
 ```
 
@@ -2507,15 +2639,16 @@ Get leakage detection policy.
 **Required Controls:** `entitlements`
 
 **Response (200):**
+
 ```json
 {
-  "policyId": "string",
-  "name": "string",
-  "description": "string",
-  "secretPatterns": ["object"],
-  "scanTargets": ["string"],
-  "actions": "object",
-  "createdAt": "string"
+	"policyId": "string",
+	"name": "string",
+	"description": "string",
+	"secretPatterns": ["object"],
+	"scanTargets": ["string"],
+	"actions": "object",
+	"createdAt": "string"
 }
 ```
 
@@ -2536,23 +2669,25 @@ Report leakage incident.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "secretId": "string",
-  "source": "string",
-  "location": "string",
-  "detectedAt": "string (ISO 8601)",
-  "severity": "low | medium | high | critical",
-  "details": "object"
+	"secretId": "string",
+	"source": "string",
+	"location": "string",
+	"detectedAt": "string (ISO 8601)",
+	"severity": "low | medium | high | critical",
+	"details": "object"
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "incidentId": "string",
-  "status": "open",
-  "createdAt": "string"
+	"incidentId": "string",
+	"status": "open",
+	"createdAt": "string"
 }
 ```
 
@@ -2564,25 +2699,27 @@ List leakage incidents.
 **Required Controls:** `entitlements`
 
 **Query Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `status` | string | Filter by status |
+
+| Parameter  | Type   | Description        |
+| ---------- | ------ | ------------------ |
+| `status`   | string | Filter by status   |
 | `severity` | string | Filter by severity |
-| `since` | string | ISO 8601 timestamp |
+| `since`    | string | ISO 8601 timestamp |
 
 **Response (200):**
+
 ```json
 {
-  "incidents": [
-    {
-      "incidentId": "string",
-      "secretId": "string",
-      "source": "string",
-      "severity": "string",
-      "status": "open | investigating | resolved | false_positive",
-      "detectedAt": "string"
-    }
-  ]
+	"incidents": [
+		{
+			"incidentId": "string",
+			"secretId": "string",
+			"source": "string",
+			"severity": "string",
+			"status": "open | investigating | resolved | false_positive",
+			"detectedAt": "string"
+		}
+	]
 }
 ```
 
@@ -2594,17 +2731,18 @@ Get leakage incident.
 **Required Controls:** `entitlements`
 
 **Response (200):**
+
 ```json
 {
-  "incidentId": "string",
-  "secretId": "string",
-  "source": "string",
-  "location": "string",
-  "severity": "string",
-  "status": "string",
-  "details": "object",
-  "timeline": ["object"],
-  "detectedAt": "string"
+	"incidentId": "string",
+	"secretId": "string",
+	"source": "string",
+	"location": "string",
+	"severity": "string",
+	"status": "string",
+	"details": "object",
+	"timeline": ["object"],
+	"detectedAt": "string"
 }
 ```
 
@@ -2616,51 +2754,29 @@ Update leakage incident.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "status": "investigating | resolved | false_positive",
-  "resolution": "string",
-  "notes": "string"
+	"status": "investigating | resolved | false_positive",
+	"resolution": "string",
+	"notes": "string"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "incidentId": "string",
-  "status": "string",
-  "updatedAt": "string"
+	"incidentId": "string",
+	"status": "string",
+	"updatedAt": "string"
 }
 ```
 
 #### POST /v1/leakage-detection/scan
 
-Trigger leakage detection scan.
-
-**Authentication:** Bearer token required  
-**Required Controls:** `entitlements`, `quota`, `audit`, `metering`  
-**Billable Operation:** `vault.leakage_scan`
-
-**Request Body:**
-```json
-{
-  "targets": ["github", "gitlab", "pastebin"],
-  "scope": {
-    "repositories": ["string"],
-    "organizations": ["string"]
-  },
-  "policyIds": ["string"]
-}
-```
-
-**Response (202):**
-```json
-{
-  "scanId": "string",
-  "status": "queued",
-  "estimatedCompletionAt": "string"
-}
-```
+Answers `501 CAPABILITY_UNAVAILABLE`: QNSI does not scan for leaked secrets. Report what your own
+scanner finds with `POST /v1/leakage-detection/incidents`.
 
 #### GET /v1/leakage-detection/scans/:scanId
 
@@ -2670,14 +2786,15 @@ Get scan status.
 **Required Controls:** `entitlements`
 
 **Response (200):**
+
 ```json
 {
-  "scanId": "string",
-  "status": "queued | running | completed | failed",
-  "progress": "number",
-  "findings": "number",
-  "startedAt": "string",
-  "completedAt": "string | null"
+	"scanId": "string",
+	"status": "queued | running | completed | failed",
+	"progress": "number",
+	"findings": "number",
+	"startedAt": "string",
+	"completedAt": "string | null"
 }
 ```
 
@@ -2689,21 +2806,22 @@ Get leakage detection statistics.
 **Required Controls:** `entitlements`
 
 **Response (200):**
+
 ```json
 {
-  "totalIncidents": "number",
-  "openIncidents": "number",
-  "resolvedIncidents": "number",
-  "bySeverity": {
-    "critical": "number",
-    "high": "number",
-    "medium": "number",
-    "low": "number"
-  },
-  "bySource": {
-    "github": "number",
-    "gitlab": "number"
-  }
+	"totalIncidents": "number",
+	"openIncidents": "number",
+	"resolvedIncidents": "number",
+	"bySeverity": {
+		"critical": "number",
+		"high": "number",
+		"medium": "number",
+		"low": "number"
+	},
+	"bySource": {
+		"github": "number",
+		"gitlab": "number"
+	}
 }
 ```
 
@@ -2715,18 +2833,19 @@ Check secret for active leakage incidents.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "secretId": "string",
-  "hasActiveIncidents": "boolean",
-  "incidents": [
-    {
-      "incidentId": "string",
-      "severity": "string",
-      "source": "string",
-      "detectedAt": "string"
-    }
-  ]
+	"secretId": "string",
+	"hasActiveIncidents": "boolean",
+	"incidents": [
+		{
+			"incidentId": "string",
+			"severity": "string",
+			"source": "string",
+			"detectedAt": "string"
+		}
+	]
 }
 ```
 
@@ -2741,23 +2860,25 @@ Create new secret version.
 **Billable Operation:** `vault.secret_version_create`
 
 **Request Body:**
+
 ```json
 {
-  "secretId": "string",
-  "value": "string",
-  "metadata": {
-    "reason": "string",
-    "changedBy": "string"
-  }
+	"secretId": "string",
+	"value": "string",
+	"metadata": {
+		"reason": "string",
+		"changedBy": "string"
+	}
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "secretId": "string",
-  "version": "number",
-  "createdAt": "string"
+	"secretId": "string",
+	"version": "number",
+	"createdAt": "string"
 }
 ```
 
@@ -2769,18 +2890,19 @@ Get secret version history.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "secretId": "string",
-  "versions": [
-    {
-      "version": "number",
-      "state": "active | deprecated | destroyed",
-      "createdAt": "string",
-      "createdBy": "string",
-      "metadata": "object"
-    }
-  ]
+	"secretId": "string",
+	"versions": [
+		{
+			"version": "number",
+			"state": "active | deprecated | destroyed",
+			"createdAt": "string",
+			"createdBy": "string",
+			"metadata": "object"
+		}
+	]
 }
 ```
 
@@ -2793,14 +2915,15 @@ Get specific secret version.
 **Billable Operation:** `vault.secret_version_read`
 
 **Response (200):**
+
 ```json
 {
-  "secretId": "string",
-  "version": "number",
-  "value": "string",
-  "state": "string",
-  "createdAt": "string",
-  "metadata": "object"
+	"secretId": "string",
+	"version": "number",
+	"value": "string",
+	"state": "string",
+	"createdAt": "string",
+	"metadata": "object"
 }
 ```
 
@@ -2812,20 +2935,22 @@ Update secret version state.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "state": "deprecated | destroyed",
-  "reason": "string"
+	"state": "deprecated | destroyed",
+	"reason": "string"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "secretId": "string",
-  "version": "number",
-  "state": "string",
-  "updatedAt": "string"
+	"secretId": "string",
+	"version": "number",
+	"state": "string",
+	"updatedAt": "string"
 }
 ```
 
@@ -2837,20 +2962,22 @@ Rollback to previous secret version.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "targetVersion": "number",
-  "reason": "string"
+	"targetVersion": "number",
+	"reason": "string"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "secretId": "string",
-  "newVersion": "number",
-  "rolledBackFrom": "number",
-  "rolledBackTo": "number"
+	"secretId": "string",
+	"newVersion": "number",
+	"rolledBackFrom": "number",
+	"rolledBackTo": "number"
 }
 ```
 
@@ -2862,28 +2989,30 @@ Compare two secret versions.
 **Required Controls:** `entitlements`
 
 **Request Body:**
+
 ```json
 {
-  "version1": "number",
-  "version2": "number"
+	"version1": "number",
+	"version2": "number"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "secretId": "string",
-  "version1": {
-    "version": "number",
-    "createdAt": "string",
-    "hash": "string"
-  },
-  "version2": {
-    "version": "number",
-    "createdAt": "string",
-    "hash": "string"
-  },
-  "different": "boolean"
+	"secretId": "string",
+	"version1": {
+		"version": "number",
+		"createdAt": "string",
+		"hash": "string"
+	},
+	"version2": {
+		"version": "number",
+		"createdAt": "string",
+		"hash": "string"
+	},
+	"different": "boolean"
 }
 ```
 
@@ -2895,20 +3024,22 @@ Set secret retention policy.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "maxVersions": "number",
-  "deleteAfter": "string (ISO 8601 duration)",
-  "autoDestroy": "boolean"
+	"maxVersions": "number",
+	"deleteAfter": "string (ISO 8601 duration)",
+	"autoDestroy": "boolean"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "secretId": "string",
-  "retentionPolicy": "object",
-  "updatedAt": "string"
+	"secretId": "string",
+	"retentionPolicy": "object",
+	"updatedAt": "string"
 }
 ```
 
@@ -2920,18 +3051,19 @@ Get secret version audit log.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "secretId": "string",
-  "events": [
-    {
-      "eventId": "string",
-      "action": "created | read | deprecated | destroyed | rollback",
-      "version": "number",
-      "actor": "string",
-      "timestamp": "string"
-    }
-  ]
+	"secretId": "string",
+	"events": [
+		{
+			"eventId": "string",
+			"action": "created | read | deprecated | destroyed | rollback",
+			"version": "number",
+			"actor": "string",
+			"timestamp": "string"
+		}
+	]
 }
 ```
 
@@ -2943,11 +3075,12 @@ Enforce retention policy on secret versions.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "secretId": "string",
-  "versionsDeleted": "number",
-  "versionsRetained": "number"
+	"secretId": "string",
+	"versionsDeleted": "number",
+	"versionsRetained": "number"
 }
 ```
 
@@ -2959,16 +3092,17 @@ Get versioned secrets statistics.
 **Required Controls:** `entitlements`
 
 **Response (200):**
+
 ```json
 {
-  "totalSecrets": "number",
-  "totalVersions": "number",
-  "averageVersionsPerSecret": "number",
-  "byState": {
-    "active": "number",
-    "deprecated": "number",
-    "destroyed": "number"
-  }
+	"totalSecrets": "number",
+	"totalVersions": "number",
+	"averageVersionsPerSecret": "number",
+	"byState": {
+		"active": "number",
+		"deprecated": "number",
+		"destroyed": "number"
+	}
 }
 ```
 
@@ -2988,27 +3122,29 @@ Create data classification policy.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "description": "string",
-  "rules": [
-    {
-      "pattern": "string (regex)",
-      "classification": "public | internal | confidential | restricted",
-      "dataTypes": ["pii", "phi", "pci", "custom"]
-    }
-  ],
-  "autoApply": "boolean"
+	"name": "string",
+	"description": "string",
+	"rules": [
+		{
+			"pattern": "string (regex)",
+			"classification": "public | internal | confidential | restricted",
+			"dataTypes": ["pii", "phi", "pci", "custom"]
+		}
+	],
+	"autoApply": "boolean"
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "policyId": "string",
-  "name": "string",
-  "createdAt": "string"
+	"policyId": "string",
+	"name": "string",
+	"createdAt": "string"
 }
 ```
 
@@ -3020,16 +3156,17 @@ List classification policies.
 **Required Controls:** `entitlements`
 
 **Response (200):**
+
 ```json
 {
-  "policies": [
-    {
-      "policyId": "string",
-      "name": "string",
-      "ruleCount": "number",
-      "autoApply": "boolean"
-    }
-  ]
+	"policies": [
+		{
+			"policyId": "string",
+			"name": "string",
+			"ruleCount": "number",
+			"autoApply": "boolean"
+		}
+	]
 }
 ```
 
@@ -3041,22 +3178,24 @@ Trigger classification scan.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "scope": {
-    "buckets": ["string"],
-    "prefixes": ["string"]
-  },
-  "policyIds": ["string"]
+	"scope": {
+		"buckets": ["string"],
+		"prefixes": ["string"]
+	},
+	"policyIds": ["string"]
 }
 ```
 
 **Response (202):**
+
 ```json
 {
-  "scanId": "string",
-  "status": "queued",
-  "estimatedCompletionAt": "string"
+	"scanId": "string",
+	"status": "queued",
+	"estimatedCompletionAt": "string"
 }
 ```
 
@@ -3068,21 +3207,22 @@ Get classification statistics.
 **Required Controls:** `entitlements`
 
 **Response (200):**
+
 ```json
 {
-  "totalObjects": "number",
-  "classifiedObjects": "number",
-  "byClassification": {
-    "public": "number",
-    "internal": "number",
-    "confidential": "number",
-    "restricted": "number"
-  },
-  "byDataType": {
-    "pii": "number",
-    "phi": "number",
-    "pci": "number"
-  }
+	"totalObjects": "number",
+	"classifiedObjects": "number",
+	"byClassification": {
+		"public": "number",
+		"internal": "number",
+		"confidential": "number",
+		"restricted": "number"
+	},
+	"byDataType": {
+		"pii": "number",
+		"phi": "number",
+		"pci": "number"
+	}
 }
 ```
 
@@ -3096,26 +3236,28 @@ Create retention policy.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "retentionPeriod": "string (ISO 8601 duration)",
-  "scope": {
-    "buckets": ["string"],
-    "classifications": ["string"]
-  },
-  "actions": {
-    "onExpiry": "delete | archive | notify"
-  }
+	"name": "string",
+	"retentionPeriod": "string (ISO 8601 duration)",
+	"scope": {
+		"buckets": ["string"],
+		"classifications": ["string"]
+	},
+	"actions": {
+		"onExpiry": "delete | archive | notify"
+	}
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "policyId": "string",
-  "name": "string",
-  "createdAt": "string"
+	"policyId": "string",
+	"name": "string",
+	"createdAt": "string"
 }
 ```
 
@@ -3127,25 +3269,27 @@ Create legal hold.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "reason": "string",
-  "scope": {
-    "objectIds": ["string"],
-    "buckets": ["string"]
-  },
-  "expiresAt": "string (ISO 8601) | null"
+	"name": "string",
+	"reason": "string",
+	"scope": {
+		"objectIds": ["string"],
+		"buckets": ["string"]
+	},
+	"expiresAt": "string (ISO 8601) | null"
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "holdId": "string",
-  "name": "string",
-  "objectsHeld": "number",
-  "createdAt": "string"
+	"holdId": "string",
+	"name": "string",
+	"objectsHeld": "number",
+	"createdAt": "string"
 }
 ```
 
@@ -3157,11 +3301,12 @@ Release legal hold.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "holdId": "string",
-  "releasedAt": "string",
-  "objectsReleased": "number"
+	"holdId": "string",
+	"releasedAt": "string",
+	"objectsReleased": "number"
 }
 ```
 
@@ -3175,27 +3320,29 @@ Create replication configuration.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "sourceRegion": "string",
-  "destinationRegions": ["string"],
-  "scope": {
-    "buckets": ["string"],
-    "prefixes": ["string"]
-  },
-  "replicationMode": "sync | async",
-  "encryptionAtRest": "boolean"
+	"name": "string",
+	"sourceRegion": "string",
+	"destinationRegions": ["string"],
+	"scope": {
+		"buckets": ["string"],
+		"prefixes": ["string"]
+	},
+	"replicationMode": "sync | async",
+	"encryptionAtRest": "boolean"
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "configId": "string",
-  "name": "string",
-  "status": "active",
-  "createdAt": "string"
+	"configId": "string",
+	"name": "string",
+	"status": "active",
+	"createdAt": "string"
 }
 ```
 
@@ -3207,17 +3354,18 @@ Get replication status.
 **Required Controls:** `entitlements`
 
 **Response (200):**
+
 ```json
 {
-  "configurations": [
-    {
-      "configId": "string",
-      "name": "string",
-      "status": "healthy | degraded | error",
-      "lagSeconds": "number",
-      "pendingObjects": "number"
-    }
-  ]
+	"configurations": [
+		{
+			"configId": "string",
+			"name": "string",
+			"status": "healthy | degraded | error",
+			"lagSeconds": "number",
+			"pendingObjects": "number"
+		}
+	]
 }
 ```
 
@@ -3229,17 +3377,18 @@ Get replication health.
 **Required Controls:** `entitlements`
 
 **Response (200):**
+
 ```json
 {
-  "overallHealth": "healthy | degraded | critical",
-  "regions": [
-    {
-      "region": "string",
-      "status": "string",
-      "latencyMs": "number",
-      "lastSyncAt": "string"
-    }
-  ]
+	"overallHealth": "healthy | degraded | critical",
+	"regions": [
+		{
+			"region": "string",
+			"status": "string",
+			"latencyMs": "number",
+			"lastSyncAt": "string"
+		}
+	]
 }
 ```
 
@@ -3259,26 +3408,28 @@ Record cost allocation.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "resourceId": "string",
-  "resourceType": "string",
-  "costCenter": "string",
-  "amount": "number",
-  "currency": "string",
-  "period": {
-    "start": "string (ISO 8601)",
-    "end": "string (ISO 8601)"
-  },
-  "tags": "object"
+	"resourceId": "string",
+	"resourceType": "string",
+	"costCenter": "string",
+	"amount": "number",
+	"currency": "string",
+	"period": {
+		"start": "string (ISO 8601)",
+		"end": "string (ISO 8601)"
+	},
+	"tags": "object"
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "allocationId": "string",
-  "recorded": true
+	"allocationId": "string",
+	"recorded": true
 }
 ```
 
@@ -3290,30 +3441,32 @@ Query cost allocations.
 **Required Controls:** `entitlements`, `audit`
 
 **Query Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `costCenter` | string | Filter by cost center |
+
+| Parameter      | Type   | Description             |
+| -------------- | ------ | ----------------------- |
+| `costCenter`   | string | Filter by cost center   |
 | `resourceType` | string | Filter by resource type |
-| `startTime` | string | ISO 8601 start time |
-| `endTime` | string | ISO 8601 end time |
+| `startTime`    | string | ISO 8601 start time     |
+| `endTime`      | string | ISO 8601 end time       |
 
 **Response (200):**
+
 ```json
 {
-  "allocations": [
-    {
-      "allocationId": "string",
-      "resourceId": "string",
-      "costCenter": "string",
-      "amount": "number",
-      "currency": "string",
-      "period": "object"
-    }
-  ],
-  "summary": {
-    "totalAmount": "number",
-    "byCostCenter": "object"
-  }
+	"allocations": [
+		{
+			"allocationId": "string",
+			"resourceId": "string",
+			"costCenter": "string",
+			"amount": "number",
+			"currency": "string",
+			"period": "object"
+		}
+	],
+	"summary": {
+		"totalAmount": "number",
+		"byCostCenter": "object"
+	}
 }
 ```
 
@@ -3325,31 +3478,33 @@ Create cost budget.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "amount": "number",
-  "currency": "string",
-  "period": "monthly | quarterly | yearly",
-  "scope": {
-    "costCenters": ["string"],
-    "resourceTypes": ["string"]
-  },
-  "alerts": [
-    {
-      "threshold": "number (percentage)",
-      "notificationChannels": ["string"]
-    }
-  ]
+	"name": "string",
+	"amount": "number",
+	"currency": "string",
+	"period": "monthly | quarterly | yearly",
+	"scope": {
+		"costCenters": ["string"],
+		"resourceTypes": ["string"]
+	},
+	"alerts": [
+		{
+			"threshold": "number (percentage)",
+			"notificationChannels": ["string"]
+		}
+	]
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "budgetId": "string",
-  "name": "string",
-  "createdAt": "string"
+	"budgetId": "string",
+	"name": "string",
+	"createdAt": "string"
 }
 ```
 
@@ -3361,20 +3516,21 @@ Get cost summary.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "period": "string",
-  "totalCost": "number",
-  "currency": "string",
-  "byService": {
-    "kms": "number",
-    "vault": "number",
-    "storage": "number"
-  },
-  "trend": {
-    "change": "number",
-    "direction": "up | down | stable"
-  }
+	"period": "string",
+	"totalCost": "number",
+	"currency": "string",
+	"byService": {
+		"kms": "number",
+		"vault": "number",
+		"storage": "number"
+	},
+	"trend": {
+		"change": "number",
+		"direction": "up | down | stable"
+	}
 }
 ```
 
@@ -3388,25 +3544,27 @@ Create anomaly detection rule.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "metric": "string",
-  "condition": {
-    "type": "threshold | deviation | trend",
-    "parameters": "object"
-  },
-  "sensitivity": "low | medium | high",
-  "notificationChannels": ["string"]
+	"name": "string",
+	"metric": "string",
+	"condition": {
+		"type": "threshold | deviation | trend",
+		"parameters": "object"
+	},
+	"sensitivity": "low | medium | high",
+	"notificationChannels": ["string"]
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "ruleId": "string",
-  "name": "string",
-  "createdAt": "string"
+	"ruleId": "string",
+	"name": "string",
+	"createdAt": "string"
 }
 ```
 
@@ -3418,18 +3576,19 @@ List detected anomalies.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "anomalies": [
-    {
-      "anomalyId": "string",
-      "ruleId": "string",
-      "metric": "string",
-      "severity": "string",
-      "status": "open | acknowledged | resolved",
-      "detectedAt": "string"
-    }
-  ]
+	"anomalies": [
+		{
+			"anomalyId": "string",
+			"ruleId": "string",
+			"metric": "string",
+			"severity": "string",
+			"status": "open | acknowledged | resolved",
+			"detectedAt": "string"
+		}
+	]
 }
 ```
 
@@ -3443,31 +3602,33 @@ Create custom dashboard.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "description": "string",
-  "layout": {
-    "columns": "number",
-    "rows": "number"
-  },
-  "panels": [
-    {
-      "type": "chart | metric | table | text",
-      "title": "string",
-      "query": "string",
-      "position": { "x": "number", "y": "number", "w": "number", "h": "number" }
-    }
-  ]
+	"name": "string",
+	"description": "string",
+	"layout": {
+		"columns": "number",
+		"rows": "number"
+	},
+	"panels": [
+		{
+			"type": "chart | metric | table | text",
+			"title": "string",
+			"query": "string",
+			"position": { "x": "number", "y": "number", "w": "number", "h": "number" }
+		}
+	]
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "dashboardId": "string",
-  "name": "string",
-  "createdAt": "string"
+	"dashboardId": "string",
+	"name": "string",
+	"createdAt": "string"
 }
 ```
 
@@ -3479,17 +3640,18 @@ List custom dashboards.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "dashboards": [
-    {
-      "dashboardId": "string",
-      "name": "string",
-      "owner": "string",
-      "starred": "boolean",
-      "shared": "boolean"
-    }
-  ]
+	"dashboards": [
+		{
+			"dashboardId": "string",
+			"name": "string",
+			"owner": "string",
+			"starred": "boolean",
+			"shared": "boolean"
+		}
+	]
 }
 ```
 
@@ -3509,32 +3671,34 @@ Create automated response playbook.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "description": "string",
-  "triggerConditions": {
-    "eventTypes": ["string"],
-    "severityThreshold": "string",
-    "filters": "object"
-  },
-  "actions": [
-    {
-      "type": "isolate | block | rotate | notify | webhook",
-      "parameters": "object",
-      "requiresApproval": "boolean"
-    }
-  ],
-  "enabled": "boolean"
+	"name": "string",
+	"description": "string",
+	"triggerConditions": {
+		"eventTypes": ["string"],
+		"severityThreshold": "string",
+		"filters": "object"
+	},
+	"actions": [
+		{
+			"type": "isolate | block | rotate | notify | webhook",
+			"parameters": "object",
+			"requiresApproval": "boolean"
+		}
+	],
+	"enabled": "boolean"
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "playbookId": "string",
-  "name": "string",
-  "createdAt": "string"
+	"playbookId": "string",
+	"name": "string",
+	"createdAt": "string"
 }
 ```
 
@@ -3547,22 +3711,24 @@ Execute automated response playbook.
 **Billable Operation:** `security.playbook_execute`
 
 **Request Body:**
+
 ```json
 {
-  "playbookId": "string",
-  "context": {
-    "incidentId": "string",
-    "targetResources": ["string"]
-  }
+	"playbookId": "string",
+	"context": {
+		"incidentId": "string",
+		"targetResources": ["string"]
+	}
 }
 ```
 
 **Response (202):**
+
 ```json
 {
-  "executionId": "string",
-  "status": "pending_approval | running",
-  "startedAt": "string"
+	"executionId": "string",
+	"status": "pending_approval | running",
+	"startedAt": "string"
 }
 ```
 
@@ -3577,32 +3743,34 @@ Analyze attack paths.
 **Billable Operation:** `security.attack_path_analysis`
 
 **Request Body:**
+
 ```json
 {
-  "targetAsset": "string",
-  "analysisDepth": "number",
-  "includeExternalThreats": "boolean"
+	"targetAsset": "string",
+	"analysisDepth": "number",
+	"includeExternalThreats": "boolean"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "analysisId": "string",
-  "attackPaths": [
-    {
-      "pathId": "string",
-      "severity": "string",
-      "steps": [
-        {
-          "asset": "string",
-          "vulnerability": "string",
-          "technique": "string"
-        }
-      ],
-      "mitigations": ["string"]
-    }
-  ]
+	"analysisId": "string",
+	"attackPaths": [
+		{
+			"pathId": "string",
+			"severity": "string",
+			"steps": [
+				{
+					"asset": "string",
+					"vulnerability": "string",
+					"technique": "string"
+				}
+			],
+			"mitigations": ["string"]
+		}
+	]
 }
 ```
 
@@ -3615,24 +3783,26 @@ Simulate attack scenario.
 **Billable Operation:** `security.attack_simulation`
 
 **Request Body:**
+
 ```json
 {
-  "scenario": "string",
-  "entryPoints": ["string"],
-  "objectives": ["string"]
+	"scenario": "string",
+	"entryPoints": ["string"],
+	"objectives": ["string"]
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "simulationId": "string",
-  "results": {
-    "successProbability": "number",
-    "pathsTaken": ["object"],
-    "assetsCompromised": ["string"],
-    "timeToObjective": "string"
-  }
+	"simulationId": "string",
+	"results": {
+		"successProbability": "number",
+		"pathsTaken": ["object"],
+		"assetsCompromised": ["string"],
+		"timeToObjective": "string"
+	}
 }
 ```
 
@@ -3646,23 +3816,25 @@ Create compliance control.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "controlId": "string",
-  "framework": "string",
-  "name": "string",
-  "description": "string",
-  "requirements": ["string"],
-  "automatedChecks": ["string"]
+	"controlId": "string",
+	"framework": "string",
+	"name": "string",
+	"description": "string",
+	"requirements": ["string"],
+	"automatedChecks": ["string"]
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "controlUuid": "string",
-  "controlId": "string",
-  "createdAt": "string"
+	"controlUuid": "string",
+	"controlId": "string",
+	"createdAt": "string"
 }
 ```
 
@@ -3675,28 +3847,30 @@ Run compliance assessment.
 **Billable Operation:** `security.compliance_assessment`
 
 **Request Body:**
+
 ```json
 {
-  "frameworks": ["string"],
-  "scope": {
-    "resourceTypes": ["string"],
-    "tags": "object"
-  }
+	"frameworks": ["string"],
+	"scope": {
+		"resourceTypes": ["string"],
+		"tags": "object"
+	}
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "assessmentId": "string",
-  "overallScore": "number",
-  "byFramework": {
-    "<framework>": {
-      "score": "number",
-      "passed": "number",
-      "failed": "number"
-    }
-  }
+	"assessmentId": "string",
+	"overallScore": "number",
+	"byFramework": {
+		"<framework>": {
+			"score": "number",
+			"passed": "number",
+			"failed": "number"
+		}
+	}
 }
 ```
 
@@ -3716,23 +3890,25 @@ Create algorithm deprecation policy.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "algorithms": ["string"],
-  "deprecationDate": "string (ISO 8601)",
-  "enforcementDate": "string (ISO 8601)",
-  "migrationTarget": "string",
-  "notificationSchedule": ["string"]
+	"name": "string",
+	"algorithms": ["string"],
+	"deprecationDate": "string (ISO 8601)",
+	"enforcementDate": "string (ISO 8601)",
+	"migrationTarget": "string",
+	"notificationSchedule": ["string"]
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "policyId": "string",
-  "name": "string",
-  "createdAt": "string"
+	"policyId": "string",
+	"name": "string",
+	"createdAt": "string"
 }
 ```
 
@@ -3744,18 +3920,19 @@ List assets affected by deprecation policies.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "assets": [
-    {
-      "assetId": "string",
-      "assetType": "string",
-      "algorithm": "string",
-      "policyId": "string",
-      "deprecationDate": "string",
-      "migrationStatus": "pending | in_progress | completed"
-    }
-  ]
+	"assets": [
+		{
+			"assetId": "string",
+			"assetType": "string",
+			"algorithm": "string",
+			"policyId": "string",
+			"deprecationDate": "string",
+			"migrationStatus": "pending | in_progress | completed"
+		}
+	]
 }
 ```
 
@@ -3767,20 +3944,21 @@ Get deprecation summary.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "totalAffectedAssets": "number",
-  "byAlgorithm": {
-    "<algorithm>": "number"
-  },
-  "upcomingDeadlines": [
-    {
-      "policyId": "string",
-      "algorithm": "string",
-      "deadline": "string",
-      "affectedAssets": "number"
-    }
-  ]
+	"totalAffectedAssets": "number",
+	"byAlgorithm": {
+		"<algorithm>": "number"
+	},
+	"upcomingDeadlines": [
+		{
+			"policyId": "string",
+			"algorithm": "string",
+			"deadline": "string",
+			"affectedAssets": "number"
+		}
+	]
 }
 ```
 
@@ -3794,25 +3972,27 @@ Register crypto hardware device.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "type": "hsm | tpm | smartcard | accelerator",
-  "vendor": "string",
-  "model": "string",
-  "serialNumber": "string",
-  "location": "string",
-  "capabilities": ["string"],
-  "firmwareVersion": "string"
+	"name": "string",
+	"type": "hsm | tpm | smartcard | accelerator",
+	"vendor": "string",
+	"model": "string",
+	"serialNumber": "string",
+	"location": "string",
+	"capabilities": ["string"],
+	"firmwareVersion": "string"
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "hardwareId": "string",
-  "name": "string",
-  "createdAt": "string"
+	"hardwareId": "string",
+	"name": "string",
+	"createdAt": "string"
 }
 ```
 
@@ -3824,22 +4004,24 @@ Record hardware health check.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "status": "healthy | degraded | failed",
-  "metrics": {
-    "temperature": "number",
-    "operationsPerSecond": "number",
-    "errorRate": "number"
-  }
+	"status": "healthy | degraded | failed",
+	"metrics": {
+		"temperature": "number",
+		"operationsPerSecond": "number",
+		"errorRate": "number"
+	}
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "healthCheckId": "string",
-  "recordedAt": "string"
+	"healthCheckId": "string",
+	"recordedAt": "string"
 }
 ```
 
@@ -3851,18 +4033,19 @@ Get hardware inventory summary.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "totalDevices": "number",
-  "byType": {
-    "hsm": "number",
-    "tpm": "number"
-  },
-  "byStatus": {
-    "healthy": "number",
-    "degraded": "number",
-    "failed": "number"
-  }
+	"totalDevices": "number",
+	"byType": {
+		"hsm": "number",
+		"tpm": "number"
+	},
+	"byStatus": {
+		"healthy": "number",
+		"degraded": "number",
+		"failed": "number"
+	}
 }
 ```
 
@@ -3876,17 +4059,18 @@ Calculate organization PQC readiness score.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "overallScore": "number (0-100)",
-  "grade": "A | B | C | D | F",
-  "categories": {
-    "keyManagement": "number",
-    "algorithms": "number",
-    "hardware": "number",
-    "policies": "number"
-  },
-  "calculatedAt": "string"
+	"overallScore": "number (0-100)",
+	"grade": "A | B | C | D | F",
+	"categories": {
+		"keyManagement": "number",
+		"algorithms": "number",
+		"hardware": "number",
+		"policies": "number"
+	},
+	"calculatedAt": "string"
 }
 ```
 
@@ -3898,18 +4082,19 @@ Get PQC readiness improvement recommendations.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "recommendations": [
-    {
-      "priority": "high | medium | low",
-      "category": "string",
-      "title": "string",
-      "description": "string",
-      "impact": "number",
-      "effort": "low | medium | high"
-    }
-  ]
+	"recommendations": [
+		{
+			"priority": "high | medium | low",
+			"category": "string",
+			"title": "string",
+			"description": "string",
+			"impact": "number",
+			"effort": "low | medium | high"
+		}
+	]
 }
 ```
 
@@ -3929,31 +4114,33 @@ Register a new AI model.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "version": "string",
-  "type": "llm | embedding | classification | custom",
-  "provider": "string",
-  "artifacts": {
-    "modelPath": "string",
-    "configPath": "string"
-  },
-  "metadata": {
-    "description": "string",
-    "tags": ["string"],
-    "license": "string"
-  }
+	"name": "string",
+	"version": "string",
+	"type": "llm | embedding | classification | custom",
+	"provider": "string",
+	"artifacts": {
+		"modelPath": "string",
+		"configPath": "string"
+	},
+	"metadata": {
+		"description": "string",
+		"tags": ["string"],
+		"license": "string"
+	}
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "modelId": "string",
-  "name": "string",
-  "status": "registered",
-  "createdAt": "string"
+	"modelId": "string",
+	"name": "string",
+	"status": "registered",
+	"createdAt": "string"
 }
 ```
 
@@ -3965,11 +4152,12 @@ Activate a model.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "modelId": "string",
-  "status": "active",
-  "activatedAt": "string"
+	"modelId": "string",
+	"status": "active",
+	"activatedAt": "string"
 }
 ```
 
@@ -3981,19 +4169,21 @@ Deprecate a model.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "reason": "string",
-  "replacementModelId": "string | null"
+	"reason": "string",
+	"replacementModelId": "string | null"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "modelId": "string",
-  "status": "deprecated",
-  "deprecatedAt": "string"
+	"modelId": "string",
+	"status": "deprecated",
+	"deprecatedAt": "string"
 }
 ```
 
@@ -4006,33 +4196,35 @@ Deploy a registered model.
 **Billable Operation:** `ai.model_deploy`
 
 **Request Body:**
+
 ```json
 {
-  "modelId": "string",
-  "versionId": "string",
-  "config": {
-    "replicas": "number",
-    "resources": {
-      "cpu": "string",
-      "memory": "string",
-      "gpu": "string | null"
-    },
-    "autoscaling": {
-      "enabled": "boolean",
-      "minReplicas": "number",
-      "maxReplicas": "number"
-    }
-  }
+	"modelId": "string",
+	"versionId": "string",
+	"config": {
+		"replicas": "number",
+		"resources": {
+			"cpu": "string",
+			"memory": "string",
+			"gpu": "string | null"
+		},
+		"autoscaling": {
+			"enabled": "boolean",
+			"minReplicas": "number",
+			"maxReplicas": "number"
+		}
+	}
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "deploymentId": "string",
-  "modelId": "string",
-  "status": "deploying",
-  "createdAt": "string"
+	"deploymentId": "string",
+	"modelId": "string",
+	"status": "deploying",
+	"createdAt": "string"
 }
 ```
 
@@ -4046,24 +4238,26 @@ Get cost analytics.
 **Required Controls:** `entitlements`, `audit`
 
 **Query Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `period` | string | Time period |
+
+| Parameter | Type   | Description                |
+| --------- | ------ | -------------------------- |
+| `period`  | string | Time period                |
 | `groupBy` | string | Group by model, user, etc. |
 
 **Response (200):**
+
 ```json
 {
-  "totalCost": "number",
-  "currency": "string",
-  "breakdown": [
-    {
-      "category": "string",
-      "cost": "number",
-      "tokenCount": "number"
-    }
-  ],
-  "trend": "object"
+	"totalCost": "number",
+	"currency": "string",
+	"breakdown": [
+		{
+			"category": "string",
+			"cost": "number",
+			"tokenCount": "number"
+		}
+	],
+	"trend": "object"
 }
 ```
 
@@ -4075,17 +4269,18 @@ List cost recommendations.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "recommendations": [
-    {
-      "recommendationId": "string",
-      "type": "model_switch | batch_optimization | caching",
-      "title": "string",
-      "estimatedSavings": "number",
-      "status": "pending | accepted | rejected"
-    }
-  ]
+	"recommendations": [
+		{
+			"recommendationId": "string",
+			"type": "model_switch | batch_optimization | caching",
+			"title": "string",
+			"estimatedSavings": "number",
+			"status": "pending | accepted | rejected"
+		}
+	]
 }
 ```
 
@@ -4099,24 +4294,26 @@ Create bias evaluation.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "modelId": "string",
-  "evaluationType": "demographic_parity | equalized_odds | calibration",
-  "testDataset": {
-    "source": "string",
-    "sampleSize": "number"
-  },
-  "protectedAttributes": ["string"]
+	"modelId": "string",
+	"evaluationType": "demographic_parity | equalized_odds | calibration",
+	"testDataset": {
+		"source": "string",
+		"sampleSize": "number"
+	},
+	"protectedAttributes": ["string"]
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "evaluationId": "string",
-  "status": "created",
-  "createdAt": "string"
+	"evaluationId": "string",
+	"status": "created",
+	"createdAt": "string"
 }
 ```
 
@@ -4128,11 +4325,12 @@ Start bias evaluation.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (202):**
+
 ```json
 {
-  "evaluationId": "string",
-  "status": "running",
-  "startedAt": "string"
+	"evaluationId": "string",
+	"status": "running",
+	"startedAt": "string"
 }
 ```
 
@@ -4144,12 +4342,13 @@ Get bias monitoring summary.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "modelsEvaluated": "number",
-  "activeIncidents": "number",
-  "overallFairnessScore": "number",
-  "recentEvaluations": ["object"]
+	"modelsEvaluated": "number",
+	"activeIncidents": "number",
+	"overallFairnessScore": "number",
+	"recentEvaluations": ["object"]
 }
 ```
 
@@ -4163,22 +4362,24 @@ Create injection detection pattern.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "pattern": "string (regex)",
-  "category": "jailbreak | data_extraction | instruction_override",
-  "severity": "low | medium | high | critical",
-  "enabled": "boolean"
+	"name": "string",
+	"pattern": "string (regex)",
+	"category": "jailbreak | data_extraction | instruction_override",
+	"severity": "low | medium | high | critical",
+	"enabled": "boolean"
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "patternId": "string",
-  "name": "string",
-  "createdAt": "string"
+	"patternId": "string",
+	"name": "string",
+	"createdAt": "string"
 }
 ```
 
@@ -4190,27 +4391,29 @@ Analyze prompt for injection attacks.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "prompt": "string",
-  "context": "string | null"
+	"prompt": "string",
+	"context": "string | null"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "safe": "boolean",
-  "riskScore": "number (0-100)",
-  "detections": [
-    {
-      "patternId": "string",
-      "category": "string",
-      "severity": "string",
-      "matchedText": "string"
-    }
-  ],
-  "recommendation": "allow | sanitize | block"
+	"safe": "boolean",
+	"riskScore": "number (0-100)",
+	"detections": [
+		{
+			"patternId": "string",
+			"category": "string",
+			"severity": "string",
+			"matchedText": "string"
+		}
+	],
+	"recommendation": "allow | sanitize | block"
 }
 ```
 
@@ -4222,15 +4425,16 @@ Get injection detection statistics.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "totalAnalyzed": "number",
-  "blocked": "number",
-  "byCategory": {
-    "jailbreak": "number",
-    "data_extraction": "number",
-    "instruction_override": "number"
-  }
+	"totalAnalyzed": "number",
+	"blocked": "number",
+	"byCategory": {
+		"jailbreak": "number",
+		"data_extraction": "number",
+		"instruction_override": "number"
+	}
 }
 ```
 
@@ -4250,22 +4454,24 @@ Record tenant health snapshot.
 **Required Controls:** `audit`
 
 **Request Body:**
+
 ```json
 {
-  "metrics": {
-    "apiLatencyP99": "number",
-    "errorRate": "number",
-    "activeUsers": "number",
-    "storageUsage": "number"
-  }
+	"metrics": {
+		"apiLatencyP99": "number",
+		"errorRate": "number",
+		"activeUsers": "number",
+		"storageUsage": "number"
+	}
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "snapshotId": "string",
-  "recordedAt": "string"
+	"snapshotId": "string",
+	"recordedAt": "string"
 }
 ```
 
@@ -4277,12 +4483,13 @@ Get current health status.
 **Required Controls:** `audit`
 
 **Response (200):**
+
 ```json
 {
-  "status": "healthy | degraded | critical",
-  "score": "number",
-  "metrics": "object",
-  "issues": ["object"]
+	"status": "healthy | degraded | critical",
+	"score": "number",
+	"metrics": "object",
+	"issues": ["object"]
 }
 ```
 
@@ -4294,16 +4501,17 @@ Get health trends.
 **Required Controls:** `audit`
 
 **Response (200):**
+
 ```json
 {
-  "period": "string",
-  "dataPoints": [
-    {
-      "timestamp": "string",
-      "score": "number",
-      "status": "string"
-    }
-  ]
+	"period": "string",
+	"dataPoints": [
+		{
+			"timestamp": "string",
+			"score": "number",
+			"status": "string"
+		}
+	]
 }
 ```
 
@@ -4317,18 +4525,19 @@ Get current quota usage.
 **Required Controls:** `audit`
 
 **Response (200):**
+
 ```json
 {
-  "quotas": [
-    {
-      "quotaType": "string",
-      "quotaName": "string",
-      "limit": "number",
-      "used": "number",
-      "remaining": "number",
-      "percentage": "number"
-    }
-  ]
+	"quotas": [
+		{
+			"quotaType": "string",
+			"quotaName": "string",
+			"limit": "number",
+			"used": "number",
+			"remaining": "number",
+			"percentage": "number"
+		}
+	]
 }
 ```
 
@@ -4340,24 +4549,26 @@ Forecast quota usage.
 **Required Controls:** `audit`
 
 **Request Body:**
+
 ```json
 {
-  "quotaTypes": ["string"],
-  "forecastDays": "number"
+	"quotaTypes": ["string"],
+	"forecastDays": "number"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "forecasts": [
-    {
-      "quotaType": "string",
-      "currentUsage": "number",
-      "projectedUsage": "number",
-      "exceedsLimitAt": "string | null"
-    }
-  ]
+	"forecasts": [
+		{
+			"quotaType": "string",
+			"currentUsage": "number",
+			"projectedUsage": "number",
+			"exceedsLimitAt": "string | null"
+		}
+	]
 }
 ```
 
@@ -4371,21 +4582,23 @@ Create onboarding workflow.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "templateId": "string",
-  "tenantId": "string",
-  "parameters": "object"
+	"templateId": "string",
+	"tenantId": "string",
+	"parameters": "object"
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "workflowId": "string",
-  "status": "pending",
-  "steps": ["object"],
-  "createdAt": "string"
+	"workflowId": "string",
+	"status": "pending",
+	"steps": ["object"],
+	"createdAt": "string"
 }
 ```
 
@@ -4397,19 +4610,21 @@ Execute workflow action.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "action": "start | pause | resume | cancel",
-  "reason": "string | null"
+	"action": "start | pause | resume | cancel",
+	"reason": "string | null"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "workflowId": "string",
-  "status": "string",
-  "updatedAt": "string"
+	"workflowId": "string",
+	"status": "string",
+	"updatedAt": "string"
 }
 ```
 
@@ -4423,19 +4638,21 @@ Create isolation audit.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "scope": ["data", "network", "compute", "identity"],
-  "depth": "quick | standard | comprehensive"
+	"scope": ["data", "network", "compute", "identity"],
+	"depth": "quick | standard | comprehensive"
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "auditId": "string",
-  "status": "running",
-  "startedAt": "string"
+	"auditId": "string",
+	"status": "running",
+	"startedAt": "string"
 }
 ```
 
@@ -4447,16 +4664,17 @@ Get current isolation status.
 **Required Controls:** `audit`
 
 **Response (200):**
+
 ```json
 {
-  "overallStatus": "isolated | warning | breach",
-  "byCategory": {
-    "data": "string",
-    "network": "string",
-    "compute": "string",
-    "identity": "string"
-  },
-  "lastAuditAt": "string"
+	"overallStatus": "isolated | warning | breach",
+	"byCategory": {
+		"data": "string",
+		"network": "string",
+		"compute": "string",
+		"identity": "string"
+	},
+	"lastAuditAt": "string"
 }
 ```
 
@@ -4476,13 +4694,14 @@ Get aggregated analytics metrics.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "period": "string",
-  "totalQueries": "number",
-  "averageLatencyMs": "number",
-  "p99LatencyMs": "number",
-  "zeroResultsRate": "number"
+	"period": "string",
+	"totalQueries": "number",
+	"averageLatencyMs": "number",
+	"p99LatencyMs": "number",
+	"zeroResultsRate": "number"
 }
 ```
 
@@ -4494,12 +4713,13 @@ Get search quality metrics.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "meanReciprocalRank": "number",
-  "clickThroughRate": "number",
-  "satisfactionScore": "number",
-  "abandonmentRate": "number"
+	"meanReciprocalRank": "number",
+	"clickThroughRate": "number",
+	"satisfactionScore": "number",
+	"abandonmentRate": "number"
 }
 ```
 
@@ -4513,21 +4733,23 @@ Create synonym group.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "type": "equivalent | one_way",
-  "terms": ["string"],
-  "indexNames": ["string"]
+	"name": "string",
+	"type": "equivalent | one_way",
+	"terms": ["string"],
+	"indexNames": ["string"]
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "groupId": "string",
-  "name": "string",
-  "createdAt": "string"
+	"groupId": "string",
+	"name": "string",
+	"createdAt": "string"
 }
 ```
 
@@ -4539,18 +4761,20 @@ Expand term with synonyms.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "term": "string",
-  "indexName": "string"
+	"term": "string",
+	"indexName": "string"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "original": "string",
-  "expansions": ["string"]
+	"original": "string",
+	"expansions": ["string"]
 }
 ```
 
@@ -4566,24 +4790,25 @@ Get the latest unverified client-reported assessment for each index.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "tenantId": "string",
-  "overallStatus": "unknown",
-  "actualHealthStatus": "unknown",
-  "verificationStatus": "unverified",
-  "summary": {
-    "totalIndices": 1,
-    "actualHealthStatus": "unknown",
-    "reportedAssessmentCounts": {
-      "healthy": 1,
-      "degraded": 0,
-      "unhealthy": 0
-    },
-    "activeReportedAlerts": 0
-  },
-  "indices": [],
-  "alerts": []
+	"tenantId": "string",
+	"overallStatus": "unknown",
+	"actualHealthStatus": "unknown",
+	"verificationStatus": "unverified",
+	"summary": {
+		"totalIndices": 1,
+		"actualHealthStatus": "unknown",
+		"reportedAssessmentCounts": {
+			"healthy": 1,
+			"degraded": 0,
+			"unhealthy": 0
+		},
+		"activeReportedAlerts": 0
+	},
+	"indices": [],
+	"alerts": []
 }
 ```
 
@@ -4595,38 +4820,40 @@ Create a future maintenance schedule record. This endpoint does not execute main
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "indexId": "UUID",
-  "indexName": "string",
-  "maintenanceType": "optimize | reindex | vacuum | compact | analyze | backup | restore",
-  "scheduledAt": "string (ISO 8601 timestamp with offset)",
-  "estimatedDurationMinutes": 30,
-  "metadata": {}
+	"indexId": "UUID",
+	"indexName": "string",
+	"maintenanceType": "optimize | reindex | vacuum | compact | analyze | backup | restore",
+	"scheduledAt": "string (ISO 8601 timestamp with offset)",
+	"estimatedDurationMinutes": 30,
+	"metadata": {}
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "id": "UUID",
-  "tenantId": "string",
-  "indexId": "UUID",
-  "indexName": "string",
-  "maintenanceType": "optimize",
-  "scheduledAt": "string (ISO 8601)",
-  "estimatedDurationMinutes": 30,
-  "scheduleStatus": "scheduled",
-  "executionStatus": "unavailable",
-  "executionStatusReason": "No maintenance executor is configured",
-  "recordedStartedAt": null,
-  "recordedCompletedAt": null,
-  "metadata": {},
-  "createdBy": "authenticated actor identifier",
-  "cancelledAt": null,
-  "cancelledBy": null,
-  "createdAt": "string (ISO 8601)",
-  "observedAt": "string (ISO 8601)"
+	"id": "UUID",
+	"tenantId": "string",
+	"indexId": "UUID",
+	"indexName": "string",
+	"maintenanceType": "optimize",
+	"scheduledAt": "string (ISO 8601)",
+	"estimatedDurationMinutes": 30,
+	"scheduleStatus": "scheduled",
+	"executionStatus": "unavailable",
+	"executionStatusReason": "No maintenance executor is configured",
+	"recordedStartedAt": null,
+	"recordedCompletedAt": null,
+	"metadata": {},
+	"createdBy": "authenticated actor identifier",
+	"cancelledAt": null,
+	"cancelledBy": null,
+	"createdAt": "string (ISO 8601)",
+	"observedAt": "string (ISO 8601)"
 }
 ```
 
@@ -4642,25 +4869,27 @@ Run isolation verification.
 **Required Controls:** `entitlements`, `audit`
 
 **Request Body:**
+
 ```json
 {
-  "testType": "query_isolation | index_isolation | full",
-  "sampleSize": "number"
+	"testType": "query_isolation | index_isolation | full",
+	"sampleSize": "number"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "verificationId": "string",
-  "passed": "boolean",
-  "tests": [
-    {
-      "testName": "string",
-      "passed": "boolean",
-      "details": "string"
-    }
-  ]
+	"verificationId": "string",
+	"passed": "boolean",
+	"tests": [
+		{
+			"testName": "string",
+			"passed": "boolean",
+			"details": "string"
+		}
+	]
 }
 ```
 
@@ -4680,17 +4909,18 @@ Get revenue summary.
 **Required Controls:** `audit`
 
 **Response (200):**
+
 ```json
 {
-  "period": "string",
-  "totalRevenue": "number",
-  "currency": "string",
-  "mrr": "number",
-  "arr": "number",
-  "growth": {
-    "percentage": "number",
-    "direction": "up | down | stable"
-  }
+	"period": "string",
+	"totalRevenue": "number",
+	"currency": "string",
+	"mrr": "number",
+	"arr": "number",
+	"growth": {
+		"percentage": "number",
+		"direction": "up | down | stable"
+	}
 }
 ```
 
@@ -4702,16 +4932,17 @@ Get revenue breakdown by service.
 **Required Controls:** `audit`
 
 **Response (200):**
+
 ```json
 {
-  "byService": [
-    {
-      "service": "string",
-      "revenue": "number",
-      "percentage": "number",
-      "trend": "string"
-    }
-  ]
+	"byService": [
+		{
+			"service": "string",
+			"revenue": "number",
+			"percentage": "number",
+			"trend": "string"
+		}
+	]
 }
 ```
 
@@ -4725,18 +4956,19 @@ Get usage forecast for tenant.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "tenantId": "string",
-  "forecasts": [
-    {
-      "metric": "string",
-      "currentValue": "number",
-      "forecastedValue": "number",
-      "confidence": "number",
-      "forecastDate": "string"
-    }
-  ]
+	"tenantId": "string",
+	"forecasts": [
+		{
+			"metric": "string",
+			"currentValue": "number",
+			"forecastedValue": "number",
+			"confidence": "number",
+			"forecastDate": "string"
+		}
+	]
 }
 ```
 
@@ -4748,17 +4980,18 @@ Get capacity planning forecast.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "tenantId": "string",
-  "capacityForecasts": [
-    {
-      "resource": "string",
-      "currentUtilization": "number",
-      "projectedUtilization": "number",
-      "recommendedAction": "string"
-    }
-  ]
+	"tenantId": "string",
+	"capacityForecasts": [
+		{
+			"resource": "string",
+			"currentUtilization": "number",
+			"projectedUtilization": "number",
+			"recommendedAction": "string"
+		}
+	]
 }
 ```
 
@@ -4772,25 +5005,27 @@ Configure dunning schedule.
 **Required Controls:** `audit`
 
 **Request Body:**
+
 ```json
 {
-  "tenantId": "string",
-  "schedule": [
-    {
-      "dayAfterFailure": "number",
-      "action": "email | sms | suspend | cancel",
-      "template": "string"
-    }
-  ]
+	"tenantId": "string",
+	"schedule": [
+		{
+			"dayAfterFailure": "number",
+			"action": "email | sms | suspend | cancel",
+			"template": "string"
+		}
+	]
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "scheduleId": "string",
-  "tenantId": "string",
-  "createdAt": "string"
+	"scheduleId": "string",
+	"tenantId": "string",
+	"createdAt": "string"
 }
 ```
 
@@ -4802,18 +5037,19 @@ List failed payments.
 **Required Controls:** `audit`
 
 **Response (200):**
+
 ```json
 {
-  "failedPayments": [
-    {
-      "paymentId": "string",
-      "tenantId": "string",
-      "amount": "number",
-      "failedAt": "string",
-      "retryCount": "number",
-      "nextRetryAt": "string | null"
-    }
-  ]
+	"failedPayments": [
+		{
+			"paymentId": "string",
+			"tenantId": "string",
+			"amount": "number",
+			"failedAt": "string",
+			"retryCount": "number",
+			"nextRetryAt": "string | null"
+		}
+	]
 }
 ```
 
@@ -4825,18 +5061,20 @@ Retry failed payment.
 **Required Controls:** `audit`
 
 **Request Body:**
+
 ```json
 {
-  "paymentId": "string"
+	"paymentId": "string"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "paymentId": "string",
-  "status": "pending | succeeded | failed",
-  "retriedAt": "string"
+	"paymentId": "string",
+	"status": "pending | succeeded | failed",
+	"retriedAt": "string"
 }
 ```
 
@@ -4850,23 +5088,25 @@ Create credit for tenant.
 **Required Controls:** `audit`
 
 **Request Body:**
+
 ```json
 {
-  "tenantId": "string",
-  "amount": "number",
-  "currency": "string",
-  "type": "promotional | refund | goodwill | referral",
-  "expiresAt": "string (ISO 8601) | null",
-  "reason": "string"
+	"tenantId": "string",
+	"amount": "number",
+	"currency": "string",
+	"type": "promotional | refund | goodwill | referral",
+	"expiresAt": "string (ISO 8601) | null",
+	"reason": "string"
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "creditId": "string",
-  "amount": "number",
-  "createdAt": "string"
+	"creditId": "string",
+	"amount": "number",
+	"createdAt": "string"
 }
 ```
 
@@ -4878,17 +5118,18 @@ Get credit balance for tenant.
 **Required Controls:** `entitlements`, `audit`
 
 **Response (200):**
+
 ```json
 {
-  "tenantId": "string",
-  "balance": "number",
-  "currency": "string",
-  "expiringCredits": [
-    {
-      "amount": "number",
-      "expiresAt": "string"
-    }
-  ]
+	"tenantId": "string",
+	"balance": "number",
+	"currency": "string",
+	"expiringCredits": [
+		{
+			"amount": "number",
+			"expiresAt": "string"
+		}
+	]
 }
 ```
 
@@ -4900,19 +5141,21 @@ Redeem promotion code.
 **Required Controls:** `audit`
 
 **Request Body:**
+
 ```json
 {
-  "tenantId": "string",
-  "code": "string"
+	"tenantId": "string",
+	"code": "string"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "success": "boolean",
-  "creditAmount": "number",
-  "message": "string"
+	"success": "boolean",
+	"creditAmount": "number",
+	"message": "string"
 }
 ```
 
@@ -4932,28 +5175,30 @@ Create streaming subscription for audit events.
 **Required Controls:** `entitlements`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "filters": {
-    "eventTypes": ["string"],
-    "services": ["string"],
-    "severities": ["string"]
-  },
-  "destination": {
-    "type": "webhook | kafka | sqs",
-    "config": "object"
-  }
+	"name": "string",
+	"filters": {
+		"eventTypes": ["string"],
+		"services": ["string"],
+		"severities": ["string"]
+	},
+	"destination": {
+		"type": "webhook | kafka | sqs",
+		"config": "object"
+	}
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "subscriptionId": "string",
-  "name": "string",
-  "status": "active",
-  "createdAt": "string"
+	"subscriptionId": "string",
+	"name": "string",
+	"status": "active",
+	"createdAt": "string"
 }
 ```
 
@@ -4965,8 +5210,9 @@ SSE endpoint for real-time audit event streaming.
 **Required Controls:** `entitlements`
 
 **Query Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
+
+| Parameter        | Type   | Description     |
+| ---------------- | ------ | --------------- |
 | `subscriptionId` | string | Subscription ID |
 
 **Response:** Server-Sent Events stream
@@ -4987,18 +5233,19 @@ Get streaming metrics and statistics.
 **Required Controls:** `entitlements`
 
 **Response (200):**
+
 ```json
 {
-  "activeConnections": "number",
-  "eventsPerSecond": "number",
-  "totalEventsStreamed": "number",
-  "subscriptionMetrics": [
-    {
-      "subscriptionId": "string",
-      "eventsDelivered": "number",
-      "lastEventAt": "string"
-    }
-  ]
+	"activeConnections": "number",
+	"eventsPerSecond": "number",
+	"totalEventsStreamed": "number",
+	"subscriptionMetrics": [
+		{
+			"subscriptionId": "string",
+			"eventsDelivered": "number",
+			"lastEventAt": "string"
+		}
+	]
 }
 ```
 
@@ -5012,27 +5259,29 @@ Create retention policy.
 **Required Controls:** `entitlements`, `admin`
 
 **Request Body:**
+
 ```json
 {
-  "name": "string",
-  "retentionPeriod": "string (ISO 8601 duration)",
-  "scope": {
-    "eventTypes": ["string"],
-    "services": ["string"]
-  },
-  "archiveConfig": {
-    "enabled": "boolean",
-    "destination": "string"
-  }
+	"name": "string",
+	"retentionPeriod": "string (ISO 8601 duration)",
+	"scope": {
+		"eventTypes": ["string"],
+		"services": ["string"]
+	},
+	"archiveConfig": {
+		"enabled": "boolean",
+		"destination": "string"
+	}
 }
 ```
 
 **Response (201):**
+
 ```json
 {
-  "policyId": "string",
-  "name": "string",
-  "createdAt": "string"
+	"policyId": "string",
+	"name": "string",
+	"createdAt": "string"
 }
 ```
 
@@ -5045,21 +5294,23 @@ Execute manual retention cleanup.
 **Billable Operation:** `audit.retention_cleanup`
 
 **Request Body:**
+
 ```json
 {
-  "policyId": "string",
-  "dryRun": "boolean"
+	"policyId": "string",
+	"dryRun": "boolean"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "executionId": "string",
-  "eventsProcessed": "number",
-  "eventsDeleted": "number",
-  "eventsArchived": "number",
-  "dryRun": "boolean"
+	"executionId": "string",
+	"eventsProcessed": "number",
+	"eventsDeleted": "number",
+	"eventsArchived": "number",
+	"dryRun": "boolean"
 }
 ```
 
@@ -5071,20 +5322,22 @@ Preview retention impact before cleanup.
 **Required Controls:** `entitlements`
 
 **Request Body:**
+
 ```json
 {
-  "policyId": "string"
+	"policyId": "string"
 }
 ```
 
 **Response (200):**
+
 ```json
 {
-  "policyId": "string",
-  "eventsAffected": "number",
-  "oldestEventDate": "string",
-  "newestEventDate": "string",
-  "sizeBytes": "number"
+	"policyId": "string",
+	"eventsAffected": "number",
+	"oldestEventDate": "string",
+	"newestEventDate": "string",
+	"sizeBytes": "number"
 }
 ```
 
@@ -5096,20 +5349,21 @@ Get retention metrics and statistics.
 **Required Controls:** `entitlements`
 
 **Response (200):**
+
 ```json
 {
-  "totalEvents": "number",
-  "totalSizeBytes": "number",
-  "byAge": {
-    "last7Days": "number",
-    "last30Days": "number",
-    "last90Days": "number",
-    "older": "number"
-  },
-  "retentionSavings": {
-    "eventsDeleted": "number",
-    "bytesReclaimed": "number"
-  }
+	"totalEvents": "number",
+	"totalSizeBytes": "number",
+	"byAge": {
+		"last7Days": "number",
+		"last30Days": "number",
+		"last90Days": "number",
+		"older": "number"
+	},
+	"retentionSavings": {
+		"eventsDeleted": "number",
+		"bytesReclaimed": "number"
+	}
 }
 ```
 
@@ -5117,21 +5371,21 @@ Get retention metrics and statistics.
 
 ## Common Response Codes
 
-| Code | Description |
-|------|-------------|
-| 200 | Success |
-| 201 | Created |
-| 202 | Accepted (async operation) |
-| 204 | No Content |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 409 | Conflict |
-| 422 | Unprocessable Entity |
-| 429 | Too Many Requests |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+| Code | Description                |
+| ---- | -------------------------- |
+| 200  | Success                    |
+| 201  | Created                    |
+| 202  | Accepted (async operation) |
+| 204  | No Content                 |
+| 400  | Bad Request                |
+| 401  | Unauthorized               |
+| 403  | Forbidden                  |
+| 404  | Not Found                  |
+| 409  | Conflict                   |
+| 422  | Unprocessable Entity       |
+| 429  | Too Many Requests          |
+| 500  | Internal Server Error      |
+| 503  | Service Unavailable        |
 
 ## Error Response Format
 
@@ -5139,14 +5393,14 @@ All error responses follow this structure:
 
 ```json
 {
-  "statusCode": 400,
-  "error": "BAD_REQUEST",
-  "message": "Validation failed",
-  "details": {
-    "field": "description of issue"
-  },
-  "requestId": "string",
-  "timestamp": "string (ISO 8601)"
+	"statusCode": 400,
+	"error": "BAD_REQUEST",
+	"message": "Validation failed",
+	"details": {
+		"field": "description of issue"
+	},
+	"requestId": "string",
+	"timestamp": "string (ISO 8601)"
 }
 ```
 

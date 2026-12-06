@@ -38,7 +38,6 @@
 - 2ebcd93: Add-on catalog hardening: enforce north-star billing invariants
 
   **Data model (config.ts):**
-
   - Mark `model-serving-bandwidth` as `pricingModel: "informational"`, `purchaseBlocked`, `hidden`
   - Add `pricingModel: "usage"`, `unit`, `unitPriceCents` to `storage-hot-tier`
   - Add `includesAddons` to `evidence-compliance-pack` and `resilience-pack`
@@ -48,7 +47,6 @@
   - Add `requiresTier` enterprise-standard+ to `pipeline-throughput-boost`, `artifact-preprocessing-dedup`, `priority-gpu-scheduling`, `guaranteed-gpu-slot`, `enclave-concurrency`
 
   **Enforcement (new AddOnPurchaseValidator):**
-
   - `purchaseBlocked` / deprecated SKU rejection
   - `includedInTiers` → 409 ALREADY_INCLUDED_BY_TIER
   - `mutuallyExclusiveGroup` → 409 MUTUAL_EXCLUSION
@@ -57,21 +55,17 @@
   - Wired into both `/billing/addons/enable` and `/billing/addons/request`
 
   **Catalog endpoint:**
-
   - Filters out hidden, purchaseBlocked, and informational SKUs
   - Exposes new metadata: `scope`, `pricingModel`, `unit`, `unitPriceCents`, `coveredByPacks`, `mutuallyExclusiveGroup`, `includedInTiers`
 
   **Tier downgrade preview:**
-
   - New `POST /billing/v1/tier-change/preview` endpoint
   - Returns `incompatibleAddons`, `willLoseFlags`, `billingDelta`
 
   **SDK fixes:**
-
   - Add `"./package.json": "./package.json"` export to `@heossihq/qnsi-ai-sdk` and `@heossihq/qnsi-kms-client`
 
   **Tests:**
-
   - 22 new tests for AddOnPurchaseValidator covering all enforcement rules + downgrade impact
   - All 54 billing-service tests passing
 
@@ -80,7 +74,6 @@
 - be1dd80: Automated changeset generated for staged code updates to keep release workflows fully synchronized.
 - 71de019: Automated changeset generated for staged code updates to keep release workflows fully synchronized.
 - Enterprise-grade SDK hardening across all API-calling SDKs:
-
   1. **Constructor validation**: Runtime guards for required API key/token with developer-friendly error messages
   2. **HTTPS enforcement**: All SDKs reject non-HTTPS baseUrl in production (HTTP allowed only for localhost in development/test)
   3. **Rate limiting with retry**: 429 handling with Retry-After header support, exponential backoff (2^attempt \* baseDelay, capped 30s), configurable maxRetries (default 3) and retryDelayMs (default 1000)
@@ -89,7 +82,6 @@
   6. **Telemetry hooks**: OpenTelemetry-based observability with configurable OTLP export, request counters, failure counters, and duration histograms (auth-sdk, crypto-inventory-sdk, kms-client, ai-sdk, search-sdk)
 
 - 7256284: SDK onboarding error messages and edge gateway universal auth enforcement
-
   - All 12 SDKs now return developer-friendly 401 error messages with signup URL
     (https://cloud.qnsi.heossi.com/signup) and documentation links when API key
     is missing and backend returns 401
@@ -106,44 +98,36 @@
 - Add tenant crypto policy integration and PQC algorithm utilities to all SDKs.
 
   ### @heossihq/qnsi-tenant-sdk
-
   - Added crypto policy management APIs: `getTenantCryptoPolicy()`, `upsertTenantCryptoPolicy()`
   - Added algorithm query methods: `getAllowedKemAlgorithms()`, `getAllowedSignatureAlgorithms()`, `getDefaultKemAlgorithm()`, `getDefaultSignatureAlgorithm()`
   - Added `CRYPTO_POLICY_ALGORITHMS` tier configurations
   - Added `toNistAlgorithmName()` and `ALGORITHM_TO_NIST` utilities
 
   ### @heossihq/qnsi-storage-sdk
-
   - Added `PqcMetadata` interface with `algorithmNist` field
   - `initiateUpload()` now returns NIST algorithm name
   - Added `toNistAlgorithmName()` utility
 
   ### @heossihq/qnsi-auth-sdk
-
   - Added `PqcSignatureMetadata` interface
   - Added `toNistAlgorithmName()` and `ALGORITHM_TO_NIST` for signature algorithms
 
   ### @heossihq/qnsi-vault-sdk
-
   - Enhanced `VaultSecretPqcMetadata` with `algorithmNist` field
   - Added `toNistAlgorithmName()` utility
 
   ### @heossihq/qnsi-kms-client
-
   - Added `KmsPqcMetadata` interface
   - `wrapKey()` now returns `algorithmNist` field
   - Added `toNistAlgorithmName()` utility
 
   ### @heossihq/qnsi-audit-sdk
-
   - Added `toNistAlgorithmName()` and `ALGORITHM_TO_NIST` for signature algorithms
 
   ### @heossihq/qnsi-access-control-sdk
-
   - Added `toNistAlgorithmName()` and `ALGORITHM_TO_NIST` for signature algorithms
 
   ### Documentation
-
   - Updated all SDK documentation with crypto policy integration examples
   - Added algorithm naming conventions (internal vs NIST)
 

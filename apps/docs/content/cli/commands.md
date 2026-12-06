@@ -1,24 +1,27 @@
 ---
+
 title: CLI Commands
 version: 0.0.2
-last_updated: 2026-07-20
+last_updated: 2026-11-03
 description: Complete command reference for the QNSI CLI, covering global options plus auth, KMS, vault, and audit commands with service URLs and output format flags.
 copyright: 2025 HEOSSI. All rights reserved.
 license: Apache-2.0
 source_files:
-  - /packages/qnsi/src/cli/index.ts
-  - /packages/qnsi/src/cli/commands/auth.ts
-  - /packages/qnsi/src/cli/commands/kms.ts
-  - /packages/qnsi/src/cli/commands/vault.ts
-  - /packages/qnsi/src/cli/commands/audit.ts
-  - /packages/qnsi/src/cli/commands/crypto-scan.ts
+
+- /packages/qnsi/src/cli/index.ts
+- /packages/qnsi/src/cli/commands/auth.ts
+- /packages/qnsi/src/cli/commands/kms.ts
+- /packages/qnsi/src/cli/commands/vault.ts
+- /packages/qnsi/src/cli/commands/audit.ts
+- /packages/qnsi/src/cli/commands/crypto-scan.ts
+
 ---
 
 # CLI Commands
 
 Complete command reference for the QNSI CLI.
 
-The published unified CLI ships with `@heossihq/qnsi` 0.6.0. Commands below use the
+The published unified CLI ships with `@heossihq/qnsi` 0.7.0. Commands below use the
 production edge gateway unless a service URL is explicitly configured.
 
 ## Global Options
@@ -51,11 +54,13 @@ From `packages/qnsi/src/cli/index.ts`:
 From `packages/qnsi/src/cli/commands/auth.ts`:
 
 ### Request service token
+
 ```bash
 qnsi auth token [--service-id <id>] [--service-secret <secret>] [--audience <audience>]
 ```
 
 **Options:**
+
 - `--service-id` - Service account ID (or use QNSI_SERVICE_ID)
 - `--service-secret` - Service account secret (or use QNSI_SERVICE_SECRET)
 - `--audience` - Token audience (default: internal-service)
@@ -65,25 +70,30 @@ qnsi auth token [--service-id <id>] [--service-secret <secret>] [--audience <aud
 From `packages/qnsi/src/cli/commands/kms.ts`:
 
 ### List keys
+
 ```bash
 qnsi kms keys list [--limit <number>] [--cursor <cursor>]
 ```
 
 **Options:**
+
 - `--limit` - Number of keys to return (default: 100)
 - `--cursor` - Pagination cursor
 
 ### Get key
+
 ```bash
 qnsi kms keys get <keyId>
 ```
 
 ### Create key
+
 ```bash
 qnsi kms keys create [--name <name>] [--algorithm <algorithm>] [--purpose <purpose>]
 ```
 
 **Options:**
+
 - `--name` - Key name (default: key-{timestamp})
 - `--algorithm` - Key algorithm (default: aes-256-gcm)
 - `--purpose` - Key purpose (default: encryption)
@@ -93,19 +103,23 @@ qnsi kms keys create [--name <name>] [--algorithm <algorithm>] [--purpose <purpo
 From `packages/qnsi/src/cli/commands/vault.ts`:
 
 ### List secrets
+
 ```bash
 qnsi vault secrets list [--limit <number>]
 ```
 
 **Options:**
+
 - `--limit` - Number of secrets to return (default: 100)
 
 ### Get secret
+
 ```bash
 qnsi vault secrets get <secretId>
 ```
 
 **Example:**
+
 ```bash
 qnsi vault secrets get 6f9f1ce1-2c5b-4fb6-b37b-8ffef8f0b6c9
 ```
@@ -115,6 +129,7 @@ qnsi vault secrets get 6f9f1ce1-2c5b-4fb6-b37b-8ffef8f0b6c9
 From `packages/qnsi/src/cli/commands/storage.ts`:
 
 ### List objects
+
 ```bash
 qnsi storage objects list [--limit <number>] [--cursor <cursor>] [--prefix <prefix>]
 ```
@@ -124,11 +139,13 @@ qnsi storage objects list [--limit <number>] [--cursor <cursor>] [--prefix <pref
 From `packages/qnsi/src/cli/commands/audit.ts`:
 
 ### List events
+
 ```bash
 qnsi audit events list [options]
 ```
 
 **Options:**
+
 - `--limit <number>` - Number of events to return (1-200, default: 50)
 - `--cursor <cursor>` - Pagination cursor
 - `--source-service <service>` - Filter by source service
@@ -136,6 +153,7 @@ qnsi audit events list [options]
 - `--since <timestamp>` - Filter events since timestamp
 
 **Example:**
+
 ```bash
 qnsi audit events list --limit 100 --source-service kms-service --since 2025-12-24T00:00:00Z
 ```
@@ -145,6 +163,7 @@ qnsi audit events list --limit 100 --source-service kms-service --since 2025-12-
 From `packages/qnsi/src/cli/commands/search.ts`:
 
 ### Query
+
 ```bash
 qnsi search query --query <query> [--limit <number>]
 ```
@@ -154,6 +173,7 @@ qnsi search query --query <query> [--limit <number>]
 From `packages/qnsi/src/cli/commands/tenant.ts`:
 
 ### Get tenant (strictly tenant-scoped)
+
 ```bash
 qnsi tenant get <tenantId>
 ```
@@ -165,21 +185,25 @@ qnsi tenant get <tenantId>
 From `packages/qnsi/src/cli/commands/billing.ts`:
 
 ### List add-ons
+
 ```bash
 qnsi billing addons list
 ```
 
 ### Catalog
+
 ```bash
 qnsi billing addons catalog
 ```
 
 ### Enable add-on
+
 ```bash
 qnsi billing addons enable --addon-id <id>
 ```
 
 ### Usage
+
 ```bash
 qnsi billing usage [--start <date>] [--end <date>]
 ```
@@ -189,16 +213,19 @@ qnsi billing usage [--start <date>] [--end <date>]
 From `packages/qnsi/src/cli/commands/access-control.ts`:
 
 ### Policies list
+
 ```bash
 qnsi access policies list [--limit <number>] [--cursor <cursor>]
 ```
 
 ### Policies get
+
 ```bash
 qnsi access policies get <policyId>
 ```
 
 ### Policies create
+
 ```bash
 qnsi access policies create --name <name> --effect <effect> --actions <actions> --resources <resources>
 ```
@@ -208,11 +235,13 @@ qnsi access policies create --name <name> --effect <effect> --actions <actions> 
 From `packages/qnsi/src/cli/commands/observability.ts`:
 
 ### List SLOs
+
 ```bash
 qnsi observability slos list [--limit <number>] [--cursor <cursor>]
 ```
 
 ### OTLP status
+
 ```bash
 qnsi observability otlp status
 ```
@@ -222,11 +251,13 @@ qnsi observability otlp status
 From `packages/qnsi/src/cli/commands/security.ts`:
 
 ### Alerts list
+
 ```bash
 qnsi security alerts list [--severity <severity>] [--status <status>] [--limit <number>] [--cursor <cursor>]
 ```
 
 ### Breaches list
+
 ```bash
 qnsi security breaches list [--limit <number>] [--cursor <cursor>]
 

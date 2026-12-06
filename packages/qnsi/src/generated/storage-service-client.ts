@@ -15,48 +15,6 @@ export class StorageSurfaceClient {
 	constructor(private readonly internal: Internal) {}
 
 	/**
-	 * POST /v1/objects -
-	 * Classification: PROTECTED.
-	 */
-	async postObjects(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/objects`, body, opts);
-	}
-
-	/**
-	 * GET /v1/objects/:objectId -
-	 * Classification: PROTECTED.
-	 */
-	async getObjectsObjectId(objectId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/v1/objects/${encodePathSegment(objectId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * DELETE /v1/objects/:objectId -
-	 * Classification: PROTECTED.
-	 */
-	async deleteObjectsObjectId(objectId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"DELETE",
-			`${PATH_PREFIX}/v1/objects/${encodePathSegment(objectId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * GET /v1/objects -
-	 * Classification: PROTECTED.
-	 */
-	async getObjects(opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("GET", `${PATH_PREFIX}/v1/objects`, undefined, opts);
-	}
-
-	/**
 	 * POST /storage/v1/classification/policies -
 	 * Classification: PROTECTED.
 	 */
@@ -531,62 +489,6 @@ export class StorageSurfaceClient {
 	}
 
 	/**
-	 * PUT /storage/internal/byok/keys/:tenantId -
-	 * Classification: PROTECTED.
-	 */
-	async putInternalByokKeysTenantId(
-		tenantId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"PUT",
-			`${PATH_PREFIX}/internal/byok/keys/${encodePathSegment(tenantId)}`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * GET /storage/internal/byok/keys/:tenantId -
-	 * Classification: PROTECTED.
-	 */
-	async getInternalByokKeysTenantId(tenantId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/internal/byok/keys/${encodePathSegment(tenantId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * DELETE /storage/internal/byok/keys/:tenantId -
-	 * Classification: PROTECTED.
-	 */
-	async deleteInternalByokKeysTenantId(tenantId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"DELETE",
-			`${PATH_PREFIX}/internal/byok/keys/${encodePathSegment(tenantId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * DELETE /storage/v1/internal/tenant/:tenantId - Internal: purge all tenant data for workspace deletion (token-gated, crypto-erase)
-	 * Classification: PROTECTED.
-	 */
-	async deleteInternalTenantTenantId(tenantId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"DELETE",
-			`${PATH_PREFIX}/v1/internal/tenant/${encodePathSegment(tenantId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
 	 * PUT /storage/v1/buckets/:bucket/objects/:key - Put an object using genuine ML-KEM recipient establishment, HKDF-SHA-256 DEK wrapping, and AES-256-GCM bulk encryption (ml-kem-hkdf-sha256-aes-256-gcm-v2)
 	 * Classification: PROTECTED.
 	 */
@@ -657,5 +559,625 @@ export class StorageSurfaceClient {
 	 */
 	async getBuckets(opts?: RequestOptions): Promise<unknown> {
 		return this.internal.request("GET", `${PATH_PREFIX}/v1/buckets`, undefined, opts);
+	}
+
+	/**
+	 * DELETE /storage/v1/documents/:documentId - Delete documents documentId
+	 * Classification: PROTECTED.
+	 */
+	async deleteDocumentsDocumentId(documentId: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"DELETE",
+			`${PATH_PREFIX}/v1/documents/${encodePathSegment(documentId)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * DELETE /storage/v1/documents/:documentId/legal-holds/:holdId - Delete documents documentId legal holds holdId
+	 * Classification: PROTECTED.
+	 */
+	async deleteDocumentsDocumentIdLegalHoldsHoldId(
+		documentId: string,
+		holdId: string,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"DELETE",
+			`${PATH_PREFIX}/v1/documents/${encodePathSegment(documentId)}/legal-holds/${encodePathSegment(holdId)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * DELETE /storage/v1/folders/:folderId - Delete folders folderId
+	 * Classification: PROTECTED.
+	 */
+	async deleteFoldersFolderId(folderId: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"DELETE",
+			`${PATH_PREFIX}/v1/folders/${encodePathSegment(folderId)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * DELETE /storage/v1/tiering/policies/:policyId - Delete tiering policies policyId
+	 * Classification: PROTECTED.
+	 */
+	async deleteTieringPoliciesPolicyId(policyId: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"DELETE",
+			`${PATH_PREFIX}/v1/tiering/policies/${encodePathSegment(policyId)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /storage/v1/compliance/residency/:documentId - Read compliance residency documentId
+	 * Classification: PROTECTED.
+	 */
+	async getComplianceResidencyDocumentId(
+		documentId: string,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/compliance/residency/${encodePathSegment(documentId)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /storage/v1/compliance/residency/region/:region - Read compliance residency region region
+	 * Classification: PROTECTED.
+	 */
+	async getComplianceResidencyRegionRegion(
+		region: string,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/compliance/residency/region/${encodePathSegment(region)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /storage/v1/documents - Read documents
+	 * Classification: PROTECTED.
+	 */
+	async getDocuments(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/documents`, undefined, opts);
+	}
+
+	/**
+	 * GET /storage/v1/documents/:documentId - Read documents documentId
+	 * Classification: PROTECTED.
+	 */
+	async getDocumentsDocumentId(documentId: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/documents/${encodePathSegment(documentId)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /storage/v1/documents/:documentId/policies - Read documents documentId policies
+	 * Classification: PROTECTED.
+	 */
+	async getDocumentsDocumentIdPolicies(
+		documentId: string,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/documents/${encodePathSegment(documentId)}/policies`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /storage/v1/documents/:documentId/versions - Read documents documentId versions
+	 * Classification: PROTECTED.
+	 */
+	async getDocumentsDocumentIdVersions(
+		documentId: string,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/documents/${encodePathSegment(documentId)}/versions`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /storage/v1/documents/:documentId/versions/:version/annotations - Read documents documentId versions version annotations
+	 * Classification: PROTECTED.
+	 */
+	async getDocumentsDocumentIdVersionsVersionAnnotations(
+		documentId: string,
+		version: string,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/documents/${encodePathSegment(documentId)}/versions/${encodePathSegment(version)}/annotations`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /storage/v1/documents/:documentId/versions/:version/comments - Read documents documentId versions version comments
+	 * Classification: PROTECTED.
+	 */
+	async getDocumentsDocumentIdVersionsVersionComments(
+		documentId: string,
+		version: string,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/documents/${encodePathSegment(documentId)}/versions/${encodePathSegment(version)}/comments`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /storage/v1/documents/:documentId/versions/:version/content - Read documents documentId versions version content
+	 * Classification: PROTECTED.
+	 */
+	async getDocumentsDocumentIdVersionsVersionContent(
+		documentId: string,
+		version: string,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/documents/${encodePathSegment(documentId)}/versions/${encodePathSegment(version)}/content`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /storage/v1/documents/:documentId/versions/:version/download - Read documents documentId versions version download
+	 * Classification: PROTECTED.
+	 */
+	async getDocumentsDocumentIdVersionsVersionDownload(
+		documentId: string,
+		version: string,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/documents/${encodePathSegment(documentId)}/versions/${encodePathSegment(version)}/download`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /storage/v1/folders - Read folders
+	 * Classification: PROTECTED.
+	 */
+	async getFolders(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/folders`, undefined, opts);
+	}
+
+	/**
+	 * GET /storage/v1/folders/:folderId - Read folders folderId
+	 * Classification: PROTECTED.
+	 */
+	async getFoldersFolderId(folderId: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/folders/${encodePathSegment(folderId)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /storage/v1/gdpr/export/:id - Read gdpr export id
+	 * Classification: PROTECTED.
+	 */
+	async getGdprExportId(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/gdpr/export/${encodePathSegment(id)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /storage/v1/gdpr/export/:id/download - Read gdpr export id download
+	 * Classification: PROTECTED.
+	 */
+	async getGdprExportIdDownload(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/gdpr/export/${encodePathSegment(id)}/download`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /storage/v1/tiering/policies - Read tiering policies
+	 * Classification: PROTECTED.
+	 */
+	async getTieringPolicies(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/tiering/policies`, undefined, opts);
+	}
+
+	/**
+	 * GET /storage/v1/tiering/policies/:policyId - Read tiering policies policyId
+	 * Classification: PROTECTED.
+	 */
+	async getTieringPoliciesPolicyId(policyId: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/tiering/policies/${encodePathSegment(policyId)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /storage/v1/tiering/recommendations - Read tiering recommendations
+	 * Classification: PROTECTED.
+	 */
+	async getTieringRecommendations(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/tiering/recommendations`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /storage/v1/tiering/stats - Read tiering stats
+	 * Classification: PROTECTED.
+	 */
+	async getTieringStats(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/tiering/stats`, undefined, opts);
+	}
+
+	/**
+	 * GET /storage/v1/uploads/:uploadId - Read uploads uploadId
+	 * Classification: PROTECTED.
+	 */
+	async getUploadsUploadId(uploadId: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/uploads/${encodePathSegment(uploadId)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /storage/v1/usage - Read usage
+	 * Classification: PROTECTED.
+	 */
+	async getUsage(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/usage`, undefined, opts);
+	}
+
+	/**
+	 * PATCH /storage/v1/documents/:documentId - Change documents documentId
+	 * Classification: PROTECTED.
+	 */
+	async patchDocumentsDocumentId(
+		documentId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"PATCH",
+			`${PATH_PREFIX}/v1/documents/${encodePathSegment(documentId)}`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * PATCH /storage/v1/documents/:documentId/policies - Change documents documentId policies
+	 * Classification: PROTECTED.
+	 */
+	async patchDocumentsDocumentIdPolicies(
+		documentId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"PATCH",
+			`${PATH_PREFIX}/v1/documents/${encodePathSegment(documentId)}/policies`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * PATCH /storage/v1/folders/:folderId - Change folders folderId
+	 * Classification: PROTECTED.
+	 */
+	async patchFoldersFolderId(
+		folderId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"PATCH",
+			`${PATH_PREFIX}/v1/folders/${encodePathSegment(folderId)}`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * PATCH /storage/v1/tiering/policies/:policyId - Change tiering policies policyId
+	 * Classification: PROTECTED.
+	 */
+	async patchTieringPoliciesPolicyId(
+		policyId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"PATCH",
+			`${PATH_PREFIX}/v1/tiering/policies/${encodePathSegment(policyId)}`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /storage/v1/compliance/residency/:documentId/verify - Submit compliance residency documentId verify
+	 * Classification: PROTECTED.
+	 */
+	async postComplianceResidencyDocumentIdVerify(
+		documentId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/compliance/residency/${encodePathSegment(documentId)}/verify`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /storage/v1/compliance/residency/verify - Submit compliance residency verify
+	 * Classification: PROTECTED.
+	 */
+	async postComplianceResidencyVerify(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/compliance/residency/verify`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /storage/v1/documents - Submit documents
+	 * Classification: PROTECTED.
+	 */
+	async postDocuments(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/documents`, body, opts);
+	}
+
+	/**
+	 * POST /storage/v1/documents/:documentId/collaboration/annotations - Submit documents documentId collaboration annotations
+	 * Classification: PROTECTED.
+	 */
+	async postDocumentsDocumentIdCollaborationAnnotations(
+		documentId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/documents/${encodePathSegment(documentId)}/collaboration/annotations`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /storage/v1/documents/:documentId/collaboration/comments - Submit documents documentId collaboration comments
+	 * Classification: PROTECTED.
+	 */
+	async postDocumentsDocumentIdCollaborationComments(
+		documentId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/documents/${encodePathSegment(documentId)}/collaboration/comments`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /storage/v1/documents/:documentId/collaboration/conflicts/resolve - Submit documents documentId collaboration conflicts resolve
+	 * Classification: PROTECTED.
+	 */
+	async postDocumentsDocumentIdCollaborationConflictsResolve(
+		documentId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/documents/${encodePathSegment(documentId)}/collaboration/conflicts/resolve`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /storage/v1/documents/:documentId/collaboration/operations - Submit documents documentId collaboration operations
+	 * Classification: PROTECTED.
+	 */
+	async postDocumentsDocumentIdCollaborationOperations(
+		documentId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/documents/${encodePathSegment(documentId)}/collaboration/operations`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /storage/v1/documents/:documentId/legal-holds - Submit documents documentId legal holds
+	 * Classification: PROTECTED.
+	 */
+	async postDocumentsDocumentIdLegalHolds(
+		documentId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/documents/${encodePathSegment(documentId)}/legal-holds`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /storage/v1/documents/:documentId/lifecycle/transitions - Submit documents documentId lifecycle transitions
+	 * Classification: PROTECTED.
+	 */
+	async postDocumentsDocumentIdLifecycleTransitions(
+		documentId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/documents/${encodePathSegment(documentId)}/lifecycle/transitions`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /storage/v1/folders - Submit folders
+	 * Classification: PROTECTED.
+	 */
+	async postFolders(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/folders`, body, opts);
+	}
+
+	/**
+	 * POST /storage/v1/gdpr/export - Submit gdpr export
+	 * Classification: PROTECTED.
+	 */
+	async postGdprExport(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/gdpr/export`, body, opts);
+	}
+
+	/**
+	 * POST /storage/v1/gdpr/export/:id/process - Submit gdpr export id process
+	 * Classification: PROTECTED.
+	 */
+	async postGdprExportIdProcess(
+		id: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/gdpr/export/${encodePathSegment(id)}/process`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /storage/v1/tiering/policies - Submit tiering policies
+	 * Classification: PROTECTED.
+	 */
+	async postTieringPolicies(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/tiering/policies`, body, opts);
+	}
+
+	/**
+	 * POST /storage/v1/tiering/policies/:policyId/evaluate - Submit tiering policies policyId evaluate
+	 * Classification: PROTECTED.
+	 */
+	async postTieringPoliciesPolicyIdEvaluate(
+		policyId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/tiering/policies/${encodePathSegment(policyId)}/evaluate`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /storage/v1/uploads/:uploadId/complete - Submit uploads uploadId complete
+	 * Classification: PROTECTED.
+	 */
+	async postUploadsUploadIdComplete(
+		uploadId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/uploads/${encodePathSegment(uploadId)}/complete`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * PUT /storage/v1/uploads/:uploadId/parts/:partId - Replace uploads uploadId parts partId
+	 * Classification: PROTECTED.
+	 */
+	async putUploadsUploadIdPartsPartId(
+		uploadId: string,
+		partId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"PUT",
+			`${PATH_PREFIX}/v1/uploads/${encodePathSegment(uploadId)}/parts/${encodePathSegment(partId)}`,
+			body,
+			opts,
+		);
 	}
 }

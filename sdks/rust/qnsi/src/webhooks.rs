@@ -4,7 +4,7 @@
 //! body. Always verify the **raw bytes** before parsing JSON.
 
 use chrono::{DateTime, Duration, Utc};
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use sha2::Sha256;
 
 use crate::errors::WebhookError;

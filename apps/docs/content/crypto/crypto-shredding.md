@@ -1,10 +1,12 @@
 ---
+
 title: Crypto-Shredding
 version: 0.0.2
 last_updated: 2026-08-18
 description: Crypto-shredding renders QNSI data permanently unrecoverable by destroying tenant keys, supporting tenant offboarding, retention expiry, and GDPR erasure.
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # Crypto-Shredding
 
 Crypto-shredding renders data unrecoverable by destroying encryption keys.
@@ -40,6 +42,7 @@ workspace-deletion flow.
 ## Verification
 
 After shredding:
+
 - Key material overwritten
 - Key metadata retained for audit
 - Encrypted data remains but is unreadable
@@ -47,6 +50,7 @@ After shredding:
 ## Audit trail
 
 Shredding events include:
+
 - Initiator identity
 - Affected keys
 - Reason

@@ -17,11 +17,11 @@ describe("noble provider factory", () => {
 		unregisterExternalPqcProvider("noble");
 	});
 
-	it("exposes metadata for all 18 supported algorithms", () => {
+	it("exposes metadata for all 20 supported algorithms", () => {
 		const factory = createNobleProviderFactory();
 		expect(factory.metadata.name).toBe("noble");
 		expect(factory.metadata.author).toBe("Paul Miller (@paulmillr)");
-		expect(factory.metadata.supportedAlgorithms).toHaveLength(18);
+		expect(factory.metadata.supportedAlgorithms).toHaveLength(20);
 		expect(factory.metadata.supportedAlgorithms).toEqual(
 			expect.arrayContaining([
 				"kyber-512",
@@ -32,6 +32,8 @@ describe("noble provider factory", () => {
 				"dilithium-5",
 				"sphincs-sha2-128f-simple",
 				"sphincs-shake-256s-simple",
+				"falcon-512",
+				"falcon-1024",
 			]),
 		);
 	});
@@ -47,7 +49,9 @@ describe("noble provider factory", () => {
 		const factory = createNobleProviderFactory();
 		await expect(
 			factory.create({
-				algorithms: ["falcon-512" as PqcAlgorithm],
+				// A liboqs-only algorithm: noble has never implemented it, so this
+				// still exercises the rejection path now that falcon is supported.
+				algorithms: ["bike-l3" as PqcAlgorithm],
 			}),
 		).rejects.toThrow(/not supported/);
 	});
@@ -142,6 +146,44 @@ describe("noble provider factory", () => {
 				}),
 			).rejects.toThrow(/not a KEM algorithm/);
 		});
+	});
+
+	describe("FN-DSA (FIPS 206, not yet published) digital signatures", () => {
+		// Falcon is the one draft algorithm noble implements. It is here so the
+		// secondary provider can independently verify liboqs Falcon signatures;
+		// whether a tenant may use it is a policy decision, not a provider one.
+		for (const algorithm of ["falcon-512", "falcon-1024"] as PqcAlgorithm[]) {
+			it(`${algorithm}: keygen -> sign -> verify round-trip, tamper rejected`, async () => {
+				const factory = createNobleProviderFactory();
+				const provider = await factory.create({ algorithms: [algorithm] });
+
+				const { keyPair } = await provider.generateKeyPair({ algorithm });
+				const message = new TextEncoder().encode("attest me");
+				const { signature } = await provider.sign({
+					algorithm,
+					data: message,
+					privateKey: keyPair.privateKey,
+				});
+
+				await expect(
+					provider.verify({
+						algorithm,
+						data: message,
+						signature,
+						publicKey: keyPair.publicKey,
+					}),
+				).resolves.toBe(true);
+
+				await expect(
+					provider.verify({
+						algorithm,
+						data: new TextEncoder().encode("tampered"),
+						signature,
+						publicKey: keyPair.publicKey,
+					}),
+				).resolves.toBe(false);
+			});
+		}
 	});
 
 	describe("ML-DSA (FIPS 204) digital signatures", () => {
@@ -436,8 +478,8 @@ describe("noble provider factory", () => {
 	});
 
 	describe("NOBLE_SUPPORTED_ALGORITHMS export", () => {
-		it("contains exactly 18 algorithms (3 KEM + 3 ML-DSA + 12 SLH-DSA)", () => {
-			expect(NOBLE_SUPPORTED_ALGORITHMS).toHaveLength(18);
+		it("contains exactly 20 algorithms (3 KEM + 3 ML-DSA + 12 SLH-DSA + 2 Falcon)", () => {
+			expect(NOBLE_SUPPORTED_ALGORITHMS).toHaveLength(20);
 
 			const kemAlgorithms = NOBLE_SUPPORTED_ALGORITHMS.filter((a) => a.startsWith("kyber-"));
 			expect(kemAlgorithms).toHaveLength(3);

@@ -43,18 +43,18 @@ Services automatically enrich metrics when using wrapped counters/histograms:
 import { enrichMetricAttributes } from "@heossihq/qnsi-observability";
 
 function wrapCounter(counter) {
-  return {
-    add: (value, attributes) => {
-      const enriched = enrichMetricAttributes(attributes, {
-        sourceService: "my-service",
-        pqc: {
-          algorithm: "dilithium-2",
-          provider: "liboqs",
-        },
-      });
-      counter.add(value, enriched);
-    },
-  };
+	return {
+		add: (value, attributes) => {
+			const enriched = enrichMetricAttributes(attributes, {
+				sourceService: "my-service",
+				pqc: {
+					algorithm: "dilithium-2",
+					provider: "liboqs",
+				},
+			});
+			counter.add(value, enriched);
+		},
+	};
 }
 ```
 
@@ -64,11 +64,11 @@ function wrapCounter(counter) {
 import { createIntegrityLogger } from "@heossihq/qnsi-observability";
 
 const logger = createIntegrityLogger(fastifyLogger, {
-  sourceService: "my-service",
-  pqc: {
-    algorithm: "dilithium-2",
-    provider: "liboqs",
-  },
+	sourceService: "my-service",
+	pqc: {
+		algorithm: "dilithium-2",
+		provider: "liboqs",
+	},
 });
 ```
 
@@ -90,6 +90,5 @@ pnpm lint      # Run Biome checks
 pnpm test      # Execute Vitest test suites
 pnpm typecheck # Run TypeScript without emitting output
 ```
-
 
 © 2025 QNSI - HEOSSI, Singapore

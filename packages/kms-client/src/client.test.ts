@@ -7,7 +7,7 @@ vi.mock("@heossihq/qnsi-sdk-activation", () => ({
 	activateSdk: (...args: unknown[]) => activateSdk(...args),
 }));
 
-import { createKmsClient, HttpKmsServiceClient } from "./index.js";
+import { createKmsClient, HttpKmsServiceClient, KmsApiError } from "./index.js";
 
 function required<T>(value: T | null | undefined, label: string): T {
 	if (value === null || value === undefined) {
@@ -186,6 +186,37 @@ describe("credentials", () => {
 	});
 });
 
+describe("unwrap refusals", () => {
+	it.each([
+		[{ error: "KMS_WRAPPING_CONTEXT_MISMATCH" }, 403, "KMS_WRAPPING_CONTEXT_MISMATCH"],
+		[{ error: "not a code" }, 422, null],
+		[{}, 404, null],
+		[null, 409, null],
+	])("throws KmsApiError with the status and the service code (%j)", async (body, status, code) => {
+		stubFetch(() => ({
+			...jsonResponse(body, { status }),
+			json: async () => {
+				if (body === null) throw new SyntaxError("not json");
+				return body;
+			},
+		}));
+		const client = new HttpKmsServiceClient("https://kms.example", "token");
+		const error = await client
+			.unwrapKey({
+				tenantId: "11111111-1111-4111-8111-111111111111",
+				keyId: "key-1",
+				wrappedKey: "w",
+			})
+			.catch((caught: unknown) => caught);
+		expect(error).toBeInstanceOf(KmsApiError);
+		expect(error).toMatchObject({
+			name: "KmsApiError",
+			status,
+			code,
+			message: `KMS API error: ${status} OK`,
+		});
+	});
+});
 describe("activation", () => {
 	it("activates once and reuses the result across calls", async () => {
 		stubFetch(() => jsonResponse({ dataKey: "k" }));

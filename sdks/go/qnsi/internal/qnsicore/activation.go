@@ -44,6 +44,14 @@ func SetSDKIdentity(id, version string) {
 	}
 }
 
+// UserAgent identifies the SDK on every request (qnsi-go/<version>), so the platform can
+// count which clients call it. Go's default "Go-http-client/1.1" cannot be told apart
+// from any other Go program.
+func UserAgent() string {
+	_, version := currentSDKIdentity()
+	return "qnsi-go/" + version
+}
+
 func currentSDKIdentity() (string, string) {
 	sdkIdentityMu.RLock()
 	defer sdkIdentityMu.RUnlock()
@@ -130,6 +138,7 @@ func (a *Activator) refresh(ctx context.Context) (*ActivationResult, error) {
 	if err != nil {
 		return nil, fmt.Errorf("qnsp: build activation request: %w", err)
 	}
+	req.Header.Set("user-agent", UserAgent())
 	req.Header.Set("authorization", a.AuthHeader())
 	req.Header.Set("content-type", "application/json")
 	req.Header.Set("accept", "application/json")

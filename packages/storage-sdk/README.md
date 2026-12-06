@@ -16,15 +16,15 @@ pnpm add @heossihq/qnsi-storage-sdk
 import { StorageClient } from "@heossihq/qnsi-storage-sdk";
 
 const storage = new StorageClient({
-  baseUrl: "https://api.qnsi.heossi.com",
-  apiKey: "YOUR_API_KEY",
-  tenantId: "your-tenant-id",
+	baseUrl: "https://api.qnsi.heossi.com",
+	apiKey: "YOUR_API_KEY",
+	tenantId: "your-tenant-id",
 });
 
 const upload = await storage.initiateUpload({
-  name: "report.pdf",
-  mimeType: "application/pdf",
-  sizeBytes: data.byteLength,
+	name: "report.pdf",
+	mimeType: "application/pdf",
+	sizeBytes: data.byteLength,
 });
 
 await storage.uploadPart(upload.uploadId, 1, data);
@@ -39,7 +39,7 @@ await storage.completeUpload(upload.uploadId);
 
 ## Requirements
 
-- Node.js >= 24.18.0 (`engines` in `package.json`; QNSI monorepo baseline)
+- Node.js >= 26.13.1 (`engines` in `package.json`; QNSI monorepo baseline)
 - A QNSI account and API key - [sign up free](https://cloud.qnsi.heossi.com/auth) with GitHub, Google, or email
 
 ## License

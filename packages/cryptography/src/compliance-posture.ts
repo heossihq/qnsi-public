@@ -28,6 +28,28 @@ export interface CompliancePostureTelemetry {
 	readonly pqc_provider_module_path?: string;
 }
 
+/**
+ * Compliance posture for the Ascon lightweight family (NIST SP 800-232).
+ *
+ * Ascon-AEAD128 / Ascon-Hash256 / Ascon-XOF128 / Ascon-CXOF128 are standardized by
+ * NIST in SP 800-232 (final, 2025-08-13) and verified in this repository against
+ * the official NIST known-answer tests. They are NOT a CAVP/CMVP-validated module:
+ * the label "SP 800-232" is a standards claim earned by the KATs, not a validation
+ * claim. The family is a lightweight symmetric option for constrained (IoT / OT)
+ * use, OFF by default in policy tiers and opt-in.
+ * Source: https://csrc.nist.gov/pubs/sp/800/232/final (verified 2026-11-05).
+ */
+export const ASCON_SP_800_232_POSTURE = {
+	standard: "NIST SP 800-232",
+	standardFinalizedOn: "2025-08-13",
+	functions: ["Ascon-AEAD128", "Ascon-Hash256", "Ascon-XOF128", "Ascon-CXOF128"],
+	family: "lightweight",
+	katVerified: true,
+	cmvpValidated: false,
+	enabledByDefault: false,
+	sourceUrl: "https://csrc.nist.gov/pubs/sp/800/232/final",
+} as const;
+
 export function getCompliancePostureTelemetry(
 	input: CompliancePostureInput = {},
 ): CompliancePostureTelemetry {

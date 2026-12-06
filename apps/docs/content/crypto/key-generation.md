@@ -1,9 +1,11 @@
 ---
+
 title: Key Generation
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # Key Generation
 
 QNSI generates cryptographic keys using secure random sources.
@@ -25,14 +27,17 @@ QNSI generates cryptographic keys using secure random sources.
 ## Key types
 
 ### Symmetric keys
+
 - AES-256 for encryption
 - HMAC-SHA3-256 for authentication
 
 ### Asymmetric keys (classical)
+
 - Ed25519 for signatures
 - X25519 for key exchange
 
 ### Asymmetric keys (PQC)
+
 - Dilithium for signatures
 - Kyber for key encapsulation
 - Falcon for size-constrained signatures
@@ -42,16 +47,17 @@ QNSI generates cryptographic keys using secure random sources.
 
 ```json
 {
-  "algorithm": "aes-256-gcm",
-  "purpose": "encryption",
-  "extractable": false,
-  "rotationPeriod": "90d"
+	"algorithm": "aes-256-gcm",
+	"purpose": "encryption",
+	"extractable": false,
+	"rotationPeriod": "90d"
 }
 ```
 
 ## Key metadata
 
 Generated keys include:
+
 - Key ID (UUID)
 - Algorithm and parameters
 - Creation timestamp

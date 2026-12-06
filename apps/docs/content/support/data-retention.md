@@ -1,4 +1,5 @@
 ---
+
 title: Data Retention and Backup Policy
 version: 1.0.0
 last_updated: 2026-04-23
@@ -16,6 +17,7 @@ This policy is subject to the [Terms of Service](https://qnsi.heossi.com/terms),
 ### 1.1 Customer Data
 
 Data you store in QNSI services:
+
 - Encrypted files and objects (Storage Service)
 - Secrets and credentials (Vault Service)
 - Encryption keys (KMS Service)
@@ -24,6 +26,7 @@ Data you store in QNSI services:
 ### 1.2 Audit Data
 
 Records of operations performed:
+
 - API access logs
 - Authentication events
 - Key usage events
@@ -32,6 +35,7 @@ Records of operations performed:
 ### 1.3 Account Data
 
 Information about your account:
+
 - User profiles and credentials
 - Billing information
 - Configuration and preferences
@@ -40,30 +44,31 @@ Information about your account:
 
 ### 2.1 Customer Data
 
-| Data Type | Default Retention | Notes |
-|-----------|-------------------|-------|
-| Stored objects | Until deleted | Customer-controlled |
-| Vault secrets | Until deleted | Versions retained per configuration |
-| KMS keys | Until deleted | Deleted keys have 7-day recovery window |
-| Search indices | Until deleted | Re-indexable from source data |
+| Data Type      | Default Retention | Notes                                   |
+| -------------- | ----------------- | --------------------------------------- |
+| Stored objects | Until deleted     | Customer-controlled                     |
+| Vault secrets  | Until deleted     | Versions retained per configuration     |
+| KMS keys       | Until deleted     | Deleted keys have 7-day recovery window |
+| Search indices | Until deleted     | Re-indexable from source data           |
 
 ### 2.2 Audit Data
 
-| Tier | Default Retention | Extended Options |
-|------|-------------------|------------------|
-| Free | 7 days | - |
-| Dev Starter | 14 days | - |
-| Dev Pro | 30 days | - |
-| Dev Elite | 30 days | - |
-| Business Team | 30 days | 90 days, 180 days, 1 year |
-| Business Advanced | 30 days | 90 days, 180 days, 1 year |
-| Business Elite | 90 days | 180 days, 1 year, 7 years |
-| Enterprise Standard | 90 days | 1 year, 7 years |
-| Enterprise Pro | 1 year | 7 years |
-| Enterprise Elite | Custom | Custom |
-| Specialized | Custom | Custom |
+| Tier                | Default Retention | Extended Options          |
+| ------------------- | ----------------- | ------------------------- |
+| Free                | 7 days            | -                         |
+| Dev Starter         | 14 days           | -                         |
+| Dev Pro             | 30 days           | -                         |
+| Dev Elite           | 30 days           | -                         |
+| Business Team       | 30 days           | 90 days, 180 days, 1 year |
+| Business Advanced   | 30 days           | 90 days, 180 days, 1 year |
+| Business Elite      | 90 days           | 180 days, 1 year, 7 years |
+| Enterprise Standard | 90 days           | 1 year, 7 years           |
+| Enterprise Pro      | 1 year            | 7 years                   |
+| Enterprise Elite    | Custom            | Custom                    |
+| Specialized         | Custom            | Custom                    |
 
 Extended retention is available via the following add-ons:
+
 - Audit Log Retention (90 days)
 - Audit Log Retention (180 days)
 - Audit Log Retention (1 year)
@@ -71,11 +76,11 @@ Extended retention is available via the following add-ons:
 
 ### 2.3 Account Data
 
-| Data Type | Retention |
-|-----------|-----------|
-| Active account data | Duration of account |
-| Billing records | 7 years (legal requirement) |
-| Deleted account data | 30 days post-deletion |
+| Data Type            | Retention                   |
+| -------------------- | --------------------------- |
+| Active account data  | Duration of account         |
+| Billing records      | 7 years (legal requirement) |
+| Deleted account data | 30 days post-deletion       |
 
 ## 3. Backup Strategy
 
@@ -83,12 +88,12 @@ Extended retention is available via the following add-ons:
 
 QNSI Cloud performs automated backups:
 
-| Component | Frequency | Retention |
-|-----------|-----------|-----------|
-| Database (PostgreSQL) | Continuous (WAL) + Daily snapshots | 30 days |
-| Object storage | Cross-AZ replication | Real-time |
-| KMS key material | HSM-backed, multi-AZ | Continuous |
-| Configuration | Daily | 90 days |
+| Component             | Frequency                          | Retention  |
+| --------------------- | ---------------------------------- | ---------- |
+| Database (PostgreSQL) | Continuous (WAL) + Daily snapshots | 30 days    |
+| Object storage        | Cross-AZ replication               | Real-time  |
+| KMS key material      | HSM-backed, multi-AZ               | Continuous |
+| Configuration         | Daily                              | 90 days    |
 
 ### 3.2 Backup Locations
 
@@ -99,6 +104,7 @@ QNSI Cloud performs automated backups:
 ### 3.3 Encryption
 
 All backups are encrypted:
+
 - At rest: AES-256 (transitioning to PQC)
 - In transit: TLS 1.3 with PQC key exchange (where supported)
 - Key management: Separate backup encryption keys, rotated quarterly
@@ -107,25 +113,26 @@ All backups are encrypted:
 
 ### 4.1 Recovery Point Objective (RPO)
 
-| Tier | RPO |
-|------|-----|
-| Free - Dev Elite | 24 hours |
-| Business Team - Business Elite | 4 hours |
-| Enterprise Standard - Enterprise Pro | 1 hour |
-| Enterprise Elite / Specialized | Custom (as low as near-zero) |
+| Tier                                 | RPO                          |
+| ------------------------------------ | ---------------------------- |
+| Free - Dev Elite                     | 24 hours                     |
+| Business Team - Business Elite       | 4 hours                      |
+| Enterprise Standard - Enterprise Pro | 1 hour                       |
+| Enterprise Elite / Specialized       | Custom (as low as near-zero) |
 
 ### 4.2 Recovery Time Objective (RTO)
 
-| Tier | RTO |
-|------|-----|
-| Free - Dev Elite | 24 hours |
-| Business Team - Business Elite | 4 hours |
-| Enterprise Standard - Enterprise Pro | 1 hour |
-| Enterprise Elite / Specialized | Custom |
+| Tier                                 | RTO      |
+| ------------------------------------ | -------- |
+| Free - Dev Elite                     | 24 hours |
+| Business Team - Business Elite       | 4 hours  |
+| Enterprise Standard - Enterprise Pro | 1 hour   |
+| Enterprise Elite / Specialized       | Custom   |
 
 ### 4.3 Recovery Procedures
 
 Recovery from backups:
+
 1. **Customer-Initiated:** Use data export features for your own recovery
 2. **Support-Assisted:** Contact support for assistance with data recovery
 3. **Disaster Recovery:** Automated failover (Enterprise tiers with Resilience Pack)
@@ -135,6 +142,7 @@ Recovery from backups:
 ### 5.1 Customer-Initiated Deletion
 
 When you delete data:
+
 - **Immediate:** Data marked for deletion, inaccessible via API
 - **Soft Delete Period:** 7 days for accidental deletion recovery (configurable)
 - **Permanent:** Data purged from primary storage after soft delete period
@@ -143,6 +151,7 @@ When you delete data:
 ### 5.2 Account Termination
 
 When your account is terminated:
+
 - **Immediate:** Account access revoked
 - **30-Day Export Window:** Data available for export
 - **Deletion:** All customer data permanently deleted after 30 days
@@ -151,6 +160,7 @@ When your account is terminated:
 ### 5.3 Cryptographic Deletion (Crypto Shredding)
 
 For immediate, irreversible deletion:
+
 - Delete the encryption key via KMS
 - All data encrypted with that key becomes permanently unrecoverable
 - Available for all tiers
@@ -159,16 +169,17 @@ For immediate, irreversible deletion:
 
 ### 6.1 Export Capabilities
 
-| Data Type | Export Format | Method |
-|-----------|---------------|--------|
-| Stored objects | Original format | Storage API, CLI |
-| Vault secrets | JSON | Vault API, CLI |
-| Audit logs | JSON, CSV | Audit API, Cloud Portal |
-| KMS keys | BYOK format (where applicable) | KMS API |
+| Data Type      | Export Format                  | Method                  |
+| -------------- | ------------------------------ | ----------------------- |
+| Stored objects | Original format                | Storage API, CLI        |
+| Vault secrets  | JSON                           | Vault API, CLI          |
+| Audit logs     | JSON, CSV                      | Audit API, Cloud Portal |
+| KMS keys       | BYOK format (where applicable) | KMS API                 |
 
 ### 6.2 Bulk Export
 
 For large-scale exports:
+
 - Use the CLI with pagination
 - Request bulk export via support (Enterprise tiers)
 - Data delivered via secure transfer
@@ -176,6 +187,7 @@ For large-scale exports:
 ## 7. Legal Holds
 
 QNSI supports legal hold requirements:
+
 - Suspend automatic deletion for specified data
 - Preserve audit logs beyond normal retention
 - Available for Business and Enterprise tiers
@@ -186,6 +198,7 @@ QNSI supports legal hold requirements:
 ### 8.1 Regulatory Alignment
 
 Data retention practices support compliance with:
+
 - GDPR (right to erasure, data minimization)
 - SOX (7-year audit retention)
 - HIPAA (6-year retention)

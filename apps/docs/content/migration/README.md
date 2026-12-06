@@ -1,11 +1,10 @@
 ---
+
 title: Migration
 description: Step-by-step guides for migrating from classical KMS / Vault implementations to QNSI.
 ---
 
 # Migration
-
-Step-by-step guides for migrating from classical KMS / Vault implementations to QNSI.
 
 ## Pages
 

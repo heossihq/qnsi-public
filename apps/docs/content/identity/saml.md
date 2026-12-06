@@ -1,9 +1,11 @@
 ---
+
 title: SAML Federation
 version: 0.0.2
 last_updated: 2026-04-23
 copyright: 2025 HEOSSI. All rights reserved.
 ---
+
 # SAML Federation
 
 QNSI supports SAML 2.0 for enterprise SSO and authenticated identity linking.
@@ -14,15 +16,15 @@ Register a SAML federation provider:
 
 ```json
 {
-  "id": "saml-main",
-  "provider": "saml",
-  "name": "Example SAML IdP",
-  "enabled": true,
-  "metadata": {
-    "entityId": "https://idp.example.com",
-    "ssoUrl": "https://idp.example.com/sso",
-    "certificate": "<certificate_pem_or_base64>"
-  }
+	"id": "saml-main",
+	"provider": "saml",
+	"name": "Example SAML IdP",
+	"enabled": true,
+	"metadata": {
+		"entityId": "https://idp.example.com",
+		"ssoUrl": "https://idp.example.com/sso",
+		"certificate": "<certificate_pem_or_base64>"
+	}
 }
 ```
 
@@ -38,6 +40,7 @@ Register a SAML federation provider:
    - replay protection
    - assertion time bounds with clock-skew tolerance
 3. The validated assertion is processed by QNSI:
+
    ```
    POST /auth/federation/saml/acs
    {
@@ -54,15 +57,16 @@ Register a SAML federation provider:
 Map SAML attributes to QNSI:
 
 | SAML Attribute | QNSI Attribute |
-|----------------|----------------|
-| `NameID` | External ID |
-| `email` | Email |
-| `displayName` | Display name |
-| `memberOf` | Roles |
+| -------------- | -------------- |
+| `NameID`       | External ID    |
+| `email`        | Email          |
+| `displayName`  | Display name   |
+| `memberOf`     | Roles          |
 
 ## SP metadata
 
 QNSI exposes SP metadata at:
+
 ```
 GET /auth/federation/:providerId/metadata?type=saml
 ```

@@ -18,7 +18,7 @@ const qnsi = new QnsiClient({ apiKey: process.env.QNSI_API_KEY! });
 
 await qnsi.vault.createSecret({ ... });   // was @heossihq/qnsi-vault-sdk
 await qnsi.kms.sign(keyId, data);          // was @heossihq/qnsi-kms-client
-await qnsi.audit.logEvent({ ... });        // was @heossihq/qnsi-audit-sdk
+await qnsi.audit.listEvents({ ... });      // was @heossihq/qnsi-audit-sdk
 await qnsi.tenant.getTenant(tenantId);     // was @heossihq/qnsi-tenant-sdk
 // ...
 ```
@@ -31,7 +31,7 @@ One activation handshake on first use, shared across all 11 sub-clients. One ver
 pnpm add @heossihq/qnsi
 ```
 
-Requires Node.js ≥ 24.18.0. ESM-first; CommonJS consumers can `await import("@heossihq/qnsi")`.
+Requires Node.js ≥ 26.13.1. ESM-first; CommonJS consumers can `await import("@heossihq/qnsi")`.
 
 Five [runnable public scenarios](./examples/README.md) cover KMS sign/verify, vault lifecycle, read-only inventory and CBOM, audit ingestion, and storage round-trip behavior. Run them with a non-production tenant and review each persistent-effect boundary before execution.
 
@@ -44,9 +44,9 @@ const qnsi = new QnsiClient({ apiKey: process.env.QNSI_API_KEY! });
 
 // Vault - PQC-encrypted secret storage
 const secret = await qnsi.vault.createSecret({
-  name: "openai-api-key",
-  payloadB64: Buffer.from("sk-...").toString("base64"),
-  algorithm: "ml-kem-768",
+	name: "openai-api-key",
+	payloadB64: Buffer.from("sk-...").toString("base64"),
+	algorithm: "ml-kem-768",
 });
 
 // KMS - server-side PQC keys
@@ -54,11 +54,8 @@ const key = await qnsi.kms.createKey({ algorithm: "ml-dsa-65", purpose: "signing
 const sig = await qnsi.kms.sign(key.keyId as string, new TextEncoder().encode("hello"));
 const ok = await qnsi.kms.verify(key.keyId as string, new TextEncoder().encode("hello"), sig);
 
-// Audit - immutable, hash-chained event log
-await qnsi.audit.logEvent({
-  eventType: "model.inference",
-  payload: { modelId: "gpt-4o", latencyMs: 412 },
-});
+// Audit - QNSI records your operations in a hash-chained log; read them with read:audit
+const events = await qnsi.audit.listEvents({ limit: 20 });
 
 // Tenant, access, billing, crypto-inventory, storage, search, ai, auth - all on one client
 await qnsi.tenant.getTenant(await qnsi.tenantId());
@@ -89,15 +86,34 @@ Each sub-namespace wraps one QNSI backend service:
 | ---------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `qnsi.vault`           | `apps/vault-service` (`/vault/v1`)             | `createSecret`, `getSecret`, `getSecretVersion`, `rotateSecret`, `deleteSecret`, `listSecretVersions`                                                                               |
 | `qnsi.kms`             | `apps/kms-service` (`/kms/v1`)                 | `createKey`, `listKeys`, `getKey`, `rotateKey`, `deleteKey`, `sign`, `verify`, `wrap`, `unwrap`                                                                                     |
-| `qnsi.audit`           | `apps/audit-service` (`/audit/v1`)             | `logEvent`, `ingestEvents`, `listEvents`                                                                                                                                            |
+| `qnsi.audit`           | `apps/audit-service` (`/audit/v1`)             | `listEvents` (events are written by QNSI services, not by API keys)                                                                                                                  |
 | `qnsi.auth`            | `apps/auth-service` (`/auth`)                  | `login`, `refreshToken`, `revoke`, passkey lifecycle including `deletePasskey(credentialId, userId)`, `mfaChallenge` / `mfaVerify`, `federateSAML` / `federateOIDC`, `evaluateRisk` |
 | `qnsi.tenant`          | `apps/tenant-service` (`/tenant/v1`)           | `createTenant`, `getTenant`, `updateTenant`, `listTenants`, `getCryptoPolicy`, `upsertCryptoPolicy`, `getCurrentHealth`, `getCurrentQuotas`                                         |
 | `qnsi.access`          | `apps/access-control-service` (`/access/v1`)   | `createRole`, `getRole`, `listRoles`, `deleteRole`, `assignRole`, `revokeRoleAssignment`, `checkPermission`                                                                         |
 | `qnsi.billing`         | `apps/billing-service` (`/billing/v1`)         | `getEntitlements`, `ingestMeter`, `ingestMeters`, `listInvoices`, `getInvoice`, `getCreditBalance`                                                                                  |
-| `qnsi.cryptoInventory` | `apps/crypto-inventory-service` (`/crypto/v1`) | `listAssets`, `getAsset`, `getAssetStats`, `discoverAssets`, `getReadinessScore`                                                                                                    |
+| `qnsi.cryptoInventory` | `apps/crypto-inventory-service` (`/crypto/v1`) | `listAssets`, `getAsset`, `getAssetStats`, `discoverAssets`, `getReadinessScore`; private CA: `createCa`, `listCas`, `issueCertificate`, `issueHybridCertificate`, `revokeCertificate`, `publishCrl`, `createAcmeCredential` (see below) |
 | `qnsi.storage`         | `apps/storage-service` (`/storage/v1`)         | `putObject`, `getObject` (returns `[bytes, descriptor]`), `deleteObject`, `listObjects`, `listBuckets`                                                                              |
 | `qnsi.search`          | `apps/search-service` (`/search/v1`)           | `createIndex`, `listIndexes`, `deleteIndex`, `upsertVectors`, `query`                                                                                                               |
 | `qnsi.ai`              | `apps/ai-orchestrator` (`/ai/v1`)              | model registry, deployments, workloads, inference, artifacts                                                                                                                        |
+
+### Private certificate authority
+
+`qnsi.cryptoInventory` drives your workspace's post-quantum private CA: `createCa`, `listCas`,
+`issueCertificate`, `issueHybridCertificate`, `revokeCertificate`, `listCertificates`,
+`getCertificate`, `publishCrl` and `createAcmeCredential`. The public material needs no
+credential: `getCaCertificateUrl`, `getCrlUrl`, `getOcspUrl` and `getAcmeDirectoryUrl`
+return the URLs.
+
+An API key reads by default. Write calls need a scope on the key:
+
+| Scope       | Lets the key                                                                     |
+| ----------- | -------------------------------------------------------------------------------- |
+| `write:pki` | `issueCertificate`, `issueHybridCertificate`                                     |
+| `admin:pki` | `createCa`, `revokeCertificate`, `publishCrl`, `createAcmeCredential`            |
+
+A key never holds more than its owner: a member may create a key with `write:pki`, and only
+a workspace administrator or owner may create one with `admin:pki`. Without the scope the call
+fails with `403`.
 
 ### Strict write contracts
 
@@ -111,24 +127,24 @@ QNSI signs every webhook with HMAC-SHA-256. Verify the **raw body** before parsi
 import { parseQnsiWebhook, QnsiWebhookError } from "@heossihq/qnsi";
 
 app.post("/webhooks/qnsi", express.raw({ type: "application/json" }), (req, res) => {
-  try {
-    const event = parseQnsiWebhook({
-      body: req.body, // raw Buffer
-      signatureHeader: req.header("x-qnsp-signature") ?? "",
-      timestampHeader: req.header("x-qnsp-timestamp"),
-      secret: process.env.QNSI_WEBHOOK_SECRET!,
-    });
-    if (event.eventType === "key.rotated") {
-      // ...
-    }
-    res.sendStatus(200);
-  } catch (err) {
-    if (err instanceof QnsiWebhookError) {
-      res.status(400).send(err.reason);
-    } else {
-      throw err;
-    }
-  }
+	try {
+		const event = parseQnsiWebhook({
+			body: req.body, // raw Buffer
+			signatureHeader: req.header("x-qnsp-signature") ?? "",
+			timestampHeader: req.header("x-qnsp-timestamp"),
+			secret: process.env.QNSI_WEBHOOK_SECRET!,
+		});
+		if (event.eventType === "key.rotated") {
+			// ...
+		}
+		res.sendStatus(200);
+	} catch (err) {
+		if (err instanceof QnsiWebhookError) {
+			res.status(400).send(err.reason);
+		} else {
+			throw err;
+		}
+	}
 });
 ```
 
@@ -149,11 +165,11 @@ All errors descend from `QnsiError`:
 import { QnsiApiError, QnsiNetworkError } from "@heossihq/qnsi";
 
 try {
-  await qnsi.vault.getSecret("missing");
+	await qnsi.vault.getSecret("missing");
 } catch (err) {
-  if (err instanceof QnsiApiError) console.log("HTTP", err.statusCode, err.code);
-  else if (err instanceof QnsiNetworkError) console.log("could not reach QNSI:", err.message);
-  else throw err;
+	if (err instanceof QnsiApiError) console.log("HTTP", err.statusCode, err.code);
+	else if (err instanceof QnsiNetworkError) console.log("could not reach QNSI:", err.message);
+	else throw err;
 }
 ```
 

@@ -1,9 +1,11 @@
 ---
+
 title: CLI Workflows
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # CLI Workflows
 
 Common workflows using the QNSI CLI.

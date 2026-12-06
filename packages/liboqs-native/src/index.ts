@@ -25,8 +25,12 @@ const nodeGypBuild: NodeGypBuild = require("node-gyp-build") as NodeGypBuild;
 interface NativeBinding {
 	readonly KEM: liboqs.KEMConstructor;
 	readonly Sig: liboqs.SigConstructor;
+	readonly SigStfl: liboqs.SigStflConstructor;
 	getSupportedKems(): string[];
 	getSupportedSignatures(): string[];
+	getSupportedStatefulSignatures(): string[];
+	isStatefulSignatureSupported(algorithm: string): boolean;
+	statefulKeygenAndSignSupported(): boolean;
 	isKemAlgorithmSupported(algorithm: string): boolean;
 	isSignatureAlgorithmSupported(algorithm: string): boolean;
 	version(): string;
@@ -121,16 +125,52 @@ declare namespace liboqs {
 	interface SigConstructor {
 		new (algorithm: string): Sig;
 	}
+
+	/**
+	 * Stateful signature (LMS / XMSS, SP 800-208).
+	 *
+	 * Verification only. liboqs gates stateful key generation and signing behind
+	 * OQS_HAZARDOUS_EXPERIMENTAL_ENABLE_SIG_STFL_KEY_SIG_GEN because index reuse
+	 * breaks the scheme, and our build does not enable it. `keygenAndSignSupported`
+	 * reports that honestly rather than leaving a caller to discover it at the
+	 * first attempt.
+	 */
+	interface SigStflDetails {
+		readonly name: string;
+		readonly lengthPublicKey: number;
+		readonly lengthSignature: number;
+		readonly keygenAndSignSupported: boolean;
+	}
+
+	interface SigStfl {
+		verify(message: Buffer, signature: Buffer, publicKey: Buffer): boolean;
+		details(): SigStflDetails;
+		free(): void;
+	}
+
+	interface SigStflConstructor {
+		new (algorithm: string): SigStfl;
+	}
 }
 
 const liboqs = {
 	KEM: binding.KEM,
 	Sig: binding.Sig,
+	SigStfl: binding.SigStfl,
 	getSupportedKems(): string[] {
 		return binding.getSupportedKems();
 	},
 	getSupportedSignatures(): string[] {
 		return binding.getSupportedSignatures();
+	},
+	getSupportedStatefulSignatures(): string[] {
+		return binding.getSupportedStatefulSignatures();
+	},
+	isStatefulSignatureSupported(algorithm: string): boolean {
+		return binding.isStatefulSignatureSupported(algorithm);
+	},
+	statefulKeygenAndSignSupported(): boolean {
+		return binding.statefulKeygenAndSignSupported();
 	},
 	isKemAlgorithmSupported(algorithm: string): boolean {
 		return binding.isKemAlgorithmSupported(algorithm);

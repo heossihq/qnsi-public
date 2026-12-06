@@ -1,11 +1,10 @@
 ---
+
 title: Command Line Interface (CLI)
 description: QNSI command line interface - authentication, key management, vault operations, and operator workflows.
 ---
 
 # Command Line Interface (CLI)
-
-QNSI command line interface - authentication, key management, vault operations, and operator workflows.
 
 ## Pages
 
@@ -16,4 +15,3 @@ QNSI command line interface - authentication, key management, vault operations, 
 - [CLI Exit Codes](./exit-codes)
 - [CLI Installation](./installation)
 - [CLI Workflows](./workflows)
-

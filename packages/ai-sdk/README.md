@@ -16,13 +16,13 @@ pnpm add @heossihq/qnsi-ai-sdk
 import { AiOrchestratorClient } from "@heossihq/qnsi-ai-sdk";
 
 const ai = new AiOrchestratorClient({
-  baseUrl: "https://api.qnsi.heossi.com",
-  apiKey: "YOUR_API_KEY",
+	baseUrl: "https://api.qnsi.heossi.com",
+	apiKey: "YOUR_API_KEY",
 });
 
 const result = await ai.runInference({
-  model: "my-model",
-  input: { prompt: "Summarize the quarterly report" },
+	model: "my-model",
+	input: { prompt: "Summarize the quarterly report" },
 });
 ```
 
@@ -34,7 +34,7 @@ const result = await ai.runInference({
 
 ## Requirements
 
-- Node.js >= 24.18.0 (`engines` in `package.json`; QNSI monorepo baseline)
+- Node.js >= 26.13.1 (`engines` in `package.json`; QNSI monorepo baseline)
 - A QNSI account and API key - [sign up free](https://cloud.qnsi.heossi.com/auth) with GitHub, Google, or email
 
 ## License

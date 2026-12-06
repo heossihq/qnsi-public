@@ -14,7 +14,7 @@ import { CbomTreeProvider } from "./cbom/tree";
 import { invalidateClient, withClient } from "./client";
 import { ConformanceStatusBar } from "./conformance";
 import { activate } from "./extension";
-import { registerIntelliSense } from "./intellisense";
+import { registerIntelliSense, standardStatus } from "./intellisense";
 import { configureMcpCommand } from "./mcp";
 
 function required<T>(value: T | null | undefined, label: string): T {
@@ -83,18 +83,6 @@ describe("non-auth failures propagate", () => {
 		await expect(bar.refresh()).rejects.toThrow("config subsystem broke");
 		bar.dispose();
 	});
-
-	it("counts failed-only conformance stats with a zero passed fallback", async () => {
-		sdk.ensureActivated.mockResolvedValue({ tenantId: "tenant-1", tier: "pro" });
-		fetchMock.mockResolvedValue(new Response(JSON.stringify({ failedRuns: 4 }), { status: 200 }));
-		const bar = new ConformanceStatusBar(context());
-		await bar.refresh();
-		const item = vscode.window.createStatusBarItem.mock.results.at(-1)?.value as unknown as {
-			tooltip: string;
-		};
-		expect(item.tooltip).toContain("0 passed, 4 failed");
-		bar.dispose();
-	});
 });
 
 describe("readiness message variants", () => {
@@ -109,16 +97,18 @@ describe("readiness message variants", () => {
 			vscode.commands.registerCommand.mock.calls as unknown as Array<[string, () => Promise<void>]>
 		).find(([name]) => name === "qnsi.showReadiness")?.[1] as () => Promise<void>;
 
-		sdk.cryptoInventory.getReadinessScore.mockResolvedValueOnce({ score: 88, label: "strong" });
+		sdk.cryptoInventory.getReadinessScore.mockResolvedValueOnce({
+			readiness: { overallScore: 88, totalAssets: 10, pqcAssets: 9 },
+		});
 		await showReadiness();
 		expect(vscode.window.showInformationMessage).toHaveBeenCalledWith(
-			"QNSI PQC readiness: 88 - strong",
+			"QNSI PQC readiness: 88 - 9 of 10 inventoried assets use post-quantum cryptography",
 		);
 
-		sdk.cryptoInventory.getReadinessScore.mockResolvedValueOnce({ label: "unknown state" });
+		sdk.cryptoInventory.getReadinessScore.mockResolvedValueOnce({});
 		await showReadiness();
 		expect(vscode.window.showInformationMessage).toHaveBeenCalledWith(
-			"QNSI PQC readiness: n/a - unknown state",
+			"QNSI PQC readiness: n/a - asset counts unavailable",
 		);
 	});
 
@@ -248,5 +238,26 @@ describe("detector flag handling", () => {
 			reason: "fixture",
 		} as Parameters<typeof detectInText>[1] extends readonly (infer R)[] | undefined ? R : never;
 		expect(detectInText("ABC abc", [rule])).toHaveLength(2);
+	});
+});
+
+describe("algorithm standard status", () => {
+	it.each([
+		["ML-KEM-768", "FIPS 203"],
+		["ML-DSA-65", "FIPS 204"],
+		["SLH-DSA-SHA2-128f", "FIPS 205"],
+		["FN-DSA-512", "not yet published"],
+		["HQC-128", "not a finalized NIST standard"],
+		["MAYO-2", "not a finalized NIST standard"],
+	])("describes %s without overstating it", (name, text) => {
+		expect(standardStatus(name)).toContain(text);
+	});
+});
+
+describe("starting without a key", () => {
+	it("does not prompt for sign-in or call the service", async () => {
+		await activate(context("") as never);
+		expect(sdk.kms.listKeys).not.toHaveBeenCalled();
+		expect(vscode.window.showWarningMessage).not.toHaveBeenCalled();
 	});
 });

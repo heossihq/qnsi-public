@@ -16,8 +16,8 @@ pnpm add @heossihq/qnsi-crypto-inventory-sdk
 import { CryptoInventoryClient } from "@heossihq/qnsi-crypto-inventory-sdk";
 
 const inventory = new CryptoInventoryClient({
-  baseUrl: "https://api.qnsi.heossi.com",
-  apiKey: "YOUR_API_KEY",
+	baseUrl: "https://api.qnsi.heossi.com",
+	apiKey: "YOUR_API_KEY",
 });
 
 const assets = await inventory.listAssets({ tenantId: "your-tenant-id", limit: 50 });
@@ -33,7 +33,7 @@ const migration = await inventory.getPqcMigrationStatus("your-tenant-id");
 
 ## Requirements
 
-- Node.js >= 24.18.0 (`engines` in `package.json`; QNSI monorepo baseline)
+- Node.js >= 26.13.1 (`engines` in `package.json`; QNSI monorepo baseline)
 - A QNSI account and API key - [sign up free](https://cloud.qnsi.heossi.com/auth) with GitHub, Google, or email
 
 ## License

@@ -43,8 +43,7 @@ const EXTENDED_ALGORITHMS: readonly PqcAlgorithm[] = [
 	"sntrup761",
 	// MAYO
 	"mayo-1",
-	// CROSS
-	"cross-rsdp-128-fast",
+	// CROSS removed by HEOSSI product decision (2026-11-04); see provider.ts.
 	// UOV
 	"ov-Is",
 	// SNOVA
@@ -77,7 +76,6 @@ const SIGNATURE_ALGORITHMS = new Set<PqcAlgorithm>([
 	"sphincs-sha2-128f-simple",
 	"sphincs-sha2-256f-simple",
 	"mayo-1",
-	"cross-rsdp-128-fast",
 	"ov-Is",
 	"snova-24-5-4",
 ]);

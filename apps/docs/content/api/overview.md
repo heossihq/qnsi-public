@@ -1,12 +1,16 @@
 ---
+
+description: "QNSI API overview: authentication, base URLs, request conventions, versioning and the error model across every endpoint."
 title: API Overview
 version: 0.0.6
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
-  - /apps/edge-gateway/src/config/env.ts
-  - /packages/security/src/tenant-crypto-policy-client.ts
+
+- /apps/edge-gateway/src/config/env.ts
+- /packages/security/src/tenant-crypto-policy-client.ts
+
 ---
 
 # API Overview
@@ -15,9 +19,9 @@ QNSI exposes RESTful APIs for all platform capabilities. All cryptographic opera
 
 ## Base URL
 
-| Environment | Base URL |
-|-------------|----------|
-| Production | `https://api.qnsi.heossi.com` |
+| Environment | Base URL                      |
+| ----------- | ----------------------------- |
+| Production  | `https://api.qnsi.heossi.com` |
 
 Staging endpoints (if available) are provided separately per deployment.
 
@@ -25,20 +29,20 @@ Staging endpoints (if available) are provided separately per deployment.
 
 From `apps/*/src/config/env.ts`:
 
-| Service | Port | Path Prefix | Crypto Policy Integration |
-|---------|------|-------------|---------------------------|
-| edge-gateway | 8107 | `/` (entry point) | ✅ Request logging signatures |
-| auth-service | 8081 | `/auth` | ✅ JWT signing with PQC |
-| kms-service | 8095 | `/kms/v1` | ✅ Key generation algorithms |
-| vault-service | 8090 | `/vault/v1` | ✅ Secret encryption |
-| storage-service | 8092 | `/storage/v1` | ✅ File encryption |
-| audit-service | 8103 | `/audit/v1` | ✅ Audit log signing |
-| search-service | 8101 | `/search/v1` | ✅ Search index encryption |
-| tenant-service | 8108 | `/tenant/v1` | ✅ Tenant metadata signing |
-| crypto-inventory-service | 8115 | `/crypto/v1` | ✅ Asset metadata signing |
-| access-control-service | 8102 | `/access/v1` | ✅ Capability token signing |
-| security-monitoring-service | 8104 | `/security/v1` | ✅ Detection signature verification |
-| observability-service | 8105 | `/observability/v1` | ✅ Metrics signing |
+| Service                     | Port | Path Prefix         | Crypto Policy Integration           |
+| --------------------------- | ---- | ------------------- | ----------------------------------- |
+| edge-gateway                | 8107 | `/` (entry point)   | ✅ Request logging signatures       |
+| auth-service                | 8081 | `/auth`             | ✅ JWT signing with PQC             |
+| kms-service                 | 8095 | `/kms/v1`           | ✅ Key generation algorithms        |
+| vault-service               | 8090 | `/vault/v1`         | ✅ Secret encryption                |
+| storage-service             | 8092 | `/storage/v1`       | ✅ File encryption                  |
+| audit-service               | 8103 | `/audit/v1`         | ✅ Audit log signing                |
+| search-service              | 8101 | `/search/v1`        | ✅ Search index encryption          |
+| tenant-service              | 8108 | `/tenant/v1`        | ✅ Tenant metadata signing          |
+| crypto-inventory-service    | 8115 | `/crypto/v1`        | ✅ Asset metadata signing           |
+| access-control-service      | 8102 | `/access/v1`        | ✅ Capability token signing         |
+| security-monitoring-service | 8104 | `/security/v1`      | ✅ Detection signature verification |
+| observability-service       | 8105 | `/observability/v1` | ✅ Metrics signing                  |
 
 In production, clients should treat **edge-gateway** as the single entrypoint.
 
@@ -80,21 +84,25 @@ POST /tenant/v1/tenants/{tenantId}/crypto-policy-v1/rollback
 ### Algorithm Selection
 
 Services automatically select algorithms based on:
+
 1. Tenant's billing tier (default crypto policy)
 2. Custom algorithm allowlists/forbidden lists
 3. Crypto policy add-ons purchased by tenant
 
 **Policy Tiers (v0):**
-- `default`: Balanced performance (Kyber-768, Dilithium-3)
-- `strict`: Enhanced security (Kyber-768/1024, Dilithium-3/5, Falcon-1024)
-- `maximum`: Maximum security (Kyber-1024, Dilithium-5, Falcon-1024, SPHINCS+)
-- `government`: Government compliance (Kyber-1024, Dilithium-5, SPHINCS+)
+
+- `default`: Balanced performance (ML-KEM-768, ML-DSA-65)
+- `strict`: Enhanced security (ML-KEM-768/1024, ML-DSA-65/87, FN-DSA-1024)
+- `maximum`: Maximum security (ML-KEM-1024, ML-DSA-87, FN-DSA-1024, SLH-DSA)
+- `government`: Government compliance (ML-KEM-1024, ML-DSA-87, SLH-DSA)
 
 **Policy Profiles + Tiers (v1):**
+
 - Profiles: `gov-high-assurance`, `defense-long-life-data`, `financial-hybrid-pqc`, `research-eval`
 - Tiers: `TIER1_APPROVED`, `TIER2_HIGH_ASSURANCE`, `TIER3_DIVERSITY`, `TIER4_EXPERIMENTAL`, `TIER0_LEGACY`
 
 **Algorithm Naming:**
+
 - Internal names: `kyber-768`, `dilithium-3`, `falcon-1024`, `sphincs-shake-256f-simple`
 - NIST names: `ML-KEM-768`, `ML-DSA-65`, `FN-DSA-1024`, `SLH-DSA-SHAKE-256f`
 
@@ -110,6 +118,7 @@ GET /platform/v1/crypto/policy
 ## Request format
 
 All requests use JSON:
+
 ```
 Content-Type: application/json
 ```
@@ -119,6 +128,7 @@ Content-Type: application/json
 Response bodies are service-specific.
 
 Error responses:
+
 ```json
 {
   "statusCode": 400,
@@ -131,12 +141,14 @@ Error responses:
 ## OpenAPI specification
 
 Machine-readable API spec available at:
+
 ```
 GET /openapi.json
 GET /v1/openapi.json
 ```
 
 Swagger UI is available at:
+
 ```
 GET /explorer
 ```

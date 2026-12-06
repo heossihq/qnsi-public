@@ -1,11 +1,14 @@
 ---
+
 title: Billing SDK (qnsi.billing)
 version: 0.2.6
 last_updated: 2026-04-30
 copyright: © 2025 HEOSSI. All rights reserved.
 license: Apache-2.0
 source_files:
-  - /packages/billing-sdk/src/index.ts
+
+- /packages/billing-sdk/src/index.ts
+
 ---
 
 > **Note** - As of 2026-04-30, the per-service `@heossihq/qnsi-billing-sdk` package is consolidated into the unified `@heossihq/qnsi` SDK (one package per language). New integrations should use:
@@ -17,7 +20,6 @@ source_files:
 > ```
 >
 > See [SDK overview](../sdk/) for the consolidated package. The per-service shapes documented below remain accurate at the wire level (REST/gRPC) and are kept for reference.
-
 
 # Billing SDK (`qnsi.billing`)
 
@@ -281,24 +283,29 @@ const history = await billing.getCreditHistory({
 ## Key APIs
 
 ### Usage Metering
+
 - `BillingClient.ingestMeters(request)` - Batch ingest usage meters
 
 ### Invoice Management
+
 - `BillingClient.createInvoice(request)` - Create invoice from line items
 - `BillingClient.listInvoices(tenantId, options?)` - List tenant invoices
 
 ### Revenue Analytics
+
 - `BillingClient.getRevenueByTenant(request?)` - Revenue breakdown by tenant
 - `BillingClient.getRevenueByService(request?)` - Revenue breakdown by service
 - `BillingClient.getRevenueSummary(request?)` - Revenue summary with trends
 - `BillingClient.getMRRMetrics(request?)` - Monthly recurring revenue metrics
 
 ### Usage Forecasting
+
 - `BillingClient.getUsageForecast(request?)` - Predict usage trends
 - `BillingClient.getBillingForecast(request?)` - Predict billing amounts
 - `BillingClient.getCapacityForecast(request?)` - Capacity planning forecasts
 
 ### Dunning
+
 - `BillingClient.configureDunning(request)` - Configure recovery schedule
 - `BillingClient.retryPayment(request)` - Retry failed payment
 - `BillingClient.resolveDunning(request)` - Resolve dunning case
@@ -306,6 +313,7 @@ const history = await billing.getCreditHistory({
 - `BillingClient.getDunningMetrics(request?)` - Get recovery metrics
 
 ### Credits
+
 - `BillingClient.createCredit(request)` - Create a credit
 - `BillingClient.getCreditBalance(tenantId)` - Get available credits
 - `BillingClient.applyCredit(request)` - Apply credit to invoice
@@ -314,6 +322,7 @@ const history = await billing.getCreditHistory({
 - `BillingClient.getCreditHistory(request)` - Get credit transactions
 
 ### Types
+
 - `Meter` - Usage meter with security envelope
 - `Invoice` - Invoice with line items and totals
 - `RevenueSummary` - Revenue analytics data

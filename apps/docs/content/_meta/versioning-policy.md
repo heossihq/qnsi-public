@@ -1,9 +1,12 @@
 ---
+
+description: "How QNSI versions APIs, documentation and deprecation windows, and what a version change means for integrations."
 title: Versioning Policy
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # Versioning Policy
 
 QNSI APIs use path-based versioning (e.g., `/v1/`).

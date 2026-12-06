@@ -1,11 +1,14 @@
 ---
+
 title: Vault SDK (qnsi.vault)
 version: 0.3.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 license: Apache-2.0
 source_files:
-  - /packages/vault-sdk/src/index.ts
+
+- /packages/vault-sdk/src/index.ts
+
 ---
 
 > **Note** - As of 2026-04-30, the per-service `@heossihq/qnsi-vault-sdk` package is consolidated into the unified `@heossihq/qnsi` SDK (one package per language). New integrations should use:
@@ -17,7 +20,6 @@ source_files:
 > ```
 >
 > See [SDK overview](../sdk/) for the consolidated package. The per-service shapes documented below remain accurate at the wire level (REST/gRPC) and are kept for reference.
-
 
 # Vault SDK (`qnsi.vault`)
 
@@ -126,9 +128,9 @@ const config = await vault.createDynamicSecretConfig({
 		usernameTemplate: "readonly_{{timestamp}}_{{random}}",
 		creationStatements: [
 			"CREATE ROLE \"{{name}}\" WITH LOGIN PASSWORD '{{password}}' VALID UNTIL '{{expiration}}'",
-			"GRANT SELECT ON ALL TABLES IN SCHEMA public TO \"{{name}}\"",
+			'GRANT SELECT ON ALL TABLES IN SCHEMA public TO "{{name}}"',
 		],
-		revocationStatements: ["DROP ROLE IF EXISTS \"{{name}}\""],
+		revocationStatements: ['DROP ROLE IF EXISTS "{{name}}"'],
 	},
 });
 ```
@@ -179,41 +181,9 @@ console.log(stats);
 
 ## Secret Leakage Detection
 
-Monitor for leaked secrets across public repositories, paste sites, dark web, and threat intelligence feeds. Automatically detect and respond to secret exposure.
-
-### Create a Leakage Detection Policy
-
-```ts
-const policy = await vault.createLeakagePolicy({
-	name: "production-secrets-monitor",
-	description: "Monitor production API keys and database credentials",
-	enabled: true,
-	scanTargets: {
-		secretTypes: ["api_key", "password", "connection_string"],
-		secretTags: { environment: "production" },
-	},
-	scanSources: ["github", "gitlab", "pastebin", "dark_web"],
-	threatFeeds: [
-		{ provider: "have_i_been_pwned", enabled: true },
-		{ provider: "spycloud", enabled: true },
-	],
-	alerting: {
-		enabled: true,
-		minSeverity: "medium",
-		webhookUrl: "https://alerts.example.com/webhook",
-		emailRecipients: ["security@example.com"],
-		slackChannel: "#security-alerts",
-	},
-	autoRemediation: {
-		enabled: true,
-		actions: ["rotate_secret", "notify_owner", "create_incident"],
-		requireApproval: true,
-	},
-	scanSchedule: {
-		intervalMinutes: 60,
-	},
-});
-```
+QNSI records leaked-secret incidents that your own scanners or people report, and tracks the
+response. QNSI does not scan repositories, paste sites, the dark web or threat feeds, a stored
+policy is a record that nothing runs, and `triggerLeakageScan` answers `501`.
 
 ### List Policies
 
@@ -432,7 +402,7 @@ console.log(stats);
 
 ## PQC Algorithm Information
 
-The Vault SDK exports the NIST name mapping covering all PQC families supported by QNSI: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), FN-DSA (FIPS 206 draft), BIKE, Classic McEliece, FrodoKEM, NTRU, NTRU-Prime, MAYO, CROSS, UOV, and SNOVA.
+The Vault SDK exports the NIST name mapping covering all PQC families supported by QNSI: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), FN-DSA (FIPS 206, not yet published), BIKE, Classic McEliece, FrodoKEM, NTRU, NTRU-Prime, MAYO, UOV, and SNOVA.
 
 ```ts
 import { toNistAlgorithmName, ALGORITHM_TO_NIST } from "@heossihq/qnsi";
@@ -440,7 +410,7 @@ import { toNistAlgorithmName, ALGORITHM_TO_NIST } from "@heossihq/qnsi";
 // Convert internal to NIST name
 const nistName = toNistAlgorithmName("kyber-768"); // "ML-KEM-768"
 
-// Full mapping covers all 90 PQC algorithms. Representative entries:
+// Full mapping covers all 72 PQC algorithms. Representative entries:
 console.log(ALGORITHM_TO_NIST);
 // {
 //   "kyber-512": "ML-KEM-512",        // FIPS 203
@@ -451,18 +421,18 @@ console.log(ALGORITHM_TO_NIST);
 //   "dilithium-5": "ML-DSA-87",
 //   "sphincs-sha2-128f-simple": "SLH-DSA-SHA2-128f",  // FIPS 205
 //   "sphincs-shake-256f-simple": "SLH-DSA-SHAKE-256f",
-//   "falcon-512": "FN-DSA-512",       // FIPS 206 (draft)
+//   "falcon-512": "FN-DSA-512",       // FIPS 206 (not yet published)
 //   "falcon-1024": "FN-DSA-1024",
 //   "bike-l1": "BIKE-L1",             // NIST Round 4
-//   "mceliece-348864": "Classic-McEliece-348864",  // ISO standard
+//   "mceliece-348864": "Classic-McEliece-348864",  // ISO/IEC 18033-2 Amd 2:2026
 //   "frodokem-640-aes": "FrodoKEM-640-AES",        // ISO standard
 //   "ntru-hps-2048-509": "NTRU-HPS-2048-509",      // liboqs 0.15
 //   "sntrup761": "sntrup761",          // NTRU-Prime
 //   "mayo-1": "MAYO-1",               // NIST Additional Signatures
-//   "cross-rsdp-128-balanced": "CROSS-RSDP-128-balanced",
+//   // CROSS removed by HEOSSI product decision (2026-11-04)
 //   "ov-Is": "UOV-Is",
 //   "snova-24-5-4": "SNOVA-24-5-4",
-//   ... // 90 algorithms total
+//   ... // 72 algorithms total
 // }
 ```
 
@@ -488,6 +458,7 @@ try {
 ## Key APIs
 
 ### Secret Management
+
 - `VaultClient.createSecret(request)` - Returns PQC metadata
 - `VaultClient.getSecret(id, options?)` - Get latest version
 - `VaultClient.getSecretVersion(id, version)` - Get specific version
@@ -495,6 +466,7 @@ try {
 - `VaultClient.deleteSecret(id, tenantId)` - Soft delete
 
 ### Dynamic Secrets
+
 - `VaultClient.createDynamicSecretConfig(config)` - Create dynamic secret configuration
 - `VaultClient.listDynamicSecretConfigs(options?)` - List configurations
 - `VaultClient.requestCredentials(configId, request?)` - Request ephemeral credentials
@@ -504,6 +476,7 @@ try {
 - `VaultClient.getDynamicSecretStats(options?)` - Get usage statistics
 
 ### Secret Leakage Detection
+
 - `VaultClient.createLeakagePolicy(policy)` - Create detection policy
 - `VaultClient.listLeakagePolicies(options?)` - List policies
 - `VaultClient.reportLeakageIncident(incident)` - Report a leak
@@ -513,6 +486,7 @@ try {
 - `VaultClient.getLeakageStats(options?)` - Get detection statistics
 
 ### Versioned Secrets
+
 - `VaultClient.createSecretVersion(request)` - Create new version
 - `VaultClient.listSecretVersions(secretId, options?)` - List version history
 - `VaultClient.getSecretVersionDetails(secretId, version, options?)` - Get version details
@@ -523,10 +497,12 @@ try {
 - `VaultClient.getVersionedSecretsStats(options?)` - Get version statistics
 
 ### Utilities
+
 - `toNistAlgorithmName(algorithm)` - Convert internal to NIST name
 - `ALGORITHM_TO_NIST` - Algorithm name mapping
 
 ### Types
+
 - `Secret` - Secret with envelope and PQC metadata
 - `VaultSecretPqcMetadata` - PQC encryption details
 - `RotationPolicy` - Rotation configuration

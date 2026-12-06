@@ -132,6 +132,7 @@ func (c *ServiceClient) SessionDo(ctx context.Context, method, path string, body
 	if err != nil {
 		return nil, fmt.Errorf("qnsp: build request: %w", err)
 	}
+	req.Header.Set("user-agent", UserAgent())
 	if bearer != "" {
 		req.Header.Set("authorization", "Bearer "+bearer)
 	}

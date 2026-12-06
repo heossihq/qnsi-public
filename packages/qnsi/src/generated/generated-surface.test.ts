@@ -45,30 +45,36 @@ describe("generated customer surface clients", () => {
 		);
 	});
 
-	it("tags exactly the reviewed INTERNAL_ONLY_ROUTES methods as @internal operator-only", () => {
-		const internalOnly: string[] = [];
-		let documented = 0;
-		for (const service of new Set(QNSI_OPERATIONS.map((operation) => operation.service))) {
-			const source = readFileSync(new URL(`./${service}-client.ts`, import.meta.url), "utf8");
-			for (const match of source.matchAll(/\/\*\*([\s\S]*?)\*\/\s*async (\w+)\(/g)) {
-				const [, jsdoc = "", method = ""] = match;
-				documented += 1;
-				if (!jsdoc.includes("@internal")) {
-					expect(jsdoc, `${service}.${method}`).not.toContain("allow-listed QNSI operator");
-					continue;
-				}
-				expect(jsdoc, `${service}.${method}`).toContain(
-					"Server rejects every caller that is not an allow-listed QNSI operator.",
-				);
-				internalOnly.push(`${service}.${method}`);
-			}
+	it("publishes customer routes only: every operation's manifest audience is customer", () => {
+		const audiences = new Map<string, string>();
+		for (const descriptor of SERVICE_PROXY_DESCRIPTORS) {
+			if (descriptor.manifestDirectory === null) continue;
+			const manifest = JSON.parse(
+				readFileSync(
+					new URL(
+						`../../../../apps/${descriptor.manifestDirectory}/service.manifest.json`,
+						import.meta.url,
+					),
+					"utf8",
+				),
+			) as { serviceName: string; routes: { method: string; path: string; audience: string }[] };
+			for (const route of manifest.routes)
+				audiences.set(`${manifest.serviceName} ${route.method} ${route.path}`, route.audience);
 		}
-		expect(documented).toBe(QNSI_OPERATIONS.length);
-		expect(internalOnly.sort()).toEqual([
+		for (const operation of QNSI_OPERATIONS)
+			expect(
+				audiences.get(`${operation.service} ${operation.method} ${operation.manifestPath}`),
+				operation.id,
+			).toBe("customer");
+		// The four operator-only methods once shipped as @internal are no longer published at all.
+		const ids = new Set(QNSI_OPERATIONS.map((operation) => operation.id));
+		for (const removed of [
 			"kms-service.deleteInternalTenantTenantId",
+			"kms-service.postCaSigningKeysRebind",
 			"kms-service.postDesignatedGrantsEnrollments",
 			"kms-service.postDesignatedGrantsKeys",
-		]);
+		])
+			expect(ids.has(removed), removed).toBe(false);
 	});
 
 	it("delegates every generated route through its declared edge method and path", async () => {

@@ -1,9 +1,11 @@
 ---
+
 title: SDK Compatibility
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # SDK Compatibility
 
 Version compatibility between SDKs and APIs.
@@ -11,6 +13,7 @@ Version compatibility between SDKs and APIs.
 ## SDK versioning
 
 SDKs follow semantic versioning:
+
 - Major: Breaking changes
 - Minor: New features, backward compatible
 - Patch: Bug fixes
@@ -23,7 +26,8 @@ Newer API versions are not shipped in this repo.
 ## Runtime requirements
 
 ### Node.js SDK
-TypeScript SDKs in this repo target Node.js 24.18.0.
+
+TypeScript SDKs in this repo target Node.js 26.13.1.
 
 ## Deprecation policy
 
@@ -36,6 +40,7 @@ Check release notes per package.
 ## Testing compatibility
 
 SDKs tested against:
+
 - Latest API version
 - Previous API version
 - All supported runtimes

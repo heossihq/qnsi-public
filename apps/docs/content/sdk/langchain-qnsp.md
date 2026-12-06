@@ -1,13 +1,16 @@
 ---
+
 title: LangChain Integration (@heossihq/qnsi/langchain)
-version: 0.6.0
-last_updated: 2026-07-20
+version: 0.7.0
+last_updated: 2026-11-03
 copyright: © 2025-2026 HEOSSI. All rights reserved.
 license: Apache-2.0
 source_files:
-  - /packages/qnsi/package.json
-  - /packages/qnsi/src/langchain/index.ts
-  - /packages/qnsi/src/langchain/toolkit.ts
+
+- /packages/qnsi/package.json
+- /packages/qnsi/src/langchain/index.ts
+- /packages/qnsi/src/langchain/toolkit.ts
+
 ---
 
 # LangChain Integration (`@heossihq/qnsi/langchain`)

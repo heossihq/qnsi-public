@@ -57,6 +57,8 @@ def _package_version() -> str:
 
 
 SDK_VERSION = _package_version()
+# Identifies the SDK on every request it sends (httpx would send "python-httpx/<v>").
+USER_AGENT = f"qnsi-python/{SDK_VERSION}"
 
 
 @dataclass(frozen=True)
@@ -94,7 +96,9 @@ class ApiKeyActivation:
         self._api_key = api_key
         self._base_url = base_url.rstrip("/")
         self._timeout = timeout
-        self._http = http_client or httpx.Client(timeout=timeout)
+        self._http = http_client or httpx.Client(
+            timeout=timeout, headers={"user-agent": USER_AGENT}
+        )
         self._owned_http_client = http_client is None
         self._cached: ActivationResult | None = None
         self._lock = RLock()

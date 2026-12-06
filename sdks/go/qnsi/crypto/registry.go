@@ -92,24 +92,12 @@ var sigCandidates = map[string][]string{
 	"MAYO-3": {"MAYO-3"},
 	"MAYO-5": {"MAYO-5"},
 
-	"cross-rsdp-128-balanced":  {"cross-rsdp-128-balanced"},
-	"cross-rsdp-128-fast":      {"cross-rsdp-128-fast"},
-	"cross-rsdp-128-small":     {"cross-rsdp-128-small"},
-	"cross-rsdp-192-balanced":  {"cross-rsdp-192-balanced"},
-	"cross-rsdp-192-fast":      {"cross-rsdp-192-fast"},
-	"cross-rsdp-192-small":     {"cross-rsdp-192-small"},
-	"cross-rsdp-256-balanced":  {"cross-rsdp-256-balanced"},
-	"cross-rsdp-256-fast":      {"cross-rsdp-256-fast"},
-	"cross-rsdp-256-small":     {"cross-rsdp-256-small"},
-	"cross-rsdpg-128-balanced": {"cross-rsdpg-128-balanced"},
-	"cross-rsdpg-128-fast":     {"cross-rsdpg-128-fast"},
-	"cross-rsdpg-128-small":    {"cross-rsdpg-128-small"},
-	"cross-rsdpg-192-balanced": {"cross-rsdpg-192-balanced"},
-	"cross-rsdpg-192-fast":     {"cross-rsdpg-192-fast"},
-	"cross-rsdpg-192-small":    {"cross-rsdpg-192-small"},
-	"cross-rsdpg-256-balanced": {"cross-rsdpg-256-balanced"},
-	"cross-rsdpg-256-fast":     {"cross-rsdpg-256-fast"},
-	"cross-rsdpg-256-small":    {"cross-rsdpg-256-small"},
+	// CROSS (cross-rsdp-*/cross-rsdpg-*) removed from QNSI 2026-11-05: HEOSSI
+	// product decision to drop the family outright across every surface. CROSS
+	// names are no longer registered, so SupportedSignatures() omits them and
+	// resolving one returns "unknown" (fail closed). See
+	// docs/architecture/qnsi-crypto-engine-cavp-cmvp.md and the cryptography
+	// package algorithm-lifecycle.ts for the recorded rationale.
 }
 
 // SupportedKEMs returns the canonical QNSP KEM names this binding knows

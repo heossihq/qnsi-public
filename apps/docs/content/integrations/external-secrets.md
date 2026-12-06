@@ -1,9 +1,11 @@
 ---
+
 title: External Secrets Operator
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # External Secrets Operator
 
 Integrate QNSI with External Secrets Operator.
@@ -11,6 +13,7 @@ Integrate QNSI with External Secrets Operator.
 ## Prerequisites
 
 Install External Secrets Operator:
+
 ```bash
 helm repo add external-secrets https://charts.external-secrets.io
 helm install external-secrets external-secrets/external-secrets \
@@ -21,6 +24,7 @@ helm install external-secrets external-secrets/external-secrets \
 ## Configuration
 
 ### ClusterSecretStore
+
 ```yaml
 apiVersion: external-secrets.io/v1beta1
 kind: ClusterSecretStore
@@ -43,6 +47,7 @@ spec:
 ```
 
 ### Credentials secret
+
 ```yaml
 apiVersion: v1
 kind: Secret
@@ -56,6 +61,7 @@ stringData:
 ## Usage
 
 ### ExternalSecret
+
 ```yaml
 apiVersion: external-secrets.io/v1beta1
 kind: ExternalSecret

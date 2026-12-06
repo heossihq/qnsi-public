@@ -18,7 +18,6 @@ The repo's `build.gradle.kts` (`maven-publish` + `signing`) produces correctly
 **signed** artifacts via `publishToMavenLocal`. The Central Portal upload was
 done **manually** (the vanniktech plugin requires Kotlin ≥ 2.2; this SDK is on
 2.0.21), via a signed bundle:
-
 1. `set -a; . ./.env; set +a` then export the armored key:
    `export SIGNING_KEY="$(gpg --armor --pinentry-mode loopback --passphrase "$SIGNING_PASSWORD" --export-secret-keys "$SIGNING_KEY_ID")"`
 2. `cd sdks/jvm && ./gradlew publishToMavenLocal` → signed artifacts + `.asc` in `~/.m2`.

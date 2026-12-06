@@ -8,12 +8,12 @@ Canonical event contracts and envelope schemas for messaging inside the Quantum-
 import { eventEnvelopeSchema, createEventEnvelope } from "@heossihq/qnsi-events";
 
 const envelope = createEventEnvelope({
-  topic: "auth.user.created",
-  payload: { userId: "123" },
-  metadata: {
-    correlationId: "abc-123",
-    causationId: "root"
-  }
+	topic: "auth.user.created",
+	payload: { userId: "123" },
+	metadata: {
+		correlationId: "abc-123",
+		causationId: "root",
+	},
 });
 
 const parsed = eventEnvelopeSchema.parse(envelope);

@@ -128,7 +128,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionVertical[] = [
 				framework: "SOC 2 Type II",
 				anchor: "soc2",
 				relevance:
-					"Common Criteria CC6 (Logical Access) and CC7 (System Operations) - RBAC, tenant isolation, real-time control evaluation.",
+					"SOC 2 (AICPA) criteria CC6 (Logical Access) and CC7 (System Operations) - RBAC, tenant isolation, real-time control evaluation.",
 			},
 		],
 		qnsiPatterns: [
@@ -223,13 +223,13 @@ export const SOLUTIONS_CATALOG: readonly SolutionVertical[] = [
 				framework: "CNSA 2.0",
 				anchor: "",
 				relevance:
-					"NSA mandate to transition NSS to ML-KEM, ML-DSA, SLH-DSA by 2030-2033. Government tier locks QNSI to exactly the CNSA 2.0 algorithm subset.",
+					"NSA mandate to transition NSS to ML-KEM-1024, ML-DSA-87 and LMS/XMSS (firmware signing) by 2030-2033. QNSI's Government tier allows only FIPS-final category 5 algorithms; it also permits SLH-DSA-256f, which CNSA 2.0 excludes.",
 			},
 			{
 				framework: "FIPS 140-3",
 				anchor: "",
 				relevance:
-					"Module-level validation roadmap; QNSI architecturally targets FIPS 140-3 via NIST CAVP algorithm validation (in progress with NIST CAVP).",
+					"No plans to pursue module validation as of now. Algorithm conformance is published as reproducible ACVP vector results at /verify/conformance. If a client requires validation, we will consider it at that stage.",
 			},
 			{
 				framework: "NIST SP 800-208",
@@ -416,7 +416,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionVertical[] = [
 			{
 				title: "Adversarial-state harvest of inter-agency traffic",
 				description:
-					"Diplomatic cables and inter-agency briefings captured in transit today have ongoing value as historical intelligence. A proven PQC or hybrid transport deployment can reduce that exposure; QNSI production negotiation requires observed evidence.",
+					"Diplomatic cables and inter-agency briefings captured in transit today have ongoing value as historical intelligence. A proven PQC or hybrid transport deployment can reduce that exposure; QNSI's own public TLS edge was measured on 2026-11-05 negotiating the hybrid group X25519MLKEM768 (RFC 10024), while internal and third-party legs still require their own observed evidence.",
 			},
 		],
 		compliance: [
@@ -435,7 +435,8 @@ export const SOLUTIONS_CATALOG: readonly SolutionVertical[] = [
 			{
 				framework: "FIPS 140-3",
 				anchor: "",
-				relevance: "Module-level validation roadmap; CAVP algorithm validation in progress.",
+				relevance:
+					"No module validation is held today. Algorithm conformance is published as reproducible ACVP vector results; module validation is a later step.",
 			},
 			{
 				framework: "ISO/IEC 27001:2022",
@@ -741,7 +742,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionVertical[] = [
 				framework: "SOC 2 Type II",
 				anchor: "soc2",
 				relevance:
-					"Service organizations holding insurance/asset records - Common Criteria CC6 + CC7.",
+					"Service organizations holding insurance/asset records - SOC 2 (AICPA) criteria CC6 + CC7.",
 			},
 		],
 		qnsiPatterns: [
@@ -819,7 +820,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionVertical[] = [
 				framework: "SOC 2 Type II",
 				anchor: "soc2",
 				relevance:
-					"The default audit demanded by enterprise SaaS buyers - QNSI gives Common Criteria CC6 and CC7 evidence.",
+					"The default audit demanded by enterprise SaaS buyers - QNSI gives SOC 2 (AICPA) CC6 and CC7 evidence.",
 			},
 			{
 				framework: "ISO/IEC 27001:2022",
@@ -1017,7 +1018,8 @@ export const SOLUTIONS_CATALOG: readonly SolutionVertical[] = [
 			{
 				framework: "SOC 2 Type II",
 				anchor: "soc2",
-				relevance: "Common Criteria CC6 + CC7 for tenant isolation and operational integrity.",
+				relevance:
+					"SOC 2 (AICPA) criteria CC6 + CC7 for tenant isolation and operational integrity.",
 			},
 			{
 				framework: "GDPR",

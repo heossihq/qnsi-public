@@ -1,9 +1,11 @@
 ---
+
 title: Migration Journey to QNSI
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2026 HEOSSI. All rights reserved.
 ---
+
 # Migration Journey to QNSI
 
 QNSI is not just a reporting layer on top of your existing cryptography estate. The target operating model is that production trust dependencies are consumed from QNSI and continuously validated by QNSI.

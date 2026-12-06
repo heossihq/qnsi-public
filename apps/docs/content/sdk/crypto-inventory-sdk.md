@@ -1,11 +1,14 @@
 ---
+
 title: Crypto Inventory SDK (qnsi.cryptoInventory)
 version: 0.3.6
 last_updated: 2026-07-20
 copyright: © 2025 HEOSSI. All rights reserved.
 license: Apache-2.0
 source_files:
-  - /packages/crypto-inventory-sdk/src/index.ts
+
+- /packages/crypto-inventory-sdk/src/index.ts
+
 ---
 
 > **Note** - As of 2026-04-30, the per-service `@heossihq/qnsi-crypto-inventory-sdk` package is consolidated into the unified `@heossihq/qnsi` SDK (one package per language). New integrations should use:
@@ -17,7 +20,6 @@ source_files:
 > ```
 >
 > See [SDK overview](../sdk/) for the consolidated package. The per-service shapes documented below remain accurate at the wire level (REST/gRPC) and are kept for reference.
-
 
 # Crypto Inventory SDK (`qnsi.cryptoInventory`)
 
@@ -185,7 +187,7 @@ await inventory.deleteAsset("<asset_uuid>");
 
 ## PQC Algorithm Information
 
-The Crypto Inventory SDK exports the NIST name mapping covering all PQC families supported by QNSI: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), FN-DSA (FIPS 206 draft), BIKE, Classic McEliece, FrodoKEM, NTRU, NTRU-Prime, MAYO, CROSS, UOV, and SNOVA.
+The Crypto Inventory SDK exports the NIST name mapping covering all PQC families supported by QNSI: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), FN-DSA (FIPS 206, not yet published), BIKE, Classic McEliece, FrodoKEM, NTRU, NTRU-Prime, MAYO, UOV, and SNOVA.
 
 ```ts
 import { toNistAlgorithmName, ALGORITHM_TO_NIST } from "@heossihq/qnsi";
@@ -193,7 +195,7 @@ import { toNistAlgorithmName, ALGORITHM_TO_NIST } from "@heossihq/qnsi";
 // Convert internal to NIST name
 const nistName = toNistAlgorithmName("kyber-768"); // "ML-KEM-768"
 
-// Full mapping covers all 90 PQC algorithms. Representative entries:
+// Full mapping covers all 72 PQC algorithms. Representative entries:
 console.log(ALGORITHM_TO_NIST);
 // {
 //   "kyber-512": "ML-KEM-512",        // FIPS 203
@@ -203,17 +205,17 @@ console.log(ALGORITHM_TO_NIST);
 //   "dilithium-3": "ML-DSA-65",
 //   "dilithium-5": "ML-DSA-87",
 //   "sphincs-sha2-128f-simple": "SLH-DSA-SHA2-128f",  // FIPS 205
-//   "falcon-512": "FN-DSA-512",       // FIPS 206 (draft)
+//   "falcon-512": "FN-DSA-512",       // FIPS 206 (not yet published)
 //   "bike-l1": "BIKE-L1",             // NIST Round 4
-//   "mceliece-348864": "Classic-McEliece-348864",  // ISO standard
+//   "mceliece-348864": "Classic-McEliece-348864",  // ISO/IEC 18033-2 Amd 2:2026
 //   "frodokem-640-aes": "FrodoKEM-640-AES",        // ISO standard
 //   "ntru-hps-2048-509": "NTRU-HPS-2048-509",      // liboqs 0.15
 //   "sntrup761": "sntrup761",          // NTRU-Prime
 //   "mayo-1": "MAYO-1",               // NIST Additional Signatures
-//   "cross-rsdp-128-balanced": "CROSS-RSDP-128-balanced",
+//   // CROSS removed by HEOSSI product decision (2026-11-04)
 //   "ov-Is": "UOV-Is",
 //   "snova-24-5-4": "SNOVA-24-5-4",
-//   ... // 90 algorithms total
+//   ... // 72 algorithms total
 // }
 ```
 
@@ -399,10 +401,7 @@ console.log(score);
 // }
 
 // Get category-specific score
-const categoryScore = await inventory.getCategoryScore(
-	"<tenant_uuid>",
-	"key_management"
-);
+const categoryScore = await inventory.getCategoryScore("<tenant_uuid>", "key_management");
 console.log(categoryScore);
 // {
 //   category: "key_management",
@@ -468,19 +467,23 @@ console.log(benchmark);
 ## Key APIs
 
 ### Asset Management
+
 - `CryptoInventoryClient.listAssets(request)` - List assets with filters
 - `CryptoInventoryClient.getAsset(assetId)` - Get asset details
 - `CryptoInventoryClient.deleteAsset(assetId)` - Delete asset
 
 ### Statistics
+
 - `CryptoInventoryClient.getAssetStats(tenantId)` - Get asset statistics
 - `CryptoInventoryClient.getPqcMigrationStatus(tenantId)` - Get PQC migration progress
 
 ### Discovery
+
 - `CryptoInventoryClient.discoverAssets(request?)` - Trigger asset discovery
 - `CryptoInventoryClient.getDiscoveryRuns(tenantId?, limit?)` - Get discovery history
 
 ### Algorithm Deprecation
+
 - `CryptoInventoryClient.createDeprecationPolicy(request)` - Create deprecation policy
 - `CryptoInventoryClient.listDeprecationPolicies(params?)` - List policies
 - `CryptoInventoryClient.getDeprecationPolicy(policyId)` - Get policy details
@@ -491,6 +494,7 @@ console.log(benchmark);
 - `CryptoInventoryClient.getDeprecationSummary(tenantId)` - Get deprecation summary
 
 ### Hardware Inventory
+
 - `CryptoInventoryClient.registerHardware(request)` - Register hardware device
 - `CryptoInventoryClient.listHardware(params?)` - List hardware
 - `CryptoInventoryClient.getHardware(hardwareId)` - Get hardware details
@@ -501,6 +505,7 @@ console.log(benchmark);
 - `CryptoInventoryClient.getInventorySummary(tenantId)` - Get inventory summary
 
 ### PQC Readiness
+
 - `CryptoInventoryClient.getReadinessScore(tenantId)` - Get overall readiness score
 - `CryptoInventoryClient.getCategoryScore(tenantId, category)` - Get category score
 - `CryptoInventoryClient.getScoreHistory(params)` - Get score history
@@ -508,10 +513,12 @@ console.log(benchmark);
 - `CryptoInventoryClient.getBenchmark(tenantId)` - Get benchmark comparison
 
 ### Utilities
+
 - `toNistAlgorithmName(algorithm)` - Convert internal to NIST name
 - `ALGORITHM_TO_NIST` - Algorithm name mapping
 
 ### Types
+
 - `CryptoAsset` - Asset with algorithm and metadata
 - `AssetStats` - Aggregated statistics
 - `DiscoveryRun` - Discovery run status

@@ -1,4 +1,5 @@
 ---
+
 title: Production Environment
 version: 0.0.2
 last_updated: 2026-04-23
@@ -48,11 +49,12 @@ Production includes the following services, all accessible via edge-gateway:
 - **Billing**: billing-service
 
 ### SDK
+
 ```typescript
 import { AuthClient, VaultClient } from "@heossihq/qnsi";
 
 const auth = new AuthClient({
-  baseUrl: "https://api.qnsi.heossi.com",
+	baseUrl: "https://api.qnsi.heossi.com",
 });
 
 const token = await auth.requestServiceToken({
@@ -65,13 +67,18 @@ if (!token) {
 }
 
 const vault = new VaultClient({
-  baseUrl: "https://api.qnsi.heossi.com/proxy/vault",
-  apiKey: token,
+	baseUrl: "https://api.qnsi.heossi.com/proxy/vault",
+	apiKey: token,
 });
-await vault.createSecret({ tenantId: "<tenant_uuid>", name: "example-secret", payload: "<base64_payload>" });
+await vault.createSecret({
+	tenantId: "<tenant_uuid>",
+	name: "example-secret",
+	payload: "<base64_payload>",
+});
 ```
 
 ### CLI
+
 ```bash
 export QNSI_EDGE_GATEWAY_URL=https://api.qnsi.heossi.com
 export QNSI_TENANT_ID=<tenant_uuid>
@@ -89,18 +96,21 @@ export QNSI_SERVICE_SECRET=<service_secret>
 ## Best practices
 
 ### Credentials
+
 - Store in secure vault
 - Never commit to code
 - Use environment variables
 - Rotate on schedule
 
 ### Error handling
+
 - Implement retries
 - Handle rate limits
 - Log errors with request IDs
 - Alert on failures
 
 ### Monitoring
+
 - Track latency metrics
 - Monitor error rates
 - Set up alerts
@@ -109,6 +119,7 @@ export QNSI_SERVICE_SECRET=<service_secret>
 ## Support
 
 Production issues:
+
 - Critical: PagerDuty escalation
 - High: 4-hour response
 - Normal: 24-hour response

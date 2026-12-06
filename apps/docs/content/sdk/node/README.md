@@ -1,7 +1,8 @@
 ---
+
 title: Node.js SDK
-version: 0.6.0
-last_updated: 2026-07-20
+version: 0.7.0
+last_updated: 2026-11-03
 copyright: © 2026 HEOSSI. All rights reserved.
 ---
 
@@ -35,7 +36,7 @@ yarn add @heossihq/qnsi
 
 ## Requirements
 
-- Node.js 22 or later (the QNSI workspace uses Node.js 24.18.0 via mise)
+- Node.js 26.13.1 LTS or later
 - TypeScript 5.0+ (optional but recommended)
 
 ## Quick start
@@ -47,20 +48,17 @@ const qnsi = new QnsiClient({ apiKey: process.env.QNSI_API_KEY! });
 
 // Vault - store a PQC-encrypted secret
 const secret = await qnsi.vault.createSecret({
-  name: "openai-api-key",
-  payloadB64: Buffer.from("sk-...").toString("base64"),
-  algorithm: "ml-kem-768",
+	name: "openai-api-key",
+	payloadB64: Buffer.from("sk-...").toString("base64"),
+	algorithm: "ml-kem-768",
 });
 
 // KMS - generate a signing key and sign
 const key = await qnsi.kms.createKey({ algorithm: "ml-dsa-65", purpose: "signing" });
 const signature = await qnsi.kms.sign(key.keyId, new TextEncoder().encode("hello"));
 
-// Audit - emit a tamper-evident event
-await qnsi.audit.logEvent({
-  eventType: "model.inference",
-  payload: { modelId: "gpt-4o", latencyMs: 412 },
-});
+// Audit - QNSI records your operations in a hash-chained log; read them with read:audit
+const events = await qnsi.audit.listEvents({ limit: 20 });
 ```
 
 Get a free API key at <https://cloud.qnsi.heossi.com/auth>.
@@ -89,19 +87,19 @@ const { QnsiClient } = await import("@heossihq/qnsi");
 
 `QnsiClient` exposes one sub-client per backend service:
 
-| Sub-client            | Surface                                                |
-|-----------------------|--------------------------------------------------------|
-| `qnsi.vault`          | Secret storage, versioning, rotation                   |
-| `qnsi.kms`            | PQC key generation, sign, verify, wrap, unwrap         |
-| `qnsi.audit`          | Append events, query the chain, fetch evidence packs   |
-| `qnsi.auth`           | Login, refresh, revoke, WebAuthn, PAT                  |
-| `qnsi.tenant`         | Provision tenants, manage crypto policy                |
-| `qnsi.access`         | RBAC roles, permissions, assignments                   |
-| `qnsi.billing`        | Subscriptions, entitlements, meters                    |
-| `qnsi.cryptoInventory`| CBOM / cryptographic asset inventory                   |
-| `qnsi.storage`        | PQC-encrypted object storage                           |
-| `qnsi.search`         | Vector search with SSE-X                               |
-| `qnsi.ai`             | AI orchestration, enclave inference                    |
+| Sub-client             | Surface                                              |
+| ---------------------- | ---------------------------------------------------- |
+| `qnsi.vault`           | Secret storage, versioning, rotation                 |
+| `qnsi.kms`             | PQC key generation, sign, verify, wrap, unwrap       |
+| `qnsi.audit`           | Append events, query the chain, fetch evidence packs |
+| `qnsi.auth`            | Login, refresh, revoke, WebAuthn, PAT                |
+| `qnsi.tenant`          | Provision tenants, manage crypto policy              |
+| `qnsi.access`          | RBAC roles, permissions, assignments                 |
+| `qnsi.billing`         | Subscriptions, entitlements, meters                  |
+| `qnsi.cryptoInventory` | CBOM / cryptographic asset inventory                 |
+| `qnsi.storage`         | PQC-encrypted object storage                         |
+| `qnsi.search`          | Vector search with SSE-X                             |
+| `qnsi.ai`              | AI orchestration, enclave inference                  |
 
 All sub-clients share the same `apiKey`, telemetry, and retry configuration.
 
@@ -111,9 +109,9 @@ All sub-clients share the same `apiKey`, telemetry, and retry configuration.
 import { verifyWebhookSignature } from "@heossihq/qnsi";
 
 const isValid = verifyWebhookSignature({
-  payload: rawBody,
-  signature: req.headers["x-qnsp-signature"]!,
-  secret: process.env.QNSI_WEBHOOK_SECRET!,
+	payload: rawBody,
+	signature: req.headers["x-qnsp-signature"]!,
+	secret: process.env.QNSI_WEBHOOK_SECRET!,
 });
 ```
 

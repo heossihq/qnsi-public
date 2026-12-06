@@ -1,15 +1,19 @@
 ---
+
 title: Air-Gapped Deployment
 version: 0.1.0
 description: Deploy QNSI in isolated networks and transfer signed discovery evidence from disconnected estates.
 last_updated: 2026-07-20
 copyright: © 2025 HEOSSI. All rights reserved.
 source_files:
-  - /apps/qnsp-agent/src/scan-checkpoint.ts
-  - /apps/qnsp-agent/src/offline-bundle.ts
-  - /apps/qnsp-agent/src/spool.ts
-  - /apps/crypto-inventory-service/src/routes/offline-agent-bundles.ts
+
+- /apps/qnsp-agent/src/scan-checkpoint.ts
+- /apps/qnsp-agent/src/offline-bundle.ts
+- /apps/qnsp-agent/src/spool.ts
+- /apps/crypto-inventory-service/src/routes/offline-agent-bundles.ts
+
 ---
+
 # Air-Gapped Deployment
 
 Deploy QNSI in isolated networks without internet access.
@@ -25,12 +29,14 @@ Air-gapped deployment is intended for:
 ## Requirements
 
 ### Pre-requisites
+
 - All container images pre-loaded
 - Offline license file
 - HSM with local connectivity
 - Internal certificate authority
 
 ### Image distribution
+
 ```bash
 # Export images from a connected build environment
 docker save -o images.tar <image1> <image2>
@@ -42,12 +48,15 @@ docker load -i images.tar
 ## Installation
 
 ### Deployment bundle
+
 Air-gapped Kubernetes deployment artifacts (charts/manifests) are not shipped in this repo.
 
 Contact support for the supported air-gapped deployment bundle and installation procedure.
 
 ### Configuration
+
 Configuration examples below are illustrative and depend on your deployment bundle.
+
 ```yaml
 # values-airgap.yaml
 global:
@@ -60,7 +69,7 @@ license:
 
 updates:
   enabled: false
-  
+
 telemetry:
   enabled: false
 ```
@@ -95,6 +104,7 @@ Air-gapped deployments typically require additional licensing and a supported de
 ## Updates
 
 Updates delivered via:
+
 - Secure media transfer
 - Manual image import
 - Staged rollout

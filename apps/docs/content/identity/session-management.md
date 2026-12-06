@@ -1,10 +1,12 @@
 ---
+
 title: QNSI Session Management and Token Revocation
 version: 0.0.1
 last_updated: 2026-07-31
 description: Understand QNSI interactive session creation, refresh, timeout, concurrent-session limits, logout, and refresh-token revocation.
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # QNSI Session Management and Token Revocation
 
 QNSI manages user sessions for interactive authentication.
@@ -12,6 +14,7 @@ QNSI manages user sessions for interactive authentication.
 ## Session model
 
 Sessions track:
+
 - User identity
 - Authentication method
 - Device/client information
@@ -20,18 +23,24 @@ Sessions track:
 ## Session lifecycle
 
 ### Creation
+
 Session created on successful authentication:
+
 - Password login
 - WebAuthn
 - Federated SSO
 
 ### Refresh
+
 Sessions extend on activity:
+
 - Token refresh extends session
 - Configurable idle timeout
 
 ### Termination
+
 Sessions end via:
+
 - Explicit logout
 - Idle timeout
 - Absolute timeout
@@ -40,6 +49,7 @@ Sessions end via:
 ## Session limits
 
 Per-user session limits:
+
 - Maximum concurrent sessions
 - Per-device limits
 - Oldest session eviction

@@ -11,5 +11,7 @@ dist/test/**
 test/**
 scripts/**
 .vscode-test/**
+.turbo/**
+coverage/**
 .gitignore
 .eslintrc*

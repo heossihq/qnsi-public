@@ -1,9 +1,11 @@
 ---
+
 title: PQC Limitations
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # PQC Limitations
 
 Known limitations and considerations for PQC primitives.
@@ -12,15 +14,16 @@ Known limitations and considerations for PQC primitives.
 
 PQC keys and signatures are larger than classical:
 
-| Comparison | Classical | PQC | Increase |
-|------------|-----------|-----|----------|
-| Public key | 32 B (Ed25519) | 1952 B (Dilithium3) | 61x |
-| Signature | 64 B (Ed25519) | 3293 B (Dilithium3) | 51x |
-| KEM ciphertext | 32 B (X25519) | 1088 B (Kyber-768) | 34x |
+| Comparison     | Classical      | PQC                 | Increase |
+| -------------- | -------------- | ------------------- | -------- |
+| Public key     | 32 B (Ed25519) | 1952 B (Dilithium3) | 61x      |
+| Signature      | 64 B (Ed25519) | 3293 B (Dilithium3) | 51x      |
+| KEM ciphertext | 32 B (X25519)  | 1088 B (Kyber-768)  | 34x      |
 
 ## Performance overhead
 
 PQC operations are slower:
+
 - Signing: 2-4x slower than Ed25519
 - Key exchange: 2-3x slower than X25519
 
@@ -51,16 +54,19 @@ PQC operations are slower:
 ## Mitigation strategies
 
 ### Size
+
 - Compress where possible
 - Use Falcon for size-critical applications
 - Optimize storage and transmission
 
 ### Performance
+
 - Hardware acceleration
 - Batching operations
 - Caching
 
 ### Complexity
+
 - Use well-audited libraries (liboqs)
 - Regular security updates
 - Monitoring and alerting

@@ -1,46 +1,43 @@
 {
 	"name": "qnsi",
 	"displayName": "QNSI - Quantum-Native Security Infrastructure",
-	"description": "Official VS Code companion for HEOSSI's QNSI platform: CBOM discovery of quantum-vulnerable cryptography, KMS keys across the 14-family PQC catalog (FIPS 203/204/205, HQC, BIKE, FrodoKEM, Classic McEliece, MAYO, CROSS, Falcon/FN-DSA) with BYOHSM custody, Vault secrets, inline NIST algorithm guidance, conformance posture, and MCP access to QNSI services.",
-	"version": "0.3.0",
+	"description": "Find quantum-vulnerable cryptography in your code, export a CycloneDX CBOM, and manage post-quantum keys and secrets with QNSI from VS Code.",
+	"version": "0.4.0",
 	"publisher": "Heossi",
 	"license": "Apache-2.0",
 	"private": true,
 	"icon": "media/icon.png",
 	"engines": {
-		"vscode": "^1.96.0",
-		"node": ">=24.18.0"
+		"vscode": "^1.146.0",
+		"node": ">=26.13.1"
 	},
 	"categories": [
+		"Linters",
 		"AI",
-		"Other",
-		"Linters"
+		"Other"
 	],
 	"keywords": [
 		"post-quantum",
 		"pqc",
 		"cryptography",
 		"cbom",
+		"cyclonedx",
 		"ml-kem",
 		"ml-dsa",
-		"hqc",
-		"bike",
-		"frodokem",
-		"mayo",
-		"cross",
-		"falcon",
-		"security",
+		"slh-dsa",
+		"crypto-agility",
+		"key management",
+		"secrets",
 		"mcp",
-		"quantum-safe"
+		"security"
 	],
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/heossi-hq/qnsi-public",
-		"directory": "apps/vscode-extension"
+		"url": "https://github.com/heossihq/qnsi-public"
 	},
-	"homepage": "https://qnsi.heossi.com",
+	"homepage": "https://docs.qnsi.heossi.com/getting-started",
 	"bugs": {
-		"url": "https://github.com/heossi-hq/qnsi-public/issues"
+		"url": "https://github.com/heossihq/qnsi-public/issues"
 	},
 	"main": "./dist/extension.js",
 	"activationEvents": [
@@ -53,7 +50,7 @@
 				"qnsi.platformUrl": {
 					"type": "string",
 					"default": "https://api.qnsi.heossi.com",
-					"description": "QNSI platform (edge gateway) base URL."
+					"description": "QNSI API base URL."
 				},
 				"qnsi.scanOnSave": {
 					"type": "boolean",
@@ -123,13 +120,23 @@
 		"viewsWelcome": [
 			{
 				"view": "qnsi.cbom",
-				"contents": "Sign in with your QNSI API key to scan for quantum-vulnerable cryptography, manage keys and secrets, and connect AI agents.\n[Sign in to QNSI](command:qnsi.signIn)\n\nNo key yet? [Create a free account](https://cloud.qnsi.heossi.com/auth?mode=signup)."
+				"contents": "Find cryptography a quantum computer would break. The scan runs on this machine and needs no account.\n[Scan Workspace](command:qnsi.scanWorkspace)"
+			},
+			{
+				"view": "qnsi.kms",
+				"when": "!qnsi.signedIn",
+				"contents": "Create and rotate post-quantum keys in your QNSI workspace.\n[Sign In](command:qnsi.signIn)\n[Create a Free Account](https://cloud.qnsi.heossi.com/auth?mode=signup)"
+			},
+			{
+				"view": "qnsi.vault",
+				"when": "!qnsi.signedIn",
+				"contents": "Store and use secrets from your QNSI workspace.\n[Sign In](command:qnsi.signIn)"
 			}
 		],
 		"commands": [
 			{
 				"command": "qnsi.signIn",
-				"title": "Sign In (API Key)",
+				"title": "Sign In with API Key",
 				"category": "QNSI"
 			},
 			{
@@ -139,7 +146,7 @@
 			},
 			{
 				"command": "qnsi.scanWorkspace",
-				"title": "Scan Workspace for Quantum-Vulnerable Crypto",
+				"title": "Scan Workspace for Quantum-Vulnerable Cryptography",
 				"category": "QNSI",
 				"icon": "$(search)"
 			},
@@ -192,7 +199,7 @@
 			},
 			{
 				"command": "qnsi.vault.reveal",
-				"title": "Reveal Secret Value",
+				"title": "Copy Secret Value",
 				"category": "QNSI"
 			},
 			{
@@ -202,18 +209,18 @@
 			},
 			{
 				"command": "qnsi.configureMcp",
-				"title": "Configure MCP Server for Agent Mode",
+				"title": "Connect AI Agent (MCP)",
 				"category": "QNSI",
 				"icon": "$(server-process)"
 			},
 			{
 				"command": "qnsi.apiRequest",
-				"title": "QNSI: API Request (full platform surface)",
+				"title": "Send API Request",
 				"category": "QNSI"
 			},
 			{
 				"command": "qnsi.browseOperations",
-				"title": "Browse Manifest Operations",
+				"title": "Browse API Operations",
 				"category": "QNSI"
 			}
 		],
@@ -285,8 +292,8 @@
 		"@heossihq/qnsi-crypto-inventory-sdk": "workspace:*"
 	},
 	"devDependencies": {
-		"@types/node": "^26.6.2",
-		"@types/vscode": "^1.138.0",
+		"@types/node": "^26.6.6",
+		"@types/vscode": "^1.146.0",
 		"@vscode/test-electron": "^3.1.0",
 		"esbuild": "^0.28.2",
 		"typescript": "^7.0.2"
@@ -302,7 +309,6 @@
 		"bike",
 		"frodokem",
 		"mayo",
-		"cross",
 		"falcon",
 		"post-quantum",
 		"pqc",
@@ -316,5 +322,11 @@
 		"fips",
 		"encryption",
 		"compliance"
-	]
+	],
+	"qna": "https://qnsi.heossi.com/contact",
+	"pricing": "Free",
+	"galleryBanner": {
+		"color": "#0B0B10",
+		"theme": "dark"
+	}
 }

@@ -1,13 +1,16 @@
 ---
+
 title: API Authentication
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
-  - /apps/auth-service/src/server.ts
-  - /apps/auth-service/src/config/env.ts
-  - /packages/shared-kernel/src/constants.ts
+
+- /apps/auth-service/src/server.ts
+- /apps/auth-service/src/config/env.ts
+- /packages/shared-kernel/src/constants.ts
+
 ---
 
 # API Authentication
@@ -18,11 +21,13 @@ In this repo, access tokens are typically PQC-signed JWTs issued by `auth-servic
 ## Bearer Token
 
 Include access token in Authorization header:
+
 ```http
 Authorization: Bearer <access_token>
 ```
 
 Through the edge-gateway, Bearer tokens may be:
+
 - a PQC-signed JWT (the default)
 - a legacy static API token when `EDGE_API_TOKENS` is configured (deployment-specific)
 
@@ -30,6 +35,7 @@ Through the edge-gateway, Bearer tokens may be:
 
 Many endpoints require tenant context.
 Through the edge-gateway, tenant context can be provided via:
+
 ```http
 x-qnsp-tenant: <tenant_uuid>
 ```
@@ -67,25 +73,27 @@ Content-Type: application/json
 ```
 
 Supported audiences:
+
 - `platform`
 - `internal-service`
 - `external-api`
 
 **Response (201):**
+
 ```json
 {
-  "accessToken": "<jwt>"
+	"accessToken": "<jwt>"
 }
 ```
 
 **Error Responses:**
 
-| Status | Error Code | Description |
-|--------|------------|-------------|
-| 401 | `UNAUTHORIZED` | Missing or invalid Authorization header |
-| 401 | `UNAUTHORIZED` | Invalid service credentials |
-| 403 | `AUDIENCE_NOT_PERMITTED` | Requested audience not allowed for service |
-| 404 | `SERVICE_ACCOUNT_NOT_FOUND` | Service account not found |
+| Status | Error Code                  | Description                                |
+| ------ | --------------------------- | ------------------------------------------ |
+| 401    | `UNAUTHORIZED`              | Missing or invalid Authorization header    |
+| 401    | `UNAUTHORIZED`              | Invalid service credentials                |
+| 403    | `AUDIENCE_NOT_PERMITTED`    | Requested audience not allowed for service |
+| 404    | `SERVICE_ACCOUNT_NOT_FOUND` | Service account not found                  |
 
 ## JWT Public Key Endpoint
 
@@ -96,11 +104,12 @@ GET /auth/jwt/public-key?kid=<key_id>
 ```
 
 **Response (200):**
+
 ```json
 {
-  "keyId": "<key_id>",
-  "algorithm": "dilithium-2",
-  "publicKey": "<base64-encoded-public-key>"
+	"keyId": "<key_id>",
+	"algorithm": "dilithium-2",
+	"publicKey": "<base64-encoded-public-key>"
 }
 ```
 
@@ -108,9 +117,9 @@ GET /auth/jwt/public-key?kid=<key_id>
 
 From `apps/auth-service/src/config/env.ts`:
 
-| Setting | Environment Variable | Default |
-|---------|---------------------|---------|
-| Access token TTL | `ACCESS_TOKEN_TTL_SECONDS` | 900 (15 min) |
+| Setting           | Environment Variable        | Default             |
+| ----------------- | --------------------------- | ------------------- |
+| Access token TTL  | `ACCESS_TOKEN_TTL_SECONDS`  | 900 (15 min)        |
 | Refresh token TTL | `REFRESH_TOKEN_TTL_SECONDS` | 2,592,000 (30 days) |
 
 ## Health Endpoint
@@ -120,11 +129,12 @@ GET /auth/health
 ```
 
 **Response:**
+
 ```json
 {
-  "status": "ok",
-  "service": "auth-service",
-  "environment": "production",
+	"status": "ok",
+	"service": "auth-service",
+	"environment": "production",
 	"pqcProvider": "liboqs",
 	"pqcProviderVersion": "0.10.0",
 	"pqcProviderRegisteredAt": "2025-01-01T00:00:00.000Z",
@@ -137,10 +147,11 @@ GET /auth/health
 ## Error Response Format
 
 Many auth-related errors follow this structure:
+
 ```json
 {
-  "statusCode": 401,
-  "error": "UNAUTHORIZED",
-  "message": "Missing or invalid Authorization header"
+	"statusCode": 401,
+	"error": "UNAUTHORIZED",
+	"message": "Missing or invalid Authorization header"
 }
 ```

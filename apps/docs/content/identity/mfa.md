@@ -1,9 +1,11 @@
 ---
+
 title: Multi-Factor Authentication
 version: 0.0.1
 last_updated: 2026-07-28
 copyright: 2025 HEOSSI. All rights reserved.
 ---
+
 # Multi-Factor Authentication
 
 QNSI supports MFA for enhanced security.
@@ -15,7 +17,9 @@ challenge can proceed.
 ## Supported factors
 
 ### TOTP
+
 Time-based one-time passwords:
+
 - Standard 6-digit codes
 - 30-second window
 - Compatible with authenticator apps
@@ -33,6 +37,7 @@ exchange around the verification routes below. Enrolment and administrative
 reset must use the controlled workspace workflow available to the deployment.
 
 ### WebAuthn enrollment
+
 See [WebAuthn documentation](./webauthn.md)
 
 ## Authentication with MFA
@@ -40,6 +45,7 @@ See [WebAuthn documentation](./webauthn.md)
 If a user has MFA enabled, primary authentication requires a `totp`.
 
 Optional helper endpoints:
+
 1. `POST /auth/mfa/challenge` - confirms MFA is required for `{ email, tenantId }`
 2. `POST /auth/mfa/verify` - verifies a 6-digit TOTP for `{ email, tenantId, totp }`
 
@@ -54,8 +60,8 @@ Content-Type: application/json
 
 ```json
 {
-  "email": "user@example.invalid",
-  "tenantId": "00000000-0000-4000-8000-000000000000"
+	"email": "user@example.invalid",
+	"tenantId": "00000000-0000-4000-8000-000000000000"
 }
 ```
 
@@ -73,9 +79,9 @@ Content-Type: application/json
 
 ```json
 {
-  "email": "user@example.invalid",
-  "tenantId": "00000000-0000-4000-8000-000000000000",
-  "totp": "123456"
+	"email": "user@example.invalid",
+	"tenantId": "00000000-0000-4000-8000-000000000000",
+	"totp": "123456"
 }
 ```
 
@@ -86,6 +92,7 @@ login route performs the same TOTP check while issuing the token.
 ## Enforcement
 
 MFA can be:
+
 - Optional (user choice)
 - Required for specific roles
 - Required for all users (tenant setting)
@@ -97,6 +104,7 @@ separate decisions; a valid TOTP does not override authorization policy.
 ## Recovery
 
 If MFA device is lost:
+
 - Admin can reset MFA
 - Recovery via verified email (if enabled)
 

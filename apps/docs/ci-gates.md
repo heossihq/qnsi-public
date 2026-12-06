@@ -5,11 +5,13 @@ This is documentation. **Do NOT do test coverage.**
 ## Required CI Gates
 
 ### 1. Markdown Linting
+
 ```bash
 pnpm markdownlint "**/*.md" --ignore node_modules
 ```
 
 ### 2. Link Checking
+
 ```bash
 pnpm linkcheck
 # or
@@ -17,11 +19,13 @@ npx linkinator . --recurse --skip "localhost|127.0.0.1"
 ```
 
 ### 3. Build
+
 ```bash
 pnpm build
 ```
 
 ### 4. Spell Check (Optional)
+
 ```bash
 pnpm cspell "**/*.md"
 ```

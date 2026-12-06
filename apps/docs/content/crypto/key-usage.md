@@ -1,9 +1,11 @@
 ---
+
 title: Key Usage
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # Key Usage
 
 QNSI enforces strict key usage policies.
@@ -11,6 +13,7 @@ QNSI enforces strict key usage policies.
 ## Usage constraints
 
 Keys are constrained by:
+
 - **Purpose**: encrypt, decrypt, sign, verify, wrap, derive
 - **Algorithm**: Must match key type
 - **Scope**: Tenant, service, or resource bound
@@ -18,6 +21,7 @@ Keys are constrained by:
 ## Operations
 
 ### Encryption
+
 ```
 POST /kms/v1/encrypt
 {
@@ -28,6 +32,7 @@ POST /kms/v1/encrypt
 ```
 
 ### Decryption
+
 ```
 POST /kms/v1/decrypt
 {
@@ -38,6 +43,7 @@ POST /kms/v1/decrypt
 ```
 
 ### Signing
+
 ```
 POST /kms/v1/sign
 {
@@ -50,6 +56,7 @@ POST /kms/v1/sign
 ## Context binding
 
 Encryption context binds ciphertext to purpose:
+
 - Context must match on decrypt
 - Prevents ciphertext misuse
 - Included in AAD for AEAD
@@ -57,6 +64,7 @@ Encryption context binds ciphertext to purpose:
 ## Usage limits
 
 Keys can have usage limits:
+
 - Maximum operations count
 - Time-based expiry
 - Automatic rotation triggers
@@ -64,6 +72,7 @@ Keys can have usage limits:
 ## Audit
 
 All key operations are logged:
+
 - Key ID
 - Operation type
 - Caller identity

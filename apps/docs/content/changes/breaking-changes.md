@@ -1,9 +1,11 @@
 ---
+
 title: Breaking Changes
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: 2025 HEOSSI. All rights reserved.
 ---
+
 # Breaking Changes
 
 History of breaking changes and migration guides.
@@ -30,6 +32,7 @@ Many endpoints are tenant-scoped (for example via `tenantId` query parameters).
 **Impact**: Old endpoint returns 404
 
 **Migration**:
+
 - Use `/auth/login` for user auth
 - Use `/auth/service-token` for service auth
 

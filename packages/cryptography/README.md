@@ -15,20 +15,20 @@ import { registerPqcProvider } from "@heossihq/qnsi-cryptography";
 import { initializeExternalPqcProvider } from "@heossihq/qnsi-cryptography/providers";
 
 const provider = await initializeExternalPqcProvider("qnsp-hsm-provider", {
-  apiKey: process.env.QNSP_API_KEY,           // required since v0.2.0
-  algorithms: ["kyber-768", "dilithium-3"],
-  configuration: {
-    endpoint: process.env.HSM_ENDPOINT
-  }
+	apiKey: process.env.QNSP_API_KEY, // required since v0.2.0
+	algorithms: ["kyber-768", "dilithium-3"],
+	configuration: {
+		endpoint: process.env.HSM_ENDPOINT,
+	},
 });
 
 registerPqcProvider(provider.name, provider);
 
 const { keyPair } = await provider.generateKeyPair({ algorithm: "kyber-768" });
 const signature = await provider.sign({
-  algorithm: "dilithium-3",
-  data: new TextEncoder().encode("hello"),
-  privateKey: keyPair.privateKey
+	algorithm: "dilithium-3",
+	data: new TextEncoder().encode("hello"),
+	privateKey: keyPair.privateKey,
 });
 ```
 
@@ -58,7 +58,7 @@ one that matches their deployment profile.
 
 The `noble` provider is backed by [`@noble/post-quantum`](https://github.com/paulmillr/noble-post-quantum)
 and ships as a regular `dependency`. It has no native build step, runs on every
-Node.js `>= 24.18.0` target, and is always available after `npm install @heossihq/qnsi-cryptography`.
+Node.js `>= 26.13.1` target, and is always available after `npm install @heossihq/qnsi-cryptography`.
 
 ```ts
 import { initializeExternalPqcProvider } from "@heossihq/qnsi-cryptography/providers";
@@ -69,7 +69,7 @@ const { keyPair } = await noble.generateKeyPair({ algorithm: "ml-kem-768" });
 
 ### `liboqs` provider (optional, native, opt-in)
 
-For workloads that require the full 90-algorithm PQC surface (ML-KEM, HQC,
+For workloads that require the full 72-algorithm PQC surface (ML-KEM, HQC,
 FN-DSA, every SLH-DSA variant, Classic McEliece, and the additional liboqs families), the `liboqs` provider bridges to a native binding of the
 [Open Quantum Safe liboqs](https://openquantumsafe.org/) library via the private
 package `@heossihq/liboqs-native`. This native binding is published **only to
@@ -92,7 +92,7 @@ Then bootstrap the provider:
 import { initializeExternalPqcProvider } from "@heossihq/qnsi-cryptography/providers";
 
 const liboqs = await initializeExternalPqcProvider("liboqs", {
-  algorithms: ["ml-kem-768", "ml-dsa-65"], // optional: restrict to a subset
+	algorithms: ["ml-kem-768", "ml-dsa-65"], // optional: restrict to a subset
 });
 ```
 

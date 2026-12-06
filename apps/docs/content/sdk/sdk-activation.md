@@ -1,14 +1,17 @@
 ---
+
 title: "SDK Activation"
 description: "How QNSI SDKs activate and verify licensing at startup - transparent to end developers, no manual steps required."
-version: 0.6.0
-last_updated: 2026-07-20
+version: 0.7.0
+last_updated: 2026-11-03
 copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
-  - /packages/qnsi/src/_activation/activation-client.ts
-  - /packages/qnsi/src/_activation/types.ts
-  - /packages/qnsi/src/_internal.ts
+
+- /packages/qnsi/src/_activation/activation-client.ts
+- /packages/qnsi/src/_activation/types.ts
+- /packages/qnsi/src/_internal.ts
+
 ---
 
 > **Note** - As of 2026-04-30, the per-service `@heossihq/qnsi-vault-sdk` package is consolidated into the unified `@heossihq/qnsi` SDK (one package per language). New integrations should use:
@@ -46,7 +49,7 @@ No code changes required. The activation is transparent:
 import { QnsiClient } from "@heossihq/qnsi";
 
 const qnsi = new QnsiClient({
-  apiKey: process.env.QNSI_API_KEY!,
+	apiKey: process.env.QNSI_API_KEY!,
 });
 
 // Optional eager handshake; service calls also ensure activation.
@@ -57,12 +60,12 @@ await qnsi.ensureActivated();
 
 If activation fails, the handshake throws an `SdkActivationError_` with a `code` field:
 
-| Code | Meaning |
-|---|---|
-| `INVALID_API_KEY` | API key format is invalid or the key does not exist |
-| `ACCOUNT_SUSPENDED` | Your QNSI account is suspended - contact support |
-| `TIER_INSUFFICIENT` | Your plan does not include the requested capability |
-| `RATE_LIMITED` | Activation is temporarily rate limited |
+| Code                  | Meaning                                                                     |
+| --------------------- | --------------------------------------------------------------------------- |
+| `INVALID_API_KEY`     | API key format is invalid or the key does not exist                         |
+| `ACCOUNT_SUSPENDED`   | Your QNSI account is suspended - contact support                            |
+| `TIER_INSUFFICIENT`   | Your plan does not include the requested capability                         |
+| `RATE_LIMITED`        | Activation is temporarily rate limited                                      |
 | `SERVICE_UNAVAILABLE` | The activation service could not be reached or returned an invalid response |
 
 ```typescript
@@ -70,13 +73,13 @@ import { QnsiClient } from "@heossihq/qnsi";
 import { SdkActivationError_ } from "@heossihq/qnsi/activation";
 
 try {
-  const qnsi = new QnsiClient({ apiKey });
-  await qnsi.ensureActivated();
+	const qnsi = new QnsiClient({ apiKey });
+	await qnsi.ensureActivated();
 } catch (err) {
-  if (err instanceof SdkActivationError_) {
-    console.error("Activation failed:", err.code, err.message);
-  }
-  throw err;
+	if (err instanceof SdkActivationError_) {
+		console.error("Activation failed:", err.code, err.message);
+	}
+	throw err;
 }
 ```
 

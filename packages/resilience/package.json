@@ -2,7 +2,7 @@
 	"name": "@heossihq/qnsi-resilience",
 	"version": "0.1.2",
 	"engines": {
-		"node": ">=24.18.0"
+		"node": ">=26.13.1"
 	},
 	"license": "Apache-2.0",
 	"publishConfig": {
@@ -49,8 +49,8 @@
 		"typecheck": "tsc --project tsconfig.json --noEmit"
 	},
 	"devDependencies": {
-		"@types/node": "^26.6.2",
-		"vitest": "5.0.1"
+		"@types/node": "^26.6.6",
+		"vitest": "5.1.0"
 	},
 	"private": true
 }

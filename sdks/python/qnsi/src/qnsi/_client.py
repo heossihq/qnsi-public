@@ -18,6 +18,7 @@ import httpx
 from qnsi._activation import (
     DEFAULT_BASE_URL,
     DEFAULT_TIMEOUT_SECONDS,
+    USER_AGENT,
     ApiKeyActivation,
 )
 from qnsi.access import AccessClient
@@ -59,7 +60,9 @@ class QnsiClient:
         timeout: float = DEFAULT_TIMEOUT_SECONDS,
         http_client: httpx.Client | None = None,
     ) -> None:
-        self._http = http_client or httpx.Client(timeout=timeout)
+        self._http = http_client or httpx.Client(
+            timeout=timeout, headers={"user-agent": USER_AGENT}
+        )
         self._owned_http_client = http_client is None
         self._activation = ApiKeyActivation(
             api_key=api_key,

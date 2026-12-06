@@ -1,9 +1,11 @@
 ---
+
 title: Migration from HashiCorp Vault
 version: 0.0.1
 last_updated: 2026-04-23
 copyright: © 2025 HEOSSI. All rights reserved.
 ---
+
 # Migration from HashiCorp Vault
 
 Migrate secrets from HashiCorp Vault to QNSI.
@@ -21,6 +23,7 @@ QNSI provides tools to migrate secrets while maintaining security.
 ## Migration steps
 
 ### 1. Export from Vault
+
 ```bash
 # List secrets
 vault kv list secret/
@@ -30,9 +33,11 @@ vault kv get -format=json secret/my-secret > secret.json
 ```
 
 ### 2. Transform format
+
 Transform exported values into the payload format your application expects to store.
 
 ### 3. Import to QNSI
+
 Import secrets by creating them via the Vault API or the Vault SDK.
 
 ## Automated migration

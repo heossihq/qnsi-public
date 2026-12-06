@@ -196,7 +196,7 @@ Source presence, a package release, a passing test, and production proof are dif
 | Enterprise architect               | [Platform architecture](apps/docs/content/architecture/) and the deployment model above                                                                     | Trust boundaries, integration surfaces, service planes, topology choices, and public/private responsibility split     |
 | Security or cryptography lead      | [Security documentation](apps/docs/content/security/), [conformance runners](apps/web/scripts/), and [published evidence](apps/web/public/pqc-evidence/)    | Algorithm and provider boundaries, reproducibility, evidence limitations, and stated assurance scope                  |
 | Platform engineer                  | [SDK documentation](apps/docs/content/sdk/), packages, agents, CLI, and MCP                                                                                 | Integration contracts, runtime support, local workflows, and migration patterns                                       |
-| Risk, audit, or compliance         | [Audit documentation](apps/docs/content/audit/) and [compliance posture](https://qnsi.heossi.com/trust)                       | Evidence models, control mappings, retention and export contracts, and where production verification remains required |
+| Risk, audit, or compliance         | [Audit documentation](apps/docs/content/audit/) and [compliance posture](https://qnsi.heossi.com/trust)                                                     | Evidence models, control mappings, retention and export contracts, and where production verification remains required |
 | Procurement or technical diligence | [Capability registry](apps/web/lib/public-capabilities.ts), [system status](https://qnsi.heossi.com/status), licenses, security policy, and export manifest | Maturity boundaries, public artifacts, operating status, licensing, disclosure process, and source provenance         |
 
 For a consolidated review, use the [enterprise reference architectures](apps/docs/content/architecture/reference-architectures.md) and [enterprise diligence index](apps/docs/content/security/enterprise-diligence.md).
@@ -209,16 +209,16 @@ The SDKs are how developers connect workloads to QNSI infrastructure. They are n
 
 The canonical [package catalog](PACKAGES.md) lists every public integration artifact, exact version, registry, role, source path, and install command. Its machine-readable companion is [`PACKAGE-INDEX.json`](PACKAGE-INDEX.json). Packages are published to their ecosystem registries; they do not expose the private QNSI service monorepo.
 
-| Runtime              | Package                                      | Install                                                      |
-| -------------------- | -------------------------------------------- | ------------------------------------------------------------ |
-| TypeScript / Node.js | [`@heossihq/qnsi`](packages/qnsi/)           | `pnpm add @heossihq/qnsi`                                    |
-| Python               | [`qnsi`](sdks/python/qnsi/)                  | `pip install qnsi`                                           |
-| Go                   | [`qnsi`](sdks/go/qnsi/)                      | `go get github.com/heossihq/qnsi-public/sdks/go/qnsi@v0.4.0` |
-| Rust                 | [`qnsi`](sdks/rust/qnsi/)                    | `cargo add qnsi`                                             |
-| JVM / Android        | [`com.heossi:qnsi`](sdks/jvm/)               | `implementation("com.heossi:qnsi:0.4.0")`          |
-| iOS / macOS (Swift)  | [`qnsi-swift`](sdks/swift/)                  | `.package(url: "https://github.com/heossihq/qnsi-public.git", exact: "0.1.0")` |
-| Device PQC (JVM / Android) | [`com.heossi:qnsi-crypto`](sdks/jvm/crypto/) | `implementation("com.heossi:qnsi-crypto:0.1.0")` |
-| MCP                  | [`@heossihq/qnsi-mcp`](packages/mcp-server/) | `pnpm add @heossihq/qnsi-mcp`                                |
+| Runtime                    | Package                                      | Install                                                                                    |
+| -------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| TypeScript / Node.js       | [`@heossihq/qnsi`](packages/qnsi/)           | `pnpm add @heossihq/qnsi`                                                                  |
+| Python                     | [`qnsi`](sdks/python/qnsi/)                  | `pip install qnsi`                                                                         |
+| Go                         | [`qnsi`](sdks/go/qnsi/)                      | `go get github.com/heossihq/qnsi-public/sdks/go/qnsi@v0.4.0`                               |
+| Rust                       | [`qnsi`](sdks/rust/qnsi/)                    | `cargo add qnsi`                                                                           |
+| JVM / Android              | [`com.heossi:qnsi`](sdks/jvm/)               | `implementation("com.heossi:qnsi:0.4.0")`                                        |
+| iOS / macOS (Swift)        | [`qnsi-swift`](sdks/swift/)                  | `.package(url: "https://github.com/heossihq/qnsi-public.git", exact: "0.1.0")` |
+| Device PQC (JVM / Android) | [`com.heossi:qnsi-crypto`](sdks/jvm/crypto/) | `implementation("com.heossi:qnsi-crypto:0.1.0")`                              |
+| MCP                        | [`@heossihq/qnsi-mcp`](packages/mcp-server/) | `pnpm add @heossihq/qnsi-mcp`                                                              |
 
 The unified TypeScript package also installs the `qnsi` CLI.
 
@@ -232,8 +232,8 @@ import { QnsiClient } from "@heossihq/qnsi";
 const qnsi = new QnsiClient({ apiKey: process.env.QNSI_API_KEY! });
 
 const key = await qnsi.kms.createKey({
-  algorithm: "ml-dsa-65",
-  purpose: "signing",
+	algorithm: "ml-dsa-65",
+	purpose: "signing",
 });
 
 const message = new TextEncoder().encode("hello from QNSI");
@@ -285,7 +285,7 @@ For security reports, follow [SECURITY.md](SECURITY.md). For contributions and i
 
 ## Export provenance
 
-Private source revision: `d1f4566b38fcf14b6b3b2d5bb4a080adba1c2309`
+Private source revision: `133f15d8efc62d97db28bca4d460484729827bbc`
 
 The machine-readable export inventory and generation timestamp are recorded in [`MANIFEST.json`](MANIFEST.json).
 Verify the exported tree with `sha256sum -c SHA256SUMS` from the repository root.
