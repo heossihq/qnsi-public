@@ -79,7 +79,7 @@
       "registryUrl": "https://www.npmjs.com/package/@heossihq/qnsi-agent",
       "role": "discovery-agent",
       "source": "apps/qnsp-agent",
-      "version": "0.2.0"
+      "version": "0.2.1"
     }
   ],
   "canonicalSource": "https://github.com/heossihq/qnsi-public",

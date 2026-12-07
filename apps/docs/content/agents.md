@@ -2,8 +2,8 @@
 
 title: "Host Agents"
 description: "Deploy the QNSI Host Agent to discover cryptographic assets across your server fleet and report them to the QNSI platform."
-version: 0.1.1
-last_updated: 2026-11-03
+version: 0.2.0
+last_updated: 2026-12-07
 copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
@@ -16,6 +16,8 @@ source_files:
 - /apps/qnsp-agent/src/offline-bundle.ts
 - /apps/crypto-inventory-service/src/routes/agents.ts
 - /apps/crypto-inventory-service/src/services/agent-auth.ts
+- /apps/crypto-inventory-service/src/services/tenant-connector-factory.ts
+- /packages/pricing/src/catalog.ts
 
 ---
 
@@ -79,9 +81,15 @@ Response:
 }
 ```
 
+Each plan allows a number of registered agents, counted whatever their status (`hostAgents` in the pricing catalog): Free 3, Dev Starter 5, Dev Pro 25, Dev Elite 40, Dev Team 50, Business Team 100, Business Advanced 200, Business Elite 300, Enterprise Standard 500, Enterprise Pro 1,000, and unlimited on Enterprise Elite and Specialized. Past the limit, registration returns `429` with code `HOST_AGENT_LIMIT`; remove an agent or upgrade to add more.
+
 ### 2. Install the agent
 
-The host agent is a tenant-enabled deployment artifact, not a general public npm install. Your QNSI onboarding package provides the signed artifact and deployment instructions for your operating environment. Requires Node.js 26.13.1+.
+```bash
+npm install -g @heossihq/qnsi-agent
+```
+
+This installs the `qnsi-agent` command (`qnsp-agent` remains as an alias). Requires Node.js 26.13.1+.
 
 ### 3. Configure the agent
 
@@ -118,6 +126,21 @@ qnsi-agent run
 # Run continuously on the configured interval (default: 5 minutes)
 qnsi-agent daemon
 ```
+
+### 5. See the results in your inventory
+
+The platform verifies each report's signature and holds it until a discovery run for the `host_agent` source turns it into inventory assets. Host agents need no connector configuration: a full discovery includes them whenever reports are waiting. To process reports at once:
+
+```bash
+curl -sS -X POST \
+  -H "Authorization: Bearer $ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -H "x-qnsp-tenant-id: $TENANT_ID" \
+  -d '{"source": "host_agent"}' \
+  https://api.qnsi.heossi.com/proxy/crypto/v1/assets/discover
+```
+
+The run is asynchronous; `GET /proxy/crypto/v1/discovery/runs` shows its status. Assets then appear under `GET /proxy/crypto/v1/assets?source=host_agent`.
 
 ## Configuration Reference
 
