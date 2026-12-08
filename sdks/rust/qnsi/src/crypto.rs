@@ -38,7 +38,7 @@ pub fn kem_algorithm(name: &str) -> Result<kem::Algorithm, CryptoError> {
         "Kyber512" => Kyber512,
         "Kyber768" => Kyber768,
         "Kyber1024" => Kyber1024,
-        // HQC omitted here until liboqs-rust exposes the 0.16.0 HQC-1/3/5 identifiers.
+        // HQC is not mapped: QNSI never offers it (NIST-finalized only).
         "BIKE-L1" => BikeL1,
         "BIKE-L3" => BikeL3,
         "BIKE-L5" => BikeL5,

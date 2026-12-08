@@ -43,7 +43,8 @@ export function registerTools(server: McpServer, ctx: ToolContext): void {
 	);
 	server.tool(
 		"qnsp_kms_generate_key",
-		// The catalog is 72 algorithms (27 KEMs + 45 signatures across 13 families).
+		// The catalog is 69 algorithms (24 KEMs + 45 signatures across 12 families).
+		// HQC (3 parameter sets) is never offered (founder decision 2026-07-08).
 		// CROSS (18 parameter sets, 1 family) was removed by HEOSSI product decision
 		// (2026-11-04). An MCP tool description is a PUBLIC, machine-readable surface:
 		// it is exactly what an AI agent reads to decide what QNSI can do, and then

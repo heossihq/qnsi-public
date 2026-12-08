@@ -8,16 +8,19 @@ import type { PqcAlgorithm } from "./provider.js";
 export const PQC_CORE_KEM_ALGORITHMS = ["kyber-512", "kyber-768", "kyber-1024"] as const;
 
 /**
- * All PQC KEM algorithms supported by QNSP via liboqs.
- * Includes NIST-finalized, NIST-draft, and additional candidates.
- * Actual runtime availability depends on the installed liboqs build.
+ * Every PQC KEM identifier in the PqcAlgorithm union, used to classify a name as
+ * a KEM. This is a classification list, not the offered catalog: the offered KEMs
+ * are crypto-policy SUPPORTED_KEM_ALGORITHMS. HQC stays here only so an HQC name
+ * is classified as a KEM and then refused; QNSI never offers HQC (founder
+ * decision 2026-07-08; crypto-policy DISABLED_KEM_ALGORITHMS, liboqs.ts
+ * DISABLED_ALGORITHMS).
  */
 export const PQC_KEM_ALGORITHMS = [
 	// FIPS 203 - ML-KEM (NIST finalized)
 	"kyber-512",
 	"kyber-768",
 	"kyber-1024",
-	// HQC (NIST-selected backup KEM; liboqs 0.16.0 updates to the 20250822 spec)
+	// HQC: classification only, disabled and never offered (see above)
 	"hqc-128",
 	"hqc-192",
 	"hqc-256",
@@ -167,7 +170,7 @@ export type PqcSignatureAlgorithm = (typeof PQC_SIGNATURE_ALGORITHMS)[number];
  *
  * These are symmetric AEAD / hash / XOF primitives, NOT post-quantum KEMs or
  * signatures, so they are kept in their own list and are deliberately absent from
- * PQC_KEM_ALGORITHMS / PQC_SIGNATURE_ALGORITHMS and from the 72-algorithm PQC
+ * PQC_KEM_ALGORITHMS / PQC_SIGNATURE_ALGORITHMS and from the 69-algorithm PQC
  * catalog count. They are tagged `lightweight`, OFF by default in policy tiers,
  * and opt-in for constrained (IoT / OT) use. Verified against the official NIST
  * KATs; implemented in packages/cryptography/src/ascon. Not CMVP validated.

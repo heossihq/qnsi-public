@@ -14,7 +14,7 @@ Each artifact is distributed through its ecosystem's canonical registry. QNSI do
 | Maven Central | [com.heossi:qnsi-crypto](https://central.sonatype.com/artifact/com.heossi/qnsi-crypto) | `0.1.0` | `device-pqc` | `implementation("com.heossi:qnsi-crypto:0.1.0")` |
 | Go modules | [github.com/heossihq/qnsi-public/sdks/go/qnsi](https://pkg.go.dev/github.com/heossihq/qnsi-public/sdks/go/qnsi) | `0.4.0` | `primary-sdk` | `go get github.com/heossihq/qnsi-public/sdks/go/qnsi@v0.4.0` |
 | npm | [@heossihq/qnsi-mcp](https://www.npmjs.com/package/@heossihq/qnsi-mcp) | `0.5.0` | `integration-server` | `pnpm add @heossihq/qnsi-mcp` |
-| npm | [@heossihq/qnsi-agent](https://www.npmjs.com/package/@heossihq/qnsi-agent) | `0.2.1` | `discovery-agent` | `pnpm add -g @heossihq/qnsi-agent` |
+| npm | [@heossihq/qnsi-agent](https://www.npmjs.com/package/@heossihq/qnsi-agent) | `0.2.1` | `discovery-agent` | `npm install -g @heossihq/qnsi-agent` |
 
 ## Source and trust boundary
 

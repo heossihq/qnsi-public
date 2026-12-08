@@ -193,7 +193,7 @@ Convenience modules expose the following subsets of service contracts:
 - `qnsi/ai` - `RegisterModel`, model lifecycle, `SubmitWorkload`, `InvokeInference`, `RegisterArtifact` - wraps `apps/ai-orchestrator`
 
 Local primitives + integration:
-- `qnsi/crypto` (requires liboqs at link time) - ML-KEM (512/768/1024), HQC (1/3/5), ML-DSA (44/65/87), SLH-DSA (12 variants using liboqs 0.16 `SLH_DSA_*` identifiers), Falcon/FN-DSA (512/1024), plus BIKE, FrodoKEM, Classic-McEliece, MAYO - the current liboqs-go 0.16.0 surface exposed through QNSI names (CROSS was removed outright on 2026-11-05)
+- `qnsi/crypto` (requires liboqs at link time) - ML-KEM (512/768/1024), ML-DSA (44/65/87), SLH-DSA (12 variants using liboqs 0.16 `SLH_DSA_*` identifiers), Falcon/FN-DSA (512/1024), plus BIKE, FrodoKEM, Classic-McEliece, MAYO - the current liboqs-go 0.16.0 surface exposed through QNSI names (CROSS was removed outright on 2026-11-05)
 - `qnsp.ParseWebhook` / `qnsp.VerifyWebhookSignature` - HMAC-SHA-256 signature verification + typed `qnsp.WebhookEvent`
 - `qnsp.NewClient` - API-key activation against `/billing/v1/sdk/activate` with caching and 401 retry
 

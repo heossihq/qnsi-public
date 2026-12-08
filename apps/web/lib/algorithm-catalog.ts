@@ -8,7 +8,7 @@
  *   - apps/web/scripts/run-nist-acvp-conformance.ts - ACVP runner
  *   - apps/web/public/pqc-evidence/acvp-latest.json - pass/fail counts
  *
- * Source-of-truth for the broader liboqs surface (HQC, BIKE, McEliece,
+ * Source-of-truth for the broader liboqs surface (BIKE, McEliece,
  * FrodoKEM, NTRU, NTRU-Prime, Falcon, MAYO, UOV, SNOVA):
  *   - github.com/open-quantum-safe/liboqs @ 0.16.0 - src/kem/kem.h + src/sig/sig.h
  *   - tooling/liboqs-src/ (local clone for inspection)
@@ -356,63 +356,10 @@ export const ALGORITHM_CATALOG: readonly AlgorithmFamily[] = [
 	},
 
 	// ────────────────────────── Code-based KEMs ──────────────────────────
-	{
-		slug: "hqc",
-		name: "HQC",
-		longName: "Hamming Quasi-Cyclic Key Encapsulation",
-		aliases: ["HQC-128", "HQC-192", "HQC-256", "HQC-1", "HQC-3", "HQC-5"],
-		type: "KEM",
-		familyKind: "code-based",
-		fipsStatus: "FIPS-pending",
-		summary:
-			"NIST-selected code-based backup KEM (selected March 2025); its draft standard is still pending as of October 2026. QNSI offers HQC as an explicit diversity option with liboqs 0.16.0, which updates the implementation to the 20250822 specification; ML-KEM remains the FIPS-final default.",
-		mechanism:
-			"HQC is based on quasi-cyclic syndrome decoding. It gives QNSI a code-based hedge against lattice-only concentration while retaining larger public keys and ciphertexts than ML-KEM.",
-		variants: [
-			{
-				name: "HQC-128 / HQC-1",
-				securityLevel: 1,
-				publicKeyBytes: 2241,
-				secretKeyBytes: 2321,
-				ciphertextBytes: 4433,
-			},
-			{
-				name: "HQC-192 / HQC-3",
-				securityLevel: 3,
-				publicKeyBytes: 4514,
-				secretKeyBytes: 4602,
-				ciphertextBytes: 8978,
-			},
-			{
-				name: "HQC-256 / HQC-5",
-				securityLevel: 5,
-				publicKeyBytes: 7237,
-				secretKeyBytes: 7333,
-				ciphertextBytes: 14421,
-			},
-		],
-		qnsiSupport: {
-			providers: ["liboqs"],
-			minimumTier: "default",
-		},
-		acvp: {
-			nobleStatus: "non-addressable",
-			liboqsStatus: "non-addressable",
-			note: "NIST selected HQC for standardization in March 2025, but final FIPS and ACVP coverage are not yet published.",
-		},
-		useCases: [
-			"Explicit code-based KEM diversity where a backup to ML-KEM is required",
-			"Migration and interoperability evaluation ahead of the future HQC standard",
-		],
-		tradeoffs: [
-			"Not FIPS-final today - excluded from government finalized-only policy tiers",
-			"Larger public keys and ciphertexts than ML-KEM",
-		],
-		references: {
-			upstreamCode: "https://github.com/open-quantum-safe/liboqs/tree/main/src/kem/hqc",
-			designPaper: "https://pqc-hqc.org/",
-		},
-	},
+	// HQC is deliberately absent. QNSI never offers HQC (founder decision 2026-07-08):
+	// QNSI-operated crypto is NIST-finalized only, HQC has no FIPS standard, and liboqs
+	// disables HQC by default for CVE-2025-48946 and CVE-2025-52473. The policy engine
+	// refuses it (packages/security/src/crypto-policy.ts DISABLED_KEM_ALGORITHMS).
 
 	{
 		slug: "bike",
@@ -820,15 +767,17 @@ export function algorithmSlugs(): readonly string[] {
 //               Guarded by verify:facts and verify:fact-drift.
 // NOTE: the catalog above lists display variants only - do NOT sum them to get the
 // total (that yields a smaller display-family count, not the full policy surface).
-const PQC_KEMS = 27;
+// 24 KEMs: HQC (3 parameter sets) is disabled and never offered (founder decision
+// 2026-07-08; crypto-policy DISABLED_KEM_ALGORITHMS).
+const PQC_KEMS = 24;
 // 45 signatures after CROSS (18 parameter sets) was removed by HEOSSI product
 // decision (2026-11-04); see the removal note where the CROSS family entry stood.
 const PQC_SIGNATURES = 45;
 
 export const PQC = {
-	families: ALGORITHM_CATALOG.length, // derived from the catalog (13 after CROSS removal)
+	families: ALGORITHM_CATALOG.length, // derived from the catalog (12 after CROSS and HQC removal)
 	kems: PQC_KEMS,
 	signatures: PQC_SIGNATURES,
-	total: PQC_KEMS + PQC_SIGNATURES, // 72
+	total: PQC_KEMS + PQC_SIGNATURES, // 69
 	policyTiers: 4, // default · strict · maximum · government
 } as const;

@@ -69,7 +69,7 @@ const { keyPair } = await noble.generateKeyPair({ algorithm: "ml-kem-768" });
 
 ### `liboqs` provider (optional, native, opt-in)
 
-For workloads that require the full 72-algorithm PQC surface (ML-KEM, HQC,
+For workloads that require the full 69-algorithm PQC surface (ML-KEM,
 FN-DSA, every SLH-DSA variant, Classic McEliece, and the additional liboqs families), the `liboqs` provider bridges to a native binding of the
 [Open Quantum Safe liboqs](https://openquantumsafe.org/) library via the private
 package `@heossihq/liboqs-native`. This native binding is published **only to

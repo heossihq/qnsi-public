@@ -272,7 +272,7 @@ All SDKs now support tenant crypto policy integration. This allows services to:
 
 ### Algorithm Name Conversion
 
-All SDKs export the NIST name mapping covering 13 PQC families: ML-KEM (FIPS 203), HQC, ML-DSA (FIPS 204), SLH-DSA (FIPS 205), FN-DSA (FIPS 206, not yet published), BIKE, Classic McEliece, FrodoKEM, NTRU, NTRU-Prime, MAYO, UOV, and SNOVA.
+All SDKs export the NIST name mapping covering 12 PQC families: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), FN-DSA (FIPS 206, not yet published), BIKE, Classic McEliece, FrodoKEM, NTRU, NTRU-Prime, MAYO, UOV, and SNOVA.
 
 ```typescript
 import { toNistAlgorithmName, ALGORITHM_TO_NIST } from "@heossihq/qnsi";
@@ -281,7 +281,7 @@ import { toNistAlgorithmName, ALGORITHM_TO_NIST } from "@heossihq/qnsi";
 const nistName = toNistAlgorithmName("kyber-768"); // "ML-KEM-768"
 const sigName = toNistAlgorithmName("dilithium-3"); // "ML-DSA-65"
 
-// Full mapping covers all 72 PQC algorithms. Representative entries:
+// Full mapping covers all 69 PQC algorithms. Representative entries:
 console.log(ALGORITHM_TO_NIST);
 // {
 //   "kyber-512": "ML-KEM-512",        // FIPS 203
@@ -303,7 +303,7 @@ console.log(ALGORITHM_TO_NIST);
 //   // CROSS removed by HEOSSI product decision (2026-11-04)
 //   "ov-Is": "UOV-Is",
 //   "snova-24-5-4": "SNOVA-24-5-4",
-//   ... // 72 algorithms total
+//   ... // 69 algorithms total
 // }
 ```
 

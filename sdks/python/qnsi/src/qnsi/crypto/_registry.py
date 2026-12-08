@@ -3,8 +3,7 @@
 liboqs-python 0.16.0.1 accepts the FIPS-canonical names for ML-KEM / ML-DSA and
 loads whatever liboqs C library is available on the host. liboqs 0.16.0 exposes
 SLH-DSA under underscore-uppercase identifiers such as
-``SLH_DSA_PURE_SHA2_128F`` and HQC under ``HQC-1`` / ``HQC-3`` / ``HQC-5``;
-this module hides those runtime names from callers.
+``SLH_DSA_PURE_SHA2_128F``; this module hides those runtime names from callers.
 
 Mirrors the TypeScript `packages/cryptography/src/providers/liboqs.ts`
 mapping so the two SDKs accept identical algorithm strings.
@@ -18,10 +17,8 @@ KEM_ALGORITHMS: dict[str, tuple[str, ...]] = {
     "ML-KEM-512": ("ML-KEM-512", "Kyber512"),
     "ML-KEM-768": ("ML-KEM-768", "Kyber768"),
     "ML-KEM-1024": ("ML-KEM-1024", "Kyber1024"),
-    # NIST round 4 + others (KEMs only)
-    "HQC-128": ("HQC-1", "HQC-128"),
-    "HQC-192": ("HQC-3", "HQC-192"),
-    "HQC-256": ("HQC-5", "HQC-256"),
+    # NIST round 4 + others (KEMs only). HQC is not registered: QNSI never offers
+    # it (NIST-finalized only; liboqs disables HQC for CVE-2025-48946/52473).
     "BIKE-L1": ("BIKE-L1",),
     "BIKE-L3": ("BIKE-L3",),
     "BIKE-L5": ("BIKE-L5",),

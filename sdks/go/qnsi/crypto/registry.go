@@ -25,9 +25,8 @@ var kemCandidates = map[string][]string{
 	"Kyber768":  {"Kyber768"},
 	"Kyber1024": {"Kyber1024"},
 
-	"HQC-128": {"HQC-1", "HQC-128"},
-	"HQC-192": {"HQC-3", "HQC-192"},
-	"HQC-256": {"HQC-5", "HQC-256"},
+	// HQC is not registered: QNSI never offers it (NIST-finalized only; liboqs
+	// disables HQC by default for CVE-2025-48946 and CVE-2025-52473).
 
 	"BIKE-L1": {"BIKE-L1"},
 	"BIKE-L3": {"BIKE-L3"},

@@ -19,7 +19,7 @@ QNSI implements the NIST post-quantum standards ML-KEM (FIPS 203), ML-DSA (FIPS 
 
 ## Supported Algorithms
 
-The `PqcAlgorithm` type in `packages/cryptography/src/provider.ts` names every algorithm the provider can run. Which of them a workspace may use is set by its crypto policy. KMS keys are narrower: key-encapsulation keys are ML-KEM or FrodoKEM only, and HQC, BIKE, NTRU, sntrup761 and Classic McEliece are refused.
+The `PqcAlgorithm` type in `packages/cryptography/src/provider.ts` names every algorithm identifier the provider knows. HQC is named there only so it can be refused: QNSI does not offer HQC. Which of the offered algorithms a workspace may use is set by its crypto policy. KMS keys are narrower: key-encapsulation keys are ML-KEM or FrodoKEM only, and HQC, BIKE, NTRU, sntrup761 and Classic McEliece are refused.
 
 ## Key Encapsulation (KEM): ML-KEM, FIPS 203
 

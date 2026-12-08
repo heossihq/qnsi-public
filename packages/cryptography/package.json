@@ -6,7 +6,7 @@
 		"access": "public"
 	},
 	"type": "module",
-	"description": "Post-quantum cryptography (PQC) primitives for Node.js: ML-KEM, ML-DSA, SLH-DSA, HQC, FN-DSA and more - 72 runtime-supported PQC algorithms via liboqs. Free tier at cloud.qnsi.heossi.com.",
+	"description": "Post-quantum cryptography (PQC) primitives for Node.js: ML-KEM, ML-DSA, SLH-DSA, FN-DSA and more - 69 runtime-supported PQC algorithms via liboqs. Free tier at cloud.qnsi.heossi.com.",
 	"keywords": [
 		"qnsi",
 		"pqc",

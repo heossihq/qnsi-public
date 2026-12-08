@@ -245,7 +245,8 @@ const PQC_FIPS_LABEL_BY_ALGORITHM: Partial<Record<PqcAlgorithm, string>> = {
 /**
  * Comprehensive mapping from internal algorithm names to NIST/standards display names.
  * Exported as the canonical reference for all SDKs and services.
- * NIST display-name labels for all 72 catalogued algorithm identifiers, including HQC.
+ * NIST display-name labels for every PqcAlgorithm identifier: the 69 offered algorithms
+ * plus the three disabled HQC identifiers, which are labelled only so a refusal can name them.
  */
 export const ALGORITHM_NIST_NAMES: Readonly<Record<string, string>> =
 	PQC_FIPS_LABEL_BY_ALGORITHM as Record<string, string>;

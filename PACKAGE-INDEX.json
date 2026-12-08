@@ -74,7 +74,7 @@
     },
     {
       "ecosystem": "npm",
-      "install": "pnpm add -g @heossihq/qnsi-agent",
+      "install": "npm install -g @heossihq/qnsi-agent",
       "name": "@heossihq/qnsi-agent",
       "registryUrl": "https://www.npmjs.com/package/@heossihq/qnsi-agent",
       "role": "discovery-agent",

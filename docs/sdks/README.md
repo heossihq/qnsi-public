@@ -15,15 +15,15 @@ The service-specific TypeScript packages remain private workspace modules. Their
 For the full SDK and API reference see:
 [`docs/technical/QNSP-SDKs-APIs.md`](../technical/QNSP-SDKs-APIs.md)
 
-## TypeScript packages on npm (last updated 2026-11-03)
+## TypeScript packages on npm (last updated 2026-12-08)
 
 ### Supported public packages
 
-| Package                          | Version | Install                                   | Purpose                                          |
-| -------------------------------- | ------- | ----------------------------------------- | ------------------------------------------------ |
-| `@heossihq/qnsi`                 | 0.7.0   | `pnpm add @heossihq/qnsi`                 | Consolidated Node.js/TypeScript SDK              |
-| `@heossihq/qnsi-mcp`             | 0.4.0   | `pnpm add -g @heossihq/qnsi-mcp@0.4.0`   | Latest public MCP server (`qnsi-mcp`)            |
-| `@heossihq/qnsi-agent`           | 0.1.2   | `pnpm add -g @heossihq/qnsi-agent`        | Local QNSI agent                                 |
+| Package                | Version | Install                                | Purpose                               |
+| ---------------------- | ------- | -------------------------------------- | ------------------------------------- |
+| `@heossihq/qnsi`       | 0.8.0   | `pnpm add @heossihq/qnsi`              | Consolidated Node.js/TypeScript SDK   |
+| `@heossihq/qnsi-mcp`   | 0.5.0   | `pnpm add -g @heossihq/qnsi-mcp@0.5.0` | Latest public MCP server (`qnsi-mcp`) |
+| `@heossihq/qnsi-agent` | 0.2.1   | `npm install -g @heossihq/qnsi-agent`  | Local QNSI agent                      |
 
 ## Python, Go, Rust SDKs
 

@@ -55,7 +55,7 @@ describe("PQC algorithm membership predicates", () => {
 		expect(PQC_SIGNATURE_ALGORITHMS as readonly string[]).toContain("falcon-1024");
 	});
 
-	it("keeps HQC out of the core finalized KEM constant but present in the full catalogue", () => {
+	it("keeps HQC out of the core finalized KEM constant; it stays only in the classification list", () => {
 		expect(PQC_CORE_KEM_ALGORITHMS as readonly string[]).not.toContain("hqc-128");
 		expect(PQC_KEM_ALGORITHMS as readonly string[]).toContain("hqc-128");
 	});

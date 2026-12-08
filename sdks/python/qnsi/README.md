@@ -216,7 +216,7 @@ The convenience modules below expose subsets of service contracts:
 - `qnsi.ai` - model registry, AI workloads with enclave attestation, `invoke_inference`, artifacts
 
 Local primitives + integration:
-- `qnsi.crypto` (requires `qnsi[crypto]`) - ML-KEM (512/768/1024), HQC (1/3/5 when exposed by the host liboqs runtime), ML-DSA (44/65/87), SLH-DSA (12 variants using liboqs 0.16 `SLH_DSA_*` identifiers with legacy SPHINCS+ fallbacks), Falcon/FN-DSA (512/1024), plus BIKE, FrodoKEM, Classic-McEliece, MAYO. Available algorithms depend on the installed native build; unavailable algorithms fail closed. (CROSS was removed outright on 2026-11-05.)
+- `qnsi.crypto` (requires `qnsi[crypto]`) - ML-KEM (512/768/1024), ML-DSA (44/65/87), SLH-DSA (12 variants using liboqs 0.16 `SLH_DSA_*` identifiers with legacy SPHINCS+ fallbacks), Falcon/FN-DSA (512/1024), plus BIKE, FrodoKEM, Classic-McEliece, MAYO. Available algorithms depend on the installed native build; unavailable algorithms fail closed. (CROSS was removed outright on 2026-11-05.)
 - `qnsi.parse_qnsi_webhook` / `qnsi.verify_qnsi_webhook_signature` - HMAC-SHA-256 verify + replay protection
 - `qnsi.QnsiClient` - API-key activation with caching and 401 retry
 

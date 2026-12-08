@@ -252,6 +252,8 @@ export const ALGORITHM_LIFECYCLE_REGISTRY: Readonly<Record<string, AlgorithmLife
 	},
 
 	// ─── HQC (NIST selected March 2025, NIST IR 8545; standard not yet published) ───
+	// NIST status only. QNSI never offers HQC (founder decision 2026-07-08); it is
+	// refused by crypto-policy DISABLED_KEM_ALGORITHMS and liboqs.ts.
 	"hqc-128": {
 		name: "HQC-128",
 		type: "kem",
@@ -277,8 +279,9 @@ export const ALGORITHM_LIFECYCLE_REGISTRY: Readonly<Record<string, AlgorithmLife
 	// ─── NIST Round 4 / additional-signature candidates ────────────────
 	// Every algorithm admitted by a crypto policy tier must carry a level here,
 	// otherwise level-based checks floor it at 0. These entries mirror the
-	// full 72-algorithm catalog (`SUPPORTED_KEM_ALGORITHMS` /
-	// `SUPPORTED_SIGNATURE_ALGORITHMS`) and are guarded by
+	// full 69-algorithm offered catalog (`SUPPORTED_KEM_ALGORITHMS` /
+	// `SUPPORTED_SIGNATURE_ALGORITHMS`), plus the three disabled HQC identifiers
+	// above, which keep a NIST status entry for classification only. Guarded by
 	// `algorithm-lifecycle.test.ts` plus the tier-policy parity test.
 	"bike-l1": {
 		name: "BIKE-L1",

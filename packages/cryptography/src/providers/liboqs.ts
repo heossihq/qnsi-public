@@ -102,10 +102,9 @@ const KEM_ALGORITHM_MAP: Record<PqcAlgorithm, readonly string[] | null> = {
 	"bike-l1": ["BIKE-L1"],
 	"bike-l3": ["BIKE-L3"],
 	"bike-l5": ["BIKE-L5"],
-	// HQC. liboqs 0.16.0 ships the 20250822 spec and enables it by default, but
-	// renamed the identifiers to the security-category form (HQC-1/HQC-3/HQC-5),
-	// so a null mapping would leave policy admitting an algorithm the provider
-	// could never resolve. HQC remains pre-standard: FIPS 207 is unpublished.
+	// HQC: liboqs names it in the security-category form (HQC-1/HQC-3/HQC-5). The
+	// mapping exists only so the name resolves; DISABLED_ALGORITHMS below removes HQC
+	// from the supported set, so it is never offered or executed.
 	"hqc-128": ["HQC-1"],
 	"hqc-192": ["HQC-3"],
 	"hqc-256": ["HQC-5"],
@@ -444,8 +443,9 @@ interface DefaultModuleNamespace {
 
 /**
  * Algorithms that exist in the PqcAlgorithm union + retain code paths, but are NOT
- * offered because the liboqs build cannot perform them safely. HQC: disabled upstream
- * (OQS_ENABLE_KEM_HQC=OFF) pending the 2025-spec rewrite; unpatched CVE-2025-48946.
+ * offered. HQC is permanently out of QNSI (founder decision 2026-07-08): QNSI-operated
+ * crypto is NIST-finalized only, HQC has no FIPS standard, and liboqs disables it by
+ * default (OQS_ENABLE_KEM_HQC=OFF) for CVE-2025-48946 and CVE-2025-52473.
  * Kept local (not imported from @heossihq/qnsi-security) to avoid a cryptography→security
  * dependency cycle; the canonical list is crypto-policy.ts DISABLED_KEM_ALGORITHMS.
  */
