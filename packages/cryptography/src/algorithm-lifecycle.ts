@@ -58,7 +58,7 @@ export interface AlgorithmLifecycleMetadata {
  * published NIST process. Claims about draft/round status are time-sensitive:
  * bump this and re-verify against csrc.nist.gov before repeating them.
  */
-export const STANDARDS_BASELINE_VERIFIED_AT = "2026-12-01";
+export const STANDARDS_BASELINE_VERIFIED_AT = "2026-12-09";
 
 /**
  * NIST IR 8547 transition schedule for quantum-vulnerable algorithms.

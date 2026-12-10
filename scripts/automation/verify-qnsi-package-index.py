@@ -13,6 +13,11 @@ from pathlib import Path
 
 
 USER_AGENT = "QNSI-public-package-verifier/1.0"
+PUBLIC_REPO = "https://github.com/heossihq/qnsi-public.git"
+PUBLIC_RAW = "https://raw.githubusercontent.com/heossihq/qnsi-public"
+SUPPORTED_ECOSYSTEMS = frozenset(
+	{"npm", "PyPI", "crates.io", "Maven Central", "Go modules", "Swift Package Manager"},
+)
 
 
 def _get_json(url: str) -> dict:
@@ -25,6 +30,16 @@ def _get_text(url: str) -> str:
 	request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
 	with urllib.request.urlopen(request, timeout=20) as response:
 		return response.read().decode("utf-8")
+
+
+def _public_tag_exists(tag: str) -> bool:
+	result = subprocess.run(
+		["git", "ls-remote", "--tags", PUBLIC_REPO, f"refs/tags/{tag}"],
+		check=False,
+		capture_output=True,
+		text=True,
+	)
+	return result.returncode == 0 and bool(result.stdout.strip())
 
 
 def _registry_version(artifact: dict) -> str:
@@ -50,15 +65,21 @@ def _registry_version(artifact: dict) -> str:
 		return release
 	if ecosystem == "Go modules":
 		tag = f'sdks/go/qnsi/v{artifact["version"]}'
-		result = subprocess.run(
-			["git", "ls-remote", "--tags", "https://github.com/heossihq/qnsi-public.git", tag],
-			check=False,
-			capture_output=True,
-			text=True,
-		)
-		if result.returncode != 0 or not result.stdout.strip():
+		if not _public_tag_exists(tag):
 			raise RuntimeError(f"Go module tag is missing: {tag}")
 		return artifact["version"]
+	if ecosystem == "Swift Package Manager":
+		# SwiftPM has no central registry here: `.package(url: PUBLIC_REPO, exact: V)`
+		# resolves the plain semver tag V on qnsi-public and reads the Package.swift at
+		# the repository root of that tag. Prove both, and that the manifest declares
+		# the indexed package name.
+		version = artifact["version"]
+		if not _public_tag_exists(version):
+			raise RuntimeError(f"Swift package tag is missing: {version}")
+		manifest = _get_text(f"{PUBLIC_RAW}/{urllib.parse.quote(version)}/Package.swift")
+		if f'name: "{name}"' not in manifest:
+			raise RuntimeError(f"Package.swift at tag {version} does not declare {name}")
+		return version
 	raise RuntimeError(f"Unsupported ecosystem: {ecosystem}")
 
 

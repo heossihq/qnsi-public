@@ -253,6 +253,40 @@ describe("noble provider factory", () => {
 			});
 		}
 
+		// noble 0.8 throws on a wrong-length ML-DSA or SLH-DSA signature; the provider must
+		// keep answering false so callers fail closed instead of erroring.
+		for (const algorithm of ["dilithium-2", "sphincs-sha2-128f-simple"] as PqcAlgorithm[]) {
+			it(`${algorithm}: verify answers false for a wrong-length signature`, async () => {
+				const factory = createNobleProviderFactory();
+				unregisterExternalPqcProvider("noble");
+				registerExternalPqcProvider(factory);
+				const provider = await initializeExternalPqcProvider("noble", {
+					internal: true,
+					algorithms: [algorithm],
+				});
+				const { keyPair } = await provider.generateKeyPair({ algorithm });
+				const message = new Uint8Array([9, 8, 7]);
+				const { signature } = await provider.sign({
+					algorithm,
+					data: message,
+					privateKey: keyPair.privateKey,
+				});
+				for (const wrong of [
+					signature.subarray(0, signature.length - 1),
+					new Uint8Array([...signature, 0]),
+				]) {
+					await expect(
+						provider.verify({
+							algorithm,
+							data: message,
+							signature: wrong,
+							publicKey: keyPair.publicKey,
+						}),
+					).resolves.toBe(false);
+				}
+			});
+		}
+
 		it("rejects KEM algorithm for sign", async () => {
 			const factory = createNobleProviderFactory();
 			unregisterExternalPqcProvider("noble");

@@ -149,6 +149,10 @@ export function createNobleProvider(options?: {
 			if (!signer) {
 				throw new Error(`Algorithm '${algorithm}' is not a signature algorithm`);
 			}
+			// Every signer here is ML-DSA or SLH-DSA, whose signatures have one fixed length;
+			// noble 0.8 throws on any other length. A wrong-length signature is an invalid
+			// signature, so it answers false.
+			if (signature.length !== signer.lengths.signature) return false;
 			return signer.verify(signature, data, publicKey);
 		},
 	};

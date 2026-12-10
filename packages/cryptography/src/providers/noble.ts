@@ -70,6 +70,7 @@ interface NobleSigInstance {
 	readonly keygen: (seed?: Uint8Array) => { publicKey: Uint8Array; secretKey: Uint8Array };
 	readonly sign: (message: Uint8Array, secretKey: Uint8Array) => Uint8Array;
 	readonly verify: (signature: Uint8Array, message: Uint8Array, publicKey: Uint8Array) => boolean;
+	readonly lengths: { readonly signature?: number };
 }
 
 const KEM_INSTANCES = {
@@ -244,7 +245,12 @@ function createNobleProvider(allowed: ReadonlySet<PqcAlgorithm>): PqcProvider {
 				throw new Error(`Algorithm '${algorithm}' is not a signature algorithm in noble provider`);
 			}
 
-			const instance = SIG_INSTANCES[algorithm];
+			const instance: NobleSigInstance = SIG_INSTANCES[algorithm];
+			// ML-DSA and SLH-DSA signatures have one fixed length, and noble 0.8 throws on any
+			// other length. A wrong-length signature is an invalid signature, so it answers
+			// false here. Falcon signatures vary in length and carry no fixed length.
+			const fixedLength = instance.lengths.signature;
+			if (fixedLength !== undefined && signature.length !== fixedLength) return false;
 			return instance.verify(signature, data, publicKey);
 		},
 

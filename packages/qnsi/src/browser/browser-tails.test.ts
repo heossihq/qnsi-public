@@ -194,6 +194,32 @@ describe("noble provider guards", () => {
 		).resolves.toBe(true);
 		expect(registerNobleProvider()).toBeUndefined();
 	});
+
+	// noble 0.8 throws on a wrong-length ML-DSA or SLH-DSA signature; the provider must keep
+	// answering false so a caller fails closed instead of erroring.
+	it("verify answers false for a wrong-length signature", async () => {
+		const provider = await createNobleProvider({ algorithms: ["dilithium-3"] });
+		const { keyPair } = await provider.generateKeyPair({ algorithm: "dilithium-3" });
+		const data = new TextEncoder().encode("attest");
+		const { signature } = await provider.sign({
+			algorithm: "dilithium-3",
+			data,
+			privateKey: keyPair.privateKey,
+		});
+		for (const wrong of [
+			signature.subarray(0, signature.length - 1),
+			new Uint8Array([...signature, 0]),
+		]) {
+			await expect(
+				provider.verify({
+					algorithm: "dilithium-3",
+					data,
+					signature: wrong,
+					publicKey: keyPair.publicKey,
+				}),
+			).resolves.toBe(false);
+		}
+	});
 });
 
 describe("sign/encrypt algorithm guards and envelope parsing", () => {
