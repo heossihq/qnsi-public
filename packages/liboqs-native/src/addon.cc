@@ -299,7 +299,7 @@ public:
 
 	/**
 	 * Algorithm-detail introspection for signatures. Mirrors KEMWrapper::Details.
-	 * Note: liboqs 0.16.0 still does not expose OQS_SIG_keypair_derand; the C
+	 * Note: liboqs 0.17.0 still does not expose OQS_SIG_keypair_derand; the C
 	 * library lacks a seed-controlled keypair API for ML-DSA / SLH-DSA. Until
 	 * upstream adds one, ACVP signature-keyGen tests are deferred. See
 	 * https://qnsi.heossi.com/verify/conformance scopeNotes.

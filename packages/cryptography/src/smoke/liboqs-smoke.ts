@@ -30,8 +30,6 @@ const EXTENDED_ALGORITHMS: readonly PqcAlgorithm[] = [
 	"sphincs-sha2-256f-simple",
 	// BIKE
 	"bike-l1",
-	// Classic McEliece
-	"mceliece-348864",
 	// FrodoKEM
 	"frodokem-640-aes",
 	// NTRU
@@ -45,7 +43,7 @@ const EXTENDED_ALGORITHMS: readonly PqcAlgorithm[] = [
 	// UOV
 	"ov-Is",
 	// SNOVA
-	"snova-24-5-4",
+	"snova-i-k",
 ] as const;
 
 const ALL_ALGORITHMS: readonly PqcAlgorithm[] = [...CORE_ALGORITHMS, ...EXTENDED_ALGORITHMS];
@@ -55,7 +53,6 @@ const KEM_ALGORITHMS = new Set<PqcAlgorithm>([
 	"kyber-768",
 	"kyber-1024",
 	"bike-l1",
-	"mceliece-348864",
 	"frodokem-640-aes",
 	"ntru-hps-2048-509",
 	"ntru-hrss-701",
@@ -74,7 +71,7 @@ const SIGNATURE_ALGORITHMS = new Set<PqcAlgorithm>([
 	"sphincs-sha2-256f-simple",
 	"mayo-1",
 	"ov-Is",
-	"snova-24-5-4",
+	"snova-i-k",
 ]);
 
 function parseAlgorithms(): PqcAlgorithm[] {

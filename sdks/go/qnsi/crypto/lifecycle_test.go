@@ -152,8 +152,8 @@ func TestUnknownNativeAlgorithmsFailClosed(t *testing.T) {
 }
 
 func TestNativeCatalogAvailability(t *testing.T) {
-	if version := oqs.LiboqsVersion(); version != "0.16.0" {
-		t.Fatalf("native version = %q, require 0.16.0", version)
+	if version := oqs.LiboqsVersion(); version != "0.17.0" {
+		t.Fatalf("native version = %q, require 0.17.0", version)
 	}
 	for _, algorithm := range SupportedKEMs() {
 		enabled := false

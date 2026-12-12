@@ -14,8 +14,11 @@ from qnsi.crypto._registry import (
 )
 
 
-def test_native_runtime_version_matches_binding():
-    assert oqs.oqs_version() == "0.16.0"
+def test_native_runtime_version_is_pinned_liboqs():
+    # The suite runs on the liboqs 0.17.0 native cache that scripts/verify/python-sdk-tests.py
+    # builds from a pinned commit. liboqs-python 0.16.0.2 is the newest binding release, so the
+    # binding warns that its version differs; the round-trip tests below exercise the pairing.
+    assert oqs.oqs_version() == "0.17.0"
 
 
 @pytest.mark.parametrize("algorithm", list(KEM_ALGORITHMS))

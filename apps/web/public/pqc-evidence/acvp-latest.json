@@ -1,12 +1,12 @@
 {
 	"schemaVersion": 2,
-	"generatedAt": "2026-11-22T19:10:04.359Z",
+	"generatedAt": "2026-12-12T11:39:32.610Z",
 	"nobleVersion": "0.7.1",
-	"liboqsVersion": "0.16.0",
+	"liboqsVersion": "0.17.0",
 	"vectorSource": {
-		"repo": "paulmillr/acvp-vectors",
-		"ref": "56669e07d50cd6b0c19d81a63be2e987dd5beeee",
-		"canonicalSource": "https://github.com/usnistgov/ACVP-Server/tree/v1.1.0.43/gen-val/json-files (mirror)"
+		"repo": "usnistgov/ACVP-Server",
+		"ref": "v1.1.0.44",
+		"canonicalSource": "https://github.com/usnistgov/ACVP-Server/tree/v1.1.0.44/gen-val/json-files"
 	},
 	"environment": {
 		"node": "v26.13.1",
@@ -53,7 +53,7 @@
 			"passed": 75,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 29
+			"durationMs": 28
 		},
 		{
 			"algorithm": "ML-KEM",
@@ -212,7 +212,7 @@
 			"passed": 75,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 132
+			"durationMs": 127
 		},
 		{
 			"algorithm": "SLH-DSA",
@@ -332,7 +332,7 @@
 			"passed": 120,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 23155
+			"durationMs": 23038
 		},
 		{
 			"algorithm": "ML-KEM",
@@ -342,24 +342,60 @@
 				{
 					"tgId": 1,
 					"parameterSet": "ML-KEM-512",
-					"testType": "AFT",
-					"totalTests": 25,
-					"passed": 25,
+					"testType": "VAL",
+					"totalTests": 15,
+					"passed": 15,
 					"failed": 0,
 					"skipped": 0
 				},
 				{
 					"tgId": 2,
-					"parameterSet": "ML-KEM-768",
-					"testType": "AFT",
-					"totalTests": 25,
-					"passed": 25,
+					"parameterSet": "ML-KEM-512",
+					"testType": "VAL",
+					"totalTests": 27,
+					"passed": 27,
 					"failed": 0,
 					"skipped": 0
 				},
 				{
 					"tgId": 3,
+					"parameterSet": "ML-KEM-768",
+					"testType": "VAL",
+					"totalTests": 15,
+					"passed": 15,
+					"failed": 0,
+					"skipped": 0
+				},
+				{
+					"tgId": 4,
+					"parameterSet": "ML-KEM-768",
+					"testType": "VAL",
+					"totalTests": 27,
+					"passed": 27,
+					"failed": 0,
+					"skipped": 0
+				},
+				{
+					"tgId": 5,
 					"parameterSet": "ML-KEM-1024",
+					"testType": "VAL",
+					"totalTests": 15,
+					"passed": 15,
+					"failed": 0,
+					"skipped": 0
+				},
+				{
+					"tgId": 6,
+					"parameterSet": "ML-KEM-1024",
+					"testType": "VAL",
+					"totalTests": 27,
+					"passed": 27,
+					"failed": 0,
+					"skipped": 0
+				},
+				{
+					"tgId": 7,
+					"parameterSet": "ML-KEM-512",
 					"testType": "AFT",
 					"totalTests": 25,
 					"passed": 25,
@@ -367,56 +403,20 @@
 					"skipped": 0
 				},
 				{
-					"tgId": 4,
-					"parameterSet": "ML-KEM-512",
-					"testType": "VAL",
-					"totalTests": 10,
-					"passed": 10,
-					"failed": 0,
-					"skipped": 0
-				},
-				{
-					"tgId": 5,
-					"parameterSet": "ML-KEM-512",
-					"testType": "VAL",
-					"totalTests": 10,
-					"passed": 10,
-					"failed": 0,
-					"skipped": 0
-				},
-				{
-					"tgId": 6,
-					"parameterSet": "ML-KEM-768",
-					"testType": "VAL",
-					"totalTests": 10,
-					"passed": 10,
-					"failed": 0,
-					"skipped": 0
-				},
-				{
-					"tgId": 7,
-					"parameterSet": "ML-KEM-768",
-					"testType": "VAL",
-					"totalTests": 10,
-					"passed": 10,
-					"failed": 0,
-					"skipped": 0
-				},
-				{
 					"tgId": 8,
-					"parameterSet": "ML-KEM-1024",
-					"testType": "VAL",
-					"totalTests": 10,
-					"passed": 10,
+					"parameterSet": "ML-KEM-768",
+					"testType": "AFT",
+					"totalTests": 25,
+					"passed": 25,
 					"failed": 0,
 					"skipped": 0
 				},
 				{
 					"tgId": 9,
 					"parameterSet": "ML-KEM-1024",
-					"testType": "VAL",
-					"totalTests": 10,
-					"passed": 10,
+					"testType": "AFT",
+					"totalTests": 25,
+					"passed": 25,
 					"failed": 0,
 					"skipped": 0
 				},
@@ -431,7 +431,7 @@
 				},
 				{
 					"tgId": 11,
-					"parameterSet": "ML-KEM-512",
+					"parameterSet": "ML-KEM-768",
 					"testType": "VAL",
 					"totalTests": 10,
 					"passed": 10,
@@ -440,7 +440,7 @@
 				},
 				{
 					"tgId": 12,
-					"parameterSet": "ML-KEM-768",
+					"parameterSet": "ML-KEM-1024",
 					"testType": "VAL",
 					"totalTests": 10,
 					"passed": 10,
@@ -449,7 +449,7 @@
 				},
 				{
 					"tgId": 13,
-					"parameterSet": "ML-KEM-768",
+					"parameterSet": "ML-KEM-512",
 					"testType": "VAL",
 					"totalTests": 10,
 					"passed": 10,
@@ -458,7 +458,7 @@
 				},
 				{
 					"tgId": 14,
-					"parameterSet": "ML-KEM-1024",
+					"parameterSet": "ML-KEM-768",
 					"testType": "VAL",
 					"totalTests": 10,
 					"passed": 10,
@@ -475,11 +475,11 @@
 					"skipped": 0
 				}
 			],
-			"totalTests": 195,
-			"passed": 195,
+			"totalTests": 261,
+			"passed": 261,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 92
+			"durationMs": 130
 		},
 		{
 			"algorithm": "ML-DSA",
@@ -500,9 +500,9 @@
 					"parameterSet": "ML-DSA-44",
 					"testType": "AFT",
 					"totalTests": 15,
-					"passed": 12,
+					"passed": 11,
 					"failed": 0,
-					"skipped": 3,
+					"skipped": 4,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -538,9 +538,9 @@
 					"parameterSet": "ML-DSA-87",
 					"testType": "AFT",
 					"totalTests": 15,
-					"passed": 4,
+					"passed": 3,
 					"failed": 0,
-					"skipped": 11,
+					"skipped": 12,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -599,10 +599,10 @@
 				}
 			],
 			"totalTests": 180,
-			"passed": 157,
+			"passed": 155,
 			"failed": 0,
-			"skipped": 23,
-			"durationMs": 279
+			"skipped": 25,
+			"durationMs": 278
 		},
 		{
 			"algorithm": "ML-DSA",
@@ -661,9 +661,9 @@
 					"parameterSet": "ML-DSA-87",
 					"testType": "AFT",
 					"totalTests": 15,
-					"passed": 5,
+					"passed": 4,
 					"failed": 0,
-					"skipped": 10,
+					"skipped": 11,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -734,9 +734,9 @@
 					"parameterSet": "ML-DSA-44",
 					"testType": "AFT",
 					"totalTests": 15,
-					"passed": 12,
+					"passed": 11,
 					"failed": 0,
-					"skipped": 3,
+					"skipped": 4,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -753,9 +753,9 @@
 					"parameterSet": "ML-DSA-65",
 					"testType": "AFT",
 					"totalTests": 15,
-					"passed": 7,
+					"passed": 5,
 					"failed": 0,
-					"skipped": 8,
+					"skipped": 10,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -772,9 +772,9 @@
 					"parameterSet": "ML-DSA-87",
 					"testType": "AFT",
 					"totalTests": 15,
-					"passed": 5,
+					"passed": 4,
 					"failed": 0,
-					"skipped": 10,
+					"skipped": 11,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -833,10 +833,10 @@
 				}
 			],
 			"totalTests": 360,
-			"passed": 316,
+			"passed": 311,
 			"failed": 0,
-			"skipped": 44,
-			"durationMs": 3305
+			"skipped": 49,
+			"durationMs": 2983
 		},
 		{
 			"algorithm": "ML-DSA",
@@ -857,9 +857,9 @@
 					"parameterSet": "ML-DSA-44",
 					"testType": "AFT",
 					"totalTests": 15,
-					"passed": 10,
+					"passed": 11,
 					"failed": 0,
-					"skipped": 5,
+					"skipped": 4,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -876,9 +876,9 @@
 					"parameterSet": "ML-DSA-44",
 					"testType": "AFT",
 					"totalTests": 15,
-					"passed": 11,
+					"passed": 12,
 					"failed": 0,
-					"skipped": 4,
+					"skipped": 3,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -914,9 +914,9 @@
 					"parameterSet": "ML-DSA-65",
 					"testType": "AFT",
 					"totalTests": 15,
-					"passed": 6,
+					"passed": 7,
 					"failed": 0,
-					"skipped": 9,
+					"skipped": 8,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -933,9 +933,9 @@
 					"parameterSet": "ML-DSA-87",
 					"testType": "AFT",
 					"totalTests": 15,
-					"passed": 4,
+					"passed": 5,
 					"failed": 0,
-					"skipped": 11,
+					"skipped": 10,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -952,9 +952,9 @@
 					"parameterSet": "ML-DSA-87",
 					"testType": "AFT",
 					"totalTests": 15,
-					"passed": 3,
+					"passed": 4,
 					"failed": 0,
-					"skipped": 12,
+					"skipped": 11,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -1079,9 +1079,9 @@
 					"parameterSet": "ML-DSA-44",
 					"testType": "AFT",
 					"totalTests": 15,
-					"passed": 12,
+					"passed": 11,
 					"failed": 0,
-					"skipped": 3,
+					"skipped": 4,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -1117,9 +1117,9 @@
 					"parameterSet": "ML-DSA-65",
 					"testType": "AFT",
 					"totalTests": 15,
-					"passed": 7,
+					"passed": 6,
 					"failed": 0,
-					"skipped": 8,
+					"skipped": 9,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -1136,9 +1136,9 @@
 					"parameterSet": "ML-DSA-65",
 					"testType": "AFT",
 					"totalTests": 15,
-					"passed": 6,
+					"passed": 5,
 					"failed": 0,
-					"skipped": 9,
+					"skipped": 10,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -1155,9 +1155,9 @@
 					"parameterSet": "ML-DSA-87",
 					"testType": "AFT",
 					"totalTests": 15,
-					"passed": 4,
+					"passed": 3,
 					"failed": 0,
-					"skipped": 11,
+					"skipped": 12,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -1174,9 +1174,9 @@
 					"parameterSet": "ML-DSA-87",
 					"testType": "AFT",
 					"totalTests": 15,
-					"passed": 5,
+					"passed": 4,
 					"failed": 0,
-					"skipped": 10,
+					"skipped": 11,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -1292,7 +1292,7 @@
 			"passed": 625,
 			"failed": 0,
 			"skipped": 95,
-			"durationMs": 6731
+			"durationMs": 6430
 		},
 		{
 			"algorithm": "SLH-DSA",
@@ -1313,9 +1313,9 @@
 					"parameterSet": "SLH-DSA-SHA2-128f",
 					"testType": "AFT",
 					"totalTests": 14,
-					"passed": 9,
+					"passed": 11,
 					"failed": 0,
-					"skipped": 5,
+					"skipped": 3,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -1389,9 +1389,9 @@
 					"parameterSet": "SLH-DSA-SHAKE-192f",
 					"testType": "AFT",
 					"totalTests": 14,
-					"passed": 6,
+					"passed": 7,
 					"failed": 0,
-					"skipped": 8,
+					"skipped": 7,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -1500,9 +1500,9 @@
 					"parameterSet": "SLH-DSA-SHA2-192s",
 					"testType": "AFT",
 					"totalTests": 14,
-					"passed": 6,
+					"passed": 5,
 					"failed": 0,
-					"skipped": 8,
+					"skipped": 9,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -1557,9 +1557,9 @@
 					"parameterSet": "SLH-DSA-SHAKE-192s",
 					"testType": "AFT",
 					"totalTests": 14,
-					"passed": 5,
+					"passed": 6,
 					"failed": 0,
-					"skipped": 9,
+					"skipped": 8,
 					"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 				},
 				{
@@ -1637,10 +1637,10 @@
 				}
 			],
 			"totalTests": 504,
-			"passed": 413,
+			"passed": 416,
 			"failed": 0,
-			"skipped": 91,
-			"durationMs": 2464
+			"skipped": 88,
+			"durationMs": 2301
 		},
 		{
 			"algorithm": "SLH-DSA",
@@ -2324,16 +2324,16 @@
 			"passed": 472,
 			"failed": 0,
 			"skipped": 152,
-			"durationMs": 922397
+			"durationMs": 913934
 		}
 	],
 	"summary": {
 		"totalOperations": 10,
-		"totalTests": 3018,
-		"passed": 2613,
+		"totalTests": 3084,
+		"passed": 2675,
 		"failed": 0,
-		"skipped": 405,
-		"passRate": 86.58
+		"skipped": 409,
+		"passRate": 86.74
 	},
 	"providers": {
 		"noble": {
@@ -2378,7 +2378,7 @@
 					"passed": 75,
 					"failed": 0,
 					"skipped": 0,
-					"durationMs": 29
+					"durationMs": 28
 				},
 				{
 					"algorithm": "ML-KEM",
@@ -2537,7 +2537,7 @@
 					"passed": 75,
 					"failed": 0,
 					"skipped": 0,
-					"durationMs": 132
+					"durationMs": 127
 				},
 				{
 					"algorithm": "SLH-DSA",
@@ -2657,7 +2657,7 @@
 					"passed": 120,
 					"failed": 0,
 					"skipped": 0,
-					"durationMs": 23155
+					"durationMs": 23038
 				},
 				{
 					"algorithm": "ML-KEM",
@@ -2667,24 +2667,60 @@
 						{
 							"tgId": 1,
 							"parameterSet": "ML-KEM-512",
-							"testType": "AFT",
-							"totalTests": 25,
-							"passed": 25,
+							"testType": "VAL",
+							"totalTests": 15,
+							"passed": 15,
 							"failed": 0,
 							"skipped": 0
 						},
 						{
 							"tgId": 2,
-							"parameterSet": "ML-KEM-768",
-							"testType": "AFT",
-							"totalTests": 25,
-							"passed": 25,
+							"parameterSet": "ML-KEM-512",
+							"testType": "VAL",
+							"totalTests": 27,
+							"passed": 27,
 							"failed": 0,
 							"skipped": 0
 						},
 						{
 							"tgId": 3,
+							"parameterSet": "ML-KEM-768",
+							"testType": "VAL",
+							"totalTests": 15,
+							"passed": 15,
+							"failed": 0,
+							"skipped": 0
+						},
+						{
+							"tgId": 4,
+							"parameterSet": "ML-KEM-768",
+							"testType": "VAL",
+							"totalTests": 27,
+							"passed": 27,
+							"failed": 0,
+							"skipped": 0
+						},
+						{
+							"tgId": 5,
 							"parameterSet": "ML-KEM-1024",
+							"testType": "VAL",
+							"totalTests": 15,
+							"passed": 15,
+							"failed": 0,
+							"skipped": 0
+						},
+						{
+							"tgId": 6,
+							"parameterSet": "ML-KEM-1024",
+							"testType": "VAL",
+							"totalTests": 27,
+							"passed": 27,
+							"failed": 0,
+							"skipped": 0
+						},
+						{
+							"tgId": 7,
+							"parameterSet": "ML-KEM-512",
 							"testType": "AFT",
 							"totalTests": 25,
 							"passed": 25,
@@ -2692,56 +2728,20 @@
 							"skipped": 0
 						},
 						{
-							"tgId": 4,
-							"parameterSet": "ML-KEM-512",
-							"testType": "VAL",
-							"totalTests": 10,
-							"passed": 10,
-							"failed": 0,
-							"skipped": 0
-						},
-						{
-							"tgId": 5,
-							"parameterSet": "ML-KEM-512",
-							"testType": "VAL",
-							"totalTests": 10,
-							"passed": 10,
-							"failed": 0,
-							"skipped": 0
-						},
-						{
-							"tgId": 6,
-							"parameterSet": "ML-KEM-768",
-							"testType": "VAL",
-							"totalTests": 10,
-							"passed": 10,
-							"failed": 0,
-							"skipped": 0
-						},
-						{
-							"tgId": 7,
-							"parameterSet": "ML-KEM-768",
-							"testType": "VAL",
-							"totalTests": 10,
-							"passed": 10,
-							"failed": 0,
-							"skipped": 0
-						},
-						{
 							"tgId": 8,
-							"parameterSet": "ML-KEM-1024",
-							"testType": "VAL",
-							"totalTests": 10,
-							"passed": 10,
+							"parameterSet": "ML-KEM-768",
+							"testType": "AFT",
+							"totalTests": 25,
+							"passed": 25,
 							"failed": 0,
 							"skipped": 0
 						},
 						{
 							"tgId": 9,
 							"parameterSet": "ML-KEM-1024",
-							"testType": "VAL",
-							"totalTests": 10,
-							"passed": 10,
+							"testType": "AFT",
+							"totalTests": 25,
+							"passed": 25,
 							"failed": 0,
 							"skipped": 0
 						},
@@ -2756,7 +2756,7 @@
 						},
 						{
 							"tgId": 11,
-							"parameterSet": "ML-KEM-512",
+							"parameterSet": "ML-KEM-768",
 							"testType": "VAL",
 							"totalTests": 10,
 							"passed": 10,
@@ -2765,7 +2765,7 @@
 						},
 						{
 							"tgId": 12,
-							"parameterSet": "ML-KEM-768",
+							"parameterSet": "ML-KEM-1024",
 							"testType": "VAL",
 							"totalTests": 10,
 							"passed": 10,
@@ -2774,7 +2774,7 @@
 						},
 						{
 							"tgId": 13,
-							"parameterSet": "ML-KEM-768",
+							"parameterSet": "ML-KEM-512",
 							"testType": "VAL",
 							"totalTests": 10,
 							"passed": 10,
@@ -2783,7 +2783,7 @@
 						},
 						{
 							"tgId": 14,
-							"parameterSet": "ML-KEM-1024",
+							"parameterSet": "ML-KEM-768",
 							"testType": "VAL",
 							"totalTests": 10,
 							"passed": 10,
@@ -2800,11 +2800,11 @@
 							"skipped": 0
 						}
 					],
-					"totalTests": 195,
-					"passed": 195,
+					"totalTests": 261,
+					"passed": 261,
 					"failed": 0,
 					"skipped": 0,
-					"durationMs": 92
+					"durationMs": 130
 				},
 				{
 					"algorithm": "ML-DSA",
@@ -2825,9 +2825,9 @@
 							"parameterSet": "ML-DSA-44",
 							"testType": "AFT",
 							"totalTests": 15,
-							"passed": 12,
+							"passed": 11,
 							"failed": 0,
-							"skipped": 3,
+							"skipped": 4,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -2863,9 +2863,9 @@
 							"parameterSet": "ML-DSA-87",
 							"testType": "AFT",
 							"totalTests": 15,
-							"passed": 4,
+							"passed": 3,
 							"failed": 0,
-							"skipped": 11,
+							"skipped": 12,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -2924,10 +2924,10 @@
 						}
 					],
 					"totalTests": 180,
-					"passed": 157,
+					"passed": 155,
 					"failed": 0,
-					"skipped": 23,
-					"durationMs": 279
+					"skipped": 25,
+					"durationMs": 278
 				},
 				{
 					"algorithm": "ML-DSA",
@@ -2986,9 +2986,9 @@
 							"parameterSet": "ML-DSA-87",
 							"testType": "AFT",
 							"totalTests": 15,
-							"passed": 5,
+							"passed": 4,
 							"failed": 0,
-							"skipped": 10,
+							"skipped": 11,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -3059,9 +3059,9 @@
 							"parameterSet": "ML-DSA-44",
 							"testType": "AFT",
 							"totalTests": 15,
-							"passed": 12,
+							"passed": 11,
 							"failed": 0,
-							"skipped": 3,
+							"skipped": 4,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -3078,9 +3078,9 @@
 							"parameterSet": "ML-DSA-65",
 							"testType": "AFT",
 							"totalTests": 15,
-							"passed": 7,
+							"passed": 5,
 							"failed": 0,
-							"skipped": 8,
+							"skipped": 10,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -3097,9 +3097,9 @@
 							"parameterSet": "ML-DSA-87",
 							"testType": "AFT",
 							"totalTests": 15,
-							"passed": 5,
+							"passed": 4,
 							"failed": 0,
-							"skipped": 10,
+							"skipped": 11,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -3158,10 +3158,10 @@
 						}
 					],
 					"totalTests": 360,
-					"passed": 316,
+					"passed": 311,
 					"failed": 0,
-					"skipped": 44,
-					"durationMs": 3305
+					"skipped": 49,
+					"durationMs": 2983
 				},
 				{
 					"algorithm": "ML-DSA",
@@ -3182,9 +3182,9 @@
 							"parameterSet": "ML-DSA-44",
 							"testType": "AFT",
 							"totalTests": 15,
-							"passed": 10,
+							"passed": 11,
 							"failed": 0,
-							"skipped": 5,
+							"skipped": 4,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -3201,9 +3201,9 @@
 							"parameterSet": "ML-DSA-44",
 							"testType": "AFT",
 							"totalTests": 15,
-							"passed": 11,
+							"passed": 12,
 							"failed": 0,
-							"skipped": 4,
+							"skipped": 3,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -3239,9 +3239,9 @@
 							"parameterSet": "ML-DSA-65",
 							"testType": "AFT",
 							"totalTests": 15,
-							"passed": 6,
+							"passed": 7,
 							"failed": 0,
-							"skipped": 9,
+							"skipped": 8,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -3258,9 +3258,9 @@
 							"parameterSet": "ML-DSA-87",
 							"testType": "AFT",
 							"totalTests": 15,
-							"passed": 4,
+							"passed": 5,
 							"failed": 0,
-							"skipped": 11,
+							"skipped": 10,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -3277,9 +3277,9 @@
 							"parameterSet": "ML-DSA-87",
 							"testType": "AFT",
 							"totalTests": 15,
-							"passed": 3,
+							"passed": 4,
 							"failed": 0,
-							"skipped": 12,
+							"skipped": 11,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -3404,9 +3404,9 @@
 							"parameterSet": "ML-DSA-44",
 							"testType": "AFT",
 							"totalTests": 15,
-							"passed": 12,
+							"passed": 11,
 							"failed": 0,
-							"skipped": 3,
+							"skipped": 4,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -3442,9 +3442,9 @@
 							"parameterSet": "ML-DSA-65",
 							"testType": "AFT",
 							"totalTests": 15,
-							"passed": 7,
+							"passed": 6,
 							"failed": 0,
-							"skipped": 8,
+							"skipped": 9,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -3461,9 +3461,9 @@
 							"parameterSet": "ML-DSA-65",
 							"testType": "AFT",
 							"totalTests": 15,
-							"passed": 6,
+							"passed": 5,
 							"failed": 0,
-							"skipped": 9,
+							"skipped": 10,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -3480,9 +3480,9 @@
 							"parameterSet": "ML-DSA-87",
 							"testType": "AFT",
 							"totalTests": 15,
-							"passed": 4,
+							"passed": 3,
 							"failed": 0,
-							"skipped": 11,
+							"skipped": 12,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -3499,9 +3499,9 @@
 							"parameterSet": "ML-DSA-87",
 							"testType": "AFT",
 							"totalTests": 15,
-							"passed": 5,
+							"passed": 4,
 							"failed": 0,
-							"skipped": 10,
+							"skipped": 11,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -3617,7 +3617,7 @@
 					"passed": 625,
 					"failed": 0,
 					"skipped": 95,
-					"durationMs": 6731
+					"durationMs": 6430
 				},
 				{
 					"algorithm": "SLH-DSA",
@@ -3638,9 +3638,9 @@
 							"parameterSet": "SLH-DSA-SHA2-128f",
 							"testType": "AFT",
 							"totalTests": 14,
-							"passed": 9,
+							"passed": 11,
 							"failed": 0,
-							"skipped": 5,
+							"skipped": 3,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -3714,9 +3714,9 @@
 							"parameterSet": "SLH-DSA-SHAKE-192f",
 							"testType": "AFT",
 							"totalTests": 14,
-							"passed": 6,
+							"passed": 7,
 							"failed": 0,
-							"skipped": 8,
+							"skipped": 7,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -3825,9 +3825,9 @@
 							"parameterSet": "SLH-DSA-SHA2-192s",
 							"testType": "AFT",
 							"totalTests": 14,
-							"passed": 6,
+							"passed": 5,
 							"failed": 0,
-							"skipped": 8,
+							"skipped": 9,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -3882,9 +3882,9 @@
 							"parameterSet": "SLH-DSA-SHAKE-192s",
 							"testType": "AFT",
 							"totalTests": 14,
-							"passed": 5,
+							"passed": 6,
 							"failed": 0,
-							"skipped": 9,
+							"skipped": 8,
 							"skipReason": "provider policy: pre-hash security strength below the parameter set (not supported by QNSI)"
 						},
 						{
@@ -3962,10 +3962,10 @@
 						}
 					],
 					"totalTests": 504,
-					"passed": 413,
+					"passed": 416,
 					"failed": 0,
-					"skipped": 91,
-					"durationMs": 2464
+					"skipped": 88,
+					"durationMs": 2301
 				},
 				{
 					"algorithm": "SLH-DSA",
@@ -4649,21 +4649,21 @@
 					"passed": 472,
 					"failed": 0,
 					"skipped": 152,
-					"durationMs": 922397
+					"durationMs": 913934
 				}
 			],
 			"summary": {
 				"totalOperations": 10,
-				"totalTests": 3018,
-				"passed": 2613,
+				"totalTests": 3084,
+				"passed": 2675,
 				"failed": 0,
-				"skipped": 405,
-				"passRate": 86.58
+				"skipped": 409,
+				"passRate": 86.74
 			}
 		},
 		"liboqs": {
 			"provider": "liboqs",
-			"version": "0.16.0",
+			"version": "0.17.0",
 			"implementationType": "native-c",
 			"results": [
 				{
@@ -4703,7 +4703,7 @@
 					"passed": 75,
 					"failed": 0,
 					"skipped": 0,
-					"durationMs": 8
+					"durationMs": 7
 				},
 				{
 					"algorithm": "ML-KEM",
@@ -4840,7 +4840,7 @@
 							"skipped": 25,
 							"firstFailure": {
 								"tcId": 1,
-								"reason": "liboqs 0.16.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
+								"reason": "liboqs 0.17.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
 							}
 						},
 						{
@@ -4853,7 +4853,7 @@
 							"skipped": 25,
 							"firstFailure": {
 								"tcId": 26,
-								"reason": "liboqs 0.16.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
+								"reason": "liboqs 0.17.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
 							}
 						},
 						{
@@ -4866,7 +4866,7 @@
 							"skipped": 25,
 							"firstFailure": {
 								"tcId": 51,
-								"reason": "liboqs 0.16.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
+								"reason": "liboqs 0.17.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
 							}
 						}
 					],
@@ -4891,7 +4891,7 @@
 							"skipped": 10,
 							"firstFailure": {
 								"tcId": 1,
-								"reason": "liboqs 0.16.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
+								"reason": "liboqs 0.17.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
 							}
 						},
 						{
@@ -4904,7 +4904,7 @@
 							"skipped": 10,
 							"firstFailure": {
 								"tcId": 11,
-								"reason": "liboqs 0.16.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
+								"reason": "liboqs 0.17.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
 							}
 						},
 						{
@@ -4917,7 +4917,7 @@
 							"skipped": 10,
 							"firstFailure": {
 								"tcId": 21,
-								"reason": "liboqs 0.16.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
+								"reason": "liboqs 0.17.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
 							}
 						},
 						{
@@ -4930,7 +4930,7 @@
 							"skipped": 10,
 							"firstFailure": {
 								"tcId": 31,
-								"reason": "liboqs 0.16.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
+								"reason": "liboqs 0.17.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
 							}
 						},
 						{
@@ -4943,7 +4943,7 @@
 							"skipped": 10,
 							"firstFailure": {
 								"tcId": 41,
-								"reason": "liboqs 0.16.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
+								"reason": "liboqs 0.17.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
 							}
 						},
 						{
@@ -4956,7 +4956,7 @@
 							"skipped": 10,
 							"firstFailure": {
 								"tcId": 51,
-								"reason": "liboqs 0.16.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
+								"reason": "liboqs 0.17.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
 							}
 						},
 						{
@@ -4969,7 +4969,7 @@
 							"skipped": 10,
 							"firstFailure": {
 								"tcId": 61,
-								"reason": "liboqs 0.16.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
+								"reason": "liboqs 0.17.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
 							}
 						},
 						{
@@ -4982,7 +4982,7 @@
 							"skipped": 10,
 							"firstFailure": {
 								"tcId": 71,
-								"reason": "liboqs 0.16.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
+								"reason": "liboqs 0.17.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
 							}
 						},
 						{
@@ -4995,7 +4995,7 @@
 							"skipped": 10,
 							"firstFailure": {
 								"tcId": 81,
-								"reason": "liboqs 0.16.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
+								"reason": "liboqs 0.17.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
 							}
 						},
 						{
@@ -5008,7 +5008,7 @@
 							"skipped": 10,
 							"firstFailure": {
 								"tcId": 91,
-								"reason": "liboqs 0.16.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
+								"reason": "liboqs 0.17.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
 							}
 						},
 						{
@@ -5021,7 +5021,7 @@
 							"skipped": 10,
 							"firstFailure": {
 								"tcId": 101,
-								"reason": "liboqs 0.16.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
+								"reason": "liboqs 0.17.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
 							}
 						},
 						{
@@ -5034,7 +5034,7 @@
 							"skipped": 10,
 							"firstFailure": {
 								"tcId": 111,
-								"reason": "liboqs 0.16.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
+								"reason": "liboqs 0.17.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA keypair generation in liboqs uses internal randombytes(); there is no seed-controlled keypair API in the upstream C library yet. Upstream PR tracked separately at github.com/open-quantum-safe/liboqs."
 							}
 						}
 					],
@@ -5054,12 +5054,12 @@
 				"passRate": 55.17
 			},
 			"scopeNotes": [
-				"@heossihq/liboqs-native 0.16.0 binds OQS_KEM_keypair_derand and OQS_KEM_encaps_derand for ML-KEM ACVP coverage: keyGen (75/75) and encapsulation AFT (75/75) now run deterministically against the production engine, matching the noble figure for ML-KEM.",
-				"ACVP signature keyGen tests (ML-DSA, SLH-DSA) remain deferred because liboqs 0.16.0 upstream does NOT expose OQS_SIG_keypair_derand - the pqcrystals_ml_dsa and slh_dsa_c reference implementations only ship crypto_sign_keypair(pk, sk) using internal randombytes(). Closing this gap requires an upstream PR against github.com/open-quantum-safe/liboqs to add the seed-controlled keypair API.",
+				"@heossihq/liboqs-native 0.17.0 binds OQS_KEM_keypair_derand and OQS_KEM_encaps_derand for ML-KEM ACVP coverage: keyGen (75/75) and encapsulation AFT (75/75) now run deterministically against the production engine, matching the noble figure for ML-KEM.",
+				"ACVP signature keyGen tests (ML-DSA, SLH-DSA) remain deferred because liboqs 0.17.0 upstream does NOT expose OQS_SIG_keypair_derand - the pqcrystals_ml_dsa and slh_dsa_c reference implementations only ship crypto_sign_keypair(pk, sk) using internal randombytes(). Closing this gap requires an upstream PR against github.com/open-quantum-safe/liboqs to add the seed-controlled keypair API.",
 				"The liboqs C library's own ACVP test record is maintained upstream by the Open Quantum Safe project at github.com/open-quantum-safe/liboqs.",
 				"ML-DSA and SLH-DSA sigGen/sigVer and ML-KEM FIPS203-tr1 vector sets are run on the noble provider only. The liboqs binding exposes neither the internal or external-mu signing interfaces nor seed-format ML-KEM decapsulation keys that those groups exercise."
 			]
 		}
 	},
-	"digest": "2d6443e5ae9d87522144291e2312e9200f2dda01786e128ad47ea35b980a661c"
+	"digest": "54f9ac22732e4e715cbb6a6ff937812f1b2656183a52f9106c25970acae86b82"
 }

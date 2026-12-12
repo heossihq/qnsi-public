@@ -1,6 +1,9 @@
 package crypto
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestRegistryPrefersLiboqs016Names(t *testing.T) {
 	if got := sigCandidates["SLH-DSA-SHAKE-128f"][0]; got != "SLH_DSA_PURE_SHAKE_128F" {
@@ -44,5 +47,18 @@ func TestHqcNotRegistered(t *testing.T) {
 		if len(name) >= 3 && (name[:3] == "HQC" || name[:3] == "hqc") {
 			t.Fatalf("SupportedKEMs() advertises HQC name %q", name)
 		}
+	}
+}
+
+// Classic McEliece was retired with the liboqs 0.17.0 upgrade (founder decision
+// 2026-12-11): liboqs 0.17.0 builds it OFF by default and removes it in 0.18.0.
+func TestClassicMcElieceNotRegistered(t *testing.T) {
+	for _, name := range SupportedKEMs() {
+		if strings.Contains(strings.ToLower(name), "mceliece") {
+			t.Fatalf("SupportedKEMs() advertises Classic McEliece name %q", name)
+		}
+	}
+	if _, err := NewKem("Classic-McEliece-348864"); err == nil {
+		t.Fatal("accepted retired Classic McEliece KEM")
 	}
 }

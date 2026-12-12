@@ -2781,24 +2781,6 @@
 		"description": ""
 	},
 	{
-		"id": "billing-service.getFeatureFlagsTenantTenantId",
-		"service": "billing-service",
-		"method": "GET",
-		"manifestPath": "/feature-flags/tenant/:tenantId",
-		"path": "/proxy/billing/feature-flags/tenant/:tenantId",
-		"pathParameters": ["tenantId"],
-		"description": ""
-	},
-	{
-		"id": "billing-service.getFeatureFlagsTenantTenantIdFlagKey",
-		"service": "billing-service",
-		"method": "GET",
-		"manifestPath": "/feature-flags/tenant/:tenantId/:flagKey",
-		"path": "/proxy/billing/feature-flags/tenant/:tenantId/:flagKey",
-		"pathParameters": ["tenantId", "flagKey"],
-		"description": ""
-	},
-	{
 		"id": "billing-service.getPreviewSignups",
 		"service": "billing-service",
 		"method": "GET",
@@ -3114,29 +3096,11 @@
 		"description": ""
 	},
 	{
-		"id": "billing-service.postFeatureFlagsDisable",
-		"service": "billing-service",
-		"method": "POST",
-		"manifestPath": "/feature-flags/disable",
-		"path": "/proxy/billing/feature-flags/disable",
-		"pathParameters": [],
-		"description": ""
-	},
-	{
 		"id": "billing-service.postFeatureFlagsEffectiveBulkXX",
 		"service": "billing-service",
 		"method": "POST",
 		"manifestPath": "/feature-flags/effective-bulk",
 		"path": "/proxy/billing/feature-flags/effective-bulk",
-		"pathParameters": [],
-		"description": ""
-	},
-	{
-		"id": "billing-service.postFeatureFlagsEnable",
-		"service": "billing-service",
-		"method": "POST",
-		"manifestPath": "/feature-flags/enable",
-		"path": "/proxy/billing/feature-flags/enable",
 		"pathParameters": [],
 		"description": ""
 	},

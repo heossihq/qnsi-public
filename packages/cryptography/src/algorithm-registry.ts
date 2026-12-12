@@ -28,12 +28,6 @@ export const PQC_KEM_ALGORITHMS = [
 	"bike-l1",
 	"bike-l3",
 	"bike-l5",
-	// Classic McEliece (ISO/IEC 18033-2:2006/Amd 2:2026; BSI advises against new use since 2026-10-01)
-	"mceliece-348864",
-	"mceliece-460896",
-	"mceliece-6688128",
-	"mceliece-6960119",
-	"mceliece-8192128",
 	// FrodoKEM (ISO standard)
 	"frodokem-640-aes",
 	"frodokem-640-shake",
@@ -124,44 +118,104 @@ export const PQC_SIGNATURE_ALGORITHMS = [
 	"ov-Ip-pkc-skc",
 	"ov-III-pkc-skc",
 	"ov-V-pkc-skc",
-	// SNOVA (NIST Additional Signatures Round 2)
-	"snova-24-5-4",
-	"snova-24-5-4-shake",
-	"snova-24-5-4-esk",
-	"snova-24-5-4-shake-esk",
-	"snova-25-8-3",
-	"snova-37-17-2",
-	"snova-37-8-4",
-	"snova-24-5-5",
-	"snova-56-25-2",
-	"snova-49-11-3",
-	"snova-60-10-4",
-	"snova-29-6-5",
+	// SNOVA (NIST Additional Signatures Round 3; round-3 parameter sets since liboqs 0.17.0)
+	"snova-i-k",
+	"snova-i-k-aes",
+	"snova-i-b",
+	"snova-i-b-aes",
+	"snova-i-s",
+	"snova-i-s-aes",
+	"snova-iii-k",
+	"snova-iii-k-aes",
+	"snova-iii-b",
+	"snova-iii-b-aes",
+	"snova-iii-s",
+	"snova-iii-s-aes",
+	"snova-v-k",
+	"snova-v-k-aes",
+	"snova-v-b",
+	"snova-v-b-aes",
+	"snova-v-s",
+	"snova-v-s-aes",
 	// MQOM (MQ on my Mind) - NIST Additional Digital Signature Schemes Round 3
 	// candidate (NIST IR 8610, selected 2026-05-14). Multivariate-quadratic based.
-	// Available in the pinned liboqs 0.16.0 build (sig_mqom.h; MQOMv2 Round 2
-	// implementation, upstream commit ec6b7fa). Registered as status NIST_DRAFT in
+	// Available in the pinned liboqs 0.17.0 build (sig_mqom.h; MQOM v3 round-3
+	// implementation, which replaced the incompatible v2 sets). Registered as status NIST_DRAFT in
 	// algorithm-lifecycle.ts so it sits in the extended pool only: it never
 	// satisfies the standardized pool, is never a default, and requires a
 	// time-bounded DraftOptIn to be admitted (assurance-resolver.ts in
-	// @heossihq/qnsi-security). Claimed NIST category per the MQOM v2 specification
-	// (cat1 -> level 1, cat3 -> level 3, cat5 -> level 5).
+	// @heossihq/qnsi-security). Claimed NIST category per the liboqs 0.17.0
+	// mqom.yml (cat1 -> level 1, cat3 -> level 3, cat5 -> level 5).
 	// Sources: https://csrc.nist.gov/Projects/pqc-dig-sig/round-3-additional-signatures
 	// and https://csrc.nist.gov/pubs/ir/8610/final (candidate list) and
 	// https://openquantumsafe.org/liboqs/algorithms/sig/mqom (parameter sets /
-	// claimed levels), all verified 2026-11-05.
-	"mqom2-cat1-gf16-fast-r3",
-	"mqom2-cat1-gf16-fast-r5",
-	"mqom2-cat1-gf16-short-r3",
-	"mqom2-cat1-gf16-short-r5",
-	"mqom2-cat3-gf16-fast-r3",
-	"mqom2-cat3-gf16-fast-r5",
-	"mqom2-cat3-gf16-short-r3",
-	"mqom2-cat3-gf16-short-r5",
-	"mqom2-cat5-gf16-fast-r3",
-	"mqom2-cat5-gf16-fast-r5",
-	"mqom2-cat5-gf16-short-r3",
-	"mqom2-cat5-gf16-short-r5",
+	// claimed levels), all verified 2026-12-11.
+	"mqom3-cat1-gf16-fast-ct",
+	"mqom3-cat1-gf16-fast-ot",
+	"mqom3-cat1-gf16-short-ct",
+	"mqom3-cat1-gf16-short-ot",
+	"mqom3-cat1-gf2-shorter-ct",
+	"mqom3-cat1-gf2-shorter-ot",
+	"mqom3-cat3-gf16-fast-ct",
+	"mqom3-cat3-gf16-fast-ot",
+	"mqom3-cat3-gf16-short-ct",
+	"mqom3-cat3-gf16-short-ot",
+	"mqom3-cat3-gf2-shorter-ct",
+	"mqom3-cat3-gf2-shorter-ot",
+	"mqom3-cat5-gf16-fast-ct",
+	"mqom3-cat5-gf16-fast-ot",
+	"mqom3-cat5-gf16-short-ct",
+	"mqom3-cat5-gf16-short-ot",
+	"mqom3-cat5-gf2-shorter-ct",
+	"mqom3-cat5-gf2-shorter-ot",
+	// QR-UOV and SDitH - NIST Additional Digital Signature Schemes Round 3 candidates
+	// (NIST IR 8610). Added with the liboqs 0.17.0 upgrade (founder decision 2026-12-11).
+	// Same posture as MQOM: status NIST_DRAFT, extended pool only, time-bounded DraftOptIn.
+	// Sources: https://csrc.nist.gov/Projects/pqc-dig-sig/round-3-additional-signatures
+	// and https://csrc.nist.gov/pubs/ir/8610/final (candidate list) and the liboqs 0.17.0
+	// docs/algorithms/sig/qruov.yml and sdith.yml (nist-round 3, claimed levels), verified 2026-12-11.
+	"qruov-1q7l10-aes",
+	"qruov-1q7l10-shake",
+	"qruov-1q31l3-aes",
+	"qruov-1q31l3-shake",
+	"qruov-1q31l10-aes",
+	"qruov-1q31l10-shake",
+	"qruov-1q127l3-aes",
+	"qruov-1q127l3-shake",
+	"qruov-1q127l10-aes",
+	"qruov-1q127l10-shake",
+	"qruov-3q7l10-aes",
+	"qruov-3q7l10-shake",
+	"qruov-3q31l3-aes",
+	"qruov-3q31l3-shake",
+	"qruov-3q31l10-aes",
+	"qruov-3q31l10-shake",
+	"qruov-3q127l3-aes",
+	"qruov-3q127l3-shake",
+	"qruov-3q127l10-aes",
+	"qruov-3q127l10-shake",
+	"qruov-5q7l10-aes",
+	"qruov-5q7l10-shake",
+	"qruov-5q31l3-aes",
+	"qruov-5q31l3-shake",
+	"qruov-5q31l10-aes",
+	"qruov-5q31l10-shake",
+	"qruov-5q127l3-aes",
+	"qruov-5q127l3-shake",
+	"qruov-5q127l10-aes",
+	"qruov-5q127l10-shake",
+	"sdith3-l1-gf2-short",
+	"sdith3-l1-gf2-short-cipherpow",
+	"sdith3-l1-gf2-fast",
+	"sdith3-l1-gf2-fast-cipherpow",
+	"sdith3-l3-gf2-short",
+	"sdith3-l3-gf2-short-cipherpow",
+	"sdith3-l3-gf2-fast",
+	"sdith3-l3-gf2-fast-cipherpow",
+	"sdith3-l5-gf2-short",
+	"sdith3-l5-gf2-short-cipherpow",
+	"sdith3-l5-gf2-fast",
+	"sdith3-l5-gf2-fast-cipherpow",
 ] as const;
 export type PqcSignatureAlgorithm = (typeof PQC_SIGNATURE_ALGORITHMS)[number];
 

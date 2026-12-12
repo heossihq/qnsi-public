@@ -1,10 +1,10 @@
 {
 	"name": "@heossihq/liboqs-native",
-	"version": "0.16.0",
+	"version": "0.17.0",
 	"type": "commonjs",
 	"license": "BUSL-1.1",
 	"description": "Native liboqs bindings wrapper for the QNSI platform.",
-	"liboqsVersion": "0.16.0",
+	"liboqsVersion": "0.17.0",
 	"publishConfig": {
 		"registry": "https://registry.npmjs.org/",
 		"access": "public"

@@ -90,25 +90,27 @@ Any other MCP client that supports Streamable HTTP and a custom `Authorization` 
 
 The hosted server registers **17 tenant-scoped tools**. The server card is the authoritative list.
 
+Until 2026-12-13 these tools were named `qnsp_*`. A call under an old name, such as `qnsp_kms_list_keys`, is still answered by the tool with the same suffix, so saved client configurations keep working. New configurations should use the `qnsi_*` names.
+
 | Tool                       | Area           | Description                                                                                                                   | Plan gate in the server   |
 | -------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| `qnsp_kms_generate_key`    | KMS            | Generate a key under the tenant's crypto policy. KEM keys are ML-KEM or FrodoKEM; HQC is refused; root/master keys are symmetric only. | None                      |
-| `qnsp_kms_list_keys`       | KMS            | List keys in the tenant.                                                                                                      | None                      |
-| `qnsp_kms_get_key`         | KMS            | Retrieve a key's metadata (no private key material).                                                                          | None                      |
-| `qnsp_kms_rotate_key`      | KMS            | Rotate a key; prior versions are retained.                                                                                    | None                      |
-| `qnsp_kms_hspk_seal`       | KMS / HSPK     | Generate an ML-DSA keypair and seal its private key under an RSA-OAEP custody key in a customer-provisioned HSM.              | Needs a customer HSM      |
-| `qnsp_kms_hspk_sign`       | KMS / HSPK     | Unseal through the HSM custody key and sign with ML-DSA in QNSI software, outside the module.                                 | Needs a customer HSM      |
-| `qnsp_vault_create_secret` | Vault          | Store a secret in the tenant's vault.                                                                                         | Vault enabled on the plan |
-| `qnsp_vault_get_secret`    | Vault          | Retrieve a vault secret.                                                                                                      | Vault enabled on the plan |
-| `qnsp_vault_list_secrets`  | Vault          | List vault secrets.                                                                                                           | Vault enabled on the plan |
-| `qnsp_crypto_scan`         | Crypto posture | Run the tenant's configured discovery connectors and return the discovery runs; accepts no input.                             | None                      |
-| `qnsp_crypto_inventory`    | Crypto posture | List crypto assets (CBOM).                                                                                                    | None                      |
-| `qnsp_crypto_readiness`    | Crypto posture | Return the tenant's PQC readiness.                                                                                            | None                      |
-| `qnsp_audit_query`         | Audit          | Query the tenant's tamper-evident audit trail.                                                                                | None                      |
-| `qnsp_search_query`        | Search         | Run a searchable symmetric-encryption (SSE-X) query.                                                                          | SSE-X enabled on the plan |
-| `qnsp_tenant_info`         | Tenant         | Show the tenant's configuration.                                                                                              | None                      |
-| `qnsp_billing_status`      | Billing        | Show tier, limits, and the upgrade URL.                                                                                       | None                      |
-| `qnsp_platform_health`     | Platform       | Show platform health through the edge gateway.                                                                                | None                      |
+| `qnsi_kms_generate_key`    | KMS            | Generate a key under the tenant's crypto policy. KEM keys are ML-KEM or FrodoKEM; HQC is refused; root/master keys are symmetric only. | None                      |
+| `qnsi_kms_list_keys`       | KMS            | List keys in the tenant.                                                                                                      | None                      |
+| `qnsi_kms_get_key`         | KMS            | Retrieve a key's metadata (no private key material).                                                                          | None                      |
+| `qnsi_kms_rotate_key`      | KMS            | Rotate a key; prior versions are retained.                                                                                    | None                      |
+| `qnsi_kms_hspk_seal`       | KMS / HSPK     | Generate an ML-DSA keypair and seal its private key under an RSA-OAEP custody key in a customer-provisioned HSM.              | Needs a customer HSM      |
+| `qnsi_kms_hspk_sign`       | KMS / HSPK     | Unseal through the HSM custody key and sign with ML-DSA in QNSI software, outside the module.                                 | Needs a customer HSM      |
+| `qnsi_vault_create_secret` | Vault          | Store a secret in the tenant's vault.                                                                                         | Vault enabled on the plan |
+| `qnsi_vault_get_secret`    | Vault          | Retrieve a vault secret.                                                                                                      | Vault enabled on the plan |
+| `qnsi_vault_list_secrets`  | Vault          | List vault secrets.                                                                                                           | Vault enabled on the plan |
+| `qnsi_crypto_scan`         | Crypto posture | Run the tenant's configured discovery connectors and return the discovery runs; accepts no input.                             | None                      |
+| `qnsi_crypto_inventory`    | Crypto posture | List crypto assets (CBOM).                                                                                                    | None                      |
+| `qnsi_crypto_readiness`    | Crypto posture | Return the tenant's PQC readiness.                                                                                            | None                      |
+| `qnsi_audit_query`         | Audit          | Query the tenant's tamper-evident audit trail.                                                                                | None                      |
+| `qnsi_search_query`        | Search         | Run a searchable symmetric-encryption (SSE-X) query.                                                                          | SSE-X enabled on the plan |
+| `qnsi_tenant_info`         | Tenant         | Show the tenant's configuration.                                                                                              | None                      |
+| `qnsi_billing_status`      | Billing        | Show tier, limits, and the upgrade URL.                                                                                       | None                      |
+| `qnsi_platform_health`     | Platform       | Show platform health through the edge gateway.                                                                                | None                      |
 
 "Plan gate in the server" is the check the MCP server makes before calling the API; a gated call returns an "upgrade required" message with a link to `https://cloud.qnsi.heossi.com/billing`. The edge gateway enforces entitlements and API-key scopes on every route as well, so a tool with no server-side gate can still be refused by the edge.
 

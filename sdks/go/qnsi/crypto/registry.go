@@ -1,4 +1,4 @@
-// Package crypto provides local PQC primitives via liboqs-go 0.16.0.
+// Package crypto provides local PQC primitives via liboqs-go 0.17.0.
 //
 // The algorithm names exposed here are the canonical QNSP names that
 // match @heossihq/qnsp-cryptography (TypeScript) and qnsp.crypto (Python). Internally
@@ -40,17 +40,6 @@ var kemCandidates = map[string][]string{
 	"FrodoKEM-1344-SHAKE": {"FrodoKEM-1344-SHAKE"},
 
 	"sntrup761": {"sntrup761"},
-
-	"Classic-McEliece-348864":   {"Classic-McEliece-348864"},
-	"Classic-McEliece-348864f":  {"Classic-McEliece-348864f"},
-	"Classic-McEliece-460896":   {"Classic-McEliece-460896"},
-	"Classic-McEliece-460896f":  {"Classic-McEliece-460896f"},
-	"Classic-McEliece-6688128":  {"Classic-McEliece-6688128"},
-	"Classic-McEliece-6688128f": {"Classic-McEliece-6688128f"},
-	"Classic-McEliece-6960119":  {"Classic-McEliece-6960119"},
-	"Classic-McEliece-6960119f": {"Classic-McEliece-6960119f"},
-	"Classic-McEliece-8192128":  {"Classic-McEliece-8192128"},
-	"Classic-McEliece-8192128f": {"Classic-McEliece-8192128f"},
 }
 
 // sigCandidates mirrors kemCandidates for signature schemes.

@@ -17,14 +17,17 @@ describe("liboqs native binding", () => {
 		const supportedSignatures = liboqs.getSupportedSignatures();
 
 		expect(supportedKems).toContain(ML_KEM_ALGORITHM);
+		// HQC is listed as a known identifier but is compiled OUT of the QNSI build
+		// (OQS_ENABLE_KEM_HQC=OFF, tooling/docker/liboqs-builder-base.Dockerfile).
 		expect(supportedKems).toContain(HQC_ALGORITHM);
 		expect(supportedSignatures).toContain(ML_DSA_ALGORITHM);
 		expect(liboqs.isKemAlgorithmSupported(ML_KEM_ALGORITHM)).toBe(true);
-		expect(liboqs.isKemAlgorithmSupported(HQC_ALGORITHM)).toBe(true);
+		expect(liboqs.isKemAlgorithmSupported(HQC_ALGORITHM)).toBe(false);
+		expect(() => new liboqs.KEM(HQC_ALGORITHM)).toThrow();
 		expect(liboqs.isSignatureAlgorithmSupported(ML_DSA_ALGORITHM)).toBe(true);
 		expect(liboqs.isKemAlgorithmSupported("QNSI-UNSUPPORTED-KEM")).toBe(false);
 		expect(liboqs.isSignatureAlgorithmSupported("QNSI-UNSUPPORTED-SIGNATURE")).toBe(false);
-		expect(liboqs.version()).toMatch(/^0\.16\.0\b/);
+		expect(liboqs.version()).toMatch(/^0\.17\.0\b/);
 
 		liboqs.clearOpenSslErrorQueue();
 		expect(liboqs.hasOpenSslErrorQueueEntries()).toBe(false);

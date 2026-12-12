@@ -39,7 +39,7 @@ Requires Go 1.27.0 or newer. The SDK was verified with Go 1.27.3.
 
 The upstream Go binding also requires a `liboqs-go.pc` configuration, not just
 `liboqs.pc`. This SDK provides `crypto/pkgconfig/liboqs-go.pc`, which requires
-the exact liboqs 0.16.0 version. For a source installation, set
+the exact liboqs 0.17.0 version. For a source installation, set
 `PKG_CONFIG_PATH` to both that directory and the installed library's
 `lib/pkgconfig` directory. Set the platform's runtime library search path to
 the same installation, or configure an executable rpath. A missing native

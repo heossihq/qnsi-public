@@ -1,7 +1,7 @@
 """Algorithm name registry - display names ↔ liboqs identifiers.
 
 liboqs-python 0.16.0.1 accepts the FIPS-canonical names for ML-KEM / ML-DSA and
-loads whatever liboqs C library is available on the host. liboqs 0.16.0 exposes
+loads whatever liboqs C library is available on the host. liboqs 0.17.0 exposes
 SLH-DSA under underscore-uppercase identifiers such as
 ``SLH_DSA_PURE_SHA2_128F``; this module hides those runtime names from callers.
 
@@ -28,9 +28,6 @@ KEM_ALGORITHMS: dict[str, tuple[str, ...]] = {
     "FrodoKEM-976-SHAKE": ("FrodoKEM-976-SHAKE",),
     "FrodoKEM-1344-AES": ("FrodoKEM-1344-AES",),
     "FrodoKEM-1344-SHAKE": ("FrodoKEM-1344-SHAKE",),
-    "Classic-McEliece-348864": ("Classic-McEliece-348864",),
-    "Classic-McEliece-460896": ("Classic-McEliece-460896",),
-    "Classic-McEliece-6688128": ("Classic-McEliece-6688128",),
 }
 
 SIGNATURE_ALGORITHMS: dict[str, tuple[str, ...]] = {

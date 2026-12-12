@@ -89,8 +89,8 @@ class MlKem:
     Args:
         algorithm: One of ``"ML-KEM-512"``, ``"ML-KEM-768"`` (default for
             most QNSP tiers - NIST security category 3), or
-            ``"ML-KEM-1024"``. Other liboqs-supported KEMs (BIKE, FrodoKEM,
-            Classic-McEliece) are also accepted; see
+            ``"ML-KEM-1024"``. Other liboqs-supported KEMs (BIKE, FrodoKEM)
+            are also accepted; see
             ``qnsp.crypto.SUPPORTED_KEMS``.
 
     Raises:

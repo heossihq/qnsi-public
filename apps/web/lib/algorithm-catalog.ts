@@ -8,9 +8,9 @@
  *   - apps/web/scripts/run-nist-acvp-conformance.ts - ACVP runner
  *   - apps/web/public/pqc-evidence/acvp-latest.json - pass/fail counts
  *
- * Source-of-truth for the broader liboqs surface (BIKE, McEliece,
- * FrodoKEM, NTRU, NTRU-Prime, Falcon, MAYO, UOV, SNOVA):
- *   - github.com/open-quantum-safe/liboqs @ 0.16.0 - src/kem/kem.h + src/sig/sig.h
+ * Source-of-truth for the broader liboqs surface (BIKE, FrodoKEM, NTRU,
+ * NTRU-Prime, Falcon, MAYO, UOV, SNOVA):
+ *   - github.com/open-quantum-safe/liboqs @ 0.17.0 - src/kem/kem.h + src/sig/sig.h
  *   - tooling/liboqs-src/ (local clone for inspection)
  *
  * Keep ACVP-status fields aligned with /verify/conformance evidence
@@ -125,7 +125,7 @@ export const ALGORITHM_CATALOG: readonly AlgorithmFamily[] = [
 		acvp: {
 			nobleStatus: "passing",
 			liboqsStatus: "passing",
-			note: "Both providers pass all 240 ML-KEM ACVP tests (keyGen 75 + encapsulation AFT 75 + decapsulation VAL 30 + §7.2/§7.3 key-validation 60). liboqs driven via OQS_KEM_keypair_derand + OQS_KEM_encaps_derand bindings shipped in @heossihq/liboqs-native 0.16.0.",
+			note: "Both providers pass all 240 ML-KEM ACVP tests (keyGen 75 + encapsulation AFT 75 + decapsulation VAL 30 + §7.2/§7.3 key-validation 60). liboqs driven via OQS_KEM_keypair_derand + OQS_KEM_encaps_derand bindings shipped in @heossihq/liboqs-native 0.17.0.",
 		},
 		useCases: [
 			"Hybrid TLS key-agreement with X25519; measured 2026-11-05 negotiating X25519MLKEM768 (RFC 10024) at the public TLS edge of qnsi.heossi.com and its api/cloud/docs endpoints",
@@ -194,7 +194,7 @@ export const ALGORITHM_CATALOG: readonly AlgorithmFamily[] = [
 		acvp: {
 			nobleStatus: "passing",
 			liboqsStatus: "deferred",
-			note: "noble passes all 75 ML-DSA keyGen ACVP tests. liboqs keyGen tests deferred because liboqs C library 0.16.0 does not yet expose OQS_SIG_keypair_derand. Sign / verify operations run against test vectors that provide the keypair, so signature correctness is independently exercised at runtime by the cross-verification service on Maximum and Government policy tiers.",
+			note: "noble passes all 75 ML-DSA keyGen ACVP tests. liboqs keyGen tests deferred because liboqs C library 0.17.0 does not yet expose OQS_SIG_keypair_derand. Sign / verify operations run against test vectors that provide the keypair, so signature correctness is independently exercised at runtime by the cross-verification service on Maximum and Government policy tiers.",
 		},
 		useCases: [
 			"JWT signing (auth-service default)",
@@ -419,51 +419,10 @@ export const ALGORITHM_CATALOG: readonly AlgorithmFamily[] = [
 		},
 	},
 
-	{
-		slug: "classic-mceliece",
-		name: "Classic McEliece",
-		longName: "Classic McEliece Code-Based KEM",
-		aliases: ["McEliece", "Niederreiter"],
-		type: "KEM",
-		familyKind: "code-based",
-		fipsStatus: "non-FIPS",
-		summary:
-			"The original code-based public-key cryptosystem, in continuous study since 1978 - by far the oldest cryptographic assumption in the PQC catalogue. Trades extremely large public keys for the most-studied security assumption available.",
-		mechanism:
-			"Classic McEliece uses binary Goppa codes. The public key is a permuted, scrambled generator matrix; the secret key is the underlying Goppa code structure. Encryption adds error vectors to a codeword; decryption uses Patterson's algorithm to correct the errors. Security has been studied continuously for 47+ years with no major breaks.",
-		variants: [
-			{
-				name: "mceliece348864 / 460896 / 6688128 / 6960119 / 8192128",
-				securityLevel: 5,
-				publicKeyBytes: 261120,
-				secretKeyBytes: 6452,
-				ciphertextBytes: 96,
-				note: "5 parameter sets covering NIST security categories 1, 3, and 5. Public keys range 261 KB - 1.36 MB.",
-			},
-		],
-		qnsiSupport: {
-			providers: ["liboqs"],
-			minimumTier: "maximum",
-		},
-		acvp: {
-			nobleStatus: "non-addressable",
-			liboqsStatus: "non-addressable",
-		},
-		useCases: [
-			"Highest-assurance workloads where conservative assumption value outweighs key-size cost",
-			"Stable long-term keys where the one-time public-key bandwidth is acceptable (private CA keys, root signing identities)",
-		],
-		tradeoffs: [
-			"Public keys are 100x-1000x larger than ML-KEM-1024 - fundamentally not suitable for TLS or per-session usage",
-			"Smallest ciphertexts in the PQC catalogue (96-240 bytes)",
-			"Best-studied PQC security assumption (47+ years of cryptanalysis)",
-		],
-		references: {
-			designPaper: "https://classic.mceliece.org/",
-			upstreamCode:
-				"https://github.com/open-quantum-safe/liboqs/tree/main/src/kem/classic_mceliece",
-		},
-	},
+	// Classic McEliece was removed from the catalog by founder decision (2026-12-11)
+	// with the liboqs 0.17.0 upgrade: NIST did not select it (NIST IR 8545), BSI
+	// advises against it for new developments (2026-10-01), and liboqs 0.17.0 builds
+	// it OFF by default and removes it in 0.18.0. QNSI's builder compiles it out.
 
 	{
 		slug: "frodokem",
@@ -767,17 +726,20 @@ export function algorithmSlugs(): readonly string[] {
 //               Guarded by verify:facts and verify:fact-drift.
 // NOTE: the catalog above lists display variants only - do NOT sum them to get the
 // total (that yields a smaller display-family count, not the full policy surface).
-// 24 KEMs: HQC (3 parameter sets) is disabled and never offered (founder decision
-// 2026-07-08; crypto-policy DISABLED_KEM_ALGORITHMS).
-const PQC_KEMS = 24;
-// 45 signatures after CROSS (18 parameter sets) was removed by HEOSSI product
-// decision (2026-11-04); see the removal note where the CROSS family entry stood.
-const PQC_SIGNATURES = 45;
+// 19 KEMs: HQC (3 parameter sets) is disabled and never offered (founder decision
+// 2026-07-08; crypto-policy DISABLED_KEM_ALGORITHMS), and Classic McEliece (5
+// parameter sets) was retired with the liboqs 0.17.0 upgrade (founder decision
+// 2026-12-11).
+const PQC_KEMS = 19;
+// 51 signatures: CROSS (18 parameter sets) was removed by HEOSSI product decision
+// (2026-11-04), and SNOVA moved from 12 round-2 to 18 round-3 parameter sets with
+// the liboqs 0.17.0 upgrade (2026-12-11).
+const PQC_SIGNATURES = 51;
 
 export const PQC = {
-	families: ALGORITHM_CATALOG.length, // derived from the catalog (12 after CROSS and HQC removal)
+	families: ALGORITHM_CATALOG.length, // derived from the catalog (11 after CROSS, HQC and Classic McEliece removal)
 	kems: PQC_KEMS,
 	signatures: PQC_SIGNATURES,
-	total: PQC_KEMS + PQC_SIGNATURES, // 69
+	total: PQC_KEMS + PQC_SIGNATURES, // 70
 	policyTiers: 4, // default · strict · maximum · government
 } as const;

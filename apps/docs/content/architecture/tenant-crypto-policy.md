@@ -330,7 +330,7 @@ Crypto policy decisions emit audit-service events for:
 ### Compliance Mapping
 
 - **FIPS 203/204/205**: the Government tier admits only NIST-final algorithms (ML-KEM-1024, ML-DSA-87, SLH-DSA-256f). Using approved algorithms is not FIPS 140-3 module validation; QNSI holds no FIPS 140-3 certificate.
-- **NIST security categories**: Strict admits category 3 and above, Maximum and Government admit category 5 only. The Default tier also admits algorithms NIST has not standardized (for example BIKE, Classic McEliece, FrodoKEM, MAYO), labelled with their real status.
+- **NIST security categories**: Strict admits category 3 and above, Maximum and Government admit category 5 only. The Default tier also admits algorithms NIST has not standardized (for example BIKE, FrodoKEM, MAYO), labelled with their real status.
 - **Common Criteria**: QNSI holds no Common Criteria (ISO/IEC 15408) evaluation, and no tier provides "CC-evaluated" algorithms.
 - **CNSA 2.0**: no tier is identical to CNSA 2.0; the Government tier also admits SLH-DSA, which CNSA 2.0 excludes.
 

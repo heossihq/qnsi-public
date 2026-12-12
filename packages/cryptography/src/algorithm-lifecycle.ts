@@ -304,46 +304,6 @@ export const ALGORITHM_LIFECYCLE_REGISTRY: Readonly<Record<string, AlgorithmLife
 		processStage: "NIST Round 4, not selected (NIST IR 8545)",
 		securityLevel: 5,
 	},
-	"mceliece-348864": {
-		name: "Classic-McEliece-348864",
-		type: "kem",
-		status: "NIST_DRAFT",
-		processStage:
-			"Not selected by NIST (NIST IR 8545); standardized in ISO/IEC 18033-2:2006/Amd 2:2026; BSI advises against use in new developments (2026-10-01)",
-		securityLevel: 1,
-	},
-	"mceliece-460896": {
-		name: "Classic-McEliece-460896",
-		type: "kem",
-		status: "NIST_DRAFT",
-		processStage:
-			"Not selected by NIST (NIST IR 8545); standardized in ISO/IEC 18033-2:2006/Amd 2:2026; BSI advises against use in new developments (2026-10-01)",
-		securityLevel: 3,
-	},
-	"mceliece-6688128": {
-		name: "Classic-McEliece-6688128",
-		type: "kem",
-		status: "NIST_DRAFT",
-		processStage:
-			"Not selected by NIST (NIST IR 8545); standardized in ISO/IEC 18033-2:2006/Amd 2:2026; BSI advises against use in new developments (2026-10-01)",
-		securityLevel: 5,
-	},
-	"mceliece-6960119": {
-		name: "Classic-McEliece-6960119",
-		type: "kem",
-		status: "NIST_DRAFT",
-		processStage:
-			"Not selected by NIST (NIST IR 8545); standardized in ISO/IEC 18033-2:2006/Amd 2:2026; BSI advises against use in new developments (2026-10-01)",
-		securityLevel: 5,
-	},
-	"mceliece-8192128": {
-		name: "Classic-McEliece-8192128",
-		type: "kem",
-		status: "NIST_DRAFT",
-		processStage:
-			"Not selected by NIST (NIST IR 8545); standardized in ISO/IEC 18033-2:2006/Amd 2:2026; BSI advises against use in new developments (2026-10-01)",
-		securityLevel: 5,
-	},
 	"frodokem-640-aes": {
 		name: "FrodoKEM-640-AES",
 		type: "kem",
@@ -566,182 +526,573 @@ export const ALGORITHM_LIFECYCLE_REGISTRY: Readonly<Record<string, AlgorithmLife
 		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
 		securityLevel: 5,
 	},
-	"snova-24-5-4": {
-		name: "SNOVA-24-5-4",
+	"snova-i-k": {
+		name: "SNOVA-I-K",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
 		securityLevel: 1,
 	},
-	"snova-24-5-4-shake": {
-		name: "SNOVA-24-5-4-SHAKE",
+	"snova-i-k-aes": {
+		name: "SNOVA-I-K-AES",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
 		securityLevel: 1,
 	},
-	"snova-24-5-4-esk": {
-		name: "SNOVA-24-5-4-esk",
+	"snova-i-b": {
+		name: "SNOVA-I-B",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
 		securityLevel: 1,
 	},
-	"snova-24-5-4-shake-esk": {
-		name: "SNOVA-24-5-4-SHAKE-esk",
+	"snova-i-b-aes": {
+		name: "SNOVA-I-B-AES",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
 		securityLevel: 1,
 	},
-	"snova-25-8-3": {
-		name: "SNOVA-25-8-3",
+	"snova-i-s": {
+		name: "SNOVA-I-S",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
 		securityLevel: 1,
 	},
-	"snova-37-17-2": {
-		name: "SNOVA-37-17-2",
+	"snova-i-s-aes": {
+		name: "SNOVA-I-S-AES",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
+		securityLevel: 1,
+	},
+	"snova-iii-k": {
+		name: "SNOVA-III-K",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
 		securityLevel: 3,
 	},
-	"snova-37-8-4": {
-		name: "SNOVA-37-8-4",
+	"snova-iii-k-aes": {
+		name: "SNOVA-III-K-AES",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
 		securityLevel: 3,
 	},
-	"snova-24-5-5": {
-		name: "SNOVA-24-5-5",
-		type: "signature",
-		status: "NIST_DRAFT",
-		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
-		securityLevel: 1,
-	},
-	"snova-56-25-2": {
-		name: "SNOVA-56-25-2",
-		type: "signature",
-		status: "NIST_DRAFT",
-		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
-		securityLevel: 5,
-	},
-	"snova-49-11-3": {
-		name: "SNOVA-49-11-3",
-		type: "signature",
-		status: "NIST_DRAFT",
-		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
-		securityLevel: 5,
-	},
-	"snova-60-10-4": {
-		name: "SNOVA-60-10-4",
-		type: "signature",
-		status: "NIST_DRAFT",
-		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
-		securityLevel: 5,
-	},
-	"snova-29-6-5": {
-		name: "SNOVA-29-6-5",
+	"snova-iii-b": {
+		name: "SNOVA-III-B",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
 		securityLevel: 3,
+	},
+	"snova-iii-b-aes": {
+		name: "SNOVA-III-B-AES",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
+		securityLevel: 3,
+	},
+	"snova-iii-s": {
+		name: "SNOVA-III-S",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
+		securityLevel: 3,
+	},
+	"snova-iii-s-aes": {
+		name: "SNOVA-III-S-AES",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
+		securityLevel: 3,
+	},
+	"snova-v-k": {
+		name: "SNOVA-V-K",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
+		securityLevel: 5,
+	},
+	"snova-v-k-aes": {
+		name: "SNOVA-V-K-AES",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
+		securityLevel: 5,
+	},
+	"snova-v-b": {
+		name: "SNOVA-V-B",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
+		securityLevel: 5,
+	},
+	"snova-v-b-aes": {
+		name: "SNOVA-V-B-AES",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
+		securityLevel: 5,
+	},
+	"snova-v-s": {
+		name: "SNOVA-V-S",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
+		securityLevel: 5,
+	},
+	"snova-v-s-aes": {
+		name: "SNOVA-V-S-AES",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (NIST IR 8610, May 2026)",
+		securityLevel: 5,
 	},
 
 	// ─── MQOM (NIST Additional Signatures Round 3 candidate) ────────────
 	// MQOM (MQ on my Mind) advanced to Round 3 of the NIST Additional Digital
 	// Signature Schemes process (NIST IR 8610, candidate list announced
-	// 2026-05-14). Multivariate-quadratic based. Available in the pinned liboqs
-	// 0.16.0 build (MQOMv2 Round 2 implementation). Claimed NIST category per the
-	// MQOM v2 specification: cat1 -> 1, cat3 -> 3, cat5 -> 5. Status NIST_DRAFT so
-	// it stays in the extended pool only and needs a time-bounded DraftOptIn.
+	// 2026-05-14). Multivariate-quadratic based. The pinned liboqs 0.17.0 build
+	// carries the MQOM v3 round-3 implementation (mqom3_*; v3 is not compatible
+	// with the v2 sets liboqs 0.16.0 carried, which liboqs removed). Claimed NIST
+	// category per the liboqs 0.17.0 docs/algorithms/sig/mqom.yml: cat1 -> 1,
+	// cat3 -> 3, cat5 -> 5. Status NIST_DRAFT so it stays in the extended pool only
+	// and needs a time-bounded DraftOptIn.
 	// Sources:
 	//   https://csrc.nist.gov/Projects/pqc-dig-sig/round-3-additional-signatures
 	//   https://csrc.nist.gov/pubs/ir/8610/final
-	//   https://openquantumsafe.org/liboqs/algorithms/sig/mqom
-	// (verified 2026-11-05).
-	"mqom2-cat1-gf16-fast-r3": {
-		name: "MQOM2-cat1-gf16-fast-r3",
+	//   https://github.com/open-quantum-safe/liboqs/releases/tag/0.17.0
+	// (verified 2026-12-11).
+	"mqom3-cat1-gf16-fast-ct": {
+		name: "MQOM3-cat1-gf16-fast-ct",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
 		securityLevel: 1,
 	},
-	"mqom2-cat1-gf16-fast-r5": {
-		name: "MQOM2-cat1-gf16-fast-r5",
+	"mqom3-cat1-gf16-fast-ot": {
+		name: "MQOM3-cat1-gf16-fast-ot",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
 		securityLevel: 1,
 	},
-	"mqom2-cat1-gf16-short-r3": {
-		name: "MQOM2-cat1-gf16-short-r3",
+	"mqom3-cat1-gf16-short-ct": {
+		name: "MQOM3-cat1-gf16-short-ct",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
 		securityLevel: 1,
 	},
-	"mqom2-cat1-gf16-short-r5": {
-		name: "MQOM2-cat1-gf16-short-r5",
+	"mqom3-cat1-gf16-short-ot": {
+		name: "MQOM3-cat1-gf16-short-ot",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
 		securityLevel: 1,
 	},
-	"mqom2-cat3-gf16-fast-r3": {
-		name: "MQOM2-cat3-gf16-fast-r3",
+	"mqom3-cat1-gf2-shorter-ct": {
+		name: "MQOM3-cat1-gf2-shorter-ct",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 1,
+	},
+	"mqom3-cat1-gf2-shorter-ot": {
+		name: "MQOM3-cat1-gf2-shorter-ot",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 1,
+	},
+	"mqom3-cat3-gf16-fast-ct": {
+		name: "MQOM3-cat3-gf16-fast-ct",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
 		securityLevel: 3,
 	},
-	"mqom2-cat3-gf16-fast-r5": {
-		name: "MQOM2-cat3-gf16-fast-r5",
+	"mqom3-cat3-gf16-fast-ot": {
+		name: "MQOM3-cat3-gf16-fast-ot",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
 		securityLevel: 3,
 	},
-	"mqom2-cat3-gf16-short-r3": {
-		name: "MQOM2-cat3-gf16-short-r3",
+	"mqom3-cat3-gf16-short-ct": {
+		name: "MQOM3-cat3-gf16-short-ct",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
 		securityLevel: 3,
 	},
-	"mqom2-cat3-gf16-short-r5": {
-		name: "MQOM2-cat3-gf16-short-r5",
+	"mqom3-cat3-gf16-short-ot": {
+		name: "MQOM3-cat3-gf16-short-ot",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
 		securityLevel: 3,
 	},
-	"mqom2-cat5-gf16-fast-r3": {
-		name: "MQOM2-cat5-gf16-fast-r3",
+	"mqom3-cat3-gf2-shorter-ct": {
+		name: "MQOM3-cat3-gf2-shorter-ct",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 3,
+	},
+	"mqom3-cat3-gf2-shorter-ot": {
+		name: "MQOM3-cat3-gf2-shorter-ot",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 3,
+	},
+	"mqom3-cat5-gf16-fast-ct": {
+		name: "MQOM3-cat5-gf16-fast-ct",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
 		securityLevel: 5,
 	},
-	"mqom2-cat5-gf16-fast-r5": {
-		name: "MQOM2-cat5-gf16-fast-r5",
+	"mqom3-cat5-gf16-fast-ot": {
+		name: "MQOM3-cat5-gf16-fast-ot",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
 		securityLevel: 5,
 	},
-	"mqom2-cat5-gf16-short-r3": {
-		name: "MQOM2-cat5-gf16-short-r3",
+	"mqom3-cat5-gf16-short-ct": {
+		name: "MQOM3-cat5-gf16-short-ct",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
 		securityLevel: 5,
 	},
-	"mqom2-cat5-gf16-short-r5": {
-		name: "MQOM2-cat5-gf16-short-r5",
+	"mqom3-cat5-gf16-short-ot": {
+		name: "MQOM3-cat5-gf16-short-ot",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 5,
+	},
+	"mqom3-cat5-gf2-shorter-ct": {
+		name: "MQOM3-cat5-gf2-shorter-ct",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 5,
+	},
+	"mqom3-cat5-gf2-shorter-ot": {
+		name: "MQOM3-cat5-gf2-shorter-ot",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 5,
+	},
+	// ─── QR-UOV and SDitH (NIST Additional Signatures Round 3 candidates) ───
+	// Both advanced to Round 3 of the NIST Additional Digital Signature Schemes
+	// process (NIST IR 8610, May 2026) and ship in liboqs 0.17.0 (QR-UOV new; SDitH
+	// as its round-3 SDitH3 sets). Added by founder decision 2026-12-11. Claimed NIST
+	// category from the liboqs 0.17.0 qruov.yml and sdith.yml. Status NIST_DRAFT:
+	// extended pool only, time-bounded DraftOptIn, never a default.
+	// Sources:
+	//   https://csrc.nist.gov/Projects/pqc-dig-sig/round-3-additional-signatures
+	//   https://csrc.nist.gov/pubs/ir/8610/final
+	//   https://github.com/open-quantum-safe/liboqs/releases/tag/0.17.0
+	// (verified 2026-12-11).
+	"qruov-1q7l10-aes": {
+		name: "QRUOV-1q7L10-aes",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 1,
+	},
+	"qruov-1q7l10-shake": {
+		name: "QRUOV-1q7L10-shake",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 1,
+	},
+	"qruov-1q31l3-aes": {
+		name: "QRUOV-1q31L3-aes",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 1,
+	},
+	"qruov-1q31l3-shake": {
+		name: "QRUOV-1q31L3-shake",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 1,
+	},
+	"qruov-1q31l10-aes": {
+		name: "QRUOV-1q31L10-aes",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 1,
+	},
+	"qruov-1q31l10-shake": {
+		name: "QRUOV-1q31L10-shake",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 1,
+	},
+	"qruov-1q127l3-aes": {
+		name: "QRUOV-1q127L3-aes",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 1,
+	},
+	"qruov-1q127l3-shake": {
+		name: "QRUOV-1q127L3-shake",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 1,
+	},
+	"qruov-1q127l10-aes": {
+		name: "QRUOV-1q127L10-aes",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 1,
+	},
+	"qruov-1q127l10-shake": {
+		name: "QRUOV-1q127L10-shake",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 1,
+	},
+	"qruov-3q7l10-aes": {
+		name: "QRUOV-3q7L10-aes",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 3,
+	},
+	"qruov-3q7l10-shake": {
+		name: "QRUOV-3q7L10-shake",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 3,
+	},
+	"qruov-3q31l3-aes": {
+		name: "QRUOV-3q31L3-aes",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 3,
+	},
+	"qruov-3q31l3-shake": {
+		name: "QRUOV-3q31L3-shake",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 3,
+	},
+	"qruov-3q31l10-aes": {
+		name: "QRUOV-3q31L10-aes",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 3,
+	},
+	"qruov-3q31l10-shake": {
+		name: "QRUOV-3q31L10-shake",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 3,
+	},
+	"qruov-3q127l3-aes": {
+		name: "QRUOV-3q127L3-aes",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 3,
+	},
+	"qruov-3q127l3-shake": {
+		name: "QRUOV-3q127L3-shake",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 3,
+	},
+	"qruov-3q127l10-aes": {
+		name: "QRUOV-3q127L10-aes",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 3,
+	},
+	"qruov-3q127l10-shake": {
+		name: "QRUOV-3q127L10-shake",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 3,
+	},
+	"qruov-5q7l10-aes": {
+		name: "QRUOV-5q7L10-aes",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 5,
+	},
+	"qruov-5q7l10-shake": {
+		name: "QRUOV-5q7L10-shake",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 5,
+	},
+	"qruov-5q31l3-aes": {
+		name: "QRUOV-5q31L3-aes",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 5,
+	},
+	"qruov-5q31l3-shake": {
+		name: "QRUOV-5q31L3-shake",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 5,
+	},
+	"qruov-5q31l10-aes": {
+		name: "QRUOV-5q31L10-aes",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 5,
+	},
+	"qruov-5q31l10-shake": {
+		name: "QRUOV-5q31L10-shake",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 5,
+	},
+	"qruov-5q127l3-aes": {
+		name: "QRUOV-5q127L3-aes",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 5,
+	},
+	"qruov-5q127l3-shake": {
+		name: "QRUOV-5q127L3-shake",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 5,
+	},
+	"qruov-5q127l10-aes": {
+		name: "QRUOV-5q127L10-aes",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 5,
+	},
+	"qruov-5q127l10-shake": {
+		name: "QRUOV-5q127L10-shake",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 5,
+	},
+	"sdith3-l1-gf2-short": {
+		name: "SDitH3-L1-gf2-short",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 1,
+	},
+	"sdith3-l1-gf2-short-cipherpow": {
+		name: "SDitH3-L1-gf2-short-cipherpow",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 1,
+	},
+	"sdith3-l1-gf2-fast": {
+		name: "SDitH3-L1-gf2-fast",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 1,
+	},
+	"sdith3-l1-gf2-fast-cipherpow": {
+		name: "SDitH3-L1-gf2-fast-cipherpow",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 1,
+	},
+	"sdith3-l3-gf2-short": {
+		name: "SDitH3-L3-gf2-short",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 3,
+	},
+	"sdith3-l3-gf2-short-cipherpow": {
+		name: "SDitH3-L3-gf2-short-cipherpow",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 3,
+	},
+	"sdith3-l3-gf2-fast": {
+		name: "SDitH3-L3-gf2-fast",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 3,
+	},
+	"sdith3-l3-gf2-fast-cipherpow": {
+		name: "SDitH3-L3-gf2-fast-cipherpow",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 3,
+	},
+	"sdith3-l5-gf2-short": {
+		name: "SDitH3-L5-gf2-short",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 5,
+	},
+	"sdith3-l5-gf2-short-cipherpow": {
+		name: "SDitH3-L5-gf2-short-cipherpow",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 5,
+	},
+	"sdith3-l5-gf2-fast": {
+		name: "SDitH3-L5-gf2-fast",
+		type: "signature",
+		status: "NIST_DRAFT",
+		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",
+		securityLevel: 5,
+	},
+	"sdith3-l5-gf2-fast-cipherpow": {
+		name: "SDitH3-L5-gf2-fast-cipherpow",
 		type: "signature",
 		status: "NIST_DRAFT",
 		processStage: "NIST Additional Signatures Round 3 candidate (May 2026)",

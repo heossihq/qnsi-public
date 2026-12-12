@@ -1,7 +1,7 @@
 //! # qnsi - Rust SDK for the Quantum-Native Security Infrastructure
 //!
 //! Typed Rust client for QNSI - post-quantum cryptography (ML-KEM, ML-DSA,
-//! SLH-DSA, Falcon via liboqs), PQC-encrypted vault, server-side KMS,
+//! SLH-DSA), PQC-encrypted vault, server-side KMS,
 //! and immutable audit trails. Same wire contracts as the official
 //! `@heossihq/qnsi` TypeScript SDK, the `qnsi` Python SDK, and the
 //! `github.com/heossihq/qnsi-public/sdks/go/qnsi` Go SDK - pick whichever
@@ -30,15 +30,13 @@
 //!
 //! ## Local PQC primitives
 //!
-//! The optional `crypto` feature unlocks the [`crypto`] module, which
-//! wraps the [`oqs`](https://crates.io/crates/oqs) crate (0.11) so the
-//! algorithm-name surface matches the rest of the QNSI ecosystem. Add
-//! the dependency with `cargo add qnsi --features crypto`. Building
-//! requires `liboqs` source available at link time (the `oqs-sys` crate
-//! can build it from source given a C toolchain + `cmake`). As of
-//! 2026-09-01, upstream `oqs` 0.11 is still backed by
-//! `oqs-sys` 0.11.0+liboqs-0.13.0, so Rust intentionally lags the Node
-//! and Go 0.16.0 bindings until liboqs-rust cuts a matching release.
+//! The optional `crypto` feature unlocks the [`crypto`] module: FIPS 203
+//! ML-KEM, FIPS 204 ML-DSA and FIPS 205 SLH-DSA from the pure-Rust RustCrypto
+//! `ml-kem`, `ml-dsa` and `slh-dsa` crates, under the same algorithm names as
+//! the rest of the QNSI ecosystem. Add it with
+//! `cargo add qnsi --features crypto`; no C toolchain or native library is
+//! needed. Until 0.3.x this feature wrapped the `oqs` crate, whose newest
+//! release still vendors liboqs 0.13.0; 0.4.0 replaced it (2026-12-11).
 
 mod activation;
 mod errors;

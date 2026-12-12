@@ -1,5 +1,5 @@
 //! PROVABLE end-to-end verification of the `qnsi` Rust SDK against PRODUCTION,
-//! mirroring the gold-standard npm e2e (scripts/verify/sdk-qnsp-e2e.mjs).
+//! mirroring the gold-standard npm e2e (scripts/verify/sdk-qnsi-e2e.mjs).
 //!
 //! Runs the REAL developer loop with NO mocks, using the persistent
 //! synthetic-canary free tenant (no per-run signup, no risk-gate interaction):

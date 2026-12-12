@@ -1,10 +1,10 @@
 [package]
 name = "qnsi"
-version = "0.3.1"
+version = "0.4.0"
 edition = "2021"
 rust-version = "1.99"
 license = "Apache-2.0"
-description = "Official Rust SDK for the QNSI Quantum-Native Security Infrastructure - post-quantum cryptography (ML-KEM, ML-DSA, SLH-DSA, Falcon via liboqs), PQC-encrypted vault, KMS, and immutable audit trails."
+description = "Official Rust SDK for the QNSI Quantum-Native Security Infrastructure - post-quantum cryptography (FIPS 203 ML-KEM, FIPS 204 ML-DSA, FIPS 205 SLH-DSA), PQC-encrypted vault, KMS, and immutable audit trails."
 repository = "https://github.com/heossihq/qnsi-public"
 homepage = "https://qnsi.heossi.com"
 documentation = "https://docs.qnsi.heossi.com/sdk/rust"
@@ -25,9 +25,12 @@ base64 = "0.23"
 chrono = { version = "0.4", default-features = false, features = ["std", "clock", "serde"] }
 uuid = { version = "1", features = ["v4"] }
 
-# Local PQC primitives - opt-in via the `crypto` feature so the base
-# crate compiles with no native dependency.
-oqs = { version = "0.11.0", optional = true, default-features = false, features = ["std", "kems", "sigs", "vendored"] }
+# Local NIST-finalized PQC primitives (FIPS 203/204/205), pure Rust, opt-in via
+# the `crypto` feature. Replaced oqs 0.11 (vendored liboqs 0.13.0) on 2026-12-11.
+ml-kem = { version = "0.3.7", optional = true, default-features = false, features = ["alloc", "getrandom"] }
+ml-dsa = { version = "0.1.3", optional = true, default-features = false, features = ["alloc", "rand_core"] }
+slh-dsa = { version = "0.2.0", optional = true }
+getrandom = { version = "0.4", optional = true, features = ["sys_rng"] }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
@@ -35,6 +38,6 @@ wiremock = "0.6"
 
 [features]
 default = []
-# Enables the `qnsi::crypto` module. Requires liboqs to be installed at
-# link time (oqs-sys can build it from source given a C toolchain + cmake).
-crypto = ["dep:oqs"]
+# Enables the `qnsi::crypto` module (ML-KEM, ML-DSA, SLH-DSA). Pure Rust; no
+# native library or C toolchain needed.
+crypto = ["dep:ml-kem", "dep:ml-dsa", "dep:slh-dsa", "dep:getrandom"]

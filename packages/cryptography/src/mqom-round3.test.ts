@@ -1,20 +1,22 @@
 /**
- * MQOM additional-signature Round 3 registration proof (addendum item 1).
+ * MQOM additional-signature Round 3 registration proof.
  *
  * MQOM (MQ on my Mind) advanced to Round 3 of the NIST Additional Digital
- * Signature Schemes process (NIST IR 8610, candidate list 2026-05-14) and is
- * available in the pinned liboqs 0.16.0 build. It is registered as a draft in
- * the extended pool only: it carries status NIST_DRAFT, its claimed NIST
- * category per parameter set, a MQOM standards family and NIST display label,
- * and it is reported as pre-standard so it can never satisfy a standardized
- * pool or become a default. FAEST, HAWK, QR-UOV, SDitH and SQIsign are Round 3
- * candidates that are NOT in the pinned liboqs 0.16.0 build, so they are
- * deliberately not registered (fail closed: unknown names resolve to null).
+ * Signature Schemes process (NIST IR 8610, candidate list 2026-05-14). liboqs
+ * 0.17.0 replaced the MQOM v2 sets with the incompatible MQOM v3 round-3 sets
+ * (mqom3_*), so QNSI registers the 18 v3 sets and no v2 set. It is registered
+ * as a draft in the extended pool only: status NIST_DRAFT, the claimed NIST
+ * category per parameter set (liboqs 0.17.0 docs/algorithms/sig/mqom.yml), a
+ * MQOM standards family and NIST display label, and it is reported as
+ * pre-standard so it can never satisfy a standardized pool or become a default.
+ * FAEST, HAWK and SQIsign are not in liboqs 0.17.0; QR-UOV and SDitH are in
+ * liboqs 0.17.0 but QNSI does not offer them. None of these is registered (fail
+ * closed: unknown names resolve to null).
  *
- * Primary sources (verified 2026-11-05):
+ * Primary sources (verified 2026-12-11):
  *   https://csrc.nist.gov/Projects/pqc-dig-sig/round-3-additional-signatures
  *   https://csrc.nist.gov/pubs/ir/8610/final
- *   https://openquantumsafe.org/liboqs/algorithms/sig/mqom
+ *   https://github.com/open-quantum-safe/liboqs/releases/tag/0.17.0
  */
 import { describe, expect, it } from "vitest";
 
@@ -23,22 +25,28 @@ import { isPqcSignatureAlgorithm, isPreStandardPqcAlgorithm } from "./algorithm-
 import { getPqcFipsFamily, getPqcFipsLabel, toNistAlgorithmName } from "./pqc-standards.js";
 
 const MQOM_SETS = [
-	{ id: "mqom2-cat1-gf16-fast-r3", level: 1, label: "MQOM2-cat1-gf16-fast-r3" },
-	{ id: "mqom2-cat1-gf16-fast-r5", level: 1, label: "MQOM2-cat1-gf16-fast-r5" },
-	{ id: "mqom2-cat1-gf16-short-r3", level: 1, label: "MQOM2-cat1-gf16-short-r3" },
-	{ id: "mqom2-cat1-gf16-short-r5", level: 1, label: "MQOM2-cat1-gf16-short-r5" },
-	{ id: "mqom2-cat3-gf16-fast-r3", level: 3, label: "MQOM2-cat3-gf16-fast-r3" },
-	{ id: "mqom2-cat3-gf16-fast-r5", level: 3, label: "MQOM2-cat3-gf16-fast-r5" },
-	{ id: "mqom2-cat3-gf16-short-r3", level: 3, label: "MQOM2-cat3-gf16-short-r3" },
-	{ id: "mqom2-cat3-gf16-short-r5", level: 3, label: "MQOM2-cat3-gf16-short-r5" },
-	{ id: "mqom2-cat5-gf16-fast-r3", level: 5, label: "MQOM2-cat5-gf16-fast-r3" },
-	{ id: "mqom2-cat5-gf16-fast-r5", level: 5, label: "MQOM2-cat5-gf16-fast-r5" },
-	{ id: "mqom2-cat5-gf16-short-r3", level: 5, label: "MQOM2-cat5-gf16-short-r3" },
-	{ id: "mqom2-cat5-gf16-short-r5", level: 5, label: "MQOM2-cat5-gf16-short-r5" },
+	{ id: "mqom3-cat1-gf16-fast-ct", level: 1, label: "MQOM3-cat1-gf16-fast-ct" },
+	{ id: "mqom3-cat1-gf16-fast-ot", level: 1, label: "MQOM3-cat1-gf16-fast-ot" },
+	{ id: "mqom3-cat1-gf16-short-ct", level: 1, label: "MQOM3-cat1-gf16-short-ct" },
+	{ id: "mqom3-cat1-gf16-short-ot", level: 1, label: "MQOM3-cat1-gf16-short-ot" },
+	{ id: "mqom3-cat1-gf2-shorter-ct", level: 1, label: "MQOM3-cat1-gf2-shorter-ct" },
+	{ id: "mqom3-cat1-gf2-shorter-ot", level: 1, label: "MQOM3-cat1-gf2-shorter-ot" },
+	{ id: "mqom3-cat3-gf16-fast-ct", level: 3, label: "MQOM3-cat3-gf16-fast-ct" },
+	{ id: "mqom3-cat3-gf16-fast-ot", level: 3, label: "MQOM3-cat3-gf16-fast-ot" },
+	{ id: "mqom3-cat3-gf16-short-ct", level: 3, label: "MQOM3-cat3-gf16-short-ct" },
+	{ id: "mqom3-cat3-gf16-short-ot", level: 3, label: "MQOM3-cat3-gf16-short-ot" },
+	{ id: "mqom3-cat3-gf2-shorter-ct", level: 3, label: "MQOM3-cat3-gf2-shorter-ct" },
+	{ id: "mqom3-cat3-gf2-shorter-ot", level: 3, label: "MQOM3-cat3-gf2-shorter-ot" },
+	{ id: "mqom3-cat5-gf16-fast-ct", level: 5, label: "MQOM3-cat5-gf16-fast-ct" },
+	{ id: "mqom3-cat5-gf16-fast-ot", level: 5, label: "MQOM3-cat5-gf16-fast-ot" },
+	{ id: "mqom3-cat5-gf16-short-ct", level: 5, label: "MQOM3-cat5-gf16-short-ct" },
+	{ id: "mqom3-cat5-gf16-short-ot", level: 5, label: "MQOM3-cat5-gf16-short-ot" },
+	{ id: "mqom3-cat5-gf2-shorter-ct", level: 5, label: "MQOM3-cat5-gf2-shorter-ct" },
+	{ id: "mqom3-cat5-gf2-shorter-ot", level: 5, label: "MQOM3-cat5-gf2-shorter-ot" },
 ] as const;
 
 describe("MQOM Round 3 additional-signature registration (item 1)", () => {
-	it("registers all 12 MQOM parameter sets as PQC signatures", () => {
+	it("registers all 18 MQOM v3 parameter sets as PQC signatures", () => {
 		for (const { id } of MQOM_SETS) {
 			expect(isPqcSignatureAlgorithm(id)).toBe(true);
 		}
@@ -69,8 +77,19 @@ describe("MQOM Round 3 additional-signature registration (item 1)", () => {
 		}
 	});
 
-	it("does not register Round 3 candidates absent from the pinned liboqs 0.16.0 build", () => {
-		for (const absent of ["faest-128f", "hawk-512", "qr-uov-Is", "sdith-128", "sqisign-i"]) {
+	it("no longer registers the MQOM v2 sets that liboqs 0.17.0 removed", () => {
+		for (const removed of [
+			"mqom2-cat1-gf16-fast-r3",
+			"mqom2-cat3-gf16-short-r5",
+			"mqom2-cat5-gf16-fast-r5",
+		]) {
+			expect(isPqcSignatureAlgorithm(removed)).toBe(false);
+			expect(getAlgorithmLifecycle(removed)).toBeNull();
+		}
+	});
+
+	it("does not register Round 3 candidates QNSI does not offer", () => {
+		for (const absent of ["faest-128f", "hawk-512", "sqisign-i"]) {
 			expect(isPqcSignatureAlgorithm(absent)).toBe(false);
 			expect(getAlgorithmLifecycle(absent)).toBeNull();
 		}

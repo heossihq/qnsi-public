@@ -19,7 +19,7 @@ QNSI implements the NIST post-quantum standards ML-KEM (FIPS 203), ML-DSA (FIPS 
 
 ## Supported Algorithms
 
-The `PqcAlgorithm` type in `packages/cryptography/src/provider.ts` names every algorithm identifier the provider knows. HQC is named there only so it can be refused: QNSI does not offer HQC. Which of the offered algorithms a workspace may use is set by its crypto policy. KMS keys are narrower: key-encapsulation keys are ML-KEM or FrodoKEM only, and HQC, BIKE, NTRU, sntrup761 and Classic McEliece are refused.
+The `PqcAlgorithm` type in `packages/cryptography/src/provider.ts` names every algorithm identifier the provider knows. HQC is named there only so it can be refused: QNSI does not offer HQC, and its liboqs build compiles HQC and Classic McEliece out (Classic McEliece was retired on 2026-12-11). Which of the offered algorithms a workspace may use is set by its crypto policy. KMS keys are narrower: key-encapsulation keys are ML-KEM or FrodoKEM only, and HQC, BIKE, NTRU and sntrup761 are refused.
 
 ## Key Encapsulation (KEM): ML-KEM, FIPS 203
 
@@ -70,7 +70,7 @@ interface PqcProvider {
 
 ## Implementation
 
-- **Production**: `liboqs` provider via `@heossihq/liboqs-native` 0.16.0 (Open Quantum Safe liboqs 0.16.0, custom-built with `cmake -GNinja -DOQS_USE_OPENSSL=ON -DOQS_BUILD_SHARED_LIBS=ON`; served from ECR `qnsi/liboqs-builder-base:0.16.0` and recompiled on backend Docker builds)
+- **Production**: `liboqs` provider via `@heossihq/liboqs-native` 0.17.0 (Open Quantum Safe liboqs 0.17.0, static build with `cmake -GNinja -DOQS_USE_OPENSSL=ON -DOQS_BUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release -DOQS_ENABLE_SIG_STFL_LMS=ON -DOQS_ENABLE_SIG_STFL_XMSS=ON -DOQS_ENABLE_KEM_CLASSIC_MCELIECE=OFF -DOQS_ENABLE_KEM_HQC=OFF`, defined in `tooling/docker/liboqs-builder-base.Dockerfile` and recompiled on backend Docker builds)
 - **Cross-verification secondary**: `@noble/post-quantum` 0.7.1 (pure-JS) registered alongside liboqs in `kms-service` + `audit-service` for dual-provider attestation on Maximum / Government policy tiers
 - **Browser SDK**: `@noble/post-quantum` (pure-JS, no native bindings)
 - **Testing**: `deterministic-pqc` provider for reproducible tests; NIST ACVP test-vector harness at `apps/web/scripts/run-nist-acvp-conformance.ts`
@@ -79,8 +79,8 @@ interface PqcProvider {
 
 ## NIST ACVP conformance evidence
 
-- **noble** 0.7.1 (cross-verification reference): every ML-KEM, ML-DSA and SLH-DSA vector set in NIST ACVP-Server v1.1.0.43, including ML-KEM encapsulation/decapsulation with the §7.2/§7.3 input checks, the FIPS 203 and FIPS 204 tr1 revisions, and ML-DSA and SLH-DSA signature generation and verification: 2,613 passed, 0 failed. 405 vectors are recorded as not applicable, not passed: they ask for external pre-hash modes that QNSI policy refuses (a pre-hash weaker than the parameter set).
-- **liboqs** 0.16.0 (primary production engine): 240/240 ML-KEM ACVP test cases passed via the `OQS_KEM_keypair_derand` and `OQS_KEM_encaps_derand` bindings in `@heossihq/liboqs-native`. The 195 signature key-generation tests (ML-DSA, SLH-DSA) are deferred, not failed, because liboqs does not yet expose `OQS_SIG_keypair_derand`; a change is proposed upstream at [open-quantum-safe/liboqs](https://github.com/open-quantum-safe/liboqs).
+- **noble** 0.7.1 (cross-verification reference): every ML-KEM, ML-DSA and SLH-DSA FIPS vector set in NIST ACVP-Server v1.1.0.44, including ML-KEM encapsulation/decapsulation with the §7.2/§7.3 input checks, the FIPS 203 and FIPS 204 tr1 revisions, and ML-DSA and SLH-DSA signature generation and verification: 2,675 passed, 0 failed. 409 vectors are recorded as not applicable, not passed: they ask for external pre-hash modes that QNSI policy refuses (a pre-hash weaker than the parameter set).
+- **liboqs** 0.17.0 (primary production engine): 240/240 ML-KEM ACVP test cases passed via the `OQS_KEM_keypair_derand` and `OQS_KEM_encaps_derand` bindings in `@heossihq/liboqs-native`. The 195 signature key-generation tests (ML-DSA, SLH-DSA) are deferred, not failed, because liboqs does not yet expose `OQS_SIG_keypair_derand`; a change is proposed upstream at [open-quantum-safe/liboqs](https://github.com/open-quantum-safe/liboqs).
 - Live evidence renders at [https://qnsi.heossi.com/verify/conformance](https://qnsi.heossi.com/verify/conformance) with a SHA-3-256 tamper digest binding the evidence JSON.
 - **Attack and edge-case vectors**: the noble provider is also tested against the C2SP [Wycheproof](https://github.com/C2SP/wycheproof) and [CCTV](https://github.com/C2SP/CCTV) vectors for ML-KEM and ML-DSA (malformed keys, invalid ciphertexts, signature edge cases), pinned by commit: 5,467 passed, 0 failed, 3 not applicable (CCTV key-generation cases written for the FIPS 203 initial public draft). Evidence: [wycheproof-cctv-latest.json](https://qnsi.heossi.com/pqc-evidence/wycheproof-cctv-latest.json), section [Attack vectors](https://qnsi.heossi.com/verify/conformance#attack-vectors).
 - These are self-run results against public vectors. They are not a CAVP certificate.

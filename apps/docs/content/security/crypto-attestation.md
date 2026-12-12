@@ -11,7 +11,7 @@ Cryptographic attestation in QNSI includes:
 - **CBOM Export** - Machine-verifiable Cryptographic Bill of Materials
 - **Compliance Assessment** - Automated CNSA 2.0 and FIPS 140-3 compliance checks
 - **Merkle-rooted Audit Logs** - Tamper-evident audit trails with signed checkpoints
-- **Dual-provider NIST ACVP conformance** - Live evidence at [/verify/conformance](https://qnsi.heossi.com/verify/conformance) against the official NIST ACVP-Server v1.1.0.43 vectors. `@noble/post-quantum` 0.7.1: 2,613 passed, 0 failed across every ML-KEM, ML-DSA and SLH-DSA vector set. `@heossihq/liboqs-native` (liboqs 0.16.0): 240/240 ML-KEM tests via `OQS_KEM_keypair_derand` + `OQS_KEM_encaps_derand`. A SHA-3-256 tamper digest binds every evidence file.
+- **Dual-provider NIST ACVP conformance** - Live evidence at [/verify/conformance](https://qnsi.heossi.com/verify/conformance) against the official NIST ACVP-Server v1.1.0.44 vectors, read directly from usnistgov/ACVP-Server at that release tag. `@noble/post-quantum` 0.7.1: 2,675 passed, 0 failed across every ML-KEM, ML-DSA and SLH-DSA vector set. `@heossihq/liboqs-native` (liboqs 0.17.0): 240/240 ML-KEM tests via `OQS_KEM_keypair_derand` + `OQS_KEM_encaps_derand`. A SHA-3-256 tamper digest binds every evidence file.
 - **Attack-vector testing** - C2SP Wycheproof and CCTV vectors for ML-KEM and ML-DSA, pinned by commit: 5,467 passed, 0 failed, 3 not applicable ([evidence](https://qnsi.heossi.com/pqc-evidence/wycheproof-cctv-latest.json)).
 - **Auditable entropy chain** - End-to-end documentation at [/trust/entropy](https://qnsi.heossi.com/trust/entropy) citing NIST SP 800-90A/B/C, OpenSSL DRBG, Linux `getrandom`, CPU TRNG (RDRAND/RDSEED/Nitro), and per-vendor HSM FIPS 140-3 DRBG records.
 

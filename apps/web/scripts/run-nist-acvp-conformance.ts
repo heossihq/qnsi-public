@@ -3,13 +3,12 @@
  * against the OFFICIAL NIST ACVP test vectors for FIPS 203 (ML-KEM),
  * FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA).
  *
- * Vectors are sourced from paulmillr/acvp-vectors which mirrors the
- * canonical usnistgov/ACVP-Server vector directory tree.
- * Each algorithm-operation has three files (gzipped JSON):
+ * Vectors are read from the canonical usnistgov/ACVP-Server repository at a
+ * pinned release tag (gen-val/json-files). Each algorithm-operation has:
  *
- *   prompt.json.gz           - test inputs (seeds, messages, sigs)
- *   expectedResults.json.gz  - what the implementation must return
- *   internalProjection.json.gz - full internal state for diagnostics
+ *   prompt.json              - test inputs (seeds, messages, sigs)
+ *   expectedResults.json     - what the implementation must return
+ *   internalProjection.json  - full internal state for diagnostics
  *
  * Output: a tamper-evident evidence file committed to
  * apps/web/public/pqc-evidence/acvp-latest.json with per-algorithm
@@ -29,10 +28,9 @@
  * Honesty:
  *   - This validates ALGORITHM CORRECTNESS, not module-level
  *     CMVP / FIPS 140-3 validation.
- *   - The vectors are pulled from a community mirror (paulmillr/
- *     acvp-vectors) of the NIST canonical repo. The mirror's commit
- *     SHA is recorded in the evidence file so an auditor can verify
- *     the same JSON we ran against.
+ *   - The vectors are NIST's own files at the pinned ACVP-Server release
+ *     tag, recorded in the evidence file so an auditor can fetch the same
+ *     JSON we ran against.
  *   - SLH-DSA keyGen FULL mode is fast - under 60 s for all 12
  *     parameter sets × 10 tests each on a modern laptop. ACVP_FAST=1
  *     remains available as a smoke-test toggle (1 tcId per group) for
@@ -44,7 +42,6 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { gunzipSync } from "node:zlib";
 
 import { sha224, sha256, sha384, sha512, sha512_224, sha512_256 } from "@noble/hashes/sha2.js";
 import {
@@ -107,12 +104,13 @@ import {
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const APP_ROOT = join(__dirname, "..");
 
-const ACVP_VECTORS_REPO = "paulmillr/acvp-vectors";
-// Pin to a known commit - bump intentionally when re-running with a
-// newer NIST vector snapshot. Recorded in the evidence file so an
-// auditor can verify the same bytes we tested against.
-const ACVP_VECTORS_REF = "56669e07d50cd6b0c19d81a63be2e987dd5beeee";
-const RAW_BASE = `https://raw.githubusercontent.com/${ACVP_VECTORS_REPO}/${ACVP_VECTORS_REF}/acvp`;
+// Vectors come straight from NIST's canonical repository at a pinned release tag
+// (gen-val/json-files), so the evidence names the exact NIST release tested. Bump
+// the tag intentionally; scripts/validation/check-pqc-supply-watch.mjs reads it and
+// fails when NIST publishes a newer release that is not acknowledged.
+const ACVP_SERVER_REPO = "usnistgov/ACVP-Server";
+const ACVP_SERVER_TAG = "v1.1.0.44";
+const RAW_BASE = `https://raw.githubusercontent.com/${ACVP_SERVER_REPO}/${ACVP_SERVER_TAG}/gen-val/json-files`;
 
 const CACHE_DIR = join(APP_ROOT, ".cache", "acvp-vectors");
 const EVIDENCE_OUT = join(APP_ROOT, "public", "pqc-evidence", "acvp-latest.json");
@@ -143,21 +141,22 @@ const PROVIDERS = new Set(
 // ─────────────────────────────────────────────────────────────────────
 
 async function fetchVectorFile(algoDir: string, filename: string): Promise<unknown> {
-	const cacheDir = join(CACHE_DIR, algoDir);
+	// The cache is keyed by the release tag, so a tag bump never reuses older vectors.
+	const cacheDir = join(CACHE_DIR, ACVP_SERVER_TAG, algoDir);
 	const cachePath = join(cacheDir, `${filename}.json`);
 	if (existsSync(cachePath)) {
 		return JSON.parse(readFileSync(cachePath, "utf8")) as unknown;
 	}
 	mkdirSync(cacheDir, { recursive: true });
-	const url = `${RAW_BASE}/${algoDir}/${filename}.json.gz`;
+	const url = `${RAW_BASE}/${algoDir}/${filename}.json`;
 	const res = await fetch(url);
 	if (!res.ok) {
 		throw new Error(`Failed to fetch ${url}: HTTP ${res.status}`);
 	}
-	const buf = Buffer.from(await res.arrayBuffer());
-	const decompressed = gunzipSync(buf).toString("utf8");
-	writeFileSync(cachePath, decompressed);
-	return JSON.parse(decompressed) as unknown;
+	const text = await res.text();
+	const parsed = JSON.parse(text) as unknown;
+	writeFileSync(cachePath, text);
+	return parsed;
 }
 
 // ─────────────────────────────────────────────────────────────────────
@@ -742,7 +741,7 @@ function runSlhDsaKeyGen(prompt: VectorFile, expected: VectorFile): PerOperation
  */
 /**
  * NIST ACVP keyGen tests for ML-DSA + SLH-DSA require a deterministic
- * keypair-from-seed API. liboqs 0.16.0 exposes OQS_KEM_keypair_derand for
+ * keypair-from-seed API. liboqs 0.17.0 exposes OQS_KEM_keypair_derand for
  * KEMs but does NOT yet expose OQS_SIG_keypair_derand for signatures -
  * the C library lacks a seed-controlled keypair function for ML-DSA /
  * SLH-DSA. Upstream PR proposed against open-quantum-safe/liboqs to add
@@ -1063,7 +1062,7 @@ function runMlKemEncapDecapTr1(prompt: VectorFile, expected: VectorFile): PerOpe
 }
 
 const LIBOQS_SIG_DERAND_GAP_MSG =
-	"liboqs 0.16.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA " +
+	"liboqs 0.17.0 does not expose OQS_SIG_keypair_derand. ML-DSA and SLH-DSA " +
 	"keypair generation in liboqs uses internal randombytes(); there is no " +
 	"seed-controlled keypair API in the upstream C library yet. Upstream PR " +
 	"tracked separately at github.com/open-quantum-safe/liboqs.";
@@ -1073,7 +1072,7 @@ function makeLiboqsMlKemImpl(algorithm: string): MlKemImpl {
 	return {
 		keygen(seed: Uint8Array): { publicKey: Uint8Array; secretKey: Uint8Array } {
 			// FIPS 203 keyGen uses a 64-byte seed (d || z). Caller passes the
-			// concatenated seed; @heossihq/liboqs-native 0.16.0 binds
+			// concatenated seed; @heossihq/liboqs-native 0.17.0 binds
 			// OQS_KEM_keypair_derand directly.
 			const kem = newKem();
 			try {
@@ -1621,7 +1620,7 @@ function summariseResults(results: PerOperationResult[]): ProviderSummary {
 
 async function main(): Promise<void> {
 	console.log("─ QNSI NIST ACVP conformance runner");
-	console.log(`  Vector source: github.com/${ACVP_VECTORS_REPO}@${ACVP_VECTORS_REF}`);
+	console.log(`  Vector source: github.com/${ACVP_SERVER_REPO}@${ACVP_SERVER_TAG}`);
 	console.log(`  Mode: ${FAST ? "FAST (first test per SLH-DSA group only)" : "FULL"}`);
 	console.log(`  Filter: ${ONLY ?? "(none, all FIPS 203/204/205)"}`);
 	console.log(`  Providers: ${[...PROVIDERS].join(", ")}`);
@@ -1810,8 +1809,8 @@ async function main(): Promise<void> {
 		results: liboqsResults,
 		summary: summariseResults(liboqsResults),
 		scopeNotes: [
-			"@heossihq/liboqs-native 0.16.0 binds OQS_KEM_keypair_derand and OQS_KEM_encaps_derand for ML-KEM ACVP coverage: keyGen (75/75) and encapsulation AFT (75/75) now run deterministically against the production engine, matching the noble figure for ML-KEM.",
-			"ACVP signature keyGen tests (ML-DSA, SLH-DSA) remain deferred because liboqs 0.16.0 upstream does NOT expose OQS_SIG_keypair_derand - the pqcrystals_ml_dsa and slh_dsa_c reference implementations only ship crypto_sign_keypair(pk, sk) using internal randombytes(). Closing this gap requires an upstream PR against github.com/open-quantum-safe/liboqs to add the seed-controlled keypair API.",
+			"@heossihq/liboqs-native 0.17.0 binds OQS_KEM_keypair_derand and OQS_KEM_encaps_derand for ML-KEM ACVP coverage: keyGen (75/75) and encapsulation AFT (75/75) now run deterministically against the production engine, matching the noble figure for ML-KEM.",
+			"ACVP signature keyGen tests (ML-DSA, SLH-DSA) remain deferred because liboqs 0.17.0 upstream does NOT expose OQS_SIG_keypair_derand - the pqcrystals_ml_dsa and slh_dsa_c reference implementations only ship crypto_sign_keypair(pk, sk) using internal randombytes(). Closing this gap requires an upstream PR against github.com/open-quantum-safe/liboqs to add the seed-controlled keypair API.",
 			"The liboqs C library's own ACVP test record is maintained upstream by the Open Quantum Safe project at github.com/open-quantum-safe/liboqs.",
 			"ML-DSA and SLH-DSA sigGen/sigVer and ML-KEM FIPS203-tr1 vector sets are run on the noble provider only. The liboqs binding exposes neither the internal or external-mu signing interfaces nor seed-format ML-KEM decapsulation keys that those groups exercise.",
 		],
@@ -1823,10 +1822,9 @@ async function main(): Promise<void> {
 		nobleVersion: noblePkg.version,
 		liboqsVersion: liboqsVer,
 		vectorSource: {
-			repo: ACVP_VECTORS_REPO,
-			ref: ACVP_VECTORS_REF,
-			canonicalSource:
-				"https://github.com/usnistgov/ACVP-Server/tree/v1.1.0.43/gen-val/json-files (mirror)",
+			repo: ACVP_SERVER_REPO,
+			ref: ACVP_SERVER_TAG,
+			canonicalSource: `https://github.com/${ACVP_SERVER_REPO}/tree/${ACVP_SERVER_TAG}/gen-val/json-files`,
 		},
 		environment: {
 			node: process.version,

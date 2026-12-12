@@ -103,7 +103,7 @@ describe("liboqs smoke probes", () => {
 		await runSmoke();
 
 		const passedLine = log.mock.calls.map((c: unknown[]) => String(c[0])).join("\n");
-		expect(passedLine).toContain("PQC smoke probes completed: 21/21 algorithms passed");
+		expect(passedLine).toContain("PQC smoke probes completed: 20/20 algorithms passed");
 		expect(passedLine).toContain("(0 core failures, 0 extended failures)");
 		expect(warn).not.toHaveBeenCalled();
 		expect(error).not.toHaveBeenCalled();
@@ -116,7 +116,7 @@ describe("liboqs smoke probes", () => {
 
 		await runSmoke();
 
-		expect(initializeExternalPqcProvider.mock.calls[0]?.[1].algorithms).toHaveLength(21);
+		expect(initializeExternalPqcProvider.mock.calls[0]?.[1].algorithms).toHaveLength(20);
 	});
 
 	it("de-duplicates and trims requested algorithms and skips empty tokens", async () => {
@@ -169,7 +169,7 @@ describe("liboqs smoke probes", () => {
 		expect(warned).toContain("  - bike-l1: keygen failed for bike-l1");
 		expect(warned).not.toContain("Extended algorithm failures in strict mode");
 		const out = log.mock.calls.map((c: unknown[]) => String(c[0])).join("\n");
-		expect(out).toContain("20/21 algorithms passed (0 core failures, 1 extended failures)");
+		expect(out).toContain("19/20 algorithms passed (0 core failures, 1 extended failures)");
 	});
 
 	it("adds a strict-mode notice for extended failures", async () => {

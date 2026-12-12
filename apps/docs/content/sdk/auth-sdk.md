@@ -175,7 +175,7 @@ fetch(url, {
 
 ## PQC Algorithm Information
 
-The Auth SDK exports the NIST name mapping covering all PQC families supported by QNSI: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), FN-DSA (FIPS 206, not yet published), BIKE, Classic McEliece, FrodoKEM, NTRU, NTRU-Prime, MAYO, UOV, and SNOVA.
+The Auth SDK exports the NIST name mapping covering all PQC families supported by QNSI: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205), FN-DSA (FIPS 206, not yet published), BIKE, FrodoKEM, NTRU, NTRU-Prime, MAYO, UOV, and SNOVA.
 
 ```ts
 import { toNistAlgorithmName, ALGORITHM_TO_NIST } from "@heossihq/qnsi";
@@ -197,14 +197,13 @@ console.log(ALGORITHM_TO_NIST);
 //   "falcon-512": "FN-DSA-512",       // FIPS 206 (not yet published)
 //   "falcon-1024": "FN-DSA-1024",
 //   "bike-l1": "BIKE-L1",             // NIST Round 4
-//   "mceliece-348864": "Classic-McEliece-348864",  // ISO/IEC 18033-2 Amd 2:2026
 //   "frodokem-640-aes": "FrodoKEM-640-AES",        // ISO standard
 //   "ntru-hps-2048-509": "NTRU-HPS-2048-509",      // liboqs 0.15
 //   "sntrup761": "sntrup761",          // NTRU-Prime
 //   "mayo-1": "MAYO-1",               // NIST Additional Signatures
 //   // CROSS removed by HEOSSI product decision (2026-11-04)
 //   "ov-Is": "UOV-Is",
-//   "snova-24-5-4": "SNOVA-24-5-4",
+//   "snova-i-k": "SNOVA-I-K",
 //   ... // 69 algorithms total
 // }
 ```

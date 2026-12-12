@@ -285,7 +285,7 @@ For security reports, follow [SECURITY.md](SECURITY.md). For contributions and i
 
 ## Export provenance
 
-Private source revision: `7b1bdfb22a1ab0128c05b4f7495ad599e25c67f8`
+Private source revision: `b4b3f51df290b67dedeb79f4a6426fb168222d33`
 
 The machine-readable export inventory and generation timestamp are recorded in [`MANIFEST.json`](MANIFEST.json).
 Verify the exported tree with `sha256sum -c SHA256SUMS` from the repository root.

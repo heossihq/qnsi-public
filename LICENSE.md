@@ -1,4 +1,4 @@
-# QNSP Licensing
+# QNSI Licensing
 
 This repository is **multi-licensed**.
 - Source code under `packages/*` and selected `apps/*` directories is licensed **per package**. Refer to the `LICENSE` file inside each package directory.

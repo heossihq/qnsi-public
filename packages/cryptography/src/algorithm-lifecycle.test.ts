@@ -96,7 +96,7 @@ describe("standards provenance", () => {
 	});
 
 	it("keeps the NIST extra-signature rounds straight as of October 2026", () => {
-		for (const algorithm of ["mayo-1", "ov-Is", "snova-24-5-4"]) {
+		for (const algorithm of ["mayo-1", "ov-Is", "snova-i-k"]) {
 			expect(getAlgorithmLifecycle(algorithm)?.processStage).toContain("Round 3");
 		}
 		expect(getAlgorithmLifecycle("falcon-1024")?.processStage).toContain("FIPS 206");

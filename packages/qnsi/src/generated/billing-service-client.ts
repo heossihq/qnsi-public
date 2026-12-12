@@ -909,36 +909,6 @@ export class BillingSurfaceClient {
 	}
 
 	/**
-	 * GET /feature-flags/tenant/:tenantId -
-	 * Classification: PROTECTED.
-	 */
-	async getFeatureFlagsTenantTenantId(tenantId: string, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/feature-flags/tenant/${encodePathSegment(tenantId)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * GET /feature-flags/tenant/:tenantId/:flagKey -
-	 * Classification: PROTECTED.
-	 */
-	async getFeatureFlagsTenantTenantIdFlagKey(
-		tenantId: string,
-		flagKey: string,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"GET",
-			`${PATH_PREFIX}/feature-flags/tenant/${encodePathSegment(tenantId)}/${encodePathSegment(flagKey)}`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
 	 * GET /preview-signups -
 	 * Classification: PROTECTED.
 	 */
@@ -1328,27 +1298,11 @@ export class BillingSurfaceClient {
 	}
 
 	/**
-	 * POST /feature-flags/disable -
-	 * Classification: PROTECTED.
-	 */
-	async postFeatureFlagsDisable(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/feature-flags/disable`, body, opts);
-	}
-
-	/**
 	 * POST /feature-flags/effective-bulk -
 	 * Classification: PROTECTED.
 	 */
 	async postFeatureFlagsEffectiveBulkXX(body?: unknown, opts?: RequestOptions): Promise<unknown> {
 		return this.internal.request("POST", `${PATH_PREFIX}/feature-flags/effective-bulk`, body, opts);
-	}
-
-	/**
-	 * POST /feature-flags/enable -
-	 * Classification: PROTECTED.
-	 */
-	async postFeatureFlagsEnable(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/feature-flags/enable`, body, opts);
 	}
 
 	/**

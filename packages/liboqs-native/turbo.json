@@ -1,0 +1,13 @@
+{
+	"$schema": "https://turbo.build/schema.json",
+	"extends": ["//"],
+	"tasks": {
+		"build": {
+			// The build task is tsc only. node-gyp writes the compiled addon to build/Release outside
+			// this task, and turbo's cache key does not include the native library it links, so caching
+			// build/** replayed a stale addon (liboqs 0.16.0 after the 0.17.0 upgrade, 2026-12-12).
+			// Guarded by scripts/validation/check-turbo-build-outputs.mjs.
+			"outputs": ["dist/**", "*.tsbuildinfo"]
+		}
+	}
+}

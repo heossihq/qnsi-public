@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/crates/l/qnsi.svg)](./LICENSE)
 
 Async Rust client for QNSI with service convenience APIs, optional local PQC
-primitives through liboqs, and webhook verification. Language SDKs are independently
+primitives (FIPS 203/204/205, pure Rust), and webhook verification. Language SDKs are independently
 versioned; complete wire-schema parity and production acceptance require separate
 evidence.
 
@@ -32,21 +32,29 @@ Base install (HTTP clients for vault, KMS, audit - no native deps):
 cargo add qnsi
 ```
 
-With local PQC primitives (`qnsi::crypto` - wraps the [`oqs`](https://crates.io/crates/oqs) crate 0.11):
+With local PQC primitives (`qnsi::crypto` - FIPS 203/204/205 from the pure-Rust RustCrypto crates):
 
 ```bash
 cargo add qnsi --features crypto
 ```
 
-The `crypto` feature pulls in [`oqs`](https://crates.io/crates/oqs) which delegates to [`oqs-sys`](https://crates.io/crates/oqs-sys); the latest upstream Rust binding release available on 2026-09-01 is `oqs` 0.11.0 / `oqs-sys` 0.11.0+liboqs-0.13.0, so the Rust SDK intentionally lags the Node and Go 0.16.0 runtime bindings until liboqs-rust publishes a 0.16-aligned release. You'll need a C toolchain and `cmake` available at build time. macOS / Linux build out of the box; on Windows you'll want the MSVC toolchain plus a `cmake` install.
+The `crypto` feature pulls in the RustCrypto [`ml-kem`](https://crates.io/crates/ml-kem),
+[`ml-dsa`](https://crates.io/crates/ml-dsa) and [`slh-dsa`](https://crates.io/crates/slh-dsa)
+crates. They are pure Rust, so no C toolchain, `cmake` or native liboqs is needed.
+Only the three NIST-finalized standards are offered; names of pre-standard or
+retired schemes (Kyber, Dilithium, Falcon, BIKE, FrodoKEM, sntrup761, Classic
+McEliece, MAYO, HQC, CROSS) fail closed with `CryptoError::UnknownAlgorithm`.
 
-The source enables the upstream KEM/signature feature families and vendored
-native build explicitly, without enabling the optional OpenSSL dependency.
-Availability still depends on upstream platform support; names alone do not
-prove byte-level standards conformance or cross-language interoperability.
-The local ML-KEM/ML-DSA round-trip and tamper tests are recorded in
-`docs/quality/client-operation-surface-2026-10-04.md`; distribution and platform
-acceptance remain NOT VERIFIED.
+Version 0.4.0 replaced the `oqs` 0.11 wrapper of 0.3.x (2026-12-11). The newest
+`oqs-sys` release on crates.io still vendors liboqs 0.13.0 and refuses any other
+system liboqs, and its name mapping sent `SLH-DSA-*` to the pre-standard SPHINCS+
+variants. 0.4.0 is in this repository and is not yet published to crates.io;
+crates.io still serves 0.3.1.
+
+`tests/native_crypto.rs` checks every parameter set against the FIPS 203/204/205
+key, ciphertext and signature sizes, and checks that tampered ciphertexts,
+messages, signatures and keys are rejected. These are local tests; cross-language
+interoperability and distribution acceptance remain NOT VERIFIED.
 
 The manifest declares Rust 1.99 as its minimum version. The current local checks
 use the installed nightly toolchain; minimum-version and distribution-matrix
@@ -102,7 +110,7 @@ async fn main() -> Result<(), qnsi::Error> {
 
 ## Local PQC primitives
 
-`qnsi::crypto` wraps the `oqs` crate so you don't have to write `oqs::kem` / `oqs::sig` calls directly, and so the algorithm-name surface matches the rest of the QNSI ecosystem (TypeScript, Python, Go):
+`qnsi::crypto` uses the same algorithm names as the TypeScript, Python and Go SDKs:
 
 ```rust
 #[cfg(feature = "crypto")]
@@ -116,7 +124,7 @@ async fn main() -> Result<(), qnsi::Error> {
 }
 ```
 
-For full lifecycle control (generate once, sign or decapsulate many times), call `oqs::kem::Kem::new(qnsi::crypto::kem_algorithm("ML-KEM-768")?)` directly - the resolver functions are public.
+For full lifecycle control (generate once, sign or decapsulate many times), use the byte-level functions: `kem_keypair`, `kem_encapsulate` and `kem_decapsulate` with a `KemAlgorithm`, and `sig_keypair`, `sign` and `verify` with a `SigAlgorithm` (resolve names with `kem_algorithm` and `sig_algorithm`). ML-KEM decapsulation keys are the 64-byte FIPS 203 seed and ML-DSA signing keys the 32-byte FIPS 204 seed.
 
 ## Verifying inbound webhooks
 

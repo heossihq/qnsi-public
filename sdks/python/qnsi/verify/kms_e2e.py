@@ -4,7 +4,7 @@
 (.claude/rules/provable-evidence-mandate.md - the proof IS the deliverable.)
 
 Runs the REAL developer journey with NO mocks, mirroring the npm harness
-(scripts/verify/sdk-qnsp-e2e.mjs):
+(scripts/verify/sdk-qnsi-e2e.mjs):
 
   1. signup (free)          -> POST https://cloud.qnsi.heossi.com/api/signup/initiate
   2. SDK activate           -> POST /billing/v1/sdk/activate (first KMS call triggers it)
