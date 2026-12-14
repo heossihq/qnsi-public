@@ -3,7 +3,9 @@
 All notable changes to the QNSI Swift SDK. Versions follow semver; SwiftPM
 consumers install them from the `heossihq/qnsi-public` mirror by semver tag.
 
-## 0.2.0 (unreleased)
+## 0.2.0 - 2026-12-14
+
+Tagged `0.2.0` on heossihq/qnsi-public (3f52a29).
 
 ### Breaking
 

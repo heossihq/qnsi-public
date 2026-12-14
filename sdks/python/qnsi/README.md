@@ -12,7 +12,7 @@ complete wire-schema parity and production acceptance require separate evidence.
 
 ## Manifest operation access (unreleased source)
 
-`qnsi.surface.operations()` returns the bundled catalog of 880 manifest
+`qnsi.surface.operations()` returns the bundled catalog of 947 manifest
 declarations across 15 services. `qnsi.surface.call_operation(operation_id,
 path_parameters=..., body=..., query=..., idempotency_key=...)` uses the existing
 activation, tenant binding and retry transport. Reserved query characters and

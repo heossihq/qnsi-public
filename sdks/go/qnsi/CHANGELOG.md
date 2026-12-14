@@ -2,7 +2,9 @@
 
 All notable changes to the QNSI Go SDK (`github.com/heossihq/qnsi-public/sdks/go/qnsi`) will be documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows [Semantic Versioning](https://semver.org/).
 
-## [0.5.0] - 2026-12-13
+## [0.5.0] - 2026-12-14
+
+Tagged `sdks/go/qnsi/v0.5.0` on heossihq/qnsi-public (3f52a29) and served by proxy.golang.org.
 
 ### Breaking
 

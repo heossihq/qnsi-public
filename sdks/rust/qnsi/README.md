@@ -13,7 +13,7 @@ evidence.
 
 ## Manifest operation access (unreleased source)
 
-`qnsi::surface::operations()` returns the bundled catalog of 880 manifest
+`qnsi::surface::operations()` returns the bundled catalog of 947 manifest
 declarations across 15 services. `client.call_operation(operation_id,
 &path_parameters, body, query, idempotency_key).await` uses the shared activation,
 tenant binding and retry transport. Path parameters are encoded; missing and

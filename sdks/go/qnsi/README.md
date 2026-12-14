@@ -6,9 +6,9 @@ complete wire-schema parity and production acceptance require separate evidence.
 
 > **Free tier available.** Free-forever account at <https://cloud.qnsi.heossi.com/auth> - 60-second signup, no credit card. Includes 10 GB PQC storage, 50 000 API calls/month, 20 KMS keys, 25 vault secrets.
 
-## Manifest operation access (unreleased source)
+## Manifest operation access
 
-`qnsi.Operations()` returns a fresh bundled catalog of 880 manifest declarations
+`qnsi.Operations()` returns a fresh bundled catalog of 947 manifest declarations
 across 15 services. `client.CallOperation(ctx, operationID, pathParameters, body,
 query, idempotencyKey)` uses shared activation, tenant binding and retry. Path
 parameters are encoded, and missing or dot-segment parameters fail before HTTP.
@@ -221,7 +221,7 @@ Local primitives + integration:
 
 Each subclient also exposes a `Do(ctx, method, path, body, query, idempotencyKey)` escape hatch so endpoints not yet wrapped above are still callable without dropping to raw HTTP.
 
-### Dynamic Vault contract (unreleased source)
+### Dynamic Vault contract
 
 `ListDynamicSecretEngines`, `CreateDynamicSecretConfig`,
 `ListDynamicSecretConfigs`, `RequestCredentials`, `ListLeases`, `RenewLease`,

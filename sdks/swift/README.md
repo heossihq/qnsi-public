@@ -7,9 +7,9 @@ kms, audit, auth, tenant, access, billing, cryptoInventory, storage, search,
 ai) and the shared activation handshake. Cross-language and production acceptance
 require independent evidence.
 
-## Manifest operation access (unreleased source)
+## Manifest operation access
 
-`SurfaceClient.operations()` returns the bundled catalog of 880 manifest
+`SurfaceClient.operations()` returns the bundled catalog of 947 manifest
 declarations across 15 services. `qnsi.surface.callOperation(operationId:,
 pathParameters:, body:, options:)` uses the shared transport and returns
 `JSONValue`, preserving object, array and scalar JSON responses. Options carry

@@ -213,10 +213,10 @@ The canonical [package catalog](PACKAGES.md) lists every public integration arti
 | -------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | TypeScript / Node.js       | [`@heossihq/qnsi`](packages/qnsi/)           | `pnpm add @heossihq/qnsi`                                                                  |
 | Python                     | [`qnsi`](sdks/python/qnsi/)                  | `pip install qnsi`                                                                         |
-| Go                         | [`qnsi`](sdks/go/qnsi/)                      | `go get github.com/heossihq/qnsi-public/sdks/go/qnsi@v0.4.0`                               |
+| Go                         | [`qnsi`](sdks/go/qnsi/)                      | `go get github.com/heossihq/qnsi-public/sdks/go/qnsi@v0.5.0`                     |
 | Rust                       | [`qnsi`](sdks/rust/qnsi/)                    | `cargo add qnsi`                                                                           |
 | JVM / Android              | [`com.heossi:qnsi`](sdks/jvm/)               | `implementation("com.heossi:qnsi:0.4.0")`                                        |
-| iOS / macOS (Swift)        | [`qnsi-swift`](sdks/swift/)                  | `.package(url: "https://github.com/heossihq/qnsi-public.git", exact: "0.1.0")` |
+| iOS / macOS (Swift)        | [`qnsi-swift`](sdks/swift/)                  | `.package(url: "https://github.com/heossihq/qnsi-public.git", exact: "0.2.0")` |
 | Device PQC (JVM / Android) | [`com.heossi:qnsi-crypto`](sdks/jvm/crypto/) | `implementation("com.heossi:qnsi-crypto:0.1.0")`                              |
 | MCP                        | [`@heossihq/qnsi-mcp`](packages/mcp-server/) | `pnpm add @heossihq/qnsi-mcp`                                                              |
 
@@ -285,7 +285,7 @@ For security reports, follow [SECURITY.md](SECURITY.md). For contributions and i
 
 ## Export provenance
 
-Private source revision: `4b05ea42e7dd2309907fa891dfa36c1d8229baf5`
+Private source revision: `64226131ddd6454dd5cf4d9ae2ca9fd75117d6c0`
 
 The machine-readable export inventory and generation timestamp are recorded in [`MANIFEST.json`](MANIFEST.json).
 Verify the exported tree with `sha256sum -c SHA256SUMS` from the repository root.

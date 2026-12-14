@@ -97,7 +97,7 @@ Restart or reconnect the MCP server after changing configuration.
 ### Added in 0.5.0
 
 Version 0.5.0 registers 30 tools. `qnsi_list_operations` discovers the
-880 manifest declarations with service/search filters and bounded pagination.
+947 manifest declarations with service/search filters and bounded pagination.
 `qnsi_call_operation` executes a selected declaration with validated, encoded
 path parameters, a JSON body, query options and an idempotency key. The existing
 `qnsi_api_request` also accepts query options, idempotency keys and DELETE bodies.

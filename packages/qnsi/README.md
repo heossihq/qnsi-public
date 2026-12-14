@@ -67,7 +67,7 @@ await qnsi.billing.getEntitlements();
 
 ### Manifest operation surface (unreleased source)
 
-`QNSI_OPERATIONS` describes 880 manifest declarations across 15 customer-facing
+`QNSI_OPERATIONS` describes 947 manifest declarations across 15 customer-facing
 services (876 distinct service/verb/edge-path contracts, including compatibility
 aliases). Generated surface clients preserve their existing methods and add
 optional `RequestOptions` for pagination queries and idempotency keys. Generated
