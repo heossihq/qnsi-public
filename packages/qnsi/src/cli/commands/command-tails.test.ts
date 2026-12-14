@@ -187,7 +187,14 @@ describe("command tails", () => {
 				cbomPath,
 			]);
 			const cbom = JSON.parse(await readFile(cbomPath, "utf8"));
-			expect(cbom.summary).toMatchObject({ totalFindings: 2, classical: 2, pqc: 0 });
+			const meta = Object.fromEntries(
+				cbom.metadata.properties.map((p: { name: string; value: string }) => [p.name, p.value]),
+			);
+			expect(meta).toMatchObject({
+				"qnsi:summary:totalFindings": "2",
+				"qnsi:summary:classical": "2",
+				"qnsi:summary:pqc": "0",
+			});
 			expect(cbom.components.map((c: { name: string }) => c.name).sort()).toEqual(["md5", "sha1"]);
 
 			await run(registerCryptoScanCommands, ["crypto", "scan", dir, "--format", "cbom"]);
@@ -242,7 +249,8 @@ describe("command tails", () => {
 			]);
 			const cbom = JSON.parse(await readFile(cbomPath, "utf8"));
 			const md5 = cbom.components.find((c: { name: string }) => c.name === "md5");
-			expect(md5.occurrences).toBe(4);
+			expect(md5.evidence.occurrences).toHaveLength(4);
+			expect(md5.properties).toContainEqual({ name: "qnsi:occurrences", value: "4" });
 
 			// 10,001 findings exceed the ingest cap and block the upload.
 			await writeFile(

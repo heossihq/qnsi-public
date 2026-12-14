@@ -164,10 +164,10 @@ Yes. You can upgrade anytime through the cloud portal with immediate effect. Dow
 
 QNSI publishes one unified SDK per supported language:
 
-- **TypeScript / Node.js:** `@heossihq/qnsi` 0.7.0 on npm. It exposes all 11 service clients and installs the `qnsi` command-line interface.
-- **Python:** `qnsi` 0.4.3 on PyPI.
+- **TypeScript / Node.js:** `@heossihq/qnsi` 0.9.0 on npm. It exposes all 11 service clients and installs the `qnsi` command-line interface.
+- **Python:** `qnsi` 0.5.0 on PyPI.
 - **Go:** `github.com/heossihq/qnsi-public/sdks/go/qnsi`.
-- **Rust:** `qnsi` 0.3.1 on crates.io.
+- **Rust:** `qnsi` 0.5.0 on crates.io.
 - **JVM / Android:** `com.heossi:qnsi` 0.4.0 on Maven Central.
 - **AI tooling:** the hosted MCP server at `https://cloud.qnsi.heossi.com/api/mcp`.
 

@@ -722,18 +722,26 @@ public final class com/heossi/qnsi/QnsiOperation$Companion {
 }
 
 public final class com/heossi/qnsi/QnsiWebhookEvent {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
-	public final fun component4 ()Lkotlinx/serialization/json/JsonObject;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;)Lcom/heossi/qnsi/QnsiWebhookEvent;
-	public static synthetic fun copy$default (Lcom/heossi/qnsi/QnsiWebhookEvent;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Lcom/heossi/qnsi/QnsiWebhookEvent;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;)Lcom/heossi/qnsi/QnsiWebhookEvent;
+	public static synthetic fun copy$default (Lcom/heossi/qnsi/QnsiWebhookEvent;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Ljava/lang/String;ILjava/lang/Object;)Lcom/heossi/qnsi/QnsiWebhookEvent;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getApiVersion ()Ljava/lang/String;
 	public final fun getEventId ()Ljava/lang/String;
 	public final fun getEventType ()Ljava/lang/String;
+	public final fun getKeyId ()Ljava/lang/String;
 	public final fun getOccurredAt ()Ljava/lang/String;
 	public final fun getPayload ()Lkotlinx/serialization/json/JsonObject;
+	public final fun getTenantId ()Ljava/lang/String;
+	public final fun getWebhookId ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -742,15 +750,27 @@ public final class com/heossi/qnsi/QnsiWebhookException : com/heossi/qnsi/QnsiEx
 }
 
 public final class com/heossi/qnsi/QnsiWebhooks {
+	public static final field HEADER_EVENT_TYPE Ljava/lang/String;
+	public static final field HEADER_SIGNATURE Ljava/lang/String;
+	public static final field HEADER_SIGNATURE_KEY_ID Ljava/lang/String;
+	public static final field HEADER_TIMESTAMP Ljava/lang/String;
+	public static final field HEADER_WEBHOOK_ID Ljava/lang/String;
 	public static final field INSTANCE Lcom/heossi/qnsi/QnsiWebhooks;
 	public static final field MAX_WEBHOOK_SKEW_MS J
-	public static final fun parse ([BLjava/lang/String;Ljava/lang/String;)Lcom/heossi/qnsi/QnsiWebhookEvent;
-	public static final fun parse ([BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/heossi/qnsi/QnsiWebhookEvent;
-	public static final fun parse ([BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;J)Lcom/heossi/qnsi/QnsiWebhookEvent;
-	public static final fun parse ([BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;JJ)Lcom/heossi/qnsi/QnsiWebhookEvent;
-	public static synthetic fun parse$default ([BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;JJILjava/lang/Object;)Lcom/heossi/qnsi/QnsiWebhookEvent;
-	public static final fun verifySignature (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-	public static final fun verifySignature ([BLjava/lang/String;Ljava/lang/String;)V
+	public static final field PRODUCTION_KEY_ID Ljava/lang/String;
+	public static final field SIGNATURE_ALGORITHM Ljava/lang/String;
+	public static final fun defaultTrustedKeys ()Ljava/util/Map;
+	public static final fun parse ([BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/heossi/qnsi/QnsiWebhookEvent;
+	public static final fun parse ([BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/heossi/qnsi/QnsiWebhookEvent;
+	public static final fun parse ([BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)Lcom/heossi/qnsi/QnsiWebhookEvent;
+	public static final fun parse ([BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;J)Lcom/heossi/qnsi/QnsiWebhookEvent;
+	public static final fun parse ([BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;JJ)Lcom/heossi/qnsi/QnsiWebhookEvent;
+	public static final fun parse ([BLjava/util/Map;)Lcom/heossi/qnsi/QnsiWebhookEvent;
+	public static final fun parse ([BLjava/util/Map;Ljava/util/Map;)Lcom/heossi/qnsi/QnsiWebhookEvent;
+	public static final fun parse ([BLjava/util/Map;Ljava/util/Map;J)Lcom/heossi/qnsi/QnsiWebhookEvent;
+	public static final fun parse ([BLjava/util/Map;Ljava/util/Map;JJ)Lcom/heossi/qnsi/QnsiWebhookEvent;
+	public static synthetic fun parse$default ([BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;JJILjava/lang/Object;)Lcom/heossi/qnsi/QnsiWebhookEvent;
+	public static synthetic fun parse$default ([BLjava/util/Map;Ljava/util/Map;JJILjava/lang/Object;)Lcom/heossi/qnsi/QnsiWebhookEvent;
 }
 
 public final class com/heossi/qnsi/QueryRequest {

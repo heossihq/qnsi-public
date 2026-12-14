@@ -129,7 +129,10 @@ Sizes match the FIPS specs exactly (the SDK reads them from the linked liboqs bu
 
 ## Verifying inbound webhooks
 
-QNSI signs every webhook with HMAC-SHA-256. Verify the **raw body** before parsing JSON:
+QNSI signs every webhook delivery with **ML-DSA-65** (FIPS 204). You verify with QNSI's
+published public key, so your receiver holds no secret. Verification runs through liboqs and
+needs the `qnsi[crypto]` extra; without it every verification fails closed with an error
+telling you to install it. Verify the **raw body** before parsing JSON:
 
 ```python
 from fastapi import FastAPI, Request, HTTPException
@@ -141,21 +144,44 @@ app = FastAPI()
 async def receive(request: Request) -> dict:
     body = await request.body()
     try:
-        event = parse_qnsi_webhook(
-            body=body,
-            signature_header=request.headers.get("x-qnsp-signature", ""),
-            timestamp_header=request.headers.get("x-qnsp-timestamp"),
-            secret=os.environ["QNSI_WEBHOOK_SECRET"],
-        )
+        event = parse_qnsi_webhook(body=body, headers=request.headers)
     except QnsiWebhookError as exc:
         raise HTTPException(400, str(exc))
 
-    if event.event_type == "key.rotated":
+    # event.webhook_id is stable across retries: de-duplicate on it.
+    if event.event_type == "security.threat.detected.v1":
         ...
     return {"ok": True}
 ```
 
-The verifier runs HMAC comparison in constant time, rejects timestamps older than 5 minutes by default (replay protection), and refuses payloads missing required fields.
+Each delivery carries these headers (names are case-insensitive):
+
+| Header                     | Value                                                     |
+| -------------------------- | --------------------------------------------------------- |
+| `X-QNSI-Webhook-Id`        | Delivery id, stable across retries                        |
+| `X-QNSI-Webhook-Timestamp` | ISO-8601 UTC instant, e.g. `2026-12-13T09:30:00.000Z`     |
+| `X-QNSI-Event-Type`        | Event type                                                |
+| `X-QNSI-Signature-Key-Id`  | Signing key id, e.g. `qnsi-webhook-2026-12`               |
+| `X-QNSI-Signature`         | `ML-DSA-65=<base64 of the 3309-byte signature>`           |
+
+The signed message is `"qnsi-webhook-v1" LF <webhook id> LF <timestamp> LF <raw body>`
+(pure ML-DSA-65, empty context), so neither the id nor the timestamp can be changed without
+invalidating the signature. `qnsi.webhook_signing_message()` builds those bytes.
+
+The verifier, in order: requires the id, timestamp, signature and key id headers; looks the key
+id up in the trusted key set; requires the `ML-DSA-65=` prefix and a 3309-byte signature;
+rejects timestamps more than `max_skew_seconds` (default 300) in the past or future; verifies
+the ML-DSA-65 signature; and only then parses the body, which must be a JSON object with string
+`event_type` and `event_id` (`event_type` must equal `X-QNSI-Event-Type` when that header is
+present).
+
+The trusted key set defaults to `qnsi.DEFAULT_WEBHOOK_KEYS`, which holds exactly the production
+key `qnsi-webhook-2026-12`. Its fingerprint, the SHA3-256 of the 1952-byte public key, is
+`13a6d9493580040cd8c3b898be47631f9fe185013e9b79c9262655e20aa504e5`. Passing
+`trusted_keys={key_id: public_key_bytes}` replaces that set entirely; nothing is merged.
+
+`verify_qnsi_webhook_signature(...)` takes the same arguments, performs the verification steps
+without parsing the body, and returns the key id that verified the delivery.
 
 ## Error handling
 
@@ -166,7 +192,7 @@ All errors descend from `qnsi.QnsiError`:
 | `QnsiNetworkError` | DNS, TLS, timeout, or connection failure               |
 | `QnsiAuthError`    | API key rejected at activation                         |
 | `QnsiApiError`     | A service returned 4xx/5xx with a structured body      |
-| `QnsiWebhookError` | HMAC mismatch, expired timestamp, malformed body, etc. |
+| `QnsiWebhookError` | Signature mismatch, unknown key, stale timestamp, malformed body, missing `qnsi[crypto]` |
 
 ```python
 from qnsi import QnsiApiError, QnsiNetworkError
@@ -219,7 +245,7 @@ The convenience modules below expose subsets of service contracts:
 
 Local primitives + integration:
 - `qnsi.crypto` (requires `qnsi[crypto]`) - ML-KEM (512/768/1024), ML-DSA (44/65/87), SLH-DSA (12 variants using liboqs 0.16 `SLH_DSA_*` identifiers with legacy SPHINCS+ fallbacks), Falcon/FN-DSA (512/1024), plus BIKE, FrodoKEM, MAYO (Classic McEliece retired 2026-12-11). Available algorithms depend on the installed native build; unavailable algorithms fail closed. (CROSS was removed outright on 2026-11-05.)
-- `qnsi.parse_qnsi_webhook` / `qnsi.verify_qnsi_webhook_signature` - HMAC-SHA-256 verify + replay protection
+- `qnsi.parse_qnsi_webhook` / `qnsi.verify_qnsi_webhook_signature` (requires `qnsi[crypto]`) - ML-DSA-65 webhook verification against the pinned QNSI key + replay window
 - `qnsi.QnsiClient` - API-key activation with caching and 401 retry
 
 ## What's coming

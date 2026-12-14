@@ -82,19 +82,19 @@ production acceptance of these source changes are **NOT VERIFIED**.
 
 Each sub-namespace wraps one QNSI backend service:
 
-| Sub-client             | Wraps                                          | Key methods                                                                                                                                                                         |
-| ---------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `qnsi.vault`           | `apps/vault-service` (`/vault/v1`)             | `createSecret`, `getSecret`, `getSecretVersion`, `rotateSecret`, `deleteSecret`, `listSecretVersions`                                                                               |
-| `qnsi.kms`             | `apps/kms-service` (`/kms/v1`)                 | `createKey`, `listKeys`, `getKey`, `rotateKey`, `deleteKey`, `sign`, `verify`, `wrap`, `unwrap`                                                                                     |
-| `qnsi.audit`           | `apps/audit-service` (`/audit/v1`)             | `listEvents` (events are written by QNSI services, not by API keys)                                                                                                                  |
-| `qnsi.auth`            | `apps/auth-service` (`/auth`)                  | `login`, `refreshToken`, `revoke`, passkey lifecycle including `deletePasskey(credentialId, userId)`, `mfaChallenge` / `mfaVerify`, `federateSAML` / `federateOIDC`, `evaluateRisk` |
-| `qnsi.tenant`          | `apps/tenant-service` (`/tenant/v1`)           | `createTenant`, `getTenant`, `updateTenant`, `listTenants`, `getCryptoPolicy`, `upsertCryptoPolicy`, `getCurrentHealth`, `getCurrentQuotas`                                         |
-| `qnsi.access`          | `apps/access-control-service` (`/access/v1`)   | `createRole`, `getRole`, `listRoles`, `deleteRole`, `assignRole`, `revokeRoleAssignment`, `checkPermission`                                                                         |
-| `qnsi.billing`         | `apps/billing-service` (`/billing/v1`)         | `getEntitlements`, `ingestMeter`, `ingestMeters`, `listInvoices`, `getInvoice`, `getCreditBalance`                                                                                  |
+| Sub-client             | Wraps                                          | Key methods                                                                                                                                                                                                                              |
+| ---------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `qnsi.vault`           | `apps/vault-service` (`/vault/v1`)             | `createSecret`, `getSecret`, `getSecretVersion`, `rotateSecret`, `deleteSecret`, `listSecretVersions`                                                                                                                                    |
+| `qnsi.kms`             | `apps/kms-service` (`/kms/v1`)                 | `createKey`, `listKeys`, `getKey`, `rotateKey`, `deleteKey`, `sign`, `verify`, `wrap`, `unwrap`                                                                                                                                          |
+| `qnsi.audit`           | `apps/audit-service` (`/audit/v1`)             | `listEvents` (events are written by QNSI services, not by API keys)                                                                                                                                                                      |
+| `qnsi.auth`            | `apps/auth-service` (`/auth`)                  | `login`, `refreshToken`, `revoke`, passkey lifecycle including `deletePasskey(credentialId, userId)`, `mfaChallenge` / `mfaVerify`, `federateSAML` / `federateOIDC`, `evaluateRisk`                                                      |
+| `qnsi.tenant`          | `apps/tenant-service` (`/tenant/v1`)           | `createTenant`, `getTenant`, `updateTenant`, `listTenants`, `getCryptoPolicy`, `upsertCryptoPolicy`, `getCurrentHealth`, `getCurrentQuotas`                                                                                              |
+| `qnsi.access`          | `apps/access-control-service` (`/access/v1`)   | `createRole`, `getRole`, `listRoles`, `deleteRole`, `assignRole`, `revokeRoleAssignment`, `checkPermission`                                                                                                                              |
+| `qnsi.billing`         | `apps/billing-service` (`/billing/v1`)         | `getEntitlements`, `ingestMeter`, `ingestMeters`, `listInvoices`, `getInvoice`, `getCreditBalance`                                                                                                                                       |
 | `qnsi.cryptoInventory` | `apps/crypto-inventory-service` (`/crypto/v1`) | `listAssets`, `getAsset`, `getAssetStats`, `discoverAssets`, `getReadinessScore`; private CA: `createCa`, `listCas`, `issueCertificate`, `issueHybridCertificate`, `revokeCertificate`, `publishCrl`, `createAcmeCredential` (see below) |
-| `qnsi.storage`         | `apps/storage-service` (`/storage/v1`)         | `putObject`, `getObject` (returns `[bytes, descriptor]`), `deleteObject`, `listObjects`, `listBuckets`                                                                              |
-| `qnsi.search`          | `apps/search-service` (`/search/v1`)           | `createIndex`, `listIndexes`, `deleteIndex`, `upsertVectors`, `query`                                                                                                               |
-| `qnsi.ai`              | `apps/ai-orchestrator` (`/ai/v1`)              | model registry, deployments, workloads, inference, artifacts                                                                                                                        |
+| `qnsi.storage`         | `apps/storage-service` (`/storage/v1`)         | `putObject`, `getObject` (returns `[bytes, descriptor]`), `deleteObject`, `listObjects`, `listBuckets`                                                                                                                                   |
+| `qnsi.search`          | `apps/search-service` (`/search/v1`)           | `createIndex`, `listIndexes`, `deleteIndex`, `upsertVectors`, `query`                                                                                                                                                                    |
+| `qnsi.ai`              | `apps/ai-orchestrator` (`/ai/v1`)              | model registry, deployments, workloads, inference, artifacts                                                                                                                                                                             |
 
 ### Private certificate authority
 
@@ -106,10 +106,10 @@ return the URLs.
 
 An API key reads by default. Write calls need a scope on the key:
 
-| Scope       | Lets the key                                                                     |
-| ----------- | -------------------------------------------------------------------------------- |
-| `write:pki` | `issueCertificate`, `issueHybridCertificate`                                     |
-| `admin:pki` | `createCa`, `revokeCertificate`, `publishCrl`, `createAcmeCredential`            |
+| Scope       | Lets the key                                                          |
+| ----------- | --------------------------------------------------------------------- |
+| `write:pki` | `issueCertificate`, `issueHybridCertificate`                          |
+| `admin:pki` | `createCa`, `revokeCertificate`, `publishCrl`, `createAcmeCredential` |
 
 A key never holds more than its owner: a member may create a key with `write:pki`, and only
 a workspace administrator or owner may create one with `admin:pki`. Without the scope the call
@@ -121,23 +121,21 @@ AI model registration requires `modelType`; deployment requires `modelId` and `e
 
 ## Verifying inbound webhooks
 
-QNSI signs every webhook with HMAC-SHA-256. Verify the **raw body** before parsing JSON:
+QNSI signs every webhook delivery with **ML-DSA-65** (FIPS 204). The SDK ships the published
+QNSI signing key (`qnsi-webhook-2026-12`, SHA3-256 fingerprint
+`13a6d9493580040cd8c3b898be47631f9fe185013e9b79c9262655e20aa504e5`), so a receiver needs no
+secret. Pass the **raw body** and the request headers:
 
 ```ts
 import { parseQnsiWebhook, QnsiWebhookError } from "@heossihq/qnsi";
 
 app.post("/webhooks/qnsi", express.raw({ type: "application/json" }), (req, res) => {
 	try {
-		const event = parseQnsiWebhook({
-			body: req.body, // raw Buffer
-			signatureHeader: req.header("x-qnsp-signature") ?? "",
-			timestampHeader: req.header("x-qnsp-timestamp"),
-			secret: process.env.QNSI_WEBHOOK_SECRET!,
-		});
-		if (event.eventType === "key.rotated") {
-			// ...
+		const event = parseQnsiWebhook({ body: req.body, headers: req.headers });
+		if (event.eventType === "security.threat.detected.v1") {
+			// event.webhookId is the same on every retry: use it to ignore duplicates.
 		}
-		res.sendStatus(200);
+		res.sendStatus(204);
 	} catch (err) {
 		if (err instanceof QnsiWebhookError) {
 			res.status(400).send(err.reason);
@@ -148,7 +146,11 @@ app.post("/webhooks/qnsi", express.raw({ type: "application/json" }), (req, res)
 });
 ```
 
-Constant-time HMAC comparison, 5-minute replay window by default (`MAX_WEBHOOK_SKEW_MS`), refuses payloads missing required fields.
+`parseQnsiWebhook` checks the signature over the delivery id, the timestamp and the exact body
+bytes against the trusted key named by `X-QNSI-Signature-Key-Id`, refuses a timestamp outside a
+5-minute window (`MAX_WEBHOOK_SKEW_MS`, or `maxSkewMs`), and only then parses the body. Pass
+`publicKeys` to trust a different key set; only the keys you pass are then trusted. Delivery
+format, events and retries: https://docs.qnsi.heossi.com/integrations/webhooks.
 
 ## Error handling
 

@@ -6,10 +6,7 @@ private func vaultSegment(_ value: String) throws -> String {
     guard !value.isEmpty && value != "." && value != ".." else {
         throw QnsiError.api(message: "Invalid Vault resource identifier", statusCode: 400, code: "INVALID_RESOURCE_IDENTIFIER", body: nil)
     }
-    return value.utf8.map { byte -> String in
-        if (65...90).contains(byte) || (97...122).contains(byte) || (48...57).contains(byte) || [45, 46, 95, 126].contains(byte) { return String(UnicodeScalar(byte)) }
-        return String(format: "%%%02X", byte)
-    }.joined()
+    return percentEncodeUnreserved(value)
 }
 
 /// PQC-encrypted secret storage with versioning + rotation. Wraps vault-service `/vault/v1`.

@@ -1,4 +1,4 @@
-// Package kms is the QNSP KMS client - server-side PQC keys with sign,
+// Package kms is the QNSI KMS client - server-side PQC keys with sign,
 // verify, wrap, and unwrap.
 package kms
 
@@ -94,7 +94,7 @@ func (c *Client) Sign(ctx context.Context, keyID string, data []byte, idempotenc
 	}
 	sigB64, ok := resp["signature"].(string)
 	if !ok || sigB64 == "" {
-		return nil, fmt.Errorf("qnsp: kms.Sign: missing signature in response")
+		return nil, fmt.Errorf("qnsi: kms.Sign: missing signature in response")
 	}
 	return base64.StdEncoding.DecodeString(sigB64)
 }
@@ -123,7 +123,7 @@ func (c *Client) Wrap(ctx context.Context, keyID string, plaintext []byte, idemp
 		ctB64, _ = resp["ciphertextB64"].(string) // tolerate legacy field name
 	}
 	if ctB64 == "" {
-		return nil, fmt.Errorf("qnsp: kms.Wrap: missing wrappedKey in response")
+		return nil, fmt.Errorf("qnsi: kms.Wrap: missing wrappedKey in response")
 	}
 	return base64.StdEncoding.DecodeString(ctB64)
 }
@@ -139,7 +139,7 @@ func (c *Client) Unwrap(ctx context.Context, keyID string, ciphertext []byte, id
 		ptB64, _ = resp["plaintextB64"].(string) // tolerate legacy field name
 	}
 	if ptB64 == "" {
-		return nil, fmt.Errorf("qnsp: kms.Unwrap: missing dataKey in response")
+		return nil, fmt.Errorf("qnsi: kms.Unwrap: missing dataKey in response")
 	}
 	return base64.StdEncoding.DecodeString(ptB64)
 }

@@ -2,7 +2,7 @@
 
 title: Install the QNSI CLI
 version: 0.7.0
-last_updated: 2026-11-03
+last_updated: 2026-12-14
 description: Install and verify the QNSI command-line interface, authenticate a workspace, run a local cryptography scan, and upgrade the unified package.
 copyright: © 2025 HEOSSI. All rights reserved.
 license: Apache-2.0
@@ -81,7 +81,7 @@ Production service URLs must use HTTPS.
 The source scanner runs locally and does not require repository upload:
 
 ```bash
-qnsi crypto scan . --output json
+qnsi crypto scan . --format json
 ```
 
 Use `--upload` only when you intentionally want to send the findings to the

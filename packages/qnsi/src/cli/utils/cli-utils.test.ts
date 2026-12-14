@@ -246,7 +246,7 @@ describe("audit-logger", () => {
 		const logger = new AuditLogger({ ...mockConfig, tenantId: null, serviceId: null });
 		await logger.logCommand("vault:list", [], "success");
 		const [, init] = env.mockFetch.mock.calls[0] as [string, RequestInit];
-		expect((init.headers as Record<string, string>)["x-qnsp-tenant"]).toBe("");
+		expect((init.headers as Record<string, string>)["x-qnsi-tenant"]).toBe("");
 		expect(JSON.parse(init.body as string)).toMatchObject({ actor: "unknown" });
 	});
 });

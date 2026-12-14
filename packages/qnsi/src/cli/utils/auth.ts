@@ -120,7 +120,7 @@ export async function resolveApiKeyTenant(config: CliConfig): Promise<string | n
 				authorization: `Bearer ${config.apiKey}`,
 				"content-type": "application/json",
 			},
-			body: JSON.stringify({ sdkId: "qnsp", sdkVersion: "cli", runtime: "node" }),
+			body: JSON.stringify({ sdkId: "qnsi", sdkVersion: "cli", runtime: "node" }),
 			signal: AbortSignal.timeout(15_000),
 		});
 		if (!response.ok) return null;
@@ -153,7 +153,7 @@ export async function getAuthHeaders(config: CliConfig): Promise<Record<string, 
 		};
 		const tenantId = await resolveApiKeyTenant(config);
 		if (tenantId) {
-			headers["x-qnsp-tenant"] = tenantId;
+			headers["x-qnsi-tenant"] = tenantId;
 			headers["x-tenant-id"] = tenantId;
 		}
 		return headers;
@@ -171,7 +171,7 @@ export async function getAuthHeaders(config: CliConfig): Promise<Record<string, 
 	};
 
 	if (config.tenantId) {
-		headers["x-qnsp-tenant"] = config.tenantId;
+		headers["x-qnsi-tenant"] = config.tenantId;
 		headers["x-tenant-id"] = config.tenantId;
 	}
 

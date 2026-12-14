@@ -6,7 +6,7 @@
 > `ProdSmokeTest` 3/3 vs prod, signed bundle valid (`gpg --verify` Good).
 >
 > **What IS on Central:** the legacy `io.cuilabs:qnsp` (`0.1.0`, `0.2.0`) under the former
-> CUI Labs brand. **Maven Central is immutable** - those published artifacts can NOT be
+> brand. **Maven Central is immutable** - those published artifacts can NOT be
 > deleted (by anyone, including Sonatype); they can only be **superseded/deprecated**.
 > `io.heossi:qnsi` was NEVER published (a prior doc claim of "io.heossi:qnsi:0.1.0 live" was
 > a rebrand-sed error - the real deployment `23e36075…` was `io.cuilabs:qnsp`). The steps
@@ -48,8 +48,9 @@ on keys.openpgp.org + keyserver.ubuntu.com. Creds (`CENTRAL_USERNAME/PASSWORD`,
 ## Release steps (once the above exist)
 
 ```bash
+pnpm test:sdk-jvm                             # repo root: exact-100% coverage, apiCheck, Android API 21 gate
 cd sdks/jvm
-./gradlew clean build                         # 16 tests + apiCheck must pass
+QNSP_CANARY_KEY=... ./gradlew :test --tests 'com.heossi.qnsi.ProdSmokeTest'   # production verifier
 ./gradlew publishToMavenLocal                 # final smoke of the publication
 # Publish: bundle the staged artifacts and upload via the Central Portal
 # (publisher API or the central-publishing Gradle plugin), then release the
@@ -58,14 +59,14 @@ cd sdks/jvm
 
 ## Hard ordering - do NOT publish before Phase 0
 
-The SDK calls `POST /billing/v1/sdk/activate` with `sdkId=qnsp-jvm`,
+The SDK calls `POST /billing/v1/sdk/activate` with `sdkId=qnsi-jvm`,
 `runtime=jvm`. Those values must already be in the **billing-service** enum and
 **deployed to production** before any user can activate. Verify live:
 
 ```bash
 curl -s -o /dev/null -w '%{http_code}\n' -X POST \
   -H 'authorization: Bearer test_invalid_key' -H 'content-type: application/json' \
-  -d '{"sdkId":"qnsp-jvm","sdkVersion":"0.3.0","runtime":"jvm"}' \
+  -d '{"sdkId":"qnsi-jvm","sdkVersion":"0.5.0","runtime":"jvm"}' \
   https://api.qnsi.heossi.com/billing/v1/sdk/activate
 # Expect 401 (INVALID_API_KEY), NOT a 400 Zod schema rejection listing the old enum.
 ```

@@ -1,0 +1,30 @@
+CycloneDX 1.7 JSON schemas, vendored for packages/qnsi tests
+=============================================================
+
+Upstream:  https://github.com/CycloneDX/specification
+Tag:       1.7.2 (commit 349314a9d7671d7d2ca5b711a725f49a73979da6)
+License:   Apache License 2.0
+           https://github.com/CycloneDX/specification/blob/1.7.2/LICENSE
+
+Files, each fetched from
+https://raw.githubusercontent.com/CycloneDX/specification/1.7.2/schema/<file>
+
+  file                            sha256 of the upstream bytes
+  bom-1.7.schema.json             73308edec3ab2d38bfffd993e96a042b594314143b6971a6e9ed98bbb6bd76ce
+  cryptography-defs.schema.json   027b059a729a06d591bac79a584ef04f83fc32d91a826fdba6ad3c98a10e5b44
+  jsf-0.82.schema.json            8bae002c25e723db7ee1f26afde680ae1a2b1a8f6b4b4b0fd65dc3becb090aae
+  spdx.schema.json                4b345e2329f209f34e960ae2a8e7cb46a166907e6a45e94978565925dc47b359
+
+The repository's biome formatter re-indents JSON, so the files here are
+whitespace-reformatted. Their JSON value is unchanged: the test
+src/cli/commands/crypto-scan.cyclonedx.test.ts pins sha256 over
+JSON.stringify(JSON.parse(file)) for each file, and anyone can re-derive the
+same digest from the upstream bytes:
+
+  curl -sSL https://raw.githubusercontent.com/CycloneDX/specification/1.7.2/schema/bom-1.7.schema.json \
+    | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(require("crypto").createHash("sha256").update(JSON.stringify(JSON.parse(s))).digest("hex")))'
+
+  bom-1.7.schema.json             71152f97948eeeca2fd4a1434a9d29aab35d377be11828b504d029dfeeb1925a
+  cryptography-defs.schema.json   95897594e42f7229523fd7a03272da284e0591b1c49550a8b62a355df6357249
+  jsf-0.82.schema.json            2faf5eb3651f2ae5f46091a131770d8d847bbd121139d19c85fc7051bfa58c46
+  spdx.schema.json                33863a360fc4d348e183d89c1ca7aa0877f481e7eb55be2d4102a30386188a10

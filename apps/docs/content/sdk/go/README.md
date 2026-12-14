@@ -46,7 +46,7 @@ import (
 )
 
 func main() {
-	c, err := qnsp.NewClient(qnsp.ClientOptions{APIKey: os.Getenv("QNSI_API_KEY")})
+	c, err := qnsi.NewClient(qnsi.ClientOptions{APIKey: os.Getenv("QNSI_API_KEY")})
 	if err != nil { panic(err) }
 	defer c.Close()
 	ctx := context.Background()
@@ -85,34 +85,31 @@ The SDK ships nine customer-facing modules that mirror the QNSI services callabl
 | `qnsi/cryptoinventory` | [cryptoinventory/cryptoinventory.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/cryptoinventory/cryptoinventory.go) | `apps/crypto-inventory-service` (`/crypto/v1`) |
 | `qnsi/storage`         | [storage/storage.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/storage/storage.go)                                 | `apps/storage-service` (`/storage/storage/v1`) |
 | `qnsi/search`          | [search/search.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/search/search.go)                                     | `apps/search-service` (`/search/v1`)           |
-| `qnsi/crypto`          | [crypto/](https://github.com/heossihq/qnsi-public/tree/main/sdks/go/qnsi/crypto)                                                        | `liboqs-go` 0.12.0 (local PQC primitives)      |
+| `qnsi/crypto`          | [crypto/](https://github.com/heossihq/qnsi-public/tree/main/sdks/go/qnsi/crypto)                                                        | `liboqs-go` 0.17.0 (local PQC primitives)      |
 
 Every subclient also exposes `Do(ctx, method, path, body, query, idempotencyKey)` so endpoints not yet typed can be called without dropping to raw `net/http`.
 
 ## Webhook verification
 
 ```go
-event, err := qnsp.ParseWebhook(
-    body,
-    r.Header.Get("X-QNSP-Signature"),
-    r.Header.Get("X-QNSP-Timestamp"),
-    os.Getenv("QNSI_WEBHOOK_SECRET"),
-    qnsp.MaxWebhookSkew,
-    time.Time{},
-)
+event, err := qnsi.VerifyWebhook(body, r.Header, nil)
 ```
 
-`qnsp.MaxWebhookSkew` defaults to 5 minutes - pass your own `time.Duration` to tighten it.
+QNSI signs webhook deliveries with ML-DSA-65. `VerifyWebhook` verifies with the Go standard
+library's `crypto/mldsa` (no cgo) against the embedded QNSI signing key, refuses a timestamp
+outside 5 minutes, and returns `*qnsi.WebhookError` on any failure. Pass
+`&qnsi.WebhookVerifyOptions{TrustedKeys: ...}` to trust a different key set. See
+[Webhooks](/integrations/webhooks).
 
 ## Error handling
 
-All errors implement `qnsp.Error`. Use `errors.As` to pull out the structured fields:
+All errors implement `qnsi.Error`. Use `errors.As` to pull out the structured fields:
 
 ```go
 import "errors"
 
 if _, err := c.Vault().GetSecret(ctx, "missing"); err != nil {
-    var apiErr *qnsp.APIError
+    var apiErr *qnsi.APIError
     if errors.As(err, &apiErr) {
         fmt.Println("HTTP", apiErr.StatusCode, apiErr.Code)
     }

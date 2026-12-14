@@ -2,7 +2,7 @@ import Foundation
 
 /// Error taxonomy for every failure raised by the QNSI Swift SDK.
 ///
-/// Mirrors the `@heossihq/qnsp` (npm), `qnsp` (PyPI), Go/Rust, and `com.heossi:qnsi`
+/// Mirrors the `@heossihq/qnsi` (npm), `qnsi` (PyPI), Go/Rust, and `com.heossi:qnsi`
 /// (JVM) SDKs: network errors (no HTTP response), auth/activation errors, API errors
 /// (non-2xx), webhook verification errors, and device-PQC errors.
 public enum QnsiError: Error, CustomStringConvertible, Sendable {
@@ -26,17 +26,17 @@ public enum QnsiError: Error, CustomStringConvertible, Sendable {
     public var description: String {
         switch self {
         case .network(let method, let url, let underlying):
-            return "qnsp: network error calling \(method) \(url): \(underlying)"
+            return "qnsi: network error calling \(method) \(url): \(underlying)"
         case .auth(let message, let code):
             let suffix = code.map { " (\($0))" } ?? ""
-            return "qnsp: auth error\(suffix): \(message)"
+            return "qnsi: auth error\(suffix): \(message)"
         case .api(let message, let statusCode, let code, _):
             let suffix = code.map { " \($0)" } ?? ""
-            return "qnsp: api error \(statusCode)\(suffix): \(message)"
+            return "qnsi: api error \(statusCode)\(suffix): \(message)"
         case .webhook(let message):
-            return "qnsp: webhook error: \(message)"
+            return "qnsi: webhook error: \(message)"
         case .devicePqc(let message):
-            return "qnsp: device pqc error: \(message)"
+            return "qnsi: device pqc error: \(message)"
         }
     }
 

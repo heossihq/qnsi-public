@@ -26,7 +26,7 @@ public data class LoginRequest(
  *  - `login` / `refreshToken` hit `/edge/auth endpoints` with credentials/refresh-token in the
  *    body and NO auth header (the session does not exist yet);
  *  - `revoke` / `mfa*` / `*Risk*` are post-login operations on bare `/auth/...` and require
- *    the session JWT (Bearer) plus the `x-qnsp-tenant-id` header. Call [login] first; this
+ *    the session JWT (Bearer) plus the `x-qnsi-tenant-id` header. Call [login] first; this
  *    client caches the resulting session and uses it automatically.
  *
  * NOTE: WebAuthn passkeys and SAML/OIDC federation are intentionally NOT exposed here -

@@ -1,4 +1,4 @@
-// Package cryptoinventory is the QNSP Crypto-Inventory client - the
+// Package cryptoinventory is the QNSI Crypto-Inventory client - the
 // Cryptographic Bill of Materials (CBOM): asset catalogue, discovery
 // runs, deprecation policies, and PQC migration readiness.
 //

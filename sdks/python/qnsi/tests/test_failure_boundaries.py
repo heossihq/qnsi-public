@@ -1,22 +1,18 @@
 """Adversarial transport, dependency and parsing checks, not release approval."""
 
 import builtins
-import hashlib
-import hmac
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
 from importlib.metadata import PackageNotFoundError
 
 import httpx
 import pytest
 from test_services import _activation_payload
 
-from qnsi import QnsiApiError, QnsiClient, QnsiWebhookError, parse_qnsi_webhook
+from qnsi import QnsiApiError, QnsiClient
 from qnsi._activation import ApiKeyActivation, _package_version
 from qnsi._service import _ServiceClient
 from qnsi.crypto import MlDsa, MlKem
 from qnsi.crypto.kem import _import_oqs
-from qnsi.webhooks import _parse_iso8601_utc, verify_qnsi_webhook_signature
 
 
 def test_package_metadata_absence_has_explicit_local_version(monkeypatch):
@@ -230,52 +226,3 @@ def test_boolean_entitlements_do_not_trust_truthy_strings():
         )
     ) as http:
         assert ApiKeyActivation(api_key="test", http_client=http).has_feature("sseEnabled") is False
-
-
-@pytest.mark.parametrize(
-    "body,header,secret",
-    [
-        ("not-bytes", "sha256=x", "secret"),
-        (b"{}", "", "secret"),
-        (b"{}", None, "secret"),
-        (b"{}", "sha256=x", ""),
-        (b"{}", "sha256=x", None),
-    ],
-)
-def test_webhook_invalid_signature_inputs(body, header, secret):
-    with pytest.raises(QnsiWebhookError):
-        verify_qnsi_webhook_signature(body=body, signature_header=header, secret=secret)
-
-
-@pytest.mark.parametrize(
-    "body,timestamp,expected",
-    [
-        (b"{}", None, "missing"),
-        (b"{}", "invalid", "valid RFC"),
-        (b"[]", "2026-10-05T00:00:00Z", "JSON object"),
-        (b'{"id":"id","timestamp":"time"}', "2026-10-05T00:00:00Z", "event_type"),
-        (b'{"type":"test","id":"id"}', "2026-10-05T00:00:00Z", "occurred_at"),
-        (
-            b'{"type":"test","id":"id","timestamp":"time","data":[1]}',
-            "2026-10-05T00:00:00Z",
-            "JSON object",
-        ),
-    ],
-)
-def test_webhook_invalid_parse_boundaries(body, timestamp, expected):
-    secret = "test-secret"
-    signature = "sha256=" + hmac.new(secret.encode(), body, hashlib.sha256).hexdigest()
-    with pytest.raises(QnsiWebhookError, match=expected):
-        parse_qnsi_webhook(
-            body=body,
-            signature_header=signature,
-            timestamp_header=timestamp,
-            secret=secret,
-            now=datetime(2026, 10, 5, tzinfo=timezone.utc),
-        )
-
-
-def test_webhook_timezone_normalization():
-    expected = datetime(2026, 10, 5, tzinfo=timezone.utc)
-    assert _parse_iso8601_utc("2026-10-05T00:00:00") == expected
-    assert _parse_iso8601_utc("2026-10-05T08:00:00+08:00") == expected

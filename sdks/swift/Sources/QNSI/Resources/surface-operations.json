@@ -6588,6 +6588,69 @@
 		"description": "Read SIEM delivery statistics"
 	},
 	{
+		"id": "security-monitoring-service.getWebhooksEventTypes",
+		"service": "security-monitoring-service",
+		"method": "GET",
+		"manifestPath": "/security/v1/webhooks/event-types",
+		"path": "/proxy/security/v1/webhooks/event-types",
+		"pathParameters": [],
+		"description": "List the event types a webhook endpoint can subscribe to"
+	},
+	{
+		"id": "security-monitoring-service.getWebhooksSigningKeys",
+		"service": "security-monitoring-service",
+		"method": "GET",
+		"manifestPath": "/security/v1/webhooks/signing-keys",
+		"path": "/proxy/security/v1/webhooks/signing-keys",
+		"pathParameters": [],
+		"description": "Read the ML-DSA-65 public keys that sign webhook deliveries"
+	},
+	{
+		"id": "security-monitoring-service.getWebhooksEndpoints",
+		"service": "security-monitoring-service",
+		"method": "GET",
+		"manifestPath": "/security/v1/webhooks/endpoints",
+		"path": "/proxy/security/v1/webhooks/endpoints",
+		"pathParameters": [],
+		"description": "List webhook endpoints (Integration Pack or Security Webhooks add-on)"
+	},
+	{
+		"id": "security-monitoring-service.postWebhooksEndpoints",
+		"service": "security-monitoring-service",
+		"method": "POST",
+		"manifestPath": "/security/v1/webhooks/endpoints",
+		"path": "/proxy/security/v1/webhooks/endpoints",
+		"pathParameters": [],
+		"description": "Register a webhook endpoint (Integration Pack or Security Webhooks add-on)"
+	},
+	{
+		"id": "security-monitoring-service.deleteWebhooksEndpointsEndpointId",
+		"service": "security-monitoring-service",
+		"method": "DELETE",
+		"manifestPath": "/security/v1/webhooks/endpoints/:endpointId",
+		"path": "/proxy/security/v1/webhooks/endpoints/:endpointId",
+		"pathParameters": ["endpointId"],
+		"description": "Remove a webhook endpoint (Integration Pack or Security Webhooks add-on)"
+	},
+	{
+		"id": "security-monitoring-service.postWebhooksEndpointsEndpointIdTest",
+		"service": "security-monitoring-service",
+		"method": "POST",
+		"manifestPath": "/security/v1/webhooks/endpoints/:endpointId/test",
+		"path": "/proxy/security/v1/webhooks/endpoints/:endpointId/test",
+		"pathParameters": ["endpointId"],
+		"description": "Send a signed test delivery to a webhook endpoint (Integration Pack or Security Webhooks add-on)"
+	},
+	{
+		"id": "security-monitoring-service.getWebhooksDeliveries",
+		"service": "security-monitoring-service",
+		"method": "GET",
+		"manifestPath": "/security/v1/webhooks/deliveries",
+		"path": "/proxy/security/v1/webhooks/deliveries",
+		"pathParameters": [],
+		"description": "List webhook deliveries and their outcomes (Integration Pack or Security Webhooks add-on)"
+	},
+	{
 		"id": "security-monitoring-service.patchSiemDestinationsDestinationId",
 		"service": "security-monitoring-service",
 		"method": "PATCH",

@@ -44,7 +44,7 @@ describe("QnsiSignDataTool", () => {
 		expect(result).toMatchObject({ keyId: SECRET_ID, signature: "c2ln", algorithm: "ml-dsa-65" });
 		const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
 		expect(url).toBe(`https://edge.test/proxy/kms/v1/keys/${SECRET_ID}/sign`);
-		expect((init.headers as Record<string, string>)["x-qnsp-tenant-id"]).toBe(TENANT);
+		expect((init.headers as Record<string, string>)["x-qnsi-tenant-id"]).toBe(TENANT);
 		expect(JSON.parse(String(init.body))).toEqual({
 			tenantId: TENANT,
 			data: "ZGF0YQ==",

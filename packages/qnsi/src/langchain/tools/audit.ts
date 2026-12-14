@@ -50,7 +50,7 @@ const logAgentActionSchema = z.object({
  * Use this to create a tamper-evident record of every significant agent action.
  */
 export class QnsiLogAgentActionTool extends StructuredTool {
-	override readonly name = "qnsp_log_agent_action";
+	override readonly name = "qnsi_log_agent_action";
 	override readonly description =
 		"Write an immutable, PQC-signed audit event to QNSI. Creates a tamper-evident record of agent actions, decisions, tool calls, and outputs. Use this for compliance, governance, and traceability of agent behavior.";
 	override readonly schema = logAgentActionSchema;
@@ -80,7 +80,7 @@ export class QnsiLogAgentActionTool extends StructuredTool {
 			headers: {
 				"Content-Type": "application/json",
 				Authorization: `Bearer ${this.#config.apiKey}`,
-				"x-qnsp-tenant-id": this.#config.tenantId,
+				"x-qnsi-tenant-id": this.#config.tenantId,
 			},
 			body: JSON.stringify({ events: [event] }),
 			signal: AbortSignal.timeout(this.#config.timeoutMs),

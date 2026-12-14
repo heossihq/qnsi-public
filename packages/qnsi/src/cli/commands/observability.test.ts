@@ -40,7 +40,7 @@ describe("Observability commands", () => {
 				expect.stringContaining("/observability/v1/slos"),
 				expect.objectContaining({
 					headers: expect.objectContaining({
-						"x-qnsp-tenant": "test-tenant",
+						"x-qnsi-tenant": "test-tenant",
 					}),
 				}),
 			);

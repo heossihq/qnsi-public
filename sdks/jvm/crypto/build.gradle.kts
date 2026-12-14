@@ -1,5 +1,6 @@
 plugins {
     kotlin("jvm")
+    id("org.jetbrains.kotlinx.kover")
     `maven-publish`
     signing
 }
@@ -84,5 +85,28 @@ signing {
     if (signingKey != null) {
         useInMemoryPgpKeys(signingKey, signingPassword)
         sign(publishing.publications["maven"])
+    }
+}
+
+kover {
+    // Same engine and the same exact-100% rule as the core artifact (see ../build.gradle.kts):
+    // every class compiled from crypto/src/main/kotlin, no exclusions, missed count 0.
+    useJacoco("0.8.16")
+    reports {
+        verify {
+            rule("Complete qnsi-crypto main source at exactly 100%") {
+                for (unit in listOf(
+                    kotlinx.kover.gradle.plugin.dsl.CoverageUnit.LINE,
+                    kotlinx.kover.gradle.plugin.dsl.CoverageUnit.BRANCH,
+                    kotlinx.kover.gradle.plugin.dsl.CoverageUnit.INSTRUCTION,
+                )) {
+                    bound {
+                        coverageUnits.set(unit)
+                        aggregationForGroup.set(kotlinx.kover.gradle.plugin.dsl.AggregationType.MISSED_COUNT)
+                        maxValue.set(0)
+                    }
+                }
+            }
+        }
     }
 }

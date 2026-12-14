@@ -53,14 +53,22 @@ pub struct WebhookError {
 }
 
 impl From<NetworkError> for Error {
-    fn from(e: NetworkError) -> Self { Error::Network(e) }
+    fn from(e: NetworkError) -> Self {
+        Error::Network(e)
+    }
 }
 impl From<AuthError> for Error {
-    fn from(e: AuthError) -> Self { Error::Auth(e) }
+    fn from(e: AuthError) -> Self {
+        Error::Auth(e)
+    }
 }
 impl From<ApiError> for Error {
-    fn from(e: ApiError) -> Self { Error::Api(e) }
+    fn from(e: ApiError) -> Self {
+        Error::Api(e)
+    }
 }
 impl From<WebhookError> for Error {
-    fn from(e: WebhookError) -> Self { Error::Webhook(e) }
+    fn from(e: WebhookError) -> Self {
+        Error::Webhook(e)
+    }
 }

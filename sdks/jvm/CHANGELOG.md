@@ -1,4 +1,64 @@
-# Changelog - `io.heossi:qnsi` (JVM SDK)
+# Changelog - `com.heossi:qnsi` (JVM SDK)
+
+## 0.5.0 - unreleased
+
+### Breaking: ML-DSA-65 webhook verification replaces HMAC
+
+- `QnsiWebhooks.parse` now verifies the ML-DSA-65 (FIPS 204, pure mode, empty
+  context) signature QNSI puts on every webhook delivery, against a trusted
+  PUBLIC key set. Signed message: `"qnsi-webhook-v1" LF <X-QNSI-Webhook-Id> LF
+  <X-QNSI-Webhook-Timestamp> LF <raw body>`; header
+  `X-QNSI-Signature: ML-DSA-65=<base64>`, key id in `X-QNSI-Signature-Key-Id`.
+- Two overloads: `parse(body, headers, trustedKeys?, maxSkewMs, nowMs)` (header
+  names matched case-insensitively) and `parse(body, webhookId, timestamp,
+  signatureHeader, keyId, eventTypeHeader?, trustedKeys?, maxSkewMs, nowMs)`.
+  Checks run in order and fail closed with `QnsiWebhookException`: required
+  headers, trusted key id, `ML-DSA-65=` prefix and 3309-byte signature, 5-minute
+  replay window, signature, then JSON (`event_type`/`event_id` strings;
+  `event_type` must equal `X-QNSI-Event-Type` when present).
+- Default trusted key set is exactly `qnsi-webhook-2026-12` (SHA3-256
+  `13a6d9493580040cd8c3b898be47631f9fe185013e9b79c9262655e20aa504e5`), exposed
+  via `defaultTrustedKeys()`. A caller-supplied `trustedKeys` map replaces it
+  (no merge).
+- `QnsiWebhookEvent` gains `webhookId`, `tenantId`, `apiVersion` and `keyId`
+  (constructor, `copy` and `componentN` signatures change).
+- Removed: the HMAC-SHA-256 `sha256=` shared-secret verifier
+  (`verifySignature(...)` and the secret-based `parse(...)` overloads). No QNSI
+  delivery was ever signed that way.
+- New constants: `SIGNATURE_ALGORITHM`, `PRODUCTION_KEY_ID`, and the
+  `HEADER_*` names.
+
+### QNSI rename
+
+- Activation handshake reports `sdkId = "qnsi-jvm"` (was `qnsp-jvm`) and
+  `sdkVersion = "0.5.0"` (the constant had been left at `0.2.0`).
+- Session-authenticated auth calls send `x-qnsi-tenant-id` (was
+  `x-qnsp-tenant-id`).
+
+### Webhook timestamps without `java.time`
+
+- `X-QNSI-Webhook-Timestamp` is parsed with the Kotlin standard library's
+  `kotlin.time.Instant` instead of `java.time` (Android API 26+). It accepts RFC
+  3339 date-times with seconds and `Z` or a numeric offset (QNSI sends
+  `2026-12-13T09:30:00.000Z`). Forms `java.time` also accepted but RFC 3339 does
+  not, such as a missing seconds field (`2026-12-14T10:00Z`), now fail with
+  `timestamp is not RFC 3339`.
+- The transport sets OkHttp's call timeout with `TimeUnit` instead of
+  `java.time.Duration`; behaviour is unchanged.
+
+### Build gates
+
+- Exact-100% coverage gate (Kover, JaCoCo engine): `coverageTest` + `koverVerify`,
+  wrapped by `pnpm test:sdk-jvm`. Android API 21 bytecode gate
+  (`animalsnifferMain`, part of `check`).
+
+### Dependencies
+
+- New runtime dependency `org.bouncycastle:bcprov-jdk18on:1.87`
+  (`implementation` scope; lightweight `MLDSASigner` API only, no JCA provider
+  registration). The JDK's built-in ML-DSA needs Java 24+, which this Java 8 /
+  Android API 21+ artifact cannot require.
+
 
 ## 0.1.0 - published to Maven Central 2026-06-01
 

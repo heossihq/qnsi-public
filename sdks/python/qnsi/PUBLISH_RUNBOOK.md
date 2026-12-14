@@ -113,8 +113,9 @@ publish:
 
 ## Production billing-service activation gate (resolved 2026-04-30)
 
-`qnsp` v0.2.0+ calls `/billing/v1/sdk/activate` on first use with
-`sdkId="qnsp-python"` and `runtime="python"`. Both the sdkId and the
+`qnsi` v0.5.0+ calls `/billing/v1/sdk/activate` on first use with
+`sdkId="qnsi-python"` and `runtime="python"` (v0.2.0 to v0.4.x sent the legacy
+`sdkId="qnsp-python"`, which the schema keeps accepting). Both the sdkId and the
 runtime label live in two source-of-truth files that are kept in sync:
 - [`packages/sdk-activation/src/types.ts`](../../../packages/sdk-activation/src/types.ts)
 - [`apps/billing-service/src/routes/sdk-activation-schemas.ts`](../../../apps/billing-service/src/routes/sdk-activation-schemas.ts)
@@ -127,7 +128,7 @@ the new enums end-to-end. Verify with:
 ```bash
 curl -s -X POST -H 'authorization: Bearer test_invalid' \
   -H 'content-type: application/json' \
-  -d '{"sdkId":"qnsp-python","sdkVersion":"0.2.0","runtime":"python"}' \
+  -d '{"sdkId":"qnsi-python","sdkVersion":"0.5.0","runtime":"python"}' \
   https://api.qnsi.heossi.com/billing/v1/sdk/activate
 # Expect: {"activated":false,"code":"INVALID_API_KEY",...}
 # (Schema accepts the request; the test API key fails validation,

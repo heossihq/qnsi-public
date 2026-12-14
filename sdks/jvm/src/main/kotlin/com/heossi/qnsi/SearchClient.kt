@@ -2,6 +2,8 @@ package com.heossi.qnsi
 
 import com.heossi.qnsi.internal.Internal
 import com.heossi.qnsi.internal.RequestOptions
+import com.heossi.qnsi.internal.batchBody
+import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
 
@@ -33,9 +35,6 @@ public data class QueryRequest @JvmOverloads constructor(
     public val filter: JsonObject? = null,
 )
 
-@Serializable
-private data class VectorsBatch(val vectors: List<Vector>)
-
 /** Encrypted vector search with SSE-X. Wraps search-service `/search/v1`. */
 public class SearchClient internal constructor(private val transport: Internal) {
     @JvmOverloads
@@ -57,7 +56,7 @@ public class SearchClient internal constructor(private val transport: Internal) 
     public fun upsertVectors(indexName: String, vectors: List<Vector>, idempotencyKey: String? = null): JsonObject =
         transport.requestJson(
             "POST", "$PREFIX/indexes/$indexName/vectors",
-            transport.json.encodeToString(VectorsBatch.serializer(), VectorsBatch(vectors)),
+            batchBody("vectors", transport.json.encodeToJsonElement(ListSerializer(Vector.serializer()), vectors)),
             RequestOptions(idempotencyKey = idempotencyKey),
         )
 

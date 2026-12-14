@@ -1,10 +1,10 @@
-// Package auth is the QNSP Auth client - password login, JWT session refresh/revocation, MFA,
+// Package auth is the QNSI Auth client - password login, JWT session refresh/revocation, MFA,
 // and risk-based authentication.
 //
 // Routes are mapped to the real auth-service surface verified against production (reaudit
 // 2026-06-13 #32/#34/#36): login/refresh hit /edge/auth/* with credentials/refresh-token in the
 // body and NO auth header (the session does not exist yet); revoke/mfa/risk hit bare /auth/* and
-// require the session JWT (Bearer) plus the x-qnsp-tenant-id header. Call Login first; this client
+// require the session JWT (Bearer) plus the x-qnsi-tenant-id header. Call Login first; this client
 // caches the resulting session and uses it automatically.
 //
 // WebAuthn and federation workflows use the canonical /proxy/auth edge routes.
@@ -22,7 +22,7 @@ import (
 	"github.com/heossihq/qnsi-public/sdks/go/qnsi/internal/qnsicore"
 )
 
-// Client is the QNSP auth client.
+// Client is the QNSI auth client.
 type Client struct {
 	base *qnsicore.ServiceClient
 	mu   sync.RWMutex
@@ -110,7 +110,7 @@ func (c *Client) RefreshToken(ctx context.Context, refreshToken string) (map[str
 func (c *Client) requireSession() (*Session, error) {
 	s := c.GetSession()
 	if s == nil {
-		return nil, fmt.Errorf("qnsp: not logged in - call auth.Login first")
+		return nil, fmt.Errorf("qnsi: not logged in - call auth.Login first")
 	}
 	return s, nil
 }

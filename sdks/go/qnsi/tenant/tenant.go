@@ -1,9 +1,9 @@
-// Package tenant is the QNSP Tenant client - tenant CRUD, crypto-policy
+// Package tenant is the QNSI Tenant client - tenant CRUD, crypto-policy
 // management, sub-tenant onboarding, and quota / health introspection.
 //
 // This module wraps the routes exposed by `apps/tenant-service` (see
 // /proxy/tenant in production). Most methods are reserved for tenants
-// that manage sub-tenants on the QNSP platform; consult the QNSP API
+// that manage sub-tenants on the QNSI platform; consult the QNSI API
 // docs for the policy that gates each route.
 package tenant
 
@@ -17,7 +17,7 @@ import (
 
 const pathPrefix = "/proxy/tenant/v1"
 
-// Client is the QNSP tenant client.
+// Client is the QNSI tenant client.
 type Client struct {
 	base *qnsicore.ServiceClient
 }

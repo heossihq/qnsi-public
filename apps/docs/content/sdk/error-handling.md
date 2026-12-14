@@ -157,12 +157,13 @@ Each SDK surfaces the structured body of an API error so you can act on `code` (
 
 ## Webhook errors
 
-Webhook verification helpers (`parse_qnsi_webhook` in Python, `qnsi.ParseWebhook` in Go, `qnsi::parse_webhook` in Rust, `QnsiWebhooks.parse` on JVM, per-service equivalents in TypeScript) return a typed error whose `.reason` field describes which check failed:
+Webhook verification (`parseQnsiWebhook` in TypeScript, `parse_qnsi_webhook` in Python, `qnsi.VerifyWebhook` in Go, `qnsi::parse_webhook` in Rust, `QnsiWebhooks.parse` on JVM, `QnsiWebhooks.verify` in Swift) checks the ML-DSA-65 signature before it parses anything and returns a typed error whose reason names the check that failed, for example:
 
-- `signature header must start with 'sha256='`
-- `signature mismatch` - HMAC verification failed
+- `missing x-qnsi-webhook-id header` (and the other required headers)
+- `unknown signing key id "..."` - the key id is not in the trusted set
+- `signature header must start with 'ML-DSA-65='` / `signature must be 3309 bytes`
 - `timestamp is too old` / `timestamp is in the future` - replay protection (5-minute window by default)
-- `body is not valid JSON`
-- `missing event_type` / `missing event_id`
+- `signature mismatch` - ML-DSA-65 verification failed
+- `body is not valid JSON` / `body is not a JSON object` / `missing event_type` / `missing event_id`
 
 Surface the error message back to the webhook sender as a 400; do not echo it to end users.

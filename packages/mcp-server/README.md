@@ -42,7 +42,7 @@ Requires Node.js 26.13.1 or later (`engines.node` is `>=26.13.1`).
 Install the pinned package globally with pnpm:
 
 ```bash
-pnpm add --global @heossihq/qnsi-mcp@0.5.0
+pnpm add --global @heossihq/qnsi-mcp@0.6.0
 ```
 
 Configure the installed `qnsi-mcp` binary. Keep real API keys out of committed
@@ -108,42 +108,43 @@ Catalog presence is not live reachability, payload-schema parity or a supported
 authentication-mode claim. These additions are **NOT VERIFIED** against
 production.
 
-Version 0.5.0 exposes 30 tools: 27 compatibility-prefixed `qnsp_*` tools plus
-`qnsi_list_operations`, `qnsi_call_operation` and the `qnsi_api_request`
-full-surface passthrough. The historical namespace is
-retained so existing MCP configurations continue to work and names do not collide
-with tools from other MCP servers an agent may have enabled.
+The server exposes 30 tools, all named `qnsi_*`, including `qnsi_list_operations`,
+`qnsi_call_operation` and the `qnsi_api_request` full-surface passthrough. Until
+version 0.6.0 (2026-12-13) 27 of them were named `qnsp_*`. A call under an old name,
+such as `qnsp_kms_list_keys`, is still answered by the tool with the same suffix, so
+saved client configurations keep working; only the `qnsi_*` names are listed. New
+configurations should use the `qnsi_*` names.
 
-| Tool                         | Description                                                                                                                                        | Tier        |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| `qnsp_kms_generate_key`      | Generate a PQC keypair: ML-KEM or FrodoKEM for key encapsulation; ML-DSA, SLH-DSA, FN-DSA (Falcon), MAYO, UOV or SNOVA for signatures, as the tenant's crypto policy allows. | Dev+        |
-| `qnsp_kms_list_keys`         | List keys in the current tenant.                                                                                                                   | Dev+        |
-| `qnsp_kms_get_key`           | Retrieve a key's public metadata.                                                                                                                  | Dev+        |
-| `qnsp_kms_rotate_key`        | Rotate a key; previous version retained for verification.                                                                                          | Dev+        |
-| `qnsp_kms_hspk_seal`         | Generate an ML-DSA-44/65/87 keypair and seal the private key under a qualified PKCS#11 HSM custody key.                                            | Enterprise+ |
-| `qnsp_kms_hspk_sign`         | Sign with ML-DSA in QNSI software while the HSM-unsealed private key exists only transiently in memory.                                            | Enterprise+ |
-| `qnsp_vault_create_secret`   | Store a secret under PQC envelope encryption.                                                                                                      | Pro+        |
-| `qnsp_vault_get_secret`      | Retrieve a vault secret.                                                                                                                           | Pro+        |
-| `qnsp_vault_list_secrets`    | List secrets in the tenant.                                                                                                                        | Pro+        |
-| `qnsp_crypto_scan`           | Run the tenant's configured discovery connectors and return the resulting discovery runs; accepts no input.                                        | Dev+        |
-| `qnsp_crypto_inventory`      | List recent inventory jobs and results.                                                                                                            | Dev+        |
-| `qnsp_crypto_readiness`      | PQC-readiness scorecard for the tenant.                                                                                                            | Dev+        |
-| `qnsp_audit_query`           | Query the immutable, hash-chained audit log.                                                                                                       | Dev+        |
-| `qnsp_search_query`          | Searchable symmetric-encryption (SSE-X) query.                                                                                                     | Business+   |
-| `qnsp_tenant_info`           | Show current tenant configuration.                                                                                                                 | Dev+        |
-| `qnsp_billing_status`        | Show tier, limits, and upgrade URL.                                                                                                                | Any         |
-| `qnsp_platform_health`       | Platform liveness and regional posture.                                                                                                            | Any         |
-| `qnsp_storage_list_buckets`  | List encrypted storage buckets in the tenant.                                                                                                      | Pro+        |
-| `qnsp_storage_list_objects`  | List objects in an encrypted bucket.                                                                                                               | Pro+        |
-| `qnsp_storage_put_object`    | Store an object (base64) under PQC envelope encryption.                                                                                            | Pro+        |
-| `qnsp_storage_get_object`    | Fetch an object (decrypted, base64) from a bucket.                                                                                                 | Pro+        |
-| `qnsp_search_list_indexes`   | List encrypted search indexes.                                                                                                                     | Business+   |
-| `qnsp_search_vector_query`   | Vector similarity query against an encrypted index.                                                                                                | Business+   |
-| `qnsp_access_list_roles`     | List access-control roles in the tenant.                                                                                                           | Business+   |
-| `qnsp_billing_entitlements`  | Resolved entitlements (tier, limits, enabled features).                                                                                            | Any         |
-| `qnsp_billing_list_invoices` | List the tenant's invoices.                                                                                                                        | Any         |
-| `qnsp_conformance_stats`     | L0-L3 conformance posture against pinned NIST ACVP vectors.                                                                                        | Dev+        |
-| `qnsi_api_request`           | Full-surface passthrough to any customer-facing edge route (/proxy/...); edge enforces entitlements per route.                                     | Any         |
+| Tool                         | Description                                                                                                                                                                  | Tier        |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `qnsi_kms_generate_key`      | Generate a PQC keypair: ML-KEM or FrodoKEM for key encapsulation; ML-DSA, SLH-DSA, FN-DSA (Falcon), MAYO, UOV or SNOVA for signatures, as the tenant's crypto policy allows. | Dev+        |
+| `qnsi_kms_list_keys`         | List keys in the current tenant.                                                                                                                                             | Dev+        |
+| `qnsi_kms_get_key`           | Retrieve a key's public metadata.                                                                                                                                            | Dev+        |
+| `qnsi_kms_rotate_key`        | Rotate a key; previous version retained for verification.                                                                                                                    | Dev+        |
+| `qnsi_kms_hspk_seal`         | Generate an ML-DSA-44/65/87 keypair and seal the private key under a qualified PKCS#11 HSM custody key.                                                                      | Enterprise+ |
+| `qnsi_kms_hspk_sign`         | Sign with ML-DSA in QNSI software while the HSM-unsealed private key exists only transiently in memory.                                                                      | Enterprise+ |
+| `qnsi_vault_create_secret`   | Store a secret under PQC envelope encryption.                                                                                                                                | Pro+        |
+| `qnsi_vault_get_secret`      | Retrieve a vault secret.                                                                                                                                                     | Pro+        |
+| `qnsi_vault_list_secrets`    | List secrets in the tenant.                                                                                                                                                  | Pro+        |
+| `qnsi_crypto_scan`           | Run the tenant's configured discovery connectors and return the resulting discovery runs; accepts no input.                                                                  | Dev+        |
+| `qnsi_crypto_inventory`      | List recent inventory jobs and results.                                                                                                                                      | Dev+        |
+| `qnsi_crypto_readiness`      | PQC-readiness scorecard for the tenant.                                                                                                                                      | Dev+        |
+| `qnsi_audit_query`           | Query the immutable, hash-chained audit log.                                                                                                                                 | Dev+        |
+| `qnsi_search_query`          | Searchable symmetric-encryption (SSE-X) query.                                                                                                                               | Business+   |
+| `qnsi_tenant_info`           | Show current tenant configuration.                                                                                                                                           | Dev+        |
+| `qnsi_billing_status`        | Show tier, limits, and upgrade URL.                                                                                                                                          | Any         |
+| `qnsi_platform_health`       | Platform liveness and regional posture.                                                                                                                                      | Any         |
+| `qnsi_storage_list_buckets`  | List encrypted storage buckets in the tenant.                                                                                                                                | Pro+        |
+| `qnsi_storage_list_objects`  | List objects in an encrypted bucket.                                                                                                                                         | Pro+        |
+| `qnsi_storage_put_object`    | Store an object (base64) under PQC envelope encryption.                                                                                                                      | Pro+        |
+| `qnsi_storage_get_object`    | Fetch an object (decrypted, base64) from a bucket.                                                                                                                           | Pro+        |
+| `qnsi_search_list_indexes`   | List encrypted search indexes.                                                                                                                                               | Business+   |
+| `qnsi_search_vector_query`   | Vector similarity query against an encrypted index.                                                                                                                          | Business+   |
+| `qnsi_access_list_roles`     | List access-control roles in the tenant.                                                                                                                                     | Business+   |
+| `qnsi_billing_entitlements`  | Resolved entitlements (tier, limits, enabled features).                                                                                                                      | Any         |
+| `qnsi_billing_list_invoices` | List the tenant's invoices.                                                                                                                                                  | Any         |
+| `qnsi_conformance_stats`     | L0-L3 conformance posture against pinned NIST ACVP vectors.                                                                                                                  | Dev+        |
+| `qnsi_api_request`           | Full-surface passthrough to any customer-facing edge route (/proxy/...); edge enforces entitlements per route.                                                               | Any         |
 
 If your tier does not include a feature, the tool returns a clear upgrade
 message with a deep link to <https://cloud.qnsi.heossi.com/billing>.

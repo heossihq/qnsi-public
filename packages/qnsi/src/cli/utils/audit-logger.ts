@@ -37,7 +37,7 @@ export class AuditLogger {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
-					"x-qnsp-tenant": this.config.tenantId ?? "",
+					"x-qnsi-tenant": this.config.tenantId ?? "",
 				},
 				body: JSON.stringify({
 					topic: "cli.operation",

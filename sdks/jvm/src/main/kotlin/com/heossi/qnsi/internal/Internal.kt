@@ -14,7 +14,6 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 import java.io.IOException
 import java.net.URLEncoder
-import java.time.Duration
 import java.util.concurrent.TimeUnit
 
 internal val JSON_MEDIA_TYPE: MediaType = "application/json".toMediaType()
@@ -54,7 +53,7 @@ internal class Internal(
     val json: Json = SHARED_JSON
 
     private val client: OkHttpClient = OkHttpClient.Builder()
-        .callTimeout(Duration.ofMillis(timeoutMs))
+        .callTimeout(timeoutMs, TimeUnit.MILLISECONDS)
         .connectTimeout(timeoutMs, TimeUnit.MILLISECONDS)
         .readTimeout(timeoutMs, TimeUnit.MILLISECONDS)
         .build()
@@ -120,7 +119,7 @@ internal class Internal(
             response = send(method, path, effectiveBody, effectiveOptions)
         }
         response.use {
-            val text = it.body?.string().orEmpty()
+            val text = it.body.string()
             if (!it.isSuccessful) throw parseApiError(json, it.code, text)
             if (it.code == 204) return ""
             return text
@@ -164,7 +163,7 @@ internal class Internal(
      * Execute a request WITHOUT the SDK activation handshake, using an explicit
      * authorization scheme. Used by the auth flows: login/refresh send no auth (creds
      * in the body, against `/edge/auth endpoints`); post-login ops (revoke/mfa/risk, against
-     * bare `/auth/...`) send the user's session JWT as Bearer plus the `x-qnsp-tenant-id`
+     * bare `/auth/...`) send the user's session JWT as Bearer plus the `x-qnsi-tenant-id`
      * header - the API key does not represent a user session, so those ops need the JWT.
      */
     fun executeSession(
@@ -176,7 +175,7 @@ internal class Internal(
         tenantId: String?,
     ): String {
         send(method, path, bodyJson, options, bearer, tenantId).use {
-            val text = it.body?.string().orEmpty()
+            val text = it.body.string()
             if (!it.isSuccessful) throw parseApiError(json, it.code, text)
             if (it.code == 204) return ""
             return text
@@ -218,7 +217,7 @@ internal class Internal(
             .header("user-agent", "qnsi-jvm/$SDK_VERSION")
             .method(upper, requestBody)
         if (bearer != null) builder.header("authorization", "Bearer $bearer")
-        if (tenantId != null) builder.header("x-qnsp-tenant-id", tenantId)
+        if (tenantId != null) builder.header("x-qnsi-tenant-id", tenantId)
         options.idempotencyKey?.let { builder.header("idempotency-key", it) }
         return try {
             client.newCall(builder.build()).execute()
@@ -239,7 +238,7 @@ internal class Internal(
     }
 
     internal companion object {
-        const val SDK_VERSION: String = "0.2.0"
+        const val SDK_VERSION: String = "0.5.0"
         private const val EXPIRY_BUFFER_MS: Long = 60_000L
 
         private fun requiresBody(upperMethod: String): Boolean =

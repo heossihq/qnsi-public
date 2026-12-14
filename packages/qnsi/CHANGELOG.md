@@ -1,5 +1,25 @@
 # @heossihq/qnsi
 
+## 0.9.0
+
+### Minor Changes
+
+- dee4bc6: Breaking: webhook verification is ML-DSA-65. QNSI now delivers customer webhooks
+  (security-monitoring-service, live 2026-12-13) signed with ML-DSA-65 over the delivery
+  id, timestamp and exact body bytes. `parseQnsiWebhook({ body, headers })` verifies a
+  delivery against the embedded QNSI signing key `qnsi-webhook-2026-12` (SHA3-256
+  13a6d9493580040cd8c3b898be47631f9fe185013e9b79c9262655e20aa504e5), or only the keys
+  passed in `publicKeys`, enforces a 5-minute replay window, and only then parses the
+  body. The HMAC `verifyQnsiWebhookSignature` and the `secret` / `signatureHeader`
+  inputs are removed: no QNSI delivery ever used a shared secret. The deprecated
+  `parseQnspWebhook`, `verifyQnspWebhookSignature` and `QnspWebhookEvent` aliases are
+  removed with them.
+
+  QNSI naming: the CLI, LangChain, LlamaIndex and AutoGen integrations send
+  `x-qnsi-tenant-id` / `x-qnsi-tenant` and activate as `qnsi`, `langchain-qnsi`,
+  `llamaindex-qnsi` and `autogen-qnsi` (billing accepts both forms). The LangChain tools
+  are named `qnsi_*`, and AutoGen workload labels use the `qnsi.heossi.com/` prefix.
+
 ## 0.8.0
 
 ### Minor Changes

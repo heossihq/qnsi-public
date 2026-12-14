@@ -18,30 +18,71 @@ pub struct Client {
 
 impl Client {
     pub fn new(activation: Arc<Activation>, http: reqwest::Client) -> Self {
-        Self { sc: ServiceClient::new(activation, http, PATH_PREFIX) }
+        Self {
+            sc: ServiceClient::new(activation, http, PATH_PREFIX),
+        }
     }
 
-    pub async fn create_index(&self, req: CreateIndexRequest, idempotency_key: Option<&str>) -> Result<Value, Error> {
-        self.sc.request(Method::POST, "/indexes", Some(&req), None, idempotency_key).await
+    pub async fn create_index(
+        &self,
+        req: CreateIndexRequest,
+        idempotency_key: Option<&str>,
+    ) -> Result<Value, Error> {
+        self.sc
+            .request(Method::POST, "/indexes", Some(&req), None, idempotency_key)
+            .await
     }
 
     pub async fn list_indexes(&self) -> Result<Value, Error> {
-        self.sc.request::<()>(Method::GET, "/indexes", None, None, None).await
+        self.sc
+            .request::<()>(Method::GET, "/indexes", None, None, None)
+            .await
     }
 
     pub async fn delete_index(&self, index_name: &str) -> Result<(), Error> {
-        self.sc.request::<()>(Method::DELETE, &format!("/indexes/{}", index_name), None, None, None).await?;
+        self.sc
+            .request::<()>(
+                Method::DELETE,
+                &format!("/indexes/{}", index_name),
+                None,
+                None,
+                None,
+            )
+            .await?;
         Ok(())
     }
 
-    pub async fn upsert_vectors(&self, index_name: &str, vectors: Vec<Vector>, idempotency_key: Option<&str>) -> Result<Value, Error> {
+    pub async fn upsert_vectors(
+        &self,
+        index_name: &str,
+        vectors: Vec<Vector>,
+        idempotency_key: Option<&str>,
+    ) -> Result<Value, Error> {
         #[derive(Serialize)]
-        struct Body<'a> { vectors: &'a [Vector] }
-        self.sc.request(Method::POST, &format!("/indexes/{}/vectors", index_name), Some(&Body { vectors: &vectors }), None, idempotency_key).await
+        struct Body<'a> {
+            vectors: &'a [Vector],
+        }
+        self.sc
+            .request(
+                Method::POST,
+                &format!("/indexes/{}/vectors", index_name),
+                Some(&Body { vectors: &vectors }),
+                None,
+                idempotency_key,
+            )
+            .await
     }
 
     pub async fn query(&self, index_name: &str, req: QueryRequest) -> Result<Value, Error> {
-        self.sc.request(Method::POST, &format!("/indexes/{}/query", index_name), Some(&req), None, None).await
+        self.sc
+            .request(
+                Method::POST,
+                &format!("/indexes/{}/query", index_name),
+                Some(&req),
+                None,
+                None,
+            )
+            .await
     }
 }
 

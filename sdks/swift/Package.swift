@@ -22,7 +22,8 @@ let package = Package(
         .testTarget(
             name: "QNSITests",
             dependencies: ["QNSI"],
-            path: "Tests/QNSITests"
+            path: "Tests/QNSITests",
+            resources: [.copy("Resources/webhook-test-vector.json")]
         ),
     ]
 )

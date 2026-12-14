@@ -99,9 +99,9 @@ describe("QnsiToolkit", () => {
 		const tools = toolkit.getTools();
 		expect(tools).toHaveLength(3);
 		expect(tools.map((t) => t.name)).toEqual([
-			"qnsp_read_secret",
-			"qnsp_write_secret",
-			"qnsp_rotate_secret",
+			"qnsi_read_secret",
+			"qnsi_write_secret",
+			"qnsi_rotate_secret",
 		]);
 	});
 
@@ -109,14 +109,14 @@ describe("QnsiToolkit", () => {
 		const toolkit = await activatedToolkit({ apiKey: "test-key", include: ["kms"] });
 		const tools = toolkit.getTools();
 		expect(tools).toHaveLength(2);
-		expect(tools.map((t) => t.name)).toEqual(["qnsp_sign_data", "qnsp_verify_signature"]);
+		expect(tools.map((t) => t.name)).toEqual(["qnsi_sign_data", "qnsi_verify_signature"]);
 	});
 
 	it("returns only audit tool when include=['audit']", async () => {
 		const toolkit = await activatedToolkit({ apiKey: "test-key", include: ["audit"] });
 		const tools = toolkit.getTools();
 		expect(tools).toHaveLength(1);
-		expect(tools[0]?.name).toBe("qnsp_log_agent_action");
+		expect(tools[0]?.name).toBe("qnsi_log_agent_action");
 	});
 
 	it("getVaultTools returns 3 vault tools", async () => {
@@ -142,7 +142,7 @@ describe("QnsiToolkit", () => {
 		}
 	});
 
-	it("qnsp_read_secret invokes vault.getSecret", async () => {
+	it("qnsi_read_secret invokes vault.getSecret", async () => {
 		const toolkit = await activatedToolkit({ apiKey: "test-key" });
 		const [readTool] = toolkit.getVaultTools();
 		if (!readTool) throw new Error("No read tool");
@@ -154,7 +154,7 @@ describe("QnsiToolkit", () => {
 		expect(parsed["algorithm"]).toBe("kyber-768");
 	});
 
-	it("qnsp_write_secret invokes vault.createSecret", async () => {
+	it("qnsi_write_secret invokes vault.createSecret", async () => {
 		const toolkit = await activatedToolkit({ apiKey: "test-key" });
 		const tools = toolkit.getVaultTools();
 		const writeTool = tools[1];
@@ -170,7 +170,7 @@ describe("QnsiToolkit", () => {
 		expect(parsed["name"]).toBe("new-secret");
 	});
 
-	it("qnsp_rotate_secret invokes vault.rotateSecret", async () => {
+	it("qnsi_rotate_secret invokes vault.rotateSecret", async () => {
 		const toolkit = await activatedToolkit({ apiKey: "test-key" });
 		const tools = toolkit.getVaultTools();
 		const rotateTool = tools[2];

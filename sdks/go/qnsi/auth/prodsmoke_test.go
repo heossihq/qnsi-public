@@ -59,7 +59,7 @@ func TestProdSmokeAuthLoginAndSession(t *testing.T) {
 	}
 	t.Logf("login OK - session cached (tenant=%s)", sess.TenantID)
 
-	// listRiskPolicies -> GET /auth/risk/policies with the session JWT + x-qnsp-tenant-id.
+	// listRiskPolicies -> GET /auth/risk/policies with the session JWT + x-qnsi-tenant-id.
 	// (Returns 200 against prod; the old /auth/v1/risk/policies path 404'd.) A non-2xx returns
 	// an error, so reaching here proves the session-authenticated route.
 	policies, err := c.ListRiskPolicies(ctx)

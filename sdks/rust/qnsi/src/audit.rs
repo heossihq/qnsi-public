@@ -18,7 +18,9 @@ pub struct Client {
 
 impl Client {
     pub fn new(activation: Arc<Activation>, http: reqwest::Client) -> Self {
-        Self { sc: ServiceClient::new(activation, http, PATH_PREFIX) }
+        Self {
+            sc: ServiceClient::new(activation, http, PATH_PREFIX),
+        }
     }
 
     /// Append a single event. `POST /audit/v1/events` (the event object directly).

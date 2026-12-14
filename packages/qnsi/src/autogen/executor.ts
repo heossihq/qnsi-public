@@ -25,7 +25,7 @@ import { bridgeQnsiEnv } from "../internal/env-aliases.js";
 bridgeQnsiEnv();
 
 const SDK_VERSION = "0.3.0";
-const SDK_ID = "autogen-qnsp";
+const SDK_ID = "autogen-qnsi";
 
 // Activation handshake - keeps telemetry and tier limits consistent. Returns
 // the tenantId so callers can attach it to workload submissions.
@@ -408,11 +408,11 @@ export class QnsiExecutor {
 				algorithm: "none",
 				issuedAt,
 				language,
-				executor: "autogen-qnsp",
+				executor: "autogen-qnsi",
 			},
 			labels: {
-				"qnsp.io/executor": "autogen-qnsp",
-				"qnsp.io/language": language,
+				"qnsi.heossi.com/executor": "autogen-qnsi",
+				"qnsi.heossi.com/language": language,
 			},
 			...(request.idempotencyKey !== undefined ? { idempotencyKey: request.idempotencyKey } : {}),
 		};

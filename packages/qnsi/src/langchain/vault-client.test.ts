@@ -61,7 +61,7 @@ describe("secret operations", () => {
 		expect((init.headers as Record<string, string>)["Authorization"]).toBe(
 			"Bearer vault-key-000001",
 		);
-		expect((init.headers as Record<string, string>)["x-qnsp-tenant-id"]).toBe(TENANT);
+		expect((init.headers as Record<string, string>)["x-qnsi-tenant-id"]).toBe(TENANT);
 		expect(JSON.parse(String(init.body))).toEqual({
 			tenantId: TENANT,
 			name: "db-password",
@@ -197,6 +197,6 @@ describe("transport behavior", () => {
 			string,
 			string
 		>;
-		expect(headers["x-qnsp-tenant-id"]).toBeUndefined();
+		expect(headers["x-qnsi-tenant-id"]).toBeUndefined();
 	});
 });

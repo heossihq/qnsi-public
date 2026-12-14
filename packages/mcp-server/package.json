@@ -1,6 +1,7 @@
 {
 	"name": "@heossihq/qnsi-mcp",
-	"version": "0.5.0",
+	"version": "0.6.0",
+	"mcpName": "io.github.heossihq/qnsi",
 	"description": "QNSI MCP server for PQC keys, HSPK custody, encrypted vault, crypto inventory, audit, search, storage, and manifest operation discovery.",
 	"publishConfig": {
 		"access": "public"

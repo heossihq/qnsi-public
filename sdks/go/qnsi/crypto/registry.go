@@ -1,20 +1,20 @@
 // Package crypto provides local PQC primitives via liboqs-go 0.17.0.
 //
-// The algorithm names exposed here are the canonical QNSP names that
-// match @heossihq/qnsp-cryptography (TypeScript) and qnsp.crypto (Python). Internally
+// The algorithm names exposed here are the canonical QNSI names that
+// match @heossihq/qnsi-cryptography (TypeScript) and qnsi.crypto (Python). Internally
 // they are mapped to the liboqs-go enabled-algorithm strings for the
 // installed liboqs version.
 //
 // Building requires the liboqs C library at link time. See the README at
-// https://github.com/heossi/qnsp-public/blob/main/sdks/go/qnsp/README.md
+// https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/README.md
 // for installation instructions.
 package crypto
 
 // kemCandidates is the canonical-name → ordered-list-of-liboqs-candidate-names
 // mapping. The first candidate that liboqs-go reports as enabled is used.
 //
-// The mapping mirrors the equivalent structure in the @heossihq/qnsp-cryptography
-// liboqs provider and qnsp.crypto._registry, so an algorithm string that
+// The mapping mirrors the equivalent structure in the @heossihq/qnsi-cryptography
+// liboqs provider and qnsi.crypto._registry, so an algorithm string that
 // works in TypeScript or Python also works here.
 var kemCandidates = map[string][]string{
 	"ML-KEM-512":  {"ML-KEM-512"},
@@ -45,7 +45,7 @@ var kemCandidates = map[string][]string{
 // sigCandidates mirrors kemCandidates for signature schemes.
 //
 // SLH-DSA names use the underscore-uppercase form that liboqs accepts; the
-// public QNSP-canonical names use the hyphenated form, and both work as
+// public QNSI-canonical names use the hyphenated form, and both work as
 // inputs.
 var sigCandidates = map[string][]string{
 	"ML-DSA-44": {"ML-DSA-44"},
@@ -88,7 +88,7 @@ var sigCandidates = map[string][]string{
 	// package algorithm-lifecycle.ts for the recorded rationale.
 }
 
-// SupportedKEMs returns the canonical QNSP KEM names this binding knows
+// SupportedKEMs returns the canonical QNSI KEM names this binding knows
 // about. Whether each is *enabled* in the linked liboqs build depends on
 // how liboqs was configured at compile time - call IsKEMEnabled to check.
 func SupportedKEMs() []string {
@@ -99,7 +99,7 @@ func SupportedKEMs() []string {
 	return out
 }
 
-// SupportedSignatures returns the canonical QNSP signature names this
+// SupportedSignatures returns the canonical QNSI signature names this
 // binding knows about.
 func SupportedSignatures() []string {
 	out := make([]string, 0, len(sigCandidates))

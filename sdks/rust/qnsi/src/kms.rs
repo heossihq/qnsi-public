@@ -20,7 +20,9 @@ pub struct Client {
 
 impl Client {
     pub fn new(activation: Arc<Activation>, http: reqwest::Client) -> Self {
-        Self { sc: ServiceClient::new(activation, http, PATH_PREFIX) }
+        Self {
+            sc: ServiceClient::new(activation, http, PATH_PREFIX),
+        }
     }
 
     pub async fn create_key(
@@ -74,7 +76,13 @@ impl Client {
 
     pub async fn delete_key(&self, key_id: &str) -> Result<(), Error> {
         self.sc
-            .request::<()>(Method::DELETE, &format!("/keys/{}", key_id), None, None, None)
+            .request::<()>(
+                Method::DELETE,
+                &format!("/keys/{}", key_id),
+                None,
+                None,
+                None,
+            )
             .await?;
         Ok(())
     }
@@ -94,7 +102,9 @@ impl Client {
             .request(
                 Method::POST,
                 &format!("/keys/{}/sign", key_id),
-                Some(&Body { data: B64.encode(data) }),
+                Some(&Body {
+                    data: B64.encode(data),
+                }),
                 None,
                 idempotency_key,
             )
@@ -108,20 +118,17 @@ impl Client {
                 message: "kms.sign: missing signature".into(),
                 body: Some(resp.clone()),
             })?;
-        B64.decode(sig_b64).map_err(|_| Error::Api(ApiError {
-            status_code: 200,
-            code: None,
-            message: "kms.sign: signature is not valid base64".into(),
-            body: None,
-        }))
+        B64.decode(sig_b64).map_err(|_| {
+            Error::Api(ApiError {
+                status_code: 200,
+                code: None,
+                message: "kms.sign: signature is not valid base64".into(),
+                body: None,
+            })
+        })
     }
 
-    pub async fn verify(
-        &self,
-        key_id: &str,
-        data: &[u8],
-        signature: &[u8],
-    ) -> Result<bool, Error> {
+    pub async fn verify(&self, key_id: &str, data: &[u8], signature: &[u8]) -> Result<bool, Error> {
         #[derive(Serialize)]
         struct Body {
             data: String,
@@ -159,7 +166,9 @@ impl Client {
             .request(
                 Method::POST,
                 &format!("/keys/{}/wrap", key_id),
-                Some(&Body { data_key: B64.encode(plaintext) }),
+                Some(&Body {
+                    data_key: B64.encode(plaintext),
+                }),
                 None,
                 idempotency_key,
             )
@@ -175,12 +184,14 @@ impl Client {
                 message: "kms.wrap: missing wrappedKey".into(),
                 body: Some(resp.clone()),
             })?;
-        B64.decode(ct_b64).map_err(|_| Error::Api(ApiError {
-            status_code: 200,
-            code: None,
-            message: "kms.wrap: wrappedKey is not valid base64".into(),
-            body: None,
-        }))
+        B64.decode(ct_b64).map_err(|_| {
+            Error::Api(ApiError {
+                status_code: 200,
+                code: None,
+                message: "kms.wrap: wrappedKey is not valid base64".into(),
+                body: None,
+            })
+        })
     }
 
     pub async fn unwrap_(
@@ -199,7 +210,9 @@ impl Client {
             .request(
                 Method::POST,
                 &format!("/keys/{}/unwrap", key_id),
-                Some(&Body { wrapped_key: B64.encode(ciphertext) }),
+                Some(&Body {
+                    wrapped_key: B64.encode(ciphertext),
+                }),
                 None,
                 idempotency_key,
             )
@@ -215,12 +228,14 @@ impl Client {
                 message: "kms.unwrap: missing dataKey".into(),
                 body: Some(resp.clone()),
             })?;
-        B64.decode(pt_b64).map_err(|_| Error::Api(ApiError {
-            status_code: 200,
-            code: None,
-            message: "kms.unwrap: dataKey is not valid base64".into(),
-            body: None,
-        }))
+        B64.decode(pt_b64).map_err(|_| {
+            Error::Api(ApiError {
+                status_code: 200,
+                code: None,
+                message: "kms.unwrap: dataKey is not valid base64".into(),
+                body: None,
+            })
+        })
     }
 }
 

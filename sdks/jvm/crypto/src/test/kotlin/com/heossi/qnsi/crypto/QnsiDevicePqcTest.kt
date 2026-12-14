@@ -22,6 +22,8 @@ class QnsiDevicePqcTest {
             assertEquals(expectedPub, pair.publicKey.size, "${algorithm.label} encapsulation key size")
 
             val encap = QnsiDevicePqc.encapsulate(algorithm, pair.publicKey)
+            assertEquals("bouncycastle", encap.provider)
+            assertEquals(algorithm.label, encap.algorithm)
             val expectedCt = if (algorithm == QnsiDevicePqc.KemAlgorithm.ML_KEM_768) 1088 else 1568
             assertEquals(expectedCt, encap.ciphertext.size, "${algorithm.label} ciphertext size")
             assertEquals(32, encap.sharedSecret.size)

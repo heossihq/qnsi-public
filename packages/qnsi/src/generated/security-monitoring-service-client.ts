@@ -627,6 +627,79 @@ export class SecurityMonitoringSurfaceClient {
 	}
 
 	/**
+	 * GET /security/v1/webhooks/event-types - List the event types a webhook endpoint can subscribe to
+	 * Classification: PROTECTED.
+	 */
+	async getWebhooksEventTypes(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/webhooks/event-types`, undefined, opts);
+	}
+
+	/**
+	 * GET /security/v1/webhooks/signing-keys - Read the ML-DSA-65 public keys that sign webhook deliveries
+	 * Classification: PROTECTED.
+	 */
+	async getWebhooksSigningKeys(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/webhooks/signing-keys`, undefined, opts);
+	}
+
+	/**
+	 * GET /security/v1/webhooks/endpoints - List webhook endpoints (Integration Pack or Security Webhooks add-on)
+	 * Classification: PROTECTED.
+	 */
+	async getWebhooksEndpoints(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/webhooks/endpoints`, undefined, opts);
+	}
+
+	/**
+	 * POST /security/v1/webhooks/endpoints - Register a webhook endpoint (Integration Pack or Security Webhooks add-on)
+	 * Classification: PROTECTED.
+	 */
+	async postWebhooksEndpoints(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/webhooks/endpoints`, body, opts);
+	}
+
+	/**
+	 * DELETE /security/v1/webhooks/endpoints/:endpointId - Remove a webhook endpoint (Integration Pack or Security Webhooks add-on)
+	 * Classification: PROTECTED.
+	 */
+	async deleteWebhooksEndpointsEndpointId(
+		endpointId: string,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"DELETE",
+			`${PATH_PREFIX}/v1/webhooks/endpoints/${encodePathSegment(endpointId)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /security/v1/webhooks/endpoints/:endpointId/test - Send a signed test delivery to a webhook endpoint (Integration Pack or Security Webhooks add-on)
+	 * Classification: PROTECTED.
+	 */
+	async postWebhooksEndpointsEndpointIdTest(
+		endpointId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/webhooks/endpoints/${encodePathSegment(endpointId)}/test`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /security/v1/webhooks/deliveries - List webhook deliveries and their outcomes (Integration Pack or Security Webhooks add-on)
+	 * Classification: PROTECTED.
+	 */
+	async getWebhooksDeliveries(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/webhooks/deliveries`, undefined, opts);
+	}
+
+	/**
 	 * PATCH /security/v1/siem/destinations/:destinationId - Update a SIEM destination
 	 * Classification: PROTECTED.
 	 */

@@ -1,4 +1,4 @@
-package qnsp_test
+package qnsi_test
 
 import (
 	"context"
@@ -15,7 +15,7 @@ import (
 	"github.com/heossihq/qnsi-public/sdks/go/qnsi/vault"
 )
 
-// fakeBackend stands in for QNSP edge-gateway: it answers
+// fakeBackend stands in for QNSI edge-gateway: it answers
 // /billing/v1/sdk/activate with a static activation, and routes /vault,
 // /kms, /audit calls to per-test handlers.
 type fakeBackend struct {
@@ -88,10 +88,10 @@ func wantFields(t *testing.T, r *http.Request, want map[string]string) {
 	}
 }
 
-func newClient(t *testing.T, b *fakeBackend) (*qnsp.Client, *httptest.Server) {
+func newClient(t *testing.T, b *fakeBackend) (*qnsi.Client, *httptest.Server) {
 	t.Helper()
 	srv := httptest.NewServer(b.handler())
-	c, err := qnsp.NewClient(qnsp.ClientOptions{APIKey: "qnsp_pqc_test", BaseURL: srv.URL, Timeout: 5 * time.Second, HTTPClient: srv.Client()})
+	c, err := qnsi.NewClient(qnsi.ClientOptions{APIKey: "qnsi_pqc_test", BaseURL: srv.URL, Timeout: 5 * time.Second, HTTPClient: srv.Client()})
 	if err != nil {
 		t.Fatalf("NewClient: %v", err)
 	}

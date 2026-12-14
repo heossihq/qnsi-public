@@ -61,13 +61,19 @@ pub mod crypto;
 
 pub use activation::{Activation, ActivationResult};
 pub use errors::{ApiError, AuthError, Error, NetworkError, WebhookError};
-pub use webhooks::{parse_webhook, verify_webhook_signature, WebhookEvent, MAX_WEBHOOK_SKEW};
+pub use webhooks::{
+    default_webhook_keys, parse_webhook, WebhookEvent, WebhookHeaders, WebhookKeys,
+    WebhookVerifyOptions, MAX_WEBHOOK_SKEW, PRODUCTION_WEBHOOK_KEY_ID, WEBHOOK_EVENT_TYPE_HEADER,
+    WEBHOOK_ID_HEADER, WEBHOOK_KEY_ID_HEADER, WEBHOOK_SIGNATURE_ALGORITHM,
+    WEBHOOK_SIGNATURE_HEADER, WEBHOOK_TIMESTAMP_HEADER,
+};
 
 use std::sync::Arc;
 
 const DEFAULT_BASE_URL: &str = "https://api.qnsi.heossi.com";
-pub(crate) const SDK_ID: &str = "qnsp-rust";
+pub(crate) const SDK_ID: &str = "qnsi-rust";
 pub(crate) const SDK_VERSION: &str = env!("CARGO_PKG_VERSION");
+const USER_AGENT: &str = concat!("qnsi-rust/", env!("CARGO_PKG_VERSION"));
 
 /// Configuration for [`Client::new`].
 #[derive(Debug, Clone)]
@@ -109,6 +115,12 @@ impl Client {
     /// handshake runs lazily on first service call; call
     /// [`Client::ensure_activated`] to surface API-key errors at startup.
     pub fn new(opts: ClientOptions) -> Result<Self, Error> {
+        Self::with_user_agent(opts, USER_AGENT)
+    }
+
+    /// [`Client::new`] with an explicit User-Agent, so the HTTP-client
+    /// construction failure path is exercised by a test.
+    fn with_user_agent(opts: ClientOptions, user_agent: &str) -> Result<Self, Error> {
         if opts.api_key.trim().is_empty() {
             return Err(Error::Auth(AuthError {
                 code: None,
@@ -122,7 +134,7 @@ impl Client {
             // A User-Agent is REQUIRED: the edge WAF (AWSManagedRulesCommonRuleSet
             // NoUserAgent_HEADER) blocks UA-less requests with 403. reqwest sets none
             // by default, so without this every SDK call is blocked at the edge.
-            .user_agent(concat!("qnsi-rust/", env!("CARGO_PKG_VERSION")))
+            .user_agent(user_agent)
             .build()
             .map_err(|e| {
                 Error::Network(NetworkError {
@@ -228,5 +240,38 @@ impl Client {
             .get(feature)
             .and_then(|v| v.as_bool())
             .unwrap_or(false))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn options(api_key: &str) -> ClientOptions {
+        ClientOptions {
+            api_key: api_key.into(),
+            base_url: "https://api.qnsi.test".into(),
+            timeout_seconds: 1,
+        }
+    }
+
+    #[test]
+    fn client_construction_validates_key_and_http_configuration() {
+        assert_eq!(USER_AGENT, format!("qnsi-rust/{SDK_VERSION}"));
+        assert!(Client::with_user_agent(options("key"), USER_AGENT).is_ok());
+        assert_eq!(
+            Client::with_user_agent(options(" "), USER_AGENT)
+                .unwrap_err()
+                .to_string(),
+            "qnsi: auth error: api_key is required (sign up at https://cloud.qnsi.heossi.com/auth)"
+        );
+        // A header value cannot contain a line break, so reqwest refuses to
+        // build the HTTP client; that refusal must surface as a NetworkError.
+        assert_eq!(
+            Client::with_user_agent(options("key"), "qnsi\nrust")
+                .unwrap_err()
+                .to_string(),
+            "qnsi: network error on build https://api.qnsi.test: builder error"
+        );
     }
 }

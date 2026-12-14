@@ -229,7 +229,7 @@ class ServiceClientsTest {
         assertEquals("/auth/token/revoke", req.path)
         // post-login ops carry the session JWT (not the API key) + the tenant header.
         assertEquals("Bearer at_1", req.getHeader("authorization"))
-        assertEquals("t1", req.getHeader("x-qnsp-tenant-id"))
+        assertEquals("t1", req.getHeader("x-qnsi-tenant-id"))
     }
 
     @Test

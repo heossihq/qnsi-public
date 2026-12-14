@@ -65,7 +65,7 @@ class ProdSmokeTest {
         assertNotNull(loginBody["accessToken"], "login should return an accessToken")
         assertNotNull(client.auth.session(), "login should cache a session")
 
-        // listRiskPolicies -> GET /auth/risk/policies with the session JWT + x-qnsp-tenant-id.
+        // listRiskPolicies -> GET /auth/risk/policies with the session JWT + x-qnsi-tenant-id.
         // (Returns 200 against prod; the old /auth/v1/risk/policies path 404'd.) A non-2xx
         // throws QnsiApiException, so reaching here proves the session-authenticated route.
         val policies = client.auth.listRiskPolicies()

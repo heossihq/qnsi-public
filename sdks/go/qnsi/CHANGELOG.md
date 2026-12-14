@@ -2,6 +2,26 @@
 
 All notable changes to the QNSI Go SDK (`github.com/heossihq/qnsi-public/sdks/go/qnsi`) will be documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-12-13
+
+### Breaking
+
+- **Webhook verification is now ML-DSA-65.** QNSI signs every webhook delivery with ML-DSA-65 (FIPS 204, pure mode, empty context) over `"qnsi-webhook-v1\n" + webhookId + "\n" + timestamp + "\n" + rawBody`, carried in `X-QNSI-Signature: ML-DSA-65=<base64>` with `X-QNSI-Webhook-Id`, `X-QNSI-Webhook-Timestamp`, `X-QNSI-Event-Type` and `X-QNSI-Signature-Key-Id`. The new `VerifyWebhook(body, header, *WebhookVerifyOptions) (*WebhookEvent, error)` verifies with the Go standard library `crypto/mldsa` package, so webhook receivers need no cgo or native library. It fails closed in a fixed order (headers, trusted key id, signature encoding and 3309-byte length, timestamp skew, signature, then body shape) and returns `*WebhookError` for every failure.
+- **Removed** the HMAC-SHA-256 `sha256=` shared-secret verifier: `VerifyWebhookSignature` and `ParseWebhook` are gone. No QNSI delivery used that scheme.
+- `WebhookEvent` fields are now `WebhookID`, `EventID`, `EventType`, `OccurredAt`, `TenantID`, `APIVersion`, `Payload` (always non-nil) and `KeyID`; the `Raw` field was removed.
+- **Package renamed** from `qnsp` to `qnsi` to match the module directory. The import path is unchanged (`github.com/heossihq/qnsi-public/sdks/go/qnsi`); code that referred to the package as `qnsp.X` must use `qnsi.X` (or import with an explicit `qnsp` alias). Error strings now start with `qnsi:` and `qnsi/crypto:`.
+
+### Added
+
+- `DefaultWebhookKeys()` returns the embedded production webhook key `qnsi-webhook-2026-12` (1952-byte ML-DSA-65 public key, SHA3-256 `13a6d9493580040cd8c3b898be47631f9fe185013e9b79c9262655e20aa504e5`). `WebhookVerifyOptions.TrustedKeys` replaces (never merges with) that set.
+- Constants `WebhookSignatureAlgorithm`, `WebhookSignatureVersion`, `DefaultWebhookKeyID`, and the `Header*` webhook header names. `MaxWebhookSkew` (5 minutes) is kept.
+
+### Changed
+
+- The SDK sends the tenant header as `x-qnsi-tenant-id` (was `x-qnsp-tenant-id`).
+- The internal activation SDK id default is `qnsi-go` (was `qnsp-go`); the public package already reported `qnsi-go`.
+- SDK version reported in activation and the user agent is `0.5.0`.
+
 ## [0.4.0] - 2026-07-06
 
 ### Changed

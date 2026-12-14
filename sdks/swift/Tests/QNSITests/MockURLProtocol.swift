@@ -14,8 +14,19 @@ final class MockURLProtocol: URLProtocol {
     }
 
     struct Scripted {
-        let status: Int
+        enum Outcome {
+            /// An HTTP response with this status and body.
+            case http(status: Int)
+            /// A plain `URLResponse` that is not an `HTTPURLResponse`.
+            case nonHTTP
+            /// The load fails with this URL error and no response.
+            case failure(URLError.Code)
+        }
+
+        let outcome: Outcome
         let body: String
+        /// Seconds the response is held before delivery.
+        var delay: TimeInterval = 0
     }
 
     private static let lock = NSLock()
@@ -29,10 +40,14 @@ final class MockURLProtocol: URLProtocol {
         recorded = []
     }
 
-    static func enqueue(status: Int, body: String) {
+    static func enqueue(status: Int, body: String, delay: TimeInterval = 0) {
+        enqueue(Scripted(outcome: .http(status: status), body: body, delay: delay))
+    }
+
+    static func enqueue(_ scripted: Scripted) {
         lock.lock()
         defer { lock.unlock() }
-        queue.append(Scripted(status: status, body: body))
+        queue.append(scripted)
     }
 
     static func takeRecorded() -> [Recorded] {
@@ -45,7 +60,7 @@ final class MockURLProtocol: URLProtocol {
         lock.lock()
         defer { lock.unlock() }
         guard !queue.isEmpty else {
-            return Scripted(status: 599, body: "{\"error\":\"mock queue empty\"}")
+            return Scripted(outcome: .http(status: 599), body: "{\"error\":\"mock queue empty\"}")
         }
         return queue.removeFirst()
     }
@@ -85,10 +100,31 @@ final class MockURLProtocol: URLProtocol {
             body: bodyData
         ))
         let scripted = Self.dequeue()
-        let response = HTTPURLResponse(
-            url: request.url!, statusCode: scripted.status,
-            httpVersion: "HTTP/1.1", headerFields: ["content-type": "application/json"]
-        )!
+        if scripted.delay > 0 {
+            DispatchQueue.global().asyncAfter(deadline: .now() + scripted.delay) { self.deliver(scripted) }
+        } else {
+            deliver(scripted)
+        }
+    }
+
+    private func deliver(_ scripted: Scripted) {
+        let url = request.url!
+        let response: URLResponse
+        switch scripted.outcome {
+        case .http(let status):
+            response = HTTPURLResponse(
+                url: url, statusCode: status,
+                httpVersion: "HTTP/1.1", headerFields: ["content-type": "application/json"]
+            )!
+        case .nonHTTP:
+            response = URLResponse(
+                url: url, mimeType: "application/json",
+                expectedContentLength: scripted.body.utf8.count, textEncodingName: "utf-8"
+            )
+        case .failure(let code):
+            client?.urlProtocol(self, didFailWithError: URLError(code))
+            return
+        }
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: Data(scripted.body.utf8))
         client?.urlProtocolDidFinishLoading(self)
@@ -97,11 +133,11 @@ final class MockURLProtocol: URLProtocol {
     override func stopLoading() {}
 }
 
-func mockedClient(apiKey: String = "test-key") throws -> QnsiClient {
+func mockedClient(apiKey: String = "test-key", baseUrl: String = "https://mock.qnsi.test") throws -> QnsiClient {
     let config = URLSessionConfiguration.ephemeral
     config.protocolClasses = [MockURLProtocol.self]
     return try QnsiClient(
-        apiKey: apiKey, baseUrl: "https://mock.qnsi.test", sessionConfiguration: config
+        apiKey: apiKey, baseUrl: baseUrl, sessionConfiguration: config
     )
 }
 

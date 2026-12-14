@@ -43,7 +43,7 @@ describe("Security commands", () => {
 				expect.stringContaining("/security/v1/alerts"),
 				expect.objectContaining({
 					headers: expect.objectContaining({
-						"x-qnsp-tenant": "test-tenant",
+						"x-qnsi-tenant": "test-tenant",
 					}),
 				}),
 			);

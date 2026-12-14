@@ -129,13 +129,10 @@ export {
 } from "./vault.js";
 export {
 	MAX_WEBHOOK_SKEW_MS,
+	type ParseQnsiWebhookInput,
 	parseQnsiWebhook,
-	/** @deprecated Use `parseQnsiWebhook`. */
-	parseQnsiWebhook as parseQnspWebhook,
+	QNSI_WEBHOOK_HEADERS,
+	QNSI_WEBHOOK_SIGNATURE_ALGORITHM,
+	QNSI_WEBHOOK_SIGNING_KEYS,
 	type QnsiWebhookEvent,
-	/** @deprecated Use `QnsiWebhookEvent`. */
-	type QnsiWebhookEvent as QnspWebhookEvent,
-	verifyQnsiWebhookSignature,
-	/** @deprecated Use `verifyQnsiWebhookSignature`. */
-	verifyQnsiWebhookSignature as verifyQnspWebhookSignature,
 } from "./webhooks.js";

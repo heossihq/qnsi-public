@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import { AuditClient } from "./audit.js";
-import { QnsiApiError, QnsiWebhookError } from "./errors.js";
+import { QnsiApiError } from "./errors.js";
 import { KmsClient } from "./kms.js";
 import { STORAGE_RECIPIENT_ENVELOPE_V2_SCHEME, StorageClient } from "./storage.js";
 import { VaultClient } from "./vault.js";
-import { parseQnsiWebhook } from "./webhooks.js";
 
 /** Captures what Internal.request() would have sent and answers from a queue. */
 function spy(responses: unknown[] = [{}]) {
@@ -191,72 +190,5 @@ describe("vault createSecret metadata folding", () => {
 		});
 		expect(bodies[1]?.["metadata"]).toEqual({});
 		expect(bodies[2]?.["metadata"]).toEqual({ algorithm: "kyber-1024" });
-	});
-});
-
-describe("webhook verification tails", () => {
-	const SECRET = "webhook-secret-000001";
-
-	async function signedBody(payload: Record<string, unknown>): Promise<{
-		body: string;
-		signature: string;
-	}> {
-		const body = JSON.stringify(payload);
-		const { createHmac } = await import("node:crypto");
-		return { body, signature: `sha256=${createHmac("sha256", SECRET).update(body).digest("hex")}` };
-	}
-
-	it("rejects unparseable timestamp headers", async () => {
-		const { body, signature } = await signedBody({ event_type: "t", event_id: "e" });
-		expect(() =>
-			parseQnsiWebhook({
-				body,
-				signatureHeader: signature,
-				secret: SECRET,
-				timestampHeader: "not-a-date",
-			}),
-		).toThrow(new QnsiWebhookError("timestamp header is not RFC3339").message);
-	});
-
-	it("accepts byte bodies and honors an injected reference clock", async () => {
-		const { body, signature } = await signedBody({ event_type: "t", event_id: "e" });
-		const now = new Date("2026-08-16T00:00:00Z");
-		const event = parseQnsiWebhook({
-			body: new TextEncoder().encode(body),
-			signatureHeader: signature,
-			secret: SECRET,
-			timestampHeader: new Date(now.getTime() - 1_000).toISOString(),
-			now,
-		});
-		expect(event.eventType).toBe("t");
-		expect(event.eventId).toBe("e");
-	});
-
-	it("rejects bodies that are not valid JSON objects", async () => {
-		const { createHmac } = await import("node:crypto");
-		const raw = "not-json";
-		const signature = `sha256=${createHmac("sha256", SECRET).update(raw).digest("hex")}`;
-		expect(() =>
-			parseQnsiWebhook({ body: raw, signatureHeader: signature, secret: SECRET }),
-		).toThrow("body is not valid JSON");
-
-		const arrayBody = JSON.stringify([1, 2]);
-		const arraySig = `sha256=${createHmac("sha256", SECRET).update(arrayBody).digest("hex")}`;
-		expect(() =>
-			parseQnsiWebhook({ body: arrayBody, signatureHeader: arraySig, secret: SECRET }),
-		).toThrow("body is not a JSON object");
-
-		const nullBody = "null";
-		const nullSig = `sha256=${createHmac("sha256", SECRET).update(nullBody).digest("hex")}`;
-		expect(() =>
-			parseQnsiWebhook({ body: nullBody, signatureHeader: nullSig, secret: SECRET }),
-		).toThrow("body is not a JSON object");
-	});
-
-	it("rejects payloads without a string event_type", async () => {
-		const { body, signature } = await signedBody({ event_id: "e", event_type: 42 });
-		expect(() => parseQnsiWebhook({ body, signatureHeader: signature, secret: SECRET })).toThrow(
-			"missing event_type",
-		);
 	});
 });

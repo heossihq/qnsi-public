@@ -6,7 +6,7 @@
 //!  - `login` / `refresh_token` hit `/edge/auth/*` with credentials / refresh
 //!    token in the body and NO auth header (the session does not exist yet);
 //!  - `revoke` / `mfa_*` / `*risk*` are post-login ops on bare `/auth/*` and
-//!    require the session JWT (Bearer) plus the `x-qnsp-tenant-id` header. Call
+//!    require the session JWT (Bearer) plus the `x-qnsi-tenant-id` header. Call
 //!    [`Client::login`] first - this client caches the resulting session and
 //!    uses it automatically.
 //!
@@ -54,19 +54,15 @@ impl Client {
     }
 
     fn require_session(&self) -> Result<Session, Error> {
-        self.session
-            .lock()
-            .unwrap()
-            .clone()
-            .ok_or_else(|| {
-                ApiError {
-                    status_code: 401,
-                    code: Some("NOT_LOGGED_IN".into()),
-                    message: "Not logged in: call auth().login(...) first".into(),
-                    body: None,
-                }
-                .into()
-            })
+        self.session.lock().unwrap().clone().ok_or_else(|| {
+            ApiError {
+                status_code: 401,
+                code: Some("NOT_LOGGED_IN".into()),
+                message: "Not logged in: call auth().login(...) first".into(),
+                body: None,
+            }
+            .into()
+        })
     }
 
     /// Password login. `POST /edge/auth/login` (credentials in the body, no auth
@@ -74,9 +70,8 @@ impl Client {
     /// [`Client::mfa_challenge`], [`Client::evaluate_risk`], … authenticate
     /// automatically. Returns the raw response (accessToken / refreshToken / …).
     pub async fn login(&self, req: LoginRequest) -> Result<Value, Error> {
-        let body = self
-            .request_json(Method::POST, "/edge/auth/login", Some(&req), None, None)
-            .await?;
+        let (url, request) = self.prepare(&Method::POST, "/edge/auth/login", None);
+        let body = self.execute(Method::POST, url, request.json(&req)).await?;
         if let Some(access) = token_string(body.get("accessToken")) {
             *self.session.lock().unwrap() = Some(Session {
                 access_token: access,
@@ -94,14 +89,9 @@ impl Client {
             #[serde(rename = "refreshToken")]
             refresh_token: &'a str,
         }
+        let (url, request) = self.prepare(&Method::POST, "/edge/auth/token/refresh", None);
         let body = self
-            .request_json(
-                Method::POST,
-                "/edge/auth/token/refresh",
-                Some(&Body { refresh_token }),
-                None,
-                None,
-            )
+            .execute(Method::POST, url, request.json(&Body { refresh_token }))
             .await?;
         if let Some(access) = token_string(body.get("accessToken")) {
             let mut guard = self.session.lock().unwrap();
@@ -122,20 +112,20 @@ impl Client {
         struct Body<'a> {
             token: &'a str,
         }
-        self.request_json(
-            Method::POST,
-            "/auth/token/revoke",
-            Some(&Body { token: refresh_token }),
-            Some(&s.access_token),
-            Some(&s.tenant_id),
-        )
-        .await?;
+        let (url, request) = self.prepare(&Method::POST, "/auth/token/revoke", Some(&s));
+        let body = Body {
+            token: refresh_token,
+        };
+        self.execute(Method::POST, url, request.json(&body)).await?;
         Ok(())
     }
 
     // ── MFA (session-authenticated) ──────────────────────────────────
 
-    pub async fn mfa_challenge(&self, body: serde_json::Map<String, Value>) -> Result<Value, Error> {
+    pub async fn mfa_challenge(
+        &self,
+        body: serde_json::Map<String, Value>,
+    ) -> Result<Value, Error> {
         self.session_post("/auth/mfa/challenge", body).await
     }
 
@@ -145,20 +135,17 @@ impl Client {
 
     // ── Risk-based auth (session-authenticated) ──────────────────────
 
-    pub async fn evaluate_risk(&self, body: serde_json::Map<String, Value>) -> Result<Value, Error> {
+    pub async fn evaluate_risk(
+        &self,
+        body: serde_json::Map<String, Value>,
+    ) -> Result<Value, Error> {
         self.session_post("/auth/risk/evaluate", body).await
     }
 
     pub async fn list_risk_policies(&self) -> Result<Value, Error> {
         let s = self.require_session()?;
-        self.request_json::<()>(
-            Method::GET,
-            "/auth/risk/policies",
-            None,
-            Some(&s.access_token),
-            Some(&s.tenant_id),
-        )
-        .await
+        let (url, request) = self.prepare(&Method::GET, "/auth/risk/policies", Some(&s));
+        self.execute(Method::GET, url, request).await
     }
 
     async fn session_post(
@@ -167,45 +154,45 @@ impl Client {
         body: serde_json::Map<String, Value>,
     ) -> Result<Value, Error> {
         let s = self.require_session()?;
-        self.request_json(
-            Method::POST,
-            path,
-            Some(&Value::Object(body)),
-            Some(&s.access_token),
-            Some(&s.tenant_id),
-        )
-        .await
+        let (url, request) = self.prepare(&Method::POST, path, Some(&s));
+        self.execute(Method::POST, url, request.json(&Value::Object(body)))
+            .await
     }
 
-    /// Raw request against the auth surface. `bearer = None` sends no auth header
-    /// (pre-session login/refresh); `bearer = Some(jwt)` sends the session JWT as
-    /// a Bearer token plus the `x-qnsp-tenant-id` header. Mirrors the error
-    /// handling of the shared `ServiceClient`.
-    async fn request_json<B: Serialize>(
+    /// Request builder for the auth surface. `session = None` sends no auth
+    /// header (pre-session login/refresh); `Some(session)` sends the session
+    /// JWT as a Bearer token plus the `x-qnsi-tenant-id` header.
+    fn prepare(
         &self,
-        method: Method,
+        method: &Method,
         path: &str,
-        body: Option<&B>,
-        bearer: Option<&str>,
-        tenant_id: Option<&str>,
-    ) -> Result<Value, Error> {
+        session: Option<&Session>,
+    ) -> (String, reqwest::RequestBuilder) {
         let url = format!("{}{}", self.activation.base_url(), path);
-        let mut rb = self
+        let mut request = self
             .http
             .request(method.clone(), &url)
             .header("accept", "application/json");
-        if let Some(b) = bearer {
-            rb = rb.header("authorization", format!("Bearer {b}"));
+        if let Some(s) = session {
+            request = request
+                .header("authorization", format!("Bearer {}", s.access_token))
+                .header("x-qnsi-tenant-id", &s.tenant_id);
         }
-        if let Some(t) = tenant_id {
-            rb = rb.header("x-qnsp-tenant-id", t);
-        }
-        if let Some(b) = body {
-            rb = rb.json(b);
-        }
-        let resp = rb.send().await.map_err(|e| NetworkError {
+        (url, request)
+    }
+
+    /// Send a prepared request. Mirrors the error handling of the shared
+    /// `ServiceClient`. A body that cannot be serialized surfaces here as a
+    /// send failure (reqwest defers JSON serialization errors to `send`).
+    async fn execute(
+        &self,
+        method: Method,
+        url: String,
+        request: reqwest::RequestBuilder,
+    ) -> Result<Value, Error> {
+        let resp = request.send().await.map_err(|e| NetworkError {
             op: method.to_string(),
-            url: url.clone(),
+            url,
             cause: e.to_string(),
         })?;
         let status = resp.status();

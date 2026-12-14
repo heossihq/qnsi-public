@@ -18,14 +18,19 @@ let package = Package(
         .library(name: "QNSI", targets: ["QNSI"]),
     ],
     targets: [
+        // Targets mirror sdks/swift/Package.swift exactly, resources included:
+        // SurfaceClient reads its operation catalog through Bundle.module, and the
+        // webhook tests load the shared ML-DSA-65 test vector the same way.
         .target(
             name: "QNSI",
-            path: "sdks/swift/Sources/QNSI"
+            path: "sdks/swift/Sources/QNSI",
+            resources: [.process("Resources")]
         ),
         .testTarget(
             name: "QNSITests",
             dependencies: ["QNSI"],
-            path: "sdks/swift/Tests/QNSITests"
+            path: "sdks/swift/Tests/QNSITests",
+            resources: [.copy("Resources/webhook-test-vector.json")]
         ),
     ]
 )

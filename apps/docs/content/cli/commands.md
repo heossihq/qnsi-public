@@ -2,7 +2,7 @@
 
 title: CLI Commands
 version: 0.0.2
-last_updated: 2026-11-03
+last_updated: 2026-12-14
 description: Complete command reference for the QNSI CLI, covering global options plus auth, KMS, vault, and audit commands with service URLs and output format flags.
 copyright: 2025 HEOSSI. All rights reserved.
 license: Apache-2.0
@@ -21,7 +21,7 @@ source_files:
 
 Complete command reference for the QNSI CLI.
 
-The published unified CLI ships with `@heossihq/qnsi` 0.7.0. Commands below use the
+The published unified CLI ships with `@heossihq/qnsi` 0.9.0. Commands below use the
 production edge gateway unless a service URL is explicitly configured.
 
 ## Global Options
@@ -275,7 +275,7 @@ The scan is parse-only and local. Source contents are not uploaded.
 **Options:**
 
 - `--format <table|json|cbom>` - Output format (default: `table`)
-- `--output <file>` - Write JSON or CBOM output to a file
+- `--output <file>` - Write JSON or CBOM output to a file (requires `--format json` or `--format cbom`)
 - `--exclude <dirs>` - Comma-separated extra directories to skip
 - `--max-findings <number>` - Stop at a finding cap and mark the result truncated
 - `--upload` - Upload normalized findings using a scoped scanner identity
@@ -293,5 +293,7 @@ QNSI_AGENT_SECRET=<agent-secret> \
 qnsi crypto scan ./ --upload --repo-id payments-api --repo-name example/payments-api
 ```
 
-See [Source-Code Cryptography Scanning](../crypto/source-code-scanning) for the
-Cloud Portal, CI, upload, and discovery workflow.
+`--format cbom` emits a CycloneDX 1.7 document; QNSI-specific data is carried in
+`qnsi:`-prefixed `properties` and each finding in `evidence.occurrences`. See
+[Source-Code Cryptography Scanning](../crypto/source-code-scanning#cbom-output-shape) for the
+shape, and for the Cloud Portal, CI, upload, and discovery workflow.

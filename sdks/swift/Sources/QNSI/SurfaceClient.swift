@@ -15,7 +15,12 @@ public struct SurfaceClient: Sendable {
     let transport: Transport
 
     public static func operations() throws -> [QnsiOperation] {
-        guard let url = Bundle.module.url(forResource: "surface-operations", withExtension: "json") else {
+        try operations(catalog: Bundle.module.url(forResource: "surface-operations", withExtension: "json"))
+    }
+
+    /// Decode the operation catalog at `catalog`; a missing resource fails closed.
+    static func operations(catalog: URL?) throws -> [QnsiOperation] {
+        guard let url = catalog else {
             throw QnsiError.api(message: "Missing bundled operation catalog", statusCode: 0, code: "LOCAL_OPERATION_CONTRACT", body: nil)
         }
         return try JSONDecoder().decode([QnsiOperation].self, from: Data(contentsOf: url))
@@ -31,11 +36,7 @@ public struct SurfaceClient: Sendable {
         }
         var path = operation.path
         for (name, value) in pathParameters.sorted(by: { $0.key.count > $1.key.count }) {
-            let encoded = value.utf8.map { byte -> String in
-                if (65...90).contains(byte) || (97...122).contains(byte) || (48...57).contains(byte) || [45, 46, 95, 126].contains(byte) { return String(UnicodeScalar(byte)) }
-                return String(format: "%%%02X", byte)
-            }.joined()
-            path = path.replacingOccurrences(of: ":\(name)", with: encoded)
+            path = path.replacingOccurrences(of: ":\(name)", with: percentEncodeUnreserved(value))
         }
         let (data, response) = try await transport.executeResponse(operation.method, path, body: body, options: options)
         if data.isEmpty { return .object([:]) }

@@ -7,6 +7,8 @@ import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.Json
+import java.io.InputStream
+import java.io.InputStreamReader
 import java.net.URLEncoder
 
 /** Manifest-declared operation; not verified live availability or authorization. */
@@ -24,10 +26,15 @@ public data class QnsiOperation(
 public class SurfaceClient internal constructor(private val transport: Internal) {
     public companion object {
         @JvmStatic
-        public fun operations(): List<QnsiOperation> {
-            val stream = SurfaceClient::class.java.getResourceAsStream("/surface-operations.json")
-                ?: throw QnsiApiException("Missing bundled operation catalog", 0)
-            return stream.bufferedReader(Charsets.UTF_8).use { Json.decodeFromString(it.readText()) }
+        public fun operations(): List<QnsiOperation> =
+            decodeCatalog(SurfaceClient::class.java.getResourceAsStream(CATALOG_RESOURCE))
+
+        internal const val CATALOG_RESOURCE: String = "/surface-operations.json"
+
+        /** Decodes the bundled catalog; a jar packaged without it fails closed instead of listing nothing. */
+        internal fun decodeCatalog(stream: InputStream?): List<QnsiOperation> {
+            if (stream == null) throw QnsiApiException("Missing bundled operation catalog", 0)
+            return InputStreamReader(stream, Charsets.UTF_8).use { Json.decodeFromString(it.readText()) }
         }
     }
 

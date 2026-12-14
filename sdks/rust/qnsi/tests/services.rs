@@ -54,7 +54,9 @@ async fn vault_create_and_get() {
         .await;
     Mock::given(method("GET"))
         .and(path("/proxy/vault/v1/secrets/sec-1"))
-        .respond_with(ResponseTemplate::new(200).set_body_json(json!({"id": "sec-1", "version": 1})))
+        .respond_with(
+            ResponseTemplate::new(200).set_body_json(json!({"id": "sec-1", "version": 1})),
+        )
         .mount(&srv)
         .await;
 
@@ -99,7 +101,10 @@ async fn kms_create_sign_verify() {
     Mock::given(method("POST"))
         .and(path("/proxy/kms/v1/keys/key-1/sign"))
         .and(body_partial_json(json!({ "data": B64.encode(b"hello") })))
-        .respond_with(ResponseTemplate::new(200).set_body_json(json!({"signature": B64.encode(b"signature")})))
+        .respond_with(
+            ResponseTemplate::new(200)
+                .set_body_json(json!({"signature": B64.encode(b"signature")})),
+        )
         .mount(&srv)
         .await;
     // Guard: verify sends `data` + `signature`.
@@ -117,7 +122,12 @@ async fn kms_create_sign_verify() {
     let key = c
         .kms()
         .create_key(
-            kms::CreateKeyRequest { algorithm: "ml-dsa-65".into(), exportable: Some(false), custody_enforcement: Some("service".into()), ..Default::default() },
+            kms::CreateKeyRequest {
+                algorithm: "ml-dsa-65".into(),
+                exportable: Some(false),
+                custody_enforcement: Some("service".into()),
+                ..Default::default()
+            },
             None,
         )
         .await

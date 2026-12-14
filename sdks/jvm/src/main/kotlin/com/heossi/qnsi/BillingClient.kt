@@ -2,6 +2,8 @@ package com.heossi.qnsi
 
 import com.heossi.qnsi.internal.Internal
 import com.heossi.qnsi.internal.RequestOptions
+import com.heossi.qnsi.internal.batchBody
+import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
 
@@ -15,9 +17,6 @@ public data class IngestMeterRequest @JvmOverloads constructor(
     public val occurredAt: String? = null,
     public val metadata: JsonObject? = null,
 )
-
-@Serializable
-private data class MetersBatch(val meters: List<IngestMeterRequest>)
 
 /** Entitlements, usage meters, invoices, credit balance. Wraps billing-service `/billing/v1`. */
 public class BillingClient internal constructor(private val transport: Internal) {
@@ -36,7 +35,7 @@ public class BillingClient internal constructor(private val transport: Internal)
     public fun ingestMeters(meters: List<IngestMeterRequest>, idempotencyKey: String? = null): JsonObject =
         transport.requestJson(
             "POST", "$PREFIX/meters/batch",
-            transport.json.encodeToString(MetersBatch.serializer(), MetersBatch(meters)),
+            batchBody("meters", transport.json.encodeToJsonElement(ListSerializer(IngestMeterRequest.serializer()), meters)),
             RequestOptions(idempotencyKey = idempotencyKey),
         )
 

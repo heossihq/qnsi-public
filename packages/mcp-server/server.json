@@ -1,26 +1,54 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.heossihq/qnsi",
-  "title": "QNSI",
-  "description": "Quantum-native security infrastructure: PQC keys, secrets, discovery, audit. 17 hosted MCP tools.",
-  "version": "0.2.0",
-  "repository": {
-    "url": "https://github.com/heossihq/qnsi-public",
-    "source": "github"
-  },
-  "websiteUrl": "https://qnsi.heossi.com",
-  "remotes": [
-    {
-      "type": "streamable-http",
-      "url": "https://cloud.qnsi.heossi.com/api/mcp",
-      "headers": [
-        {
-          "name": "Authorization",
-          "description": "Bearer QNSI API key (create one at https://cloud.qnsi.heossi.com/api-keys; a free tier is available).",
-          "isRequired": true,
-          "isSecret": true
-        }
-      ]
-    }
-  ]
+	"$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+	"name": "io.github.heossihq/qnsi",
+	"title": "QNSI",
+	"description": "Post-quantum KMS keys, vault secrets, crypto inventory and audit for agents. Hosted or local stdio.",
+	"version": "0.6.1",
+	"repository": {
+		"url": "https://github.com/heossihq/qnsi-public",
+		"source": "github",
+		"subfolder": "packages/mcp-server"
+	},
+	"websiteUrl": "https://docs.qnsi.heossi.com/sdk/mcp-server",
+	"packages": [
+		{
+			"registryType": "npm",
+			"registryBaseUrl": "https://registry.npmjs.org",
+			"identifier": "@heossihq/qnsi-mcp",
+			"version": "0.6.1",
+			"transport": {
+				"type": "stdio"
+			},
+			"environmentVariables": [
+				{
+					"name": "QNSI_API_KEY",
+					"description": "QNSI API key. Create a key at https://cloud.qnsi.heossi.com/api-keys.",
+					"isRequired": true,
+					"isSecret": true
+				}
+			]
+		}
+	],
+	"remotes": [
+		{
+			"type": "streamable-http",
+			"url": "https://cloud.qnsi.heossi.com/api/mcp",
+			"headers": [
+				{
+					"name": "Authorization",
+					"description": "QNSI API key sent as a bearer token. Create a key at https://cloud.qnsi.heossi.com/api-keys.",
+					"isRequired": true,
+					"isSecret": true,
+					"value": "Bearer {qnsi_api_key}",
+					"variables": {
+						"qnsi_api_key": {
+							"description": "QNSI API key",
+							"isRequired": true,
+							"isSecret": true
+						}
+					}
+				}
+			]
+		}
+	]
 }

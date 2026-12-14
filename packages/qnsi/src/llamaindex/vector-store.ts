@@ -25,7 +25,7 @@ import { deriveDocumentSseTokens, deriveQuerySseTokens } from "./sse.js";
 bridgeQnsiEnv();
 
 const SDK_VERSION = "0.3.0";
-const SDK_ID = "llamaindex-qnsp";
+const SDK_ID = "llamaindex-qnsi";
 const DEFAULT_BASE_URL = "https://api.qnsi.heossi.com";
 
 async function resolveActivationTenantId(apiKey: string, baseUrl: string): Promise<string> {
@@ -225,7 +225,7 @@ class SearchTransport {
 		};
 		// Every public entry point resolves the tenant before any transport fetch,
 		// so the header value is always present here.
-		headers["x-qnsp-tenant-id"] = this.#tenantId as string;
+		headers["x-qnsi-tenant-id"] = this.#tenantId as string;
 		const response = await fetch(url, { ...init, headers });
 		if (response.status === 429) {
 			if (attempt < this.#maxRetries) {
@@ -373,7 +373,7 @@ export class QnsiVectorStore {
 
 	constructor(config: QnsiVectorStoreConfig) {
 		this.#resolvedTenantId = config.tenantId ?? null;
-		this.#sourceService = config.sourceService ?? "llamaindex-qnsp";
+		this.#sourceService = config.sourceService ?? "llamaindex-qnsi";
 		this.#apiKey = config.apiKey;
 		this.#baseUrl = config.baseUrl ?? DEFAULT_BASE_URL;
 		this.#transport = new SearchTransport({

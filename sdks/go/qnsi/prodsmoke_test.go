@@ -1,4 +1,4 @@
-package qnsp
+package qnsi
 
 import (
 	"bytes"

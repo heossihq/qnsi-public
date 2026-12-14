@@ -105,15 +105,17 @@ All sub-clients share the same `apiKey`, telemetry, and retry configuration.
 
 ## Webhook signature verification
 
-```typescript
-import { verifyWebhookSignature } from "@heossihq/qnsi";
+QNSI signs webhook deliveries with ML-DSA-65; the SDK ships the published signing key. Pass the
+raw body and the request headers:
 
-const isValid = verifyWebhookSignature({
-	payload: rawBody,
-	signature: req.headers["x-qnsp-signature"]!,
-	secret: process.env.QNSI_WEBHOOK_SECRET!,
-});
+```typescript
+import { parseQnsiWebhook } from "@heossihq/qnsi";
+
+const event = parseQnsiWebhook({ body: rawBody, headers: req.headers });
 ```
+
+It throws `QnsiWebhookError` unless the signature verifies and the timestamp is within 5 minutes.
+See [Webhooks](/integrations/webhooks) for the delivery format and events.
 
 ## Migration from per-service SDKs
 

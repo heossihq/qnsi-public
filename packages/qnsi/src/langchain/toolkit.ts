@@ -109,7 +109,7 @@ export class QnsiToolkit {
 	async activate(): Promise<void> {
 		const activation = await activateSdk({
 			apiKey: this.#apiKey,
-			sdkId: "langchain-qnsp",
+			sdkId: "langchain-qnsi",
 			sdkVersion: SDK_VERSION,
 			platformUrl: this.#baseUrl,
 		});

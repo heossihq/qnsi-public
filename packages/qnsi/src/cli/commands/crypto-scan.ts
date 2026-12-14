@@ -2,13 +2,13 @@
  * `qnsi crypto scan` - source-code cryptography scanning.
  *
  * Runs the @heossihq/qnsi/code-scan engine locally (parse-only, zero network in
- * scan mode) and prints findings as a table, JSON, or a CBOM aggregate.
+ * scan mode) and prints findings as a table, JSON, or a CycloneDX 1.7 CBOM.
  * With --upload, submits a findings-only report (never source code) to
  * POST /proxy/crypto/v1/code-scan-reports using the same HMAC agent protocol
  * as the legacy host agent. Design: docs/design/code-crypto-scanner.md.
  */
 
-import { createHash, createHmac, randomBytes } from "node:crypto";
+import { createHash, createHmac, randomBytes, randomUUID } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import { basename, resolve } from "node:path";
 
@@ -72,60 +72,159 @@ function toWireFinding(finding: CodeCryptoFinding): Record<string, unknown> {
 	};
 }
 
+/** Prefix for QNSI extension properties, matching the crypto-inventory-service export. */
+const PROP = "qnsi";
+
 /**
- * Minimal local CBOM aggregate built from scan findings.
+ * Version of the QNSI data carried in the CBOM's `qnsi:` properties. Version 2
+ * placed `format`, `schemaVersion`, `summary`, `postureClass` and `occurrences`
+ * as invented top-level and component keys, which the CycloneDX 1.7 schema
+ * rejects (`additionalProperties: false`). Version 3 carries the same facts in
+ * spec-defined places: `properties` name/value pairs and `evidence.occurrences`.
+ */
+const CBOM_SCHEMA_VERSION = 3;
+
+interface CycloneDxProperty {
+	readonly name: string;
+	readonly value: string;
+}
+
+interface CycloneDxOccurrence {
+	readonly location: string;
+	readonly line: number;
+	readonly additionalContext: string;
+}
+
+interface CycloneDxCryptoComponent {
+	readonly "bom-ref": string;
+	readonly type: "cryptographic-asset";
+	readonly name: string;
+	readonly cryptoProperties: { readonly assetType: "algorithm" };
+	readonly evidence: { readonly occurrences: CycloneDxOccurrence[] };
+	readonly properties: readonly CycloneDxProperty[];
+}
+
+/** Spec-shaped bom-ref for an algorithm component (unique per algorithm id). */
+function algorithmBomRef(algorithm: string): string {
+	const slug = algorithm
+		.toLowerCase()
+		.replace(/[^a-z0-9.-]+/gu, "-")
+		.replace(/-+/gu, "-");
+	return `crypto/algorithm/${slug}`;
+}
+
+/**
+ * Local CBOM built from scan findings: a CycloneDX 1.7 document that validates
+ * against the published bom-1.7.schema.json (see crypto-scan.cyclonedx.test.ts).
  *
- * Mirrors the crypto-inventory-service aggregate shape: `format:
- * "qnsi-cbom-aggregate"` with `schemaVersion: 2`, and deprecated
- * CycloneDX-shaped keys carrying the truthful values (CycloneDX 1.7, component
- * type `cryptographic-asset`).
+ * One `cryptographic-asset` component per canonical algorithm id. Every finding
+ * becomes a standard `evidence.occurrences` entry (repo-relative path and
+ * 1-indexed line; never source text). QNSI facts with no CycloneDX field (the
+ * format marker, schema version, scan summary, posture class and occurrence
+ * count) are `qnsi:`-prefixed `properties`, the same convention the
+ * crypto-inventory-service CycloneDX export uses.
  */
 function buildLocalCbom(summary: ScanSummary, scannedPath: string): Record<string, unknown> {
-	const byAlgorithm = new Map<string, { count: number; classification: string }>();
-	for (const finding of summary.findings) {
-		const entry = byAlgorithm.get(finding.algorithm);
-		if (entry) {
-			entry.count += 1;
-		} else {
-			byAlgorithm.set(finding.algorithm, {
-				count: 1,
-				classification: finding.classification,
-			});
+	const byAlgorithm = new Map<
+		string,
+		{
+			readonly component: Omit<CycloneDxCryptoComponent, "properties">;
+			readonly postureClass: string;
 		}
+	>();
+	for (const finding of summary.findings) {
+		let entry = byAlgorithm.get(finding.algorithm);
+		if (!entry) {
+			entry = {
+				component: {
+					"bom-ref": algorithmBomRef(finding.algorithm),
+					type: "cryptographic-asset",
+					name: finding.algorithm,
+					cryptoProperties: { assetType: "algorithm" },
+					evidence: { occurrences: [] },
+				},
+				postureClass: finding.classification,
+			};
+			byAlgorithm.set(finding.algorithm, entry);
+		}
+		entry.component.evidence.occurrences.push({
+			location: finding.path,
+			line: finding.line,
+			additionalContext: `${finding.library} (rule ${finding.ruleId})`,
+		});
 	}
 
+	const components: CycloneDxCryptoComponent[] = Array.from(byAlgorithm.values()).map(
+		({ component, postureClass }) => ({
+			...component,
+			properties: [
+				{ name: `${PROP}:postureClass`, value: postureClass },
+				{ name: `${PROP}:occurrences`, value: String(component.evidence.occurrences.length) },
+			],
+		}),
+	);
+
+	const count = (classification: string): string =>
+		String(summary.findings.filter((f) => f.classification === classification).length);
+
 	return {
-		format: "qnsi-cbom-aggregate",
-		schemaVersion: 2,
 		bomFormat: "CycloneDX",
 		specVersion: "1.7",
+		serialNumber: `urn:uuid:${randomUUID()}`,
+		version: 1,
 		metadata: {
 			timestamp: new Date().toISOString(),
-			tools: [{ name: "qnsi crypto scan", version: cliPackage.version }],
+			tools: {
+				components: [
+					{
+						type: "application",
+						group: "@heossihq",
+						name: "qnsi",
+						version: cliPackage.version,
+						description: "qnsi crypto scan",
+					},
+				],
+			},
 			component: { type: "application", name: scannedPath },
+			properties: [
+				{ name: `${PROP}:format`, value: "qnsi-cbom-aggregate" },
+				{ name: `${PROP}:schemaVersion`, value: String(CBOM_SCHEMA_VERSION) },
+				{ name: `${PROP}:ruleSetVersion`, value: RULE_SET_VERSION },
+				{ name: `${PROP}:summary:filesScanned`, value: String(summary.filesScanned) },
+				{ name: `${PROP}:summary:filesSkipped`, value: String(summary.filesSkipped) },
+				{ name: `${PROP}:summary:totalFindings`, value: String(summary.findings.length) },
+				{ name: `${PROP}:summary:classical`, value: count("classical") },
+				{ name: `${PROP}:summary:pqc`, value: count("pqc") },
+				{ name: `${PROP}:summary:hybrid`, value: count("hybrid") },
+				{ name: `${PROP}:summary:truncated`, value: String(summary.truncated) },
+			],
 		},
-		components: Array.from(byAlgorithm.entries()).map(([algorithm, info]) => ({
-			type: "cryptographic-asset",
-			name: algorithm,
-			postureClass: info.classification,
-			occurrences: info.count,
-			cryptoProperties: { assetType: "algorithm" },
-		})),
-		summary: {
-			filesScanned: summary.filesScanned,
-			filesSkipped: summary.filesSkipped,
-			totalFindings: summary.findings.length,
-			classical: summary.findings.filter((f) => f.classification === "classical").length,
-			pqc: summary.findings.filter((f) => f.classification === "pqc").length,
-			hybrid: summary.findings.filter((f) => f.classification === "hybrid").length,
-			truncated: summary.truncated,
-		},
+		components,
 	};
+}
+
+/** Values of the program-level `--output <format>` option (see cli/program.ts). */
+const GLOBAL_OUTPUT_FORMATS = new Set(["json", "table", "yaml"]);
+
+/**
+ * Resolve `crypto scan --output <file>`.
+ *
+ * The program declares a global `--output <format>`, and commander recognises
+ * program options anywhere on the command line unless positional options are
+ * enabled. So in `qnsi crypto scan . --output out.json` the value lands on the
+ * PROGRAM option, and this subcommand's own `--output` stays undefined. Enabling
+ * positional options would break the documented `qnsi kms keys list --output
+ * json` form for every other command, so instead this command reads the value
+ * wherever commander put it, counting only a value the user typed (source
+ * "cli"), never the global "table" default.
+ */
+function resolveOutputFile(command: Command): string | undefined {
+	if (command.getOptionValueSourceWithGlobals("output") !== "cli") return undefined;
+	return (command.optsWithGlobals() as { output?: string }).output;
 }
 
 interface CryptoScanOptions {
 	readonly format?: "table" | "json" | "cbom";
-	readonly output?: string;
 	readonly exclude?: string;
 	readonly maxFindings?: string;
 	readonly upload?: boolean;
@@ -194,7 +293,7 @@ async function uploadReport(
 		method: "POST",
 		headers: {
 			"content-type": "application/json",
-			"x-qnsp-tenant": tenantId,
+			"x-qnsi-tenant": tenantId,
 			...signReport(agentId, agentSecret, rawBody),
 		},
 		body: rawBody,
@@ -235,8 +334,27 @@ export function registerCryptoScanCommands(program: Command, config: CliConfig):
 		.option("--commit <sha>", "Git commit SHA being scanned (upload metadata)")
 		.option("--agent-id <id>", "Scanner agent id (or QNSI_AGENT_ID)")
 		.option("--agent-secret <secret>", "Scanner agent secret (or QNSI_AGENT_SECRET)")
-		.action(async (directory: string | undefined, options: CryptoScanOptions) => {
+		.action(async (directory: string | undefined, options: CryptoScanOptions, command: Command) => {
 			const scannedPath = resolve(directory ?? ".");
+			// commander supplies the "table" default, so no fallback arm is reachable.
+			const format = options.format;
+			const outputFile = resolveOutputFile(command);
+
+			if (
+				outputFile !== undefined &&
+				(outputFile.trim() === "" || GLOBAL_OUTPUT_FORMATS.has(outputFile))
+			) {
+				printError(
+					`--output takes a file path for crypto scan, not "${outputFile}". Choose the format with --format json or --format cbom, and pass a file path to --output.`,
+				);
+				process.exit(EXIT_CODES.INVALID_ARGUMENTS);
+				return;
+			}
+			if (outputFile !== undefined && format !== "json" && format !== "cbom") {
+				printError("--output <file> requires --format json or --format cbom");
+				process.exit(EXIT_CODES.INVALID_ARGUMENTS);
+				return;
+			}
 
 			let summary: ScanSummary;
 			try {
@@ -259,13 +377,11 @@ export function registerCryptoScanCommands(program: Command, config: CliConfig):
 				);
 			}
 
-			// commander supplies the "table" default, so no fallback arm is reachable.
-			const format = options.format;
 			if (format === "cbom") {
 				const cbom = buildLocalCbom(summary, scannedPath);
-				if (options.output) {
-					await writeFile(options.output, `${JSON.stringify(cbom, null, "\t")}\n`, "utf8");
-					printSuccess(`CBOM written to ${options.output}`);
+				if (outputFile) {
+					await writeFile(outputFile, `${JSON.stringify(cbom, null, "\t")}\n`, "utf8");
+					printSuccess(`CBOM written to ${outputFile}`);
 				} else {
 					printJson(cbom);
 				}
@@ -277,9 +393,9 @@ export function registerCryptoScanCommands(program: Command, config: CliConfig):
 					truncated: summary.truncated,
 					findings: summary.findings,
 				};
-				if (options.output) {
-					await writeFile(options.output, `${JSON.stringify(payload, null, "\t")}\n`, "utf8");
-					printSuccess(`Findings written to ${options.output}`);
+				if (outputFile) {
+					await writeFile(outputFile, `${JSON.stringify(payload, null, "\t")}\n`, "utf8");
+					printSuccess(`Findings written to ${outputFile}`);
 				} else {
 					printJson(payload);
 				}

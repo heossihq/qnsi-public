@@ -1,4 +1,4 @@
-package qnsp
+package qnsi
 
 import (
 	"context"
@@ -39,7 +39,7 @@ func TestActivator_HappyPath(t *testing.T) {
 	}, &hits)
 	defer srv.Close()
 
-	act, err := NewActivator("qnsp_pqc_test", srv.URL, 5*time.Second, srv.Client())
+	act, err := NewActivator("qnsi_pqc_test", srv.URL, 5*time.Second, srv.Client())
 	if err != nil {
 		t.Fatalf("NewActivator: %v", err)
 	}
@@ -74,7 +74,7 @@ func TestActivator_AuthFailure(t *testing.T) {
 		"message": "API key not found",
 	}, nil)
 	defer srv.Close()
-	act, _ := NewActivator("qnsp_pqc_bad", srv.URL, time.Second, srv.Client())
+	act, _ := NewActivator("qnsi_pqc_bad", srv.URL, time.Second, srv.Client())
 	_, err := act.Get(context.Background())
 	var ae *AuthError
 	if !errors.As(err, &ae) {
@@ -88,7 +88,7 @@ func TestActivator_AuthFailure(t *testing.T) {
 func TestActivator_APIError(t *testing.T) {
 	srv := newActivationServer(t, 500, map[string]any{"message": "boom"}, nil)
 	defer srv.Close()
-	act, _ := NewActivator("qnsp_pqc_test", srv.URL, time.Second, srv.Client())
+	act, _ := NewActivator("qnsi_pqc_test", srv.URL, time.Second, srv.Client())
 	_, err := act.Get(context.Background())
 	var apie *APIError
 	if !errors.As(err, &apie) {
@@ -109,7 +109,7 @@ func TestActivator_InvalidateForcesRefetch(t *testing.T) {
 		"expiresAt":       time.Now().Add(time.Hour).UTC().Format(time.RFC3339),
 	}, &hits)
 	defer srv.Close()
-	act, _ := NewActivator("qnsp_pqc_test", srv.URL, time.Second, srv.Client())
+	act, _ := NewActivator("qnsi_pqc_test", srv.URL, time.Second, srv.Client())
 	if _, err := act.Get(context.Background()); err != nil {
 		t.Fatalf("Get: %v", err)
 	}
@@ -119,5 +119,11 @@ func TestActivator_InvalidateForcesRefetch(t *testing.T) {
 	}
 	if hits != 2 {
 		t.Fatalf("expected 2 hits after invalidate, got %d", hits)
+	}
+}
+
+func TestPublicSDKIdentity(t *testing.T) {
+	if sdkID != "qnsi-go" || sdkVersion != "0.5.0" {
+		t.Fatalf("sdk identity = %s/%s, want qnsi-go/0.5.0", sdkID, sdkVersion)
 	}
 }

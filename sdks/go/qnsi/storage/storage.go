@@ -1,4 +1,4 @@
-// Package storage is the QNSP Storage client - PQC-encrypted object
+// Package storage is the QNSI Storage client - PQC-encrypted object
 // storage with SSE-X (server-side encryption with extended PQC).
 //
 // Wraps `apps/storage-service` (see /proxy/storage in production).
@@ -50,11 +50,11 @@ func (c *Client) GetObject(ctx context.Context, bucket, key string) ([]byte, map
 	}
 	dataB64, _ := resp["dataB64"].(string)
 	if dataB64 == "" {
-		return nil, resp, fmt.Errorf("qnsp: storage.GetObject: response missing dataB64")
+		return nil, resp, fmt.Errorf("qnsi: storage.GetObject: response missing dataB64")
 	}
 	body, err := base64.StdEncoding.DecodeString(dataB64)
 	if err != nil {
-		return nil, resp, fmt.Errorf("qnsp: storage.GetObject: dataB64 not valid base64: %w", err)
+		return nil, resp, fmt.Errorf("qnsi: storage.GetObject: dataB64 not valid base64: %w", err)
 	}
 	return body, resp, nil
 }

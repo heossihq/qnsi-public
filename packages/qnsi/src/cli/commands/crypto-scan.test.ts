@@ -63,21 +63,35 @@ describe("qnsi crypto scan", () => {
 		await runScan(mockConfig, [dir, "--format", "cbom", "--output", outFile]);
 
 		const cbom = JSON.parse(await readFile(outFile, "utf8")) as {
-			format: string;
-			schemaVersion: number;
 			bomFormat: string;
 			specVersion: string;
-			components: Array<{ type: string; name: string; postureClass: string }>;
-			summary: { classical: number };
+			metadata: { properties: Array<{ name: string; value: string }> };
+			components: Array<{
+				type: string;
+				name: string;
+				properties: Array<{ name: string; value: string }>;
+				evidence: { occurrences: Array<{ location: string; line: number }> };
+			}>;
 		};
-		expect(cbom.format).toBe("qnsi-cbom-aggregate");
-		expect(cbom.schemaVersion).toBe(2);
+		const meta = Object.fromEntries(cbom.metadata.properties.map((p) => [p.name, p.value]));
+		expect(meta["qnsi:format"]).toBe("qnsi-cbom-aggregate");
+		expect(meta["qnsi:schemaVersion"]).toBe("3");
+		expect(meta["qnsi:summary:classical"]).toBe("1");
 		expect(cbom.bomFormat).toBe("CycloneDX");
 		expect(cbom.specVersion).toBe("1.7");
 		expect(cbom.components[0]?.type).toBe("cryptographic-asset");
 		expect(cbom.components[0]?.name).toBe("rsa-2048");
-		expect(cbom.components[0]?.postureClass).toBe("classical");
-		expect(cbom.summary.classical).toBe(1);
+		expect(cbom.components[0]?.properties).toContainEqual({
+			name: "qnsi:postureClass",
+			value: "classical",
+		});
+		expect(cbom.components[0]?.evidence.occurrences).toEqual([
+			{
+				location: "keys.ts",
+				line: 1,
+				additionalContext: "node:crypto (rule js-node-crypto-generate-keypair-rsa)",
+			},
+		]);
 	});
 
 	it("uploads the exact wire contract: signed headers, no classification field", async () => {
@@ -108,7 +122,7 @@ describe("qnsi crypto scan", () => {
 		expect(url).toBe("https://api.example.com/proxy/crypto/v1/code-scan-reports");
 
 		const headers = init.headers as Record<string, string>;
-		expect(headers["x-qnsp-tenant"]).toBe("tenant-42");
+		expect(headers["x-qnsi-tenant"]).toBe("tenant-42");
 		expect(headers["x-agent-id"]).toBe("agent-7");
 		for (const h of [
 			"x-agent-timestamp",

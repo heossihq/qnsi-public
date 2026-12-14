@@ -27,7 +27,26 @@ https://cloud.qnsi.heossi.com/api/mcp
 
 ## Local (stdio) package
 
-The npm package `@heossihq/qnsi-mcp` 0.4.0 does not install: it was published with a monorepo-only `workspace:*` dependency, so `npm install` fails with `Unsupported URL Type "workspace:"`. It is not offered until a fixed release is published and verified. Use the hosted server.
+`@heossihq/qnsi-mcp` 0.6.0 on npm runs the server locally over stdio, for clients that start a process rather than call a URL. It needs Node.js 26.13.1 or later and reads the API key from `QNSI_API_KEY` (`QNSI_PLATFORM_URL` defaults to `https://api.qnsi.heossi.com`).
+
+```bash
+pnpm add --global @heossihq/qnsi-mcp@0.6.0
+```
+
+Register the installed `qnsi-mcp` binary with your client, for example:
+
+```json
+{
+	"mcpServers": {
+		"qnsi": {
+			"command": "qnsi-mcp",
+			"env": { "QNSI_API_KEY": "YOUR_API_KEY" }
+		}
+	}
+}
+```
+
+The local package registers 30 tools: all 17 hosted tools plus encrypted storage (`qnsi_storage_*`), access roles, billing entitlements and invoices, search indexes and vector query, conformance statistics, and manifest operation discovery (`qnsi_list_operations`, `qnsi_call_operation`, `qnsi_api_request`). Version 0.4.0 did not install (it was published with a monorepo-only `workspace:*` dependency); 0.5.0 and later do. A clean install from npm and a real tool call against production are re-checked by `scripts/verify/mcp-npm-install-prod.mjs --registry` in the QNSI repository.
 
 ## Check it yourself
 

@@ -32,16 +32,13 @@ Local PQC primitives (requires ``qnsi[crypto]``)::
     enc = kem.encapsulate(pair.public_key)
     assert kem.decapsulate(enc.ciphertext, pair.secret_key) == enc.shared_secret
 
-Webhook verification::
+Webhook verification (ML-DSA-65, requires ``qnsi[crypto]``)::
 
     from qnsi import parse_qnsi_webhook, QnsiWebhookError
 
-    event = parse_qnsi_webhook(
-        body=raw_body,
-        signature_header=request.headers["x-qnsp-signature"],
-        timestamp_header=request.headers["x-qnsp-timestamp"],
-        secret=os.environ["QNSP_WEBHOOK_SECRET"],
-    )
+    # Verifies X-QNSI-Signature against the embedded QNSI webhook public key,
+    # checks the X-QNSI-Webhook-Timestamp window, then parses the raw body.
+    event = parse_qnsi_webhook(body=raw_body, headers=request.headers)
 
 Free signup at https://cloud.qnsi.heossi.com/auth - no credit card.
 """
@@ -70,9 +67,11 @@ from qnsi.storage import StorageClient
 from qnsi.tenant import TenantClient
 from qnsi.vault import VaultClient
 from qnsi.webhooks import (
+    DEFAULT_WEBHOOK_KEYS,
     QnsiWebhookEvent,
     parse_qnsi_webhook,
     verify_qnsi_webhook_signature,
+    webhook_signing_message,
 )
 
 __version__ = SDK_VERSION
@@ -89,6 +88,7 @@ parse_qnsp_webhook = parse_qnsi_webhook
 verify_qnsp_webhook_signature = verify_qnsi_webhook_signature
 
 __all__ = [
+    "DEFAULT_WEBHOOK_KEYS",
     "AIClient",
     "AccessClient",
     "AuditClient",
@@ -120,4 +120,5 @@ __all__ = [
     "parse_qnsp_webhook",
     "verify_qnsi_webhook_signature",
     "verify_qnsp_webhook_signature",
+    "webhook_signing_message",
 ]

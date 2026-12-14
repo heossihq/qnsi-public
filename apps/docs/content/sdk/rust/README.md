@@ -88,17 +88,17 @@ async fn main() -> Result<(), qnsi::Error> {
 ## Webhook verification
 
 ```rust
-use qnsi::{parse_webhook, MAX_WEBHOOK_SKEW};
+use qnsi::{parse_webhook, WebhookHeaders, WebhookVerifyOptions};
 
-let event = parse_webhook(
-    body,
-    &signature_header,
-    Some(&timestamp_header),
-    &std::env::var("QNSI_WEBHOOK_SECRET")?,
-    MAX_WEBHOOK_SKEW,
-    None,
-)?;
+let headers = WebhookHeaders::from_pairs(
+    request.headers().iter().map(|(k, v)| (k.as_str(), v.to_str().unwrap_or(""))),
+);
+let event = parse_webhook(&body, &headers, &WebhookVerifyOptions::default())?;
 ```
+
+QNSI signs webhook deliveries with ML-DSA-65. `parse_webhook` verifies with the RustCrypto
+`ml-dsa` crate (always compiled, no feature flag) against the embedded QNSI signing key and
+refuses a timestamp outside 5 minutes. See [Webhooks](/integrations/webhooks).
 
 ## Error handling
 

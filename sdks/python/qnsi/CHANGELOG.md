@@ -2,6 +2,36 @@
 
 All notable changes to `qnsp` (Python SDK) will be documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-12-13
+
+**Breaking: webhook verification is now ML-DSA-65.** The HMAC-SHA-256 `sha256=` shared-secret verifier is removed; no QNSI webhook delivery was ever signed that way.
+
+### Changed (breaking)
+
+- `parse_qnsi_webhook(*, body, headers, trusted_keys=None, max_skew_seconds=300.0, now=None)` and `verify_qnsi_webhook_signature(...)` (same arguments, returns the verifying key id) now verify the ML-DSA-65 (FIPS 204, pure mode, empty context) signature QNSI puts on every delivery. They read the `X-QNSI-Webhook-Id`, `X-QNSI-Webhook-Timestamp`, `X-QNSI-Event-Type`, `X-QNSI-Signature-Key-Id` and `X-QNSI-Signature` (`ML-DSA-65=<base64>`) headers from the `headers` mapping. The `signature_header`, `timestamp_header`, `secret` and `max_age_seconds` arguments are gone, as are the `X-QNSP-Signature` / `X-QNSP-Timestamp` headers.
+- The signed message is `"qnsi-webhook-v1" LF <webhook id> LF <timestamp> LF <raw body>`. The timestamp window is symmetric (`max_skew_seconds`, default 300 s); a timestamp without a UTC offset is rejected.
+- The trusted key set defaults to `DEFAULT_WEBHOOK_KEYS`, exactly the production key `qnsi-webhook-2026-12` (SHA3-256 `13a6d9493580040cd8c3b898be47631f9fe185013e9b79c9262655e20aa504e5`). A caller-supplied `trusted_keys` map replaces it; nothing is merged.
+- Verification requires the `qnsi[crypto]` extra (liboqs). Without it, or with a liboqs build that lacks ML-DSA-65, verification raises `QnsiWebhookError` and never passes.
+- `QnsiWebhookEvent` now carries `webhook_id`, `event_id`, `event_type`, `occurred_at`, `tenant_id`, `api_version`, `payload` and `key_id`. The body must be a JSON object with string `event_type` and `event_id`; the legacy `type` / `id` / `timestamp` / `data` fallbacks are removed, and `event_type` must match `X-QNSI-Event-Type` when that header is present.
+- The SDK activation handshake identifies as `sdkId="qnsi-python"` (was `qnsp-python`; billing-service accepts both).
+
+### Added
+
+- `DEFAULT_WEBHOOK_KEYS` and `webhook_signing_message(webhook_id, timestamp, body)`.
+
+### Migration
+
+```diff
+- event = parse_qnsi_webhook(
+-     body=body,
+-     signature_header=request.headers.get("x-qnsp-signature", ""),
+-     timestamp_header=request.headers.get("x-qnsp-timestamp"),
+-     secret=os.environ["QNSI_WEBHOOK_SECRET"],
+- )
++ # pip install 'qnsi[crypto]'
++ event = parse_qnsi_webhook(body=body, headers=request.headers)
+```
+
 ## [0.4.3] - 2026-08-18
 
 **Metadata only. No code changes.**

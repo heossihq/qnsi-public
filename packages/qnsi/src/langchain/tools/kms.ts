@@ -37,7 +37,7 @@ const signDataSchema = z.object({
  * LangChain tool that signs data with a PQC key (ML-DSA / SLH-DSA / FN-DSA).
  */
 export class QnsiSignDataTool extends StructuredTool {
-	override readonly name = "qnsp_sign_data";
+	override readonly name = "qnsi_sign_data";
 	override readonly description =
 		"Sign data with a quantum-safe PQC key (ML-DSA, SLH-DSA, or FN-DSA). Returns a base64-encoded signature. Use this when an agent needs to cryptographically attest to data it produced or decisions it made.";
 	override readonly schema = signDataSchema;
@@ -64,7 +64,7 @@ export class QnsiSignDataTool extends StructuredTool {
 			headers: {
 				"Content-Type": "application/json",
 				Authorization: `Bearer ${this.#config.apiKey}`,
-				"x-qnsp-tenant-id": this.#config.tenantId,
+				"x-qnsi-tenant-id": this.#config.tenantId,
 			},
 			body: JSON.stringify(body),
 			signal: AbortSignal.timeout(this.#config.timeoutMs),
@@ -103,7 +103,7 @@ const verifySignatureSchema = z.object({
  * LangChain tool that verifies a PQC signature against data and a key.
  */
 export class QnsiVerifySignatureTool extends StructuredTool {
-	override readonly name = "qnsp_verify_signature";
+	override readonly name = "qnsi_verify_signature";
 	override readonly description =
 		"Verify a quantum-safe PQC signature. Returns true/false and the algorithm used. Use this when an agent needs to verify the authenticity of data or attestations from other agents or services.";
 	override readonly schema = verifySignatureSchema;
@@ -131,7 +131,7 @@ export class QnsiVerifySignatureTool extends StructuredTool {
 			headers: {
 				"Content-Type": "application/json",
 				Authorization: `Bearer ${this.#config.apiKey}`,
-				"x-qnsp-tenant-id": this.#config.tenantId,
+				"x-qnsi-tenant-id": this.#config.tenantId,
 			},
 			body: JSON.stringify(body),
 			signal: AbortSignal.timeout(this.#config.timeoutMs),

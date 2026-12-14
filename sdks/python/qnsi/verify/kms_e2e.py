@@ -118,14 +118,14 @@ def main() -> int:
             lr = h.post(
                 f"{API}/edge/auth/login",
                 json={"tenantId": tenant_id, "email": email, "password": password},
-                headers={"user-agent": "qnsp-py-e2e/1.0"},
+                headers={"user-agent": "qnsi-py-e2e/1.0"},
             )
             lj = lr.json() if lr.content else {}
             token = lj.get("accessToken")
             if token:
                 dr = h.post(
                     f"{API}/proxy/tenant/v1/tenants/{tenant_id}/schedule-deletion",
-                    headers={"authorization": f"Bearer {token}", "x-qnsp-tenant-id": tenant_id},
+                    headers={"authorization": f"Bearer {token}", "x-qnsi-tenant-id": tenant_id},
                     json={},
                 )
                 print(f"  cleanup: schedule-deletion HTTP {dr.status_code} (test tenant {signup.get('tenantSlug')})")

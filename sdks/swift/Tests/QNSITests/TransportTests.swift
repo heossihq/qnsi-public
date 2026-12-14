@@ -161,11 +161,11 @@ final class TransportTests: XCTestCase {
         XCTAssertEqual(act.method, "POST")
         XCTAssertTrue(act.url.hasSuffix("/billing/v1/sdk/activate"))
         XCTAssertEqual(act.headers["Authorization"], "Bearer test-key")
-        XCTAssertEqual(act.headers["User-Agent"], "qnsi-swift/0.1.0")
+        XCTAssertEqual(act.headers["User-Agent"], "qnsi-swift/0.2.0")
         let body = JSONValue.parse(act.body)
         XCTAssertEqual(body?["sdkId"]?.stringValue, "qnsi-swift")
         XCTAssertEqual(body?["runtime"]?.stringValue, "swift")
-        XCTAssertEqual(body?["sdkVersion"]?.stringValue, "0.1.0")
+        XCTAssertEqual(body?["sdkVersion"]?.stringValue, "0.2.0")
     }
 
     func testActivation401MapsToAuthError() async throws {
@@ -274,7 +274,7 @@ final class TransportTests: XCTestCase {
         XCTAssertNil(recorded[0].headers["Authorization"], "login must send no auth header")
         XCTAssertTrue(recorded[1].url.hasSuffix("/auth/risk/policies"))
         XCTAssertEqual(recorded[1].headers["Authorization"], "Bearer jwt-abc")
-        XCTAssertEqual(recorded[1].headers["x-qnsp-tenant-id"], "t-1")
+        XCTAssertEqual(recorded[1].headers["x-qnsi-tenant-id"], "t-1")
     }
 
     func testSessionRequiredForPostLoginOps() async throws {

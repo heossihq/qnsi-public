@@ -19,7 +19,7 @@ const readSecretSchema = z.object({
  * LangChain tool that reads a PQC-encrypted secret from QNSI Vault.
  */
 export class QnsiReadSecretTool extends StructuredTool {
-	override readonly name = "qnsp_read_secret";
+	override readonly name = "qnsi_read_secret";
 	override readonly description =
 		"Read a PQC-encrypted secret from QNSI Vault. Returns the secret name and encrypted envelope. Use this when an agent needs to retrieve a stored credential, API key, or sensitive value.";
 	override readonly schema = readSecretSchema;
@@ -60,7 +60,7 @@ const writeSecretSchema = z.object({
  * LangChain tool that stores a PQC-encrypted secret in QNSI Vault.
  */
 export class QnsiWriteSecretTool extends StructuredTool {
-	override readonly name = "qnsp_write_secret";
+	override readonly name = "qnsi_write_secret";
 	override readonly description =
 		"Store a PQC-encrypted secret in QNSI Vault. The payload must be base64-encoded. Returns the created secret ID. Use this when an agent needs to persist a credential, token, or sensitive value securely.";
 	override readonly schema = writeSecretSchema;
@@ -101,7 +101,7 @@ const rotateSecretSchema = z.object({
  * LangChain tool that rotates a secret in QNSI Vault with a new value.
  */
 export class QnsiRotateSecretTool extends StructuredTool {
-	override readonly name = "qnsp_rotate_secret";
+	override readonly name = "qnsi_rotate_secret";
 	override readonly description =
 		"Rotate a secret in QNSI Vault with a new PQC-encrypted value. The previous version is retained for rollback. Use this when an agent needs to update a credential after rotation.";
 	override readonly schema = rotateSecretSchema;

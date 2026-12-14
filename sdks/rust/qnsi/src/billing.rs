@@ -19,7 +19,9 @@ pub struct Client {
 
 impl Client {
     pub fn new(activation: Arc<Activation>, http: reqwest::Client) -> Self {
-        Self { sc: ServiceClient::new(activation, http, PATH_PREFIX) }
+        Self {
+            sc: ServiceClient::new(activation, http, PATH_PREFIX),
+        }
     }
 
     pub async fn get_entitlements(&self) -> Result<Value, Error> {
@@ -37,28 +39,64 @@ impl Client {
             .await
     }
 
-    pub async fn ingest_meter(&self, req: IngestMeterRequest, idempotency_key: Option<&str>) -> Result<Value, Error> {
-        self.sc.request(Method::POST, "/meters", Some(&req), None, idempotency_key).await
+    pub async fn ingest_meter(
+        &self,
+        req: IngestMeterRequest,
+        idempotency_key: Option<&str>,
+    ) -> Result<Value, Error> {
+        self.sc
+            .request(Method::POST, "/meters", Some(&req), None, idempotency_key)
+            .await
     }
 
-    pub async fn ingest_meters(&self, meters: Vec<IngestMeterRequest>, idempotency_key: Option<&str>) -> Result<Value, Error> {
+    pub async fn ingest_meters(
+        &self,
+        meters: Vec<IngestMeterRequest>,
+        idempotency_key: Option<&str>,
+    ) -> Result<Value, Error> {
         #[derive(Serialize)]
         struct Body<'a> {
             meters: &'a [IngestMeterRequest],
         }
-        self.sc.request(Method::POST, "/meters/batch", Some(&Body { meters: &meters }), None, idempotency_key).await
+        self.sc
+            .request(
+                Method::POST,
+                "/meters/batch",
+                Some(&Body { meters: &meters }),
+                None,
+                idempotency_key,
+            )
+            .await
     }
 
     pub async fn list_invoices(&self, query: &[(&str, String)]) -> Result<Value, Error> {
-        self.sc.request::<()>(Method::GET, "/invoices", None, Some(query), None).await
+        self.sc
+            .request::<()>(Method::GET, "/invoices", None, Some(query), None)
+            .await
     }
 
     pub async fn get_invoice(&self, invoice_id: &str) -> Result<Value, Error> {
-        self.sc.request::<()>(Method::GET, &format!("/invoices/{}", invoice_id), None, None, None).await
+        self.sc
+            .request::<()>(
+                Method::GET,
+                &format!("/invoices/{}", invoice_id),
+                None,
+                None,
+                None,
+            )
+            .await
     }
 
     pub async fn get_credit_balance(&self, tenant_id: &str) -> Result<Value, Error> {
-        self.sc.request::<()>(Method::GET, &format!("/credits/balance/{}", tenant_id), None, None, None).await
+        self.sc
+            .request::<()>(
+                Method::GET,
+                &format!("/credits/balance/{}", tenant_id),
+                None,
+                None,
+                None,
+            )
+            .await
     }
 }
 

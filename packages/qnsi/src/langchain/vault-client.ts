@@ -130,7 +130,7 @@ export class VaultClient {
 			Authorization: `Bearer ${this.#apiKey}`,
 		};
 		if (this.#tenantId) {
-			headers["x-qnsp-tenant-id"] = this.#tenantId;
+			headers["x-qnsi-tenant-id"] = this.#tenantId;
 		}
 
 		const controller = new AbortController();

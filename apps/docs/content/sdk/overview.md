@@ -1,8 +1,8 @@
 ---
 
 title: SDK Overview
-version: 0.7.0
-last_updated: 2026-11-03
+version: 0.9.0
+last_updated: 2026-12-13
 copyright: © 2025-2026 HEOSSI. All rights reserved.
 license: Apache-2.0
 source_files:
@@ -42,10 +42,10 @@ For migration work, the SDKs are the application cutover surface. Discovery typi
 
 | Language                      | Package                                                                    | Version                | Source                                                                                    | Activation `sdkId` |
 | ----------------------------- | -------------------------------------------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------- | ------------------ |
-| TypeScript / Node.js          | [`@heossihq/qnsi`](https://www.npmjs.com/package/@heossihq/qnsi)           | 0.7.0                  | [`packages/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/packages/qnsi)       | `qnsi`             |
-| Python                        | [`qnsi`](https://pypi.org/project/qnsi/)                                   | 0.4.3                  | [`sdks/python/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/python/qnsi) | `qnsi-python`      |
+| TypeScript / Node.js          | [`@heossihq/qnsi`](https://www.npmjs.com/package/@heossihq/qnsi)           | 0.9.0                  | [`packages/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/packages/qnsi)       | `qnsi`             |
+| Python                        | [`qnsi`](https://pypi.org/project/qnsi/)                                   | 0.5.0                  | [`sdks/python/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/python/qnsi) | `qnsi-python`      |
 | Go                            | `github.com/heossihq/qnsi-public/sdks/go/qnsi`                             | latest module revision | [`sdks/go/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/go/qnsi)         | `qnsi-go`          |
-| Rust                          | [`qnsi`](https://crates.io/crates/qnsi)                                    | 0.3.1                  | [`sdks/rust/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/rust/qnsi)     | `qnsi-rust`        |
+| Rust                          | [`qnsi`](https://crates.io/crates/qnsi)                                    | 0.5.0                  | [`sdks/rust/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/rust/qnsi)     | `qnsi-rust`        |
 | JVM / Android (Kotlin + Java) | [`com.heossi:qnsi`](https://central.sonatype.com/artifact/com.heossi/qnsi) | 0.4.0                  | [`sdks/jvm/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/jvm)                 | `qnsi-jvm`         |
 
 Each package exposes the same 11 service modules - vault, kms, audit, auth, tenant, access, billing, crypto-inventory, storage, search, ai - plus webhook signature verification and (where the language supports it) local PQC primitives via the language's liboqs binding.
@@ -74,9 +74,9 @@ The published npm integration tooling is:
 
 | Package              | Version | Description                                                                   |
 | -------------------- | ------- | ----------------------------------------------------------------------------- |
-| `@heossihq/qnsi`     | 0.7.0   | Unified Node.js SDK and `qnsi` CLI for automation, source scanning, and CI/CD |
+| `@heossihq/qnsi`     | 0.9.0   | Unified Node.js SDK and `qnsi` CLI for automation, source scanning, and CI/CD |
 
-The MCP server for AI assistants is hosted at `https://cloud.qnsi.heossi.com/api/mcp` (bearer API key); see [MCP Server](./mcp-server). The npm package `@heossihq/qnsi-mcp` 0.4.0 does not install and is not offered.
+The MCP server for AI assistants is hosted at `https://cloud.qnsi.heossi.com/api/mcp` (bearer API key); see [MCP Server](./mcp-server). To run it locally over stdio, install the npm package `@heossihq/qnsi-mcp` 0.6.0; see [Local (stdio) package](./mcp-server#local-stdio-package).
 
 The TypeScript package also exports `@heossihq/qnsi/browser`, `@heossihq/qnsi/langchain`, `@heossihq/qnsi/llamaindex`, `@heossihq/qnsi/autogen`, `@heossihq/qnsi/activation`, and `@heossihq/qnsi/code-scan`. Install `@heossihq/qnsi` once, then import the required subpath; these are not separate packages.
 

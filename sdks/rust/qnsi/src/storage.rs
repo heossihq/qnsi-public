@@ -23,16 +23,41 @@ pub struct Client {
 
 impl Client {
     pub fn new(activation: Arc<Activation>, http: reqwest::Client) -> Self {
-        Self { sc: ServiceClient::new(activation, http, PATH_PREFIX) }
+        Self {
+            sc: ServiceClient::new(activation, http, PATH_PREFIX),
+        }
     }
 
-    pub async fn put_object(&self, bucket: &str, key: &str, req: PutObjectRequest, idempotency_key: Option<&str>) -> Result<Value, Error> {
-        self.sc.request(Method::PUT, &format!("/buckets/{}/objects/{}", bucket, key), Some(&req), None, idempotency_key).await
+    pub async fn put_object(
+        &self,
+        bucket: &str,
+        key: &str,
+        req: PutObjectRequest,
+        idempotency_key: Option<&str>,
+    ) -> Result<Value, Error> {
+        self.sc
+            .request(
+                Method::PUT,
+                &format!("/buckets/{}/objects/{}", bucket, key),
+                Some(&req),
+                None,
+                idempotency_key,
+            )
+            .await
     }
 
     /// Returns the decoded object bytes alongside the descriptor JSON.
     pub async fn get_object(&self, bucket: &str, key: &str) -> Result<(Vec<u8>, Value), Error> {
-        let resp = self.sc.request::<()>(Method::GET, &format!("/buckets/{}/objects/{}", bucket, key), None, None, None).await?;
+        let resp = self
+            .sc
+            .request::<()>(
+                Method::GET,
+                &format!("/buckets/{}/objects/{}", bucket, key),
+                None,
+                None,
+                None,
+            )
+            .await?;
         let data_b64 = resp
             .get("dataB64")
             .and_then(|v| v.as_str())
@@ -42,26 +67,50 @@ impl Client {
                 message: "storage.get_object: response missing dataB64".into(),
                 body: Some(resp.clone()),
             })?;
-        let bytes = B64.decode(data_b64).map_err(|_| Error::Api(ApiError {
-            status_code: 200,
-            code: None,
-            message: "storage.get_object: dataB64 not valid base64".into(),
-            body: None,
-        }))?;
+        let bytes = B64.decode(data_b64).map_err(|_| {
+            Error::Api(ApiError {
+                status_code: 200,
+                code: None,
+                message: "storage.get_object: dataB64 not valid base64".into(),
+                body: None,
+            })
+        })?;
         Ok((bytes, resp))
     }
 
     pub async fn delete_object(&self, bucket: &str, key: &str) -> Result<(), Error> {
-        self.sc.request::<()>(Method::DELETE, &format!("/buckets/{}/objects/{}", bucket, key), None, None, None).await?;
+        self.sc
+            .request::<()>(
+                Method::DELETE,
+                &format!("/buckets/{}/objects/{}", bucket, key),
+                None,
+                None,
+                None,
+            )
+            .await?;
         Ok(())
     }
 
-    pub async fn list_objects(&self, bucket: &str, query: &[(&str, String)]) -> Result<Value, Error> {
-        self.sc.request::<()>(Method::GET, &format!("/buckets/{}/objects", bucket), None, Some(query), None).await
+    pub async fn list_objects(
+        &self,
+        bucket: &str,
+        query: &[(&str, String)],
+    ) -> Result<Value, Error> {
+        self.sc
+            .request::<()>(
+                Method::GET,
+                &format!("/buckets/{}/objects", bucket),
+                None,
+                Some(query),
+                None,
+            )
+            .await
     }
 
     pub async fn list_buckets(&self) -> Result<Value, Error> {
-        self.sc.request::<()>(Method::GET, "/buckets", None, None, None).await
+        self.sc
+            .request::<()>(Method::GET, "/buckets", None, None, None)
+            .await
     }
 }
 

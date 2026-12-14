@@ -229,7 +229,7 @@ describe("resolveApiKeyTenant and getAuthHeaders", () => {
 			tenantId: null,
 		});
 		expect(headers["Authorization"]).toMatch(/^Bearer header-key-/);
-		expect(headers["x-qnsp-tenant"]).toBe(TENANT);
+		expect(headers["x-qnsi-tenant"]).toBe(TENANT);
 		expect(headers["x-tenant-id"]).toBe(TENANT);
 	});
 
@@ -241,7 +241,7 @@ describe("resolveApiKeyTenant and getAuthHeaders", () => {
 			tenantId: null,
 		});
 		expect(headers["Authorization"]).toBeDefined();
-		expect(headers["x-qnsp-tenant"]).toBeUndefined();
+		expect(headers["x-qnsi-tenant"]).toBeUndefined();
 	});
 
 	it("getAuthHeaders exits AUTH_ERROR when no service token can be minted", async () => {

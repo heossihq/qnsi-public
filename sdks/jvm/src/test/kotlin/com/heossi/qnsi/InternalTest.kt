@@ -45,7 +45,13 @@ class InternalTest {
         val text = internal().execute("GET", "/kms/v1/keys", null, RequestOptions())
 
         assertEquals("""{"ok":true}""", text)
-        assertEquals("/billing/v1/sdk/activate", server.takeRequest().path)
+        val activation = server.takeRequest()
+        assertEquals("/billing/v1/sdk/activate", activation.path)
+        // The activation handshake identifies the SDK as qnsi-jvm (billing enum value).
+        assertEquals(
+            """{"sdkId":"qnsi-jvm","sdkVersion":"0.5.0","runtime":"jvm"}""",
+            activation.body.readUtf8(),
+        )
         val req = server.takeRequest()
         // The activated tenantId is injected into every GET query (systemic query-tenantId fix).
         assertEquals("/kms/v1/keys?tenantId=11111111-1111-1111-1111-111111111111", req.path)

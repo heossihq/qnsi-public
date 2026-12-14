@@ -89,8 +89,8 @@ export class ApiClient {
 		}
 		const headers: Record<string, string> = {
 			authorization: `Bearer ${this.apiKey}`,
-			"x-qnsp-tenant": this.tenantId,
-			"x-qnsp-tenant-id": this.tenantId,
+			"x-qnsi-tenant": this.tenantId,
+			"x-qnsi-tenant-id": this.tenantId,
 			"x-tenant-id": this.tenantId,
 			"content-type": "application/json",
 			"user-agent": `qnsi-mcp/${PACKAGE_VERSION}`,

@@ -118,3 +118,19 @@ def test_has_feature_reads_limits() -> None:
     assert auth.has_feature("sseEnabled") is True
     assert auth.has_feature("enclavesEnabled") is False
     assert auth.has_feature("nonexistent") is False
+
+
+def test_activation_identifies_as_qnsi_python() -> None:
+    """Billing accepts both ids; 0.5.0+ sends the QNSI identifier, never the legacy one."""
+    import json
+
+    seen: list[dict[str, Any]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(json.loads(request.content))
+        return httpx.Response(200, json=_activation_payload())
+
+    client = httpx.Client(transport=_transport(handler))
+    assert ApiKeyActivation(api_key="qnsp_pqc_test", http_client=client).tenant_id
+    assert seen[0]["sdkId"] == "qnsi-python"
+    assert seen[0]["runtime"] == "python"

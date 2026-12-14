@@ -1,4 +1,4 @@
-package qnsp
+package qnsi
 
 import (
 	"context"
@@ -26,7 +26,7 @@ type ClientOptions struct {
 	HTTPClient *http.Client  // optional; if nil, the SDK constructs one with Timeout
 }
 
-// Client is the top-level QNSP SDK entry point.
+// Client is the top-level QNSI SDK entry point.
 type Client struct {
 	activator *Activator
 	http      *http.Client
@@ -45,7 +45,7 @@ type Client struct {
 	ai              *ai.Client
 }
 
-// NewClient constructs a new QNSP client.
+// NewClient constructs a new QNSI client.
 func NewClient(opts ClientOptions) (*Client, error) {
 	timeout := opts.Timeout
 	if timeout == 0 {

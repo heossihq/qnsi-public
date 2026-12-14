@@ -1,4 +1,4 @@
-// Package ai is the QNSP AI Orchestrator client - model registry, AI
+// Package ai is the QNSI AI Orchestrator client - model registry, AI
 // workload submission with enclave attestation, inference, and bias /
 // prompt-injection monitoring.
 package ai
@@ -13,7 +13,7 @@ import (
 
 const pathPrefix = "/proxy/ai/v1"
 
-// Client is the QNSP AI Orchestrator client.
+// Client is the QNSI AI Orchestrator client.
 type Client struct {
 	base *qnsicore.ServiceClient
 }
@@ -62,12 +62,12 @@ func (c *Client) DeployModel(ctx context.Context, body map[string]any, idempoten
 
 // SubmitWorkloadRequest is the JSON body for POST /ai/v1/workloads.
 type SubmitWorkloadRequest struct {
-	ModelID    string         `json:"modelId"`
-	Type       string         `json:"type"` // "training" | "fine-tune" | "inference-batch"
-	InputRefs  []string       `json:"inputRefs,omitempty"`
-	OutputBucket string       `json:"outputBucket,omitempty"`
-	EnclaveType string        `json:"enclaveType,omitempty"` // e.g. "sgx", "sev", "nitro"
-	Metadata   map[string]any `json:"metadata,omitempty"`
+	ModelID      string         `json:"modelId"`
+	Type         string         `json:"type"` // "training" | "fine-tune" | "inference-batch"
+	InputRefs    []string       `json:"inputRefs,omitempty"`
+	OutputBucket string         `json:"outputBucket,omitempty"`
+	EnclaveType  string         `json:"enclaveType,omitempty"` // e.g. "sgx", "sev", "nitro"
+	Metadata     map[string]any `json:"metadata,omitempty"`
 }
 
 func (c *Client) SubmitWorkload(ctx context.Context, req SubmitWorkloadRequest, idempotencyKey string) (map[string]any, error) {

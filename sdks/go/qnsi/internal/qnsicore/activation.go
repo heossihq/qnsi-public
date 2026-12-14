@@ -26,7 +26,7 @@ const (
 // remains usable on its own (e.g. unit tests).
 var (
 	sdkIdentityMu sync.RWMutex
-	sdkID         = "qnsp-go"
+	sdkID         = "qnsi-go"
 	sdkVersion    = "0.0.0"
 )
 
@@ -58,6 +58,10 @@ func currentSDKIdentity() (string, string) {
 	return sdkID, sdkVersion
 }
 
+// marshalActivationBody encodes the activation handshake body. Tests replace it
+// to prove that an encoding failure stops the handshake before any request.
+var marshalActivationBody = json.Marshal
+
 type ActivationResult struct {
 	TenantID        string
 	Tier            string
@@ -83,7 +87,7 @@ type Activator struct {
 
 func NewActivator(apiKey, baseURL string, timeout time.Duration, httpClient *http.Client) (*Activator, error) {
 	if strings.TrimSpace(apiKey) == "" {
-		return nil, errors.New("qnsp: api key required (sign up at https://cloud.qnsi.heossi.com/auth)")
+		return nil, errors.New("qnsi: api key required (sign up at https://cloud.qnsi.heossi.com/auth)")
 	}
 	if baseURL == "" {
 		baseURL = DefaultBaseURL
@@ -124,19 +128,19 @@ func (a *Activator) Invalidate() {
 
 func (a *Activator) refresh(ctx context.Context) (*ActivationResult, error) {
 	id, version := currentSDKIdentity()
-	body, err := json.Marshal(map[string]any{
+	body, err := marshalActivationBody(map[string]any{
 		"sdkId":      id,
 		"sdkVersion": version,
 		"runtime":    "go",
 	})
 	if err != nil {
-		return nil, fmt.Errorf("qnsp: marshal activation body: %w", err)
+		return nil, fmt.Errorf("qnsi: marshal activation body: %w", err)
 	}
 
 	url := a.baseURL + ActivationPath
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewReader(body))
 	if err != nil {
-		return nil, fmt.Errorf("qnsp: build activation request: %w", err)
+		return nil, fmt.Errorf("qnsi: build activation request: %w", err)
 	}
 	req.Header.Set("user-agent", UserAgent())
 	req.Header.Set("authorization", a.AuthHeader())

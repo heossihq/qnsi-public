@@ -134,7 +134,7 @@ describe("auth utilities", () => {
 			expect(headers).toEqual({
 				Authorization: "Bearer test-token",
 				"Content-Type": "application/json",
-				"x-qnsp-tenant": "test-tenant",
+				"x-qnsi-tenant": "test-tenant",
 				"x-tenant-id": "test-tenant",
 			});
 		});
@@ -153,7 +153,7 @@ describe("auth utilities", () => {
 				Authorization: "Bearer test-token",
 				"Content-Type": "application/json",
 			});
-			expect(headers["x-qnsp-tenant"]).toBeUndefined();
+			expect(headers["x-qnsi-tenant"]).toBeUndefined();
 			expect(headers["x-tenant-id"]).toBeUndefined();
 		});
 	});
@@ -201,7 +201,7 @@ describe("getAuthHeaders: the API-key path (what a customer has)", () => {
 
 		// Before the fix this exited the process with "QNSI_SERVICE_ID must be set".
 		expect(headers["Authorization"]).toBe("Bearer qnsi_pqc_api_test");
-		expect(headers["x-qnsp-tenant"]).toBe("tenant-1");
+		expect(headers["x-qnsi-tenant"]).toBe("tenant-1");
 	});
 
 	it("an explicit tenantId still wins over activation", async () => {

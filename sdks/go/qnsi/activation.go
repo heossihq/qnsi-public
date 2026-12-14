@@ -1,4 +1,4 @@
-package qnsp
+package qnsi
 
 import (
 	"context"
@@ -11,7 +11,7 @@ import (
 // SDK identity reported in the activation handshake.
 const (
 	sdkID      = "qnsi-go"
-	sdkVersion = "0.4.0"
+	sdkVersion = "0.5.0"
 )
 
 func init() {

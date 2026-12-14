@@ -47,13 +47,28 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let rand = &rand[..8];
 
     println!("\nqnsi Rust SDK e2e verification (PRODUCTION) - https://api.qnsi.heossi.com\n");
-    let mut t = Tally { passed: 0, failed: 0 };
+    let mut t = Tally {
+        passed: 0,
+        failed: 0,
+    };
 
     let c = Client::new(ClientOptions::with_api_key(api_key))?;
 
     // 1. auth.login (no auth header; caches the session)
-    match c.auth().login(LoginRequest { email, password, tenant_id: tenant }).await {
-        Ok(b) if b.get("accessToken").and_then(|v| v.as_str()).is_some_and(|s| !s.is_empty()) => {
+    match c
+        .auth()
+        .login(LoginRequest {
+            email,
+            password,
+            tenant_id: tenant,
+        })
+        .await
+    {
+        Ok(b)
+            if b.get("accessToken")
+                .and_then(|v| v.as_str())
+                .is_some_and(|s| !s.is_empty()) =>
+        {
             t.ok("auth.login", "accessToken present; session cached")
         }
         Ok(b) => t.bad("auth.login", &format!("no accessToken: {b}")),
@@ -62,7 +77,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // 2. activation handshake
     match c.ensure_activated().await {
-        Ok(a) => t.ok("ensure_activated", &format!("tier={} tenant={}", a.tier, a.tenant_id)),
+        Ok(a) => t.ok(
+            "ensure_activated",
+            &format!("tier={} tenant={}", a.tier, a.tenant_id),
+        ),
         Err(e) => t.bad("ensure_activated", &e.to_string()),
     }
 
@@ -82,7 +100,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .await
     {
         Ok(s) => {
-            let id = s.get("id").or_else(|| s.get("secretId")).and_then(|v| v.as_str());
+            let id = s
+                .get("id")
+                .or_else(|| s.get("secretId"))
+                .and_then(|v| v.as_str());
             match id {
                 Some(id) => {
                     secret_id = Some(id.to_string());
@@ -95,14 +116,25 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     if let Some(id) = &secret_id {
         match c.vault().get_secret(id).await {
-            Ok(g) => t.ok("vault.get_secret", &format!("name={}", g.get("name").and_then(|v| v.as_str()).unwrap_or("?"))),
+            Ok(g) => t.ok(
+                "vault.get_secret",
+                &format!(
+                    "name={}",
+                    g.get("name").and_then(|v| v.as_str()).unwrap_or("?")
+                ),
+            ),
             Err(e) => t.bad("vault.get_secret", &e.to_string()),
         }
         match c.vault().list_secret_versions(id).await {
             Ok(lv) => {
-                let n = lv.get("versions").and_then(|v| v.as_array()).map(|a| a.len());
+                let n = lv
+                    .get("versions")
+                    .and_then(|v| v.as_array())
+                    .map(|a| a.len());
                 match n {
-                    Some(n) if n >= 1 => t.ok("vault.list_secret_versions", &format!("{n} version(s)")),
+                    Some(n) if n >= 1 => {
+                        t.ok("vault.list_secret_versions", &format!("{n} version(s)"))
+                    }
                     _ => t.bad("vault.list_secret_versions", &format!("{lv}")),
                 }
             }
@@ -129,8 +161,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .await
     {
         Ok(_) => match c.storage().get_object("default", &obj_key).await {
-            Ok((bytes, _)) if bytes == payload.as_bytes() => t.ok("storage.put/get_object", "round-trip bytes match"),
-            Ok((bytes, _)) => t.bad("storage.put/get_object", &format!("byte mismatch: {} bytes", bytes.len())),
+            Ok((bytes, _)) if bytes == payload.as_bytes() => {
+                t.ok("storage.put/get_object", "round-trip bytes match")
+            }
+            Ok((bytes, _)) => t.bad(
+                "storage.put/get_object",
+                &format!("byte mismatch: {} bytes", bytes.len()),
+            ),
             Err(e) => t.bad("storage.get_object", &e.to_string()),
         },
         Err(e) => t.bad("storage.put_object", &e.to_string()),
@@ -140,11 +177,20 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut key_id: Option<String> = None;
     match c
         .kms()
-        .create_key(CreateKeyRequest { algorithm: "dilithium-3".into(), ..Default::default() }, None)
+        .create_key(
+            CreateKeyRequest {
+                algorithm: "dilithium-3".into(),
+                ..Default::default()
+            },
+            None,
+        )
         .await
     {
         Ok(k) => {
-            let id = k.get("keyId").or_else(|| k.get("id")).and_then(|v| v.as_str());
+            let id = k
+                .get("keyId")
+                .or_else(|| k.get("id"))
+                .and_then(|v| v.as_str());
             match id {
                 Some(id) => {
                     key_id = Some(id.to_string());
@@ -170,7 +216,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             Err(e) => t.bad("kms.sign", &e.to_string()),
         }
         match c.kms().get_key(id).await {
-            Ok(g) if g.get("keyId").or_else(|| g.get("id")).and_then(|v| v.as_str()) == Some(id.as_str()) => {
+            Ok(g)
+                if g.get("keyId")
+                    .or_else(|| g.get("id"))
+                    .and_then(|v| v.as_str())
+                    == Some(id.as_str()) =>
+            {
                 t.ok("kms.get_key (query tenantId)", &format!("keyId={id}"))
             }
             Ok(g) => t.bad("kms.get_key", &format!("{g}")),
@@ -178,9 +229,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         match c.kms().list_keys().await {
             Ok(l) => {
-                let arr = l.get("keys").or_else(|| l.get("items")).and_then(|v| v.as_array());
+                let arr = l
+                    .get("keys")
+                    .or_else(|| l.get("items"))
+                    .and_then(|v| v.as_array());
                 match arr {
-                    Some(a) => t.ok("kms.list_keys (query tenantId)", &format!("{} key(s)", a.len())),
+                    Some(a) => t.ok(
+                        "kms.list_keys (query tenantId)",
+                        &format!("{} key(s)", a.len()),
+                    ),
                     None => t.bad("kms.list_keys", &format!("{l}")),
                 }
             }

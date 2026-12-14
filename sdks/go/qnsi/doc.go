@@ -1,10 +1,9 @@
-// Package qnsp is the official Go SDK for the QNSP Quantum-Native Security
-// Platform.
+// Package qnsi is the official Go SDK for QNSI, a product of HEOSSI (Pte.) Ltd.
 //
-// QNSP provides post-quantum cryptography (ML-KEM, ML-DSA, SLH-DSA, Falcon
+// QNSI provides post-quantum cryptography (ML-KEM, ML-DSA, SLH-DSA, Falcon
 // via liboqs), a PQC-encrypted vault, server-side KMS, and an immutable
-// audit trail. This module mirrors the surface of the @heossihq/qnsp-* TypeScript and
-// `qnsp` Python SDK families: same wire contracts, same algorithm names,
+// audit trail. This module mirrors the surface of the @heossihq/qnsi-* TypeScript and
+// `qnsi` Python SDK families: same wire contracts, same algorithm names,
 // same FIPS 203/204/205 posture.
 //
 // # Quick start
@@ -16,7 +15,7 @@
 //	    "github.com/heossihq/qnsi-public/sdks/go/qnsi"
 //	)
 //
-//	c, err := qnsp.NewClient(qnsp.ClientOptions{APIKey: os.Getenv("QNSP_API_KEY")})
+//	c, err := qnsi.NewClient(qnsi.ClientOptions{APIKey: os.Getenv("QNSI_API_KEY")})
 //	if err != nil { return err }
 //	defer c.Close()
 //
@@ -29,8 +28,8 @@
 //
 // # Local PQC primitives
 //
-// The qnsp/crypto subpackage wraps liboqs-go so the algorithm-name surface
-// matches the rest of the QNSP ecosystem (TypeScript, Python, Rust). It
+// The qnsi/crypto subpackage wraps liboqs-go so the algorithm-name surface
+// matches the rest of the QNSI ecosystem (TypeScript, Python, Rust). It
 // requires the liboqs C library at link time.
 //
 //	kem, _ := crypto.NewKem("ML-KEM-768")
@@ -40,5 +39,5 @@
 //	ss, _     := kem.Decapsulate(enc.Ciphertext, sk)
 //	// ss == enc.SharedSecret
 //
-// Sign up for a free QNSP account at https://cloud.qnsi.heossi.com/auth.
-package qnsp
+// Sign up for a free QNSI account at https://cloud.qnsi.heossi.com/auth.
+package qnsi

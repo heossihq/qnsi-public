@@ -2,6 +2,8 @@ package com.heossi.qnsi
 
 import com.heossi.qnsi.internal.Internal
 import com.heossi.qnsi.internal.RequestOptions
+import com.heossi.qnsi.internal.batchBody
+import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
 
@@ -14,9 +16,6 @@ public data class LogEventRequest @JvmOverloads constructor(
     public val payload: JsonObject,
     public val tags: List<String>? = null,
 )
-
-@Serializable
-private data class EventsBatch(val events: List<LogEventRequest>)
 
 /** Immutable, hash-chained audit log. Wraps audit-service `/audit/v1`. */
 public class AuditClient internal constructor(private val transport: Internal) {
@@ -32,7 +31,7 @@ public class AuditClient internal constructor(private val transport: Internal) {
     public fun ingestEvents(events: List<LogEventRequest>, idempotencyKey: String? = null): JsonObject =
         transport.requestJson(
             "POST", "$PREFIX/events/batch",
-            transport.json.encodeToString(EventsBatch.serializer(), EventsBatch(events)),
+            batchBody("events", transport.json.encodeToJsonElement(ListSerializer(LogEventRequest.serializer()), events)),
             RequestOptions(idempotencyKey = idempotencyKey),
         )
 

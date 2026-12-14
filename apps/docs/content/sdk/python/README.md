@@ -73,15 +73,14 @@ assert kem.decapsulate(enc.ciphertext, sk) == enc.shared_secret
 
 ```python
 from qnsi import parse_qnsi_webhook
-event = parse_qnsi_webhook(
-    body=raw_body,
-    signature_header=request.headers["x-qnsp-signature"],
-    timestamp_header=request.headers["x-qnsp-timestamp"],
-    secret=os.environ["QNSI_WEBHOOK_SECRET"],
-)
+
+event = parse_qnsi_webhook(body=raw_body, headers=request.headers)
 ```
 
-HMAC-SHA-256 verify, 5-minute replay window by default, typed `QnsiWebhookEvent` return.
+QNSI signs webhook deliveries with ML-DSA-65. The SDK ships the published signing key and
+verifies with liboqs, so it needs the `crypto` extra (`pip install 'qnsi[crypto]'`); without it
+verification fails closed. 5-minute replay window by default, typed `QnsiWebhookEvent` return.
+See [Webhooks](/integrations/webhooks).
 
 ## Activation + introspection
 

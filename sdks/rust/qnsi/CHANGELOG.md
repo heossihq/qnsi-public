@@ -1,6 +1,41 @@
 # Changelog
 
-All notable changes to the QNSP Rust SDK (`qnsp` on crates.io) will be documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows [Semantic Versioning](https://semver.org/).
+All notable changes to the QNSI Rust SDK (`qnsi` on crates.io) will be documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows [Semantic Versioning](https://semver.org/).
+
+## [0.5.0] - 2026-12-13
+
+**Breaking release.** Published to crates.io on 2026-12-14. 0.4.0 was never published.
+
+### Changed (breaking)
+
+- Webhook verification is now ML-DSA-65 (FIPS 204, pure mode, empty context), matching what QNSI actually sends. The signed message is `"qnsi-webhook-v1" LF X-QNSI-Webhook-Id LF X-QNSI-Webhook-Timestamp LF <raw body>`, and the signature header is `X-QNSI-Signature: ML-DSA-65=<base64>` with the key named by `X-QNSI-Signature-Key-Id`.
+- `parse_webhook(body, &WebhookHeaders, &WebhookVerifyOptions)` replaces the old HMAC signature. It checks, in order and failing closed: required headers, trusted key id, signature prefix/base64/3309-byte length, RFC 3339 timestamp within `max_skew` (default 5 minutes), ML-DSA-65 signature, then the JSON event shape and the `X-QNSI-Event-Type` header.
+- `WebhookEvent` now carries `webhook_id`, `event_id`, `event_type`, `occurred_at`, `tenant_id`, `api_version`, `payload` and `key_id`.
+- The SDK sends the `x-qnsi-tenant-id` header on session-authenticated auth requests (was `x-qnsp-tenant-id`).
+- Activation reports `sdkId = "qnsi-rust"` (was `"qnsp-rust"`).
+
+### Added
+
+- `WebhookHeaders` (with case-insensitive `from_pairs`), `WebhookVerifyOptions`, `WebhookKeys`, `default_webhook_keys()`, `PRODUCTION_WEBHOOK_KEY_ID`, `WEBHOOK_SIGNATURE_ALGORITHM` and the `WEBHOOK_*_HEADER` name constants.
+- The production webhook public key `qnsi-webhook-2026-12` (SHA3-256 `13a6d9493580040cd8c3b898be47631f9fe185013e9b79c9262655e20aa504e5`) is embedded as the default trusted key set. A caller key map replaces it entirely; the two are never merged.
+- `tests/webhook-test-vector.json`, the shared fixed-seed QNSI SDK test vector, verified with the RustCrypto `ml-dsa` crate.
+
+### Removed
+
+- The HMAC-SHA-256 `sha256=` shared-secret verifier `verify_webhook_signature`. No QNSI delivery was ever signed that way.
+- The `hmac`, `sha2` and `hex` dependencies, which only that verifier used.
+
+### Features and dependencies
+
+- `ml-dsa` 0.1.3 is now a required dependency (no default features), so the always-compiled webhook verifier can never build without ML-DSA. The `crypto` feature enables its `alloc` and `rand_core` features for key generation and signing; webhook verification needs no feature.
+
+## [0.4.0] - 2026-12-11
+
+Not published to crates.io.
+
+### Changed
+
+- `qnsi::crypto` (feature `crypto`) moved from the `oqs` 0.11 wrapper (vendored liboqs 0.13.0) to the pure-Rust RustCrypto `ml-kem`, `ml-dsa` and `slh-dsa` crates. Only FIPS 203, 204 and 205 algorithms are offered; names of pre-standard or retired schemes fail closed with `CryptoError::UnknownAlgorithm`.
 
 ## [0.3.1] - 2026-08-18
 

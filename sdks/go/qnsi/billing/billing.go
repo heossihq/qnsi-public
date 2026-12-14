@@ -1,8 +1,8 @@
-// Package billing is the QNSP Billing client - entitlement queries,
+// Package billing is the QNSI Billing client - entitlement queries,
 // usage meters, invoice listing, and credit balance.
 //
 // Wraps `apps/billing-service` (see /proxy/billing in production). Note
-// that the activation handshake performed by qnsp.Client already gives
+// that the activation handshake performed by qnsi.Client already gives
 // you the tenant tier and limits via Client.Limits(); this module
 // covers the deeper billing surface (meters, invoices, credits).
 package billing

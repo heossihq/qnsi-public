@@ -18,13 +18,13 @@ public class QnsiNetworkException internal constructor(
     method: String,
     url: String,
     cause: Throwable?,
-) : QnsiException("qnsp: network error calling $method $url", cause)
+) : QnsiException("qnsi: network error calling $method $url", cause)
 
 /** API-key / activation failure (missing key, invalid key, suspended account, rate limited). */
 public class QnsiAuthException internal constructor(
     message: String,
     public val code: String? = null,
-) : QnsiException("qnsp: auth error${if (code != null) " ($code)" else ""}: $message")
+) : QnsiException("qnsi: auth error${if (code != null) " ($code)" else ""}: $message")
 
 /** A non-2xx response from the QNSP API. [body] is the raw response payload, if any. */
 public class QnsiApiException internal constructor(
@@ -32,9 +32,9 @@ public class QnsiApiException internal constructor(
     public val statusCode: Int,
     public val code: String? = null,
     public val body: String? = null,
-) : QnsiException("qnsp: api error $statusCode${if (code != null) " $code" else ""}: $message")
+) : QnsiException("qnsi: api error $statusCode${if (code != null) " $code" else ""}: $message")
 
 /** Webhook signature verification or parsing failure. */
 public class QnsiWebhookException internal constructor(
     message: String,
-) : QnsiException("qnsp: webhook error: $message")
+) : QnsiException("qnsi: webhook error: $message")

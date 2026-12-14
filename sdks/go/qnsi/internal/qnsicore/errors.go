@@ -1,18 +1,18 @@
-// Package qnsicore is the internal shared core for the QNSP Go SDK.
+// Package qnsicore is the internal shared core for the QNSI Go SDK.
 // It holds the Activator, error types, and HTTP plumbing that every
-// submodule (vault, kms, audit, etc.) needs. The public `qnsp` package
+// submodule (vault, kms, audit, etc.) needs. The public `qnsi` package
 // re-exports the user-facing types from here.
 //
-// External consumers should import the user-facing aliases from `qnsp`
+// External consumers should import the user-facing aliases from `qnsi`
 // rather than reaching into this package.
 package qnsicore
 
 import "fmt"
 
-// Error is the root type for all QNSP SDK errors.
+// Error is the root type for all QNSI SDK errors.
 type Error interface {
 	error
-	qnspError()
+	qnsiError()
 }
 
 type NetworkError struct {
@@ -22,10 +22,10 @@ type NetworkError struct {
 }
 
 func (e *NetworkError) Error() string {
-	return fmt.Sprintf("qnsp: network error on %s %s: %v", e.Op, e.URL, e.Err)
+	return fmt.Sprintf("qnsi: network error on %s %s: %v", e.Op, e.URL, e.Err)
 }
 func (e *NetworkError) Unwrap() error { return e.Err }
-func (*NetworkError) qnspError()      {}
+func (*NetworkError) qnsiError()      {}
 
 type AuthError struct {
 	Code    string
@@ -34,11 +34,11 @@ type AuthError struct {
 
 func (e *AuthError) Error() string {
 	if e.Code != "" {
-		return fmt.Sprintf("qnsp: auth error (%s): %s", e.Code, e.Message)
+		return fmt.Sprintf("qnsi: auth error (%s): %s", e.Code, e.Message)
 	}
-	return "qnsp: auth error: " + e.Message
+	return "qnsi: auth error: " + e.Message
 }
-func (*AuthError) qnspError() {}
+func (*AuthError) qnsiError() {}
 
 type APIError struct {
 	StatusCode int
@@ -49,15 +49,15 @@ type APIError struct {
 
 func (e *APIError) Error() string {
 	if e.Code != "" {
-		return fmt.Sprintf("qnsp: api error %d %s: %s", e.StatusCode, e.Code, e.Message)
+		return fmt.Sprintf("qnsi: api error %d %s: %s", e.StatusCode, e.Code, e.Message)
 	}
-	return fmt.Sprintf("qnsp: api error %d: %s", e.StatusCode, e.Message)
+	return fmt.Sprintf("qnsi: api error %d: %s", e.StatusCode, e.Message)
 }
-func (*APIError) qnspError() {}
+func (*APIError) qnsiError() {}
 
 type WebhookError struct {
 	Reason string
 }
 
-func (e *WebhookError) Error() string { return "qnsp: webhook error: " + e.Reason }
-func (*WebhookError) qnspError()      {}
+func (e *WebhookError) Error() string { return "qnsi: webhook error: " + e.Reason }
+func (*WebhookError) qnsiError()      {}

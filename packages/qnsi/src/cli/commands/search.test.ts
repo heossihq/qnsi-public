@@ -44,7 +44,7 @@ describe("Search commands", () => {
 			expect(secondCall?.[1]).toEqual(
 				expect.objectContaining({
 					headers: expect.objectContaining({
-						"x-qnsp-tenant": "test-tenant",
+						"x-qnsi-tenant": "test-tenant",
 					}),
 				}),
 			);

@@ -173,7 +173,7 @@ export const kmsHspkSignSchema = z.object({
 	keyId: z.string().describe("The same HSM RSA custody key used to seal"),
 	sealedKey: z
 		.record(z.string(), z.unknown())
-		.describe("The sealedKey object returned by qnsp_kms_hspk_seal"),
+		.describe("The sealedKey object returned by qnsi_kms_hspk_seal"),
 	message: z.string().describe("The message to sign (plaintext; base64-encoded before sending)"),
 	oaepHash: z
 		.enum(["sha1", "sha256"])

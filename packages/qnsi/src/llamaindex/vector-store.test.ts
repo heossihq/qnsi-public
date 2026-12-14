@@ -125,7 +125,7 @@ describe("QnsiVectorStore", () => {
 				documentId: "node-1",
 				body: "PQC overview",
 				metadata: { source: "doc-a" },
-				sourceService: "llamaindex-qnsp",
+				sourceService: "llamaindex-qnsi",
 			});
 		});
 
@@ -310,7 +310,7 @@ describe("transport tails", () => {
 		expect(JSON.parse(String(indexCall[1].body))).toMatchObject({
 			tenantId: ACTIVATION_BODY.tenantId,
 		});
-		expect((indexCall[1].headers as Record<string, string>)["x-qnsp-tenant-id"]).toBe(
+		expect((indexCall[1].headers as Record<string, string>)["x-qnsi-tenant-id"]).toBe(
 			ACTIVATION_BODY.tenantId,
 		);
 

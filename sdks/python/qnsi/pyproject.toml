@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "qnsi"
-version = "0.4.3"
+version = "0.5.0"
 description = "Official Python SDK for the QNSI Quantum-Native Security Infrastructure - post-quantum cryptography (ML-KEM, ML-DSA, SLH-DSA, Falcon via liboqs), PQC-encrypted vault, KMS, and immutable audit trails. Mirrors the @heossihq/qnsi-* TypeScript SDKs."
 readme = "README.md"
 license = { text = "Apache-2.0" }

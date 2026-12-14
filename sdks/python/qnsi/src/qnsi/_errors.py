@@ -53,4 +53,4 @@ class QnsiApiError(QnsiError):
 
 
 class QnsiWebhookError(QnsiError):
-    """A webhook from QNSP failed signature verification or parsing."""
+    """A webhook from QNSI failed signature verification or parsing."""

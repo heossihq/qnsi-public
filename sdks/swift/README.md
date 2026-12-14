@@ -69,11 +69,44 @@ let signature = try QnsiDevicePqc.sign(.mlDsa65, privateSeed: pair.privateSeed,
                                        message: Data("attest".utf8))
 ```
 
-Webhook verification (HMAC-SHA-256 over the raw body, constant-time):
+## Webhook verification (ML-DSA-65)
+
+Every QNSI webhook delivery is signed with ML-DSA-65 (FIPS 204, pure mode, empty
+context) by the platform webhook signing key. You verify with the published
+PUBLIC key, so your receiver holds nothing secret. The signed message binds the
+delivery id and timestamp to the exact body bytes:
+
+```text
+"qnsi-webhook-v1" LF <X-QNSI-Webhook-Id> LF <X-QNSI-Webhook-Timestamp> LF <raw body>
+```
+
+Pass the raw request body bytes, exactly as received, and the request headers
+(names are matched case-insensitively):
 
 ```swift
-let event = try QnsiWebhooks.parse(body: rawBody, signatureHeader: header, secret: secret)
+let event = try QnsiWebhooks.verify(body: rawBody, headers: requestHeaders)
+// event.webhookId (de-duplicate on this), event.eventId, event.eventType,
+// event.occurredAt, event.tenantId, event.apiVersion, event.payload, event.keyId
 ```
+
+Verification checks, in order, failing closed with `QnsiError.webhook(message:)`:
+all of `X-QNSI-Webhook-Id`, `X-QNSI-Webhook-Timestamp`, `X-QNSI-Signature` and
+`X-QNSI-Signature-Key-Id` are present; the key id is trusted; the signature is
+`ML-DSA-65=<base64>` of exactly 3309 bytes; the timestamp is within `maxSkew`
+(default 5 minutes) of `now`; the ML-DSA-65 signature verifies; and only then is
+the body parsed (a JSON object with string `event_type` and `event_id`, matching
+`X-QNSI-Event-Type` when that header is present).
+
+The default trusted key set is exactly one key, `qnsi-webhook-2026-12`
+(`QnsiWebhooks.defaultTrustedKeys`; SHA3-256 of the 1952-byte public key
+`13a6d9493580040cd8c3b898be47631f9fe185013e9b79c9262655e20aa504e5`). Passing
+`trustedKeys:` (key id to raw 1952-byte public key) replaces the default set; it
+is never merged with it.
+
+ML-DSA-65 verification runs in Apple CryptoKit and needs iOS 26+ / macOS 26+.
+Below that floor `verify` throws `QnsiError.webhook` and never reports a delivery
+as verified. The HMAC-SHA-256 `sha256=` shared-secret verifier was removed in
+0.2.0; QNSI never delivered HMAC-signed webhooks.
 
 ## Activation gate
 
@@ -94,14 +127,15 @@ QNSP_CANARY_KEY=... swift test --filter ProdSmokeTests   # REAL prod e2e
 node ../../scripts/verify/mobile-pqc-interop.mjs         # cross-impl interop proof
 ```
 
-The latest full local run executes 39 tests: 37 pass and two production network
-verifiers fail closed without approved canary credentials. No tests are skipped.
-Full-source LLVM measurement covers 18 production Swift files: 767/1271 lines,
-125/216 functions and 362/597 regions. Branch and separate statement coverage
+The latest full local run (2026-12-13, macOS 27.2.1, Swift 6.4.2) executes 56
+tests: 54 pass and two production network verifiers fail closed without approved
+canary credentials. No tests are skipped. Full-source LLVM measurement covers 18
+production Swift files: 835/1327 lines, 132/221 functions and 384/609 regions. Branch and separate statement coverage
 are not measured, so the complete exact-100% gate remains unsatisfied.
 The local checks on macOS ARM64 with Swift 6.4 include
 actual loopback HTTP redirects at activation/service/retry/session boundaries,
-URLProtocol transport fixtures, webhook checks and actual CryptoKit ML-KEM/ML-DSA
+URLProtocol transport fixtures, ML-DSA-65 webhook verification of the shared
+noble-generated test vector in CryptoKit, and actual CryptoKit ML-KEM/ML-DSA
 round trips with size and tamper assertions. This is not the full suite,
 production acceptance, a supported-platform matrix or 100% source coverage.
 The two production network tests fail when `QNSP_CANARY_KEY` is absent; they

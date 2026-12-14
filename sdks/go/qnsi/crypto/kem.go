@@ -22,63 +22,70 @@ type KemKeyPair struct {
 	SecretKey []byte
 }
 
+// Native liboqs entry points used by Kem. Tests replace them to inject native
+// failures and prove that every failure is returned as an error.
+var (
+	initKEM            = (*oqs.KeyEncapsulation).Init
+	generateKEMKeyPair = (*oqs.KeyEncapsulation).GenerateKeyPair
+)
+
 // Kem is a wrapper around liboqs-go's *oqs.KeyEncapsulation that exposes
-// the canonical QNSP API surface (Keygen / Encapsulate / Decapsulate)
+// the canonical QNSI API surface (Keygen / Encapsulate / Decapsulate)
 // regardless of which liboqs candidate name is selected internally.
 // Methods serialize native access with Close. Do not copy a Kem value.
 type Kem struct {
 	mu          sync.Mutex
-	algName     string // canonical QNSP name
+	algName     string // canonical QNSI name
 	internalAlg string // liboqs candidate name actually used
 	encap       oqs.KeyEncapsulation
 	initialized bool
 }
 
-// NewKem constructs a KEM for the given canonical QNSP algorithm name.
+// NewKem constructs a KEM for the given canonical QNSI algorithm name.
 // The caller must Close the returned Kem when finished.
 //
-// Returns an error if the algorithm is unknown to QNSP or if no
+// Returns an error if the algorithm is unknown to QNSI or if no
 // liboqs-enabled candidate matches.
 func NewKem(algorithm string) (*Kem, error) {
 	candidates, ok := kemCandidates[algorithm]
 	if !ok {
-		return nil, fmt.Errorf("qnsp/crypto: unknown KEM algorithm %q (call SupportedKEMs to enumerate)", algorithm)
+		return nil, fmt.Errorf("qnsi/crypto: unknown KEM algorithm %q (call SupportedKEMs to enumerate)", algorithm)
 	}
 	for _, candidate := range candidates {
 		if oqs.IsKEMEnabled(candidate) {
 			k := &Kem{algName: algorithm, internalAlg: candidate}
-			if err := k.encap.Init(candidate, nil); err != nil {
-				return nil, fmt.Errorf("qnsp/crypto: liboqs init failed for %q: %w", candidate, err)
+			if err := initKEM(&k.encap, candidate, nil); err != nil {
+				return nil, fmt.Errorf("qnsi/crypto: liboqs init failed for %q: %w", candidate, err)
 			}
 			k.initialized = true
 			return k, nil
 		}
 	}
-	return nil, fmt.Errorf("qnsp/crypto: KEM %q not enabled in this liboqs build (tried %v)", algorithm, candidates)
+	return nil, fmt.Errorf("qnsi/crypto: KEM %q not enabled in this liboqs build (tried %v)", algorithm, candidates)
 }
 
-// Algorithm returns the canonical QNSP algorithm name passed to NewKem.
+// Algorithm returns the canonical QNSI algorithm name passed to NewKem.
 func (k *Kem) Algorithm() string { return k.algName }
 
 // LibOQSName returns the underlying liboqs candidate name being used.
 func (k *Kem) LibOQSName() string { return k.internalAlg }
 
 // Keygen produces a public/secret key pair. The secret-key bytes are
-// returned for portability with the rest of the QNSP SDK family; if you
+// returned for portability with the rest of the QNSI SDK family; if you
 // only need to use the same Kem instance for one decapsulation, the
 // upstream liboqs binding also retains the secret key internally.
 func (k *Kem) Keygen() (KemKeyPair, error) {
 	k.mu.Lock()
 	defer k.mu.Unlock()
 	if !k.initialized {
-		return KemKeyPair{}, errors.New("qnsp/crypto: Kem not initialized")
+		return KemKeyPair{}, errors.New("qnsi/crypto: Kem not initialized")
 	}
 	if previous := k.encap.ExportSecretKey(); len(previous) > 0 {
 		oqs.MemCleanse(previous)
 	}
-	pk, err := k.encap.GenerateKeyPair()
+	pk, err := generateKEMKeyPair(&k.encap)
 	if err != nil {
-		return KemKeyPair{}, fmt.Errorf("qnsp/crypto: keygen: %w", err)
+		return KemKeyPair{}, fmt.Errorf("qnsi/crypto: keygen: %w", err)
 	}
 	sk := k.encap.ExportSecretKey()
 	skCopy := append([]byte(nil), sk...)
@@ -90,11 +97,11 @@ func (k *Kem) Encapsulate(publicKey []byte) (KemEncapsulation, error) {
 	k.mu.Lock()
 	defer k.mu.Unlock()
 	if !k.initialized {
-		return KemEncapsulation{}, errors.New("qnsp/crypto: Kem not initialized")
+		return KemEncapsulation{}, errors.New("qnsi/crypto: Kem not initialized")
 	}
 	ct, ss, err := k.encap.EncapSecret(publicKey)
 	if err != nil {
-		return KemEncapsulation{}, fmt.Errorf("qnsp/crypto: encapsulate: %w", err)
+		return KemEncapsulation{}, fmt.Errorf("qnsi/crypto: encapsulate: %w", err)
 	}
 	return KemEncapsulation{Ciphertext: ct, SharedSecret: ss}, nil
 }
@@ -110,16 +117,16 @@ func (k *Kem) Decapsulate(ciphertext, secretKey []byte) ([]byte, error) {
 	k.mu.Lock()
 	defer k.mu.Unlock()
 	if !k.initialized {
-		return nil, errors.New("qnsp/crypto: Kem not initialized")
+		return nil, errors.New("qnsi/crypto: Kem not initialized")
 	}
 	var fresh oqs.KeyEncapsulation
-	if err := fresh.Init(k.internalAlg, append([]byte(nil), secretKey...)); err != nil {
-		return nil, fmt.Errorf("qnsp/crypto: rebind kem for decap: %w", err)
+	if err := initKEM(&fresh, k.internalAlg, append([]byte(nil), secretKey...)); err != nil {
+		return nil, fmt.Errorf("qnsi/crypto: rebind kem for decap: %w", err)
 	}
 	defer fresh.Clean()
 	ss, err := fresh.DecapSecret(ciphertext)
 	if err != nil {
-		return nil, fmt.Errorf("qnsp/crypto: decapsulate: %w", err)
+		return nil, fmt.Errorf("qnsi/crypto: decapsulate: %w", err)
 	}
 	return ss, nil
 }

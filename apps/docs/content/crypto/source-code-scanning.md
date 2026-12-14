@@ -2,7 +2,7 @@
 
 title: Source-Code Cryptography Scanning
 description: Find classical, post-quantum, and hybrid cryptography usage without uploading source code.
-last_updated: 2026-11-03
+last_updated: 2026-12-14
 source_files:
 
 - /packages/qnsi/src/code-scan/
@@ -28,7 +28,7 @@ contents or matched source lines.
 Install the published QNSI SDK/CLI:
 
 ```bash
-pnpm add -g @heossihq/qnsi@0.7.0
+pnpm add -g @heossihq/qnsi@0.9.0
 qnsi crypto scan ./ --format table
 ```
 
@@ -45,9 +45,39 @@ qnsi crypto scan ./ --format cbom --output qnsi-code.cbom.json
 qnsi crypto scan ./ --exclude fixtures,generated --max-findings 5000
 ```
 
+`--output <file>` writes the `json` or `cbom` result to that file. It is rejected with the
+default `table` format, and it takes a file path, not a format name: choose the format with
+`--format`.
+
 The scanner skips common dependency, build, VCS, binary, and test-fixture paths by default.
 If the finding cap is reached, the result is explicitly marked `truncated`; do not treat a
 truncated scan as complete evidence.
+
+### CBOM output shape
+
+`--format cbom` emits a CycloneDX 1.7 document (`bomFormat: "CycloneDX"`,
+`specVersion: "1.7"`) that validates against the published CycloneDX 1.7 JSON schema. It
+contains only fields the specification defines:
+
+- one `cryptographic-asset` component per canonical algorithm id (for example `rsa-2048`,
+  `md5`, `ml-dsa-65`, `x25519mlkem768`), with `cryptoProperties.assetType: "algorithm"`;
+- one `evidence.occurrences` entry per finding, with the repository-relative `location`, the
+  1-indexed `line`, and `additionalContext` naming the library and detection rule (never the
+  source line itself);
+- QNSI data that has no CycloneDX field, as `properties` name/value pairs under the `qnsi:`
+  prefix. Each component carries `qnsi:postureClass` (`classical`, `pqc`, or `hybrid`) and
+  `qnsi:occurrences`. `metadata.properties` carries `qnsi:format`
+  (`qnsi-cbom-aggregate`), `qnsi:schemaVersion` (`3`), `qnsi:ruleSetVersion`, and the scan
+  summary as `qnsi:summary:filesScanned`, `qnsi:summary:filesSkipped`,
+  `qnsi:summary:totalFindings`, `qnsi:summary:classical`, `qnsi:summary:pqc`,
+  `qnsi:summary:hybrid`, and `qnsi:summary:truncated`.
+
+Property values are strings, as CycloneDX requires.
+
+`@heossihq/qnsi` 0.9.0 has two defects that later releases fix: it ignores `--output <file>`
+(redirect stdout instead, for example `qnsi crypto scan ./ --format cbom > qnsi-code.cbom.json`),
+and its CBOM places `format`, `schemaVersion`, `summary`, `postureClass`, and `occurrences` as
+top-level and component keys, which fails CycloneDX 1.7 schema validation.
 
 ## What it detects
 

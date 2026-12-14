@@ -14,7 +14,7 @@ import FoundationNetworking
 /// though the deploy "succeeds".
 let sdkId = "qnsi-swift"
 let sdkRuntime = "swift"
-let sdkVersion = "0.1.0"
+let sdkVersion = "0.2.0"
 let activationPath = "/billing/v1/sdk/activate"
 
 /// Tier limits returned by the activation endpoint (camelCase wire fields).
@@ -258,7 +258,7 @@ actor Transport {
     /// Execute a request WITHOUT the SDK activation handshake, using an explicit
     /// authorization scheme. Used by the auth flows: login/refresh send no auth
     /// (credentials in the body); post-login ops send the user's session JWT as
-    /// Bearer plus the `x-qnsp-tenant-id` header.
+    /// Bearer plus the `x-qnsi-tenant-id` header.
     func requestJsonSession(
         _ method: String,
         _ path: String,
@@ -312,7 +312,7 @@ actor Transport {
             request.setValue("Bearer \(bearer)", forHTTPHeaderField: "authorization")
         }
         if let tenantId {
-            request.setValue(tenantId, forHTTPHeaderField: "x-qnsp-tenant-id")
+            request.setValue(tenantId, forHTTPHeaderField: "x-qnsi-tenant-id")
         }
         if let idempotencyKey {
             request.setValue(idempotencyKey, forHTTPHeaderField: "idempotency-key")
@@ -356,11 +356,8 @@ actor Transport {
         var url = base + path
         let params = query.compactMapValues { $0 }.sorted { $0.key < $1.key }
         if !params.isEmpty {
-            let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-._~"))
             let encoded = params.map { key, value in
-                let k = key.addingPercentEncoding(withAllowedCharacters: allowed) ?? key
-                let v = value.addingPercentEncoding(withAllowedCharacters: allowed) ?? value
-                return "\(k)=\(v)"
+                "\(percentEncodeUnreserved(key))=\(percentEncodeUnreserved(value))"
             }.joined(separator: "&")
             url += (path.contains("?") ? "&" : "?") + encoded
         }
@@ -386,6 +383,18 @@ actor Transport {
 
 private func text(_ data: Data) -> String? {
     String(data: data, encoding: .utf8)
+}
+
+/// RFC 3986 percent-encoding: every UTF-8 byte outside the unreserved set
+/// (ALPHA / DIGIT / "-" / "." / "_" / "~") becomes `%XX`. Total over every String, so
+/// query components and path segments never fall back to unencoded text.
+func percentEncodeUnreserved(_ value: String) -> String {
+    value.utf8.map { byte -> String in
+        if (65...90).contains(byte) || (97...122).contains(byte) || (48...57).contains(byte) || [45, 46, 95, 126].contains(byte) {
+            return String(UnicodeScalar(byte))
+        }
+        return String(format: "%%%02X", byte)
+    }.joined()
 }
 
 // MARK: Base64 helpers shared by clients

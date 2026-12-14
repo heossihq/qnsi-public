@@ -2,8 +2,9 @@
 
 Official **JVM / Android** SDK for the Quantum-Native Security Infrastructure (QNSI).
 One artifact serves both server-side JVM (Spring Boot, plain Java/Kotlin) and
-native Android (API 21+), because the only transport dependency - **OkHttp** -
-runs on both. Mirrors the wire contract of the `@heossihq/qnsi` (npm), `qnsi`
+native Android (API 21+), because its runtime dependencies - **OkHttp** (transport),
+kotlinx.serialization, and, from 0.5.0, Bouncy Castle `bcprov-jdk18on` (the
+ML-DSA-65 webhook verifier) - run on both. Mirrors the wire contract of the `@heossihq/qnsi` (npm), `qnsi`
 (PyPI), and Go/Rust SDKs.
 
 > **`com.heossi:qnsi:0.3.0`.** The ten service sub-clients route via `/proxy/<svc>/v1`
@@ -12,11 +13,11 @@ runs on both. Mirrors the wire contract of the `@heossihq/qnsi` (npm), `qnsi`
 > billing, cryptoInventory, storage, search, ai. The `auth` client covers password login,
 > session refresh/revoke, MFA, and risk-based auth; WebAuthn passkeys and SAML/OIDC
 > federation are intentionally not exposed (no per-call backend surface).
-> (Supersedes the retired `io.cuilabs:qnsp` line published under the former CUI Labs brand.)
+> (Supersedes the retired `io.cuilabs:qnsp` line published under the former brand.)
 
 ## Manifest operation access (unreleased source)
 
-`SurfaceClient.operations()` returns the bundled catalog of 880 manifest
+`SurfaceClient.operations()` returns the bundled catalog of 947 manifest
 declarations across 15 services. `qnsi.surface.callOperation(operationId,
 pathParameters, body, options)` uses shared activation, tenant binding and retry.
 It returns `JsonElement`, preserving object, array and scalar JSON responses;
@@ -25,15 +26,16 @@ and idempotency data. Invalid path parameters fail before HTTP.
 
 Existing service methods are preserved. Catalog presence is not live
 availability, payload-schema parity or an authentication grant. Publication,
-full-source coverage, Android acceptance and production acceptance of these
-additions are **NOT VERIFIED**.
+Android on-device acceptance and production acceptance of these additions are
+**NOT VERIFIED**; their local wire contract is covered by the exact-100% gate
+below.
 
 ## Install
 
 Gradle (Kotlin DSL):
 ```kotlin
 dependencies {
-    implementation("com.heossi:qnsi:0.3.0")
+    implementation("com.heossi:qnsi:0.4.0")
 }
 ```
 
@@ -42,7 +44,7 @@ Maven:
 <dependency>
   <groupId>com.heossi</groupId>
   <artifactId>qnsi</artifactId>
-  <version>0.3.0</version>
+  <version>0.4.0</version>
 </dependency>
 ```
 
@@ -86,11 +88,39 @@ reference `@heossihq/qnsi` SDK's untyped responses); KMS `sign`/`wrap`/`unwrap`
 return `ByteArray`, `verify` returns `Boolean`. Mutating calls accept an
 optional `idempotencyKey`; list calls accept a `query` map.
 
-Webhook verification is available now:
+## Webhook verification (0.5.0, unreleased source)
+
+QNSI signs every webhook delivery with **ML-DSA-65** (FIPS 204, pure mode, empty
+context) using the platform webhook signing key. A receiver verifies with the
+published **public** key, so it holds no secret. The SDK embeds exactly one trusted
+key by default: `qnsi-webhook-2026-12` (SHA3-256 fingerprint
+`13a6d9493580040cd8c3b898be47631f9fe185013e9b79c9262655e20aa504e5`).
+
+Delivery headers (names are case-insensitive): `X-QNSI-Webhook-Id` (delivery id,
+stable across retries; use it to de-duplicate), `X-QNSI-Webhook-Timestamp`,
+`X-QNSI-Event-Type`, `X-QNSI-Signature-Key-Id`, and
+`X-QNSI-Signature: ML-DSA-65=<base64 signature>`. The signed message is
+`"qnsi-webhook-v1" LF id LF timestamp LF <raw body bytes>`.
 
 ```kotlin
-val event = QnsiWebhooks.parse(rawBody, signatureHeader, webhookSecret, timestampHeader)
+// rawBody: the exact request bytes. headers: the request headers.
+val event = QnsiWebhooks.parse(rawBody, headers)
+println("${event.webhookId} ${event.eventType} tenant=${event.tenantId}")
 ```
+
+```java
+QnsiWebhookEvent event = QnsiWebhooks.parse(rawBody, id, timestamp, signature, keyId, eventType);
+```
+
+`parse` fails closed with `QnsiWebhookException` on a missing header, an untrusted
+key id, a malformed or non-verifying signature, a timestamp more than 5 minutes
+(`maxSkewMs`) from now, or a body that is not a QNSI event; the JSON body is parsed
+only after the signature verifies. Pass `trustedKeys` (key id to raw 1952-byte
+public key) to replace the default key set; it is not merged with it. Verification
+uses Bouncy Castle's lightweight `MLDSASigner` directly (no JCA provider
+registration, no global state), because the JDK's own ML-DSA needs Java 24+.
+The shared-secret HMAC `sha256=` verifier of 0.4.0 and earlier is removed: no QNSI
+delivery was ever signed that way.
 
 ## Activation gate
 
@@ -109,16 +139,32 @@ Do not infer tenant approval from a catalog or caller-supplied metadata.
 ## Build & test
 
 ```bash
-cd sdks/jvm
-./gradlew build                        # compile + run unit tests (Gradle wrapper pinned to 9.5.1)
+pnpm test:sdk-jvm                      # from the repo root: the exact-100% local gate
+cd sdks/jvm && ./gradlew check         # the same Gradle gates plus `test` (Gradle wrapper 9.9.1)
 ```
 
 (Requires network on first run to resolve OkHttp / kotlinx.serialization / JUnit.)
-The latest local execution runs 28 tests: 25 pass and three production verifiers
-fail closed without approved canary credentials. No tests are skipped. Compilation
-passes with the pinned Gradle/Kotlin toolchain; no complete production-source
-coverage report exists for this SDK, so its exact-100% gate is not satisfied.
-Local HTTP contracts do not establish live provider or customer acceptance.
+`pnpm test:sdk-jvm` (`scripts/verify/jvm-sdk-tests.mjs`) runs, without the build
+cache: `coverageTest` (every test class except `ProdSmokeTest`), `koverVerify`
+(JaCoCo engine; missed LINE, BRANCH and INSTRUCTION count must be 0 across every
+class compiled from `src/main/kotlin`, no exclusions), `apiCheck`,
+`animalsnifferMain` and the same coverage gate for `crypto/`, then re-reads the
+JUnit and coverage XML (no failed or skipped test, METHOD and CLASS counters also
+complete, every compiled class in the denominator).
+
+Android: the SDK's own bytecode is checked against the Android API 21 signature
+(`com.toasttab.android:gummy-bears-api-21`) by `animalsnifferMain`, which is part
+of `check`. The webhook verifier parses timestamps with the Kotlin standard
+library's `kotlin.time.Instant`, not `java.time` (Android API 26+). Running on an
+Android device or emulator, and the dependencies' own API levels, are
+**NOT VERIFIED** by this build.
+
+`ProdSmokeTest` is the production verifier. It needs `QNSP_CANARY_KEY` (and
+`QNSP_CANARY_EMAIL` / `QNSP_CANARY_PASSWORD` / `QNSP_CANARY_TENANT` for login; the
+key/secret mutation case also needs `QNSP_CANARY_MUTATION_SCOPE`) and fails closed
+without them, so `./gradlew test` and `check` fail without approved canary
+credentials. Local HTTP contracts do not establish live provider or customer
+acceptance.
 
 Vault exposes engine catalog, config creation/listing, credential issuance,
 lease listing/renewal/revocation and dynamic statistics. Revocation acknowledgement
@@ -141,7 +187,8 @@ It runs identically on any JVM and on Android API 21+ (no dependence on the
 Android 17 Keystore floor) and uses raw NIST wire encodings, proven
 byte-for-byte interoperable with Apple CryptoKit and `@noble/post-quantum` by
 `scripts/verify/mobile-pqc-interop.mjs` (8/8 checks). It is a separate artifact
-so the core transport SDK keeps OkHttp as its only runtime dependency; a failed
+so the core SDK carries only the ML-DSA-65 webhook verifier from Bouncy Castle, not
+the device key-generation API; a failed
 PQC operation throws (fail closed) and every result carries the
 `"bouncycastle"` provider label.
 

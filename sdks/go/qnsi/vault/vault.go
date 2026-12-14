@@ -20,7 +20,7 @@ type Client struct {
 }
 
 // New constructs a vault client that shares an Activator and HTTP client
-// with the parent qnsp.Client.
+// with the parent qnsi.Client.
 func New(act *qnsicore.Activator, httpClient *http.Client, timeout time.Duration) *Client {
 	return &Client{base: qnsicore.NewServiceClient(act, httpClient, pathPrefix, timeout)}
 }

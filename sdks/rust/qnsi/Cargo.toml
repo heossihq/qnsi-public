@@ -1,6 +1,6 @@
 [package]
 name = "qnsi"
-version = "0.4.0"
+version = "0.5.0"
 edition = "2021"
 rust-version = "1.99"
 license = "Apache-2.0"
@@ -18,26 +18,30 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
 tokio = { version = "1", features = ["sync", "time"] }
-hmac = "0.13"
-sha2 = "0.11"
-hex = "0.4"
 base64 = "0.23"
 chrono = { version = "0.4", default-features = false, features = ["std", "clock", "serde"] }
 uuid = { version = "1", features = ["v4"] }
+# ML-DSA-65 (FIPS 204) verification of QNSI webhook deliveries. Required, not
+# optional: the always-compiled webhook verifier must never build without it.
+# The `crypto` feature adds the key-generation and signing features on top.
+ml-dsa = { version = "0.1.3", default-features = false }
 
 # Local NIST-finalized PQC primitives (FIPS 203/204/205), pure Rust, opt-in via
-# the `crypto` feature. Replaced oqs 0.11 (vendored liboqs 0.13.0) on 2026-12-11.
+# the `crypto` feature (ml-dsa itself is a required dependency, above).
+# Replaced oqs 0.11 (vendored liboqs 0.13.0) on 2026-12-11.
 ml-kem = { version = "0.3.7", optional = true, default-features = false, features = ["alloc", "getrandom"] }
-ml-dsa = { version = "0.1.3", optional = true, default-features = false, features = ["alloc", "rand_core"] }
 slh-dsa = { version = "0.2.0", optional = true }
 getrandom = { version = "0.4", optional = true, features = ["sys_rng"] }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
 wiremock = "0.6"
+# Webhook tests: SHA3-256 fingerprints of the embedded production key and of
+# the fixed-seed test-vector key.
+sha3 = "0.12"
 
 [features]
 default = []
 # Enables the `qnsi::crypto` module (ML-KEM, ML-DSA, SLH-DSA). Pure Rust; no
 # native library or C toolchain needed.
-crypto = ["dep:ml-kem", "dep:ml-dsa", "dep:slh-dsa", "dep:getrandom"]
+crypto = ["dep:ml-kem", "ml-dsa/alloc", "ml-dsa/rand_core", "dep:slh-dsa", "dep:getrandom"]

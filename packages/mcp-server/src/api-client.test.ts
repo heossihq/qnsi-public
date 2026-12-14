@@ -67,8 +67,8 @@ describe("ApiClient", () => {
 
 		const [, init] = fetchSpy.mock.calls[0] ?? [];
 		const headers = (init?.headers ?? {}) as Record<string, string>;
-		expect(headers["x-qnsp-tenant"]).toBe("tenant-123");
-		expect(headers["x-qnsp-tenant-id"]).toBe("tenant-123");
+		expect(headers["x-qnsi-tenant"]).toBe("tenant-123");
+		expect(headers["x-qnsi-tenant-id"]).toBe("tenant-123");
 		expect(headers["x-tenant-id"]).toBe("tenant-123");
 	});
 

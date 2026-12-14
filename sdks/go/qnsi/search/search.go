@@ -1,4 +1,4 @@
-// Package search is the QNSP Search client - encrypted vector search
+// Package search is the QNSI Search client - encrypted vector search
 // with SSE-X.
 //
 // Wraps `apps/search-service` (see /proxy/search in production).
@@ -25,11 +25,11 @@ func New(act *qnsicore.Activator, httpClient *http.Client, timeout time.Duration
 
 // CreateIndexRequest is the JSON body for POST /search/v1/indexes.
 type CreateIndexRequest struct {
-	Name        string         `json:"name"`
-	Dimensions  int            `json:"dimensions"`
-	Metric      string         `json:"metric,omitempty"` // "cosine" | "l2" | "dot"
-	Algorithm   string         `json:"algorithm,omitempty"`
-	Metadata    map[string]any `json:"metadata,omitempty"`
+	Name       string         `json:"name"`
+	Dimensions int            `json:"dimensions"`
+	Metric     string         `json:"metric,omitempty"` // "cosine" | "l2" | "dot"
+	Algorithm  string         `json:"algorithm,omitempty"`
+	Metadata   map[string]any `json:"metadata,omitempty"`
 }
 
 func (c *Client) CreateIndex(ctx context.Context, req CreateIndexRequest, idempotencyKey string) (map[string]any, error) {

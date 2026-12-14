@@ -50,7 +50,9 @@ vi.mock("@modelcontextprotocol/sdk/server/mcp.js", () => ({
 			mocks.registrations.push({ name, handler });
 		}
 
-		connect(transport: unknown) {
+		connect(transport: { onmessage?: unknown }) {
+			// The real SDK installs the transport's message handler on connect.
+			transport.onmessage = () => undefined;
 			return mocks.connect(transport);
 		}
 	},
@@ -149,41 +151,41 @@ describe("MCP server entrypoint", () => {
 		const { createSandboxServer } = await import("./index.js");
 		createSandboxServer();
 		const inputByName: Record<string, unknown> = {
-			qnsp_kms_generate_key: { algorithm: "ml-dsa-65" },
-			qnsp_kms_list_keys: {},
-			qnsp_kms_get_key: { keyId: "key-id" },
-			qnsp_kms_rotate_key: { keyId: "key-id" },
-			qnsp_kms_hspk_seal: { connectionId: "connection", keyId: "hsm-key" },
-			qnsp_kms_hspk_sign: {
+			qnsi_kms_generate_key: { algorithm: "ml-dsa-65" },
+			qnsi_kms_list_keys: {},
+			qnsi_kms_get_key: { keyId: "key-id" },
+			qnsi_kms_rotate_key: { keyId: "key-id" },
+			qnsi_kms_hspk_seal: { connectionId: "connection", keyId: "hsm-key" },
+			qnsi_kms_hspk_sign: {
 				connectionId: "connection",
 				keyId: "hsm-key",
 				sealedKey: { algorithm: "ml-dsa-65" },
 				message: "message",
 			},
-			qnsp_vault_create_secret: { name: "name", value: "value" },
-			qnsp_vault_get_secret: { secretId: "secret" },
-			qnsp_vault_list_secrets: {},
-			qnsp_crypto_scan: {},
-			qnsp_crypto_inventory: {},
-			qnsp_crypto_readiness: {},
-			qnsp_audit_query: {},
-			qnsp_search_query: { query: "query" },
-			qnsp_search_vector_query: { indexName: "idx", vector: [0.1, 0.2], topK: 5 },
-			qnsp_search_list_indexes: {},
-			qnsp_storage_list_buckets: {},
-			qnsp_storage_list_objects: { bucket: "bucket" },
-			qnsp_storage_put_object: { bucket: "bucket", key: "key", dataB64: "AA==" },
-			qnsp_storage_get_object: { bucket: "bucket", key: "key" },
-			qnsp_access_list_roles: {},
-			qnsp_billing_entitlements: {},
-			qnsp_billing_list_invoices: {},
-			qnsp_conformance_stats: {},
+			qnsi_vault_create_secret: { name: "name", value: "value" },
+			qnsi_vault_get_secret: { secretId: "secret" },
+			qnsi_vault_list_secrets: {},
+			qnsi_crypto_scan: {},
+			qnsi_crypto_inventory: {},
+			qnsi_crypto_readiness: {},
+			qnsi_audit_query: {},
+			qnsi_search_query: { query: "query" },
+			qnsi_search_vector_query: { indexName: "idx", vector: [0.1, 0.2], topK: 5 },
+			qnsi_search_list_indexes: {},
+			qnsi_storage_list_buckets: {},
+			qnsi_storage_list_objects: { bucket: "bucket" },
+			qnsi_storage_put_object: { bucket: "bucket", key: "key", dataB64: "AA==" },
+			qnsi_storage_get_object: { bucket: "bucket", key: "key" },
+			qnsi_access_list_roles: {},
+			qnsi_billing_entitlements: {},
+			qnsi_billing_list_invoices: {},
+			qnsi_conformance_stats: {},
 			qnsi_api_request: { method: "GET", path: "/proxy/kms/v1/keys" },
 			qnsi_list_operations: { service: "kms-service", search: "sign", limit: 5 },
 			qnsi_call_operation: { operationId: "kms-service.getKeys" },
-			qnsp_tenant_info: {},
-			qnsp_billing_status: {},
-			qnsp_platform_health: {},
+			qnsi_tenant_info: {},
+			qnsi_billing_status: {},
+			qnsi_platform_health: {},
 		};
 
 		for (const registration of mocks.registrations) {

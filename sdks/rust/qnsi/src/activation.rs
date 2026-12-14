@@ -185,9 +185,9 @@ fn decode_activation(raw: Value) -> Result<ActivationResult, ApiError> {
         let seconds = obj
             .get("expiresInSeconds")
             .and_then(Value::as_f64)
-            .filter(|seconds| {
-                seconds.is_finite() && *seconds >= 0.001 && *seconds < i64::MAX as f64 / 1000.0
-            })
+            // Both comparisons are false for NaN, and each infinity fails one
+            // of them, so this range check also rejects every non-finite value.
+            .filter(|seconds| *seconds >= 0.001 && *seconds < i64::MAX as f64 / 1000.0)
             .ok_or_else(invalid_expiry)?;
         now.checked_add_signed(Duration::milliseconds((seconds * 1000.0) as i64))
             .ok_or_else(invalid_expiry)?

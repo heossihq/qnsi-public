@@ -157,7 +157,7 @@ All SDKs cover the same set of customer-facing services. Module names differ sli
 | Search (`/search/v1`)            | `@heossihq/qnsi-search-sdk`                                   | `qnsi.search`                       | `qnsi/search`                   | `qnsi::search`                  | `qnsi.search`             |
 | AI Orchestrator (`/ai/v1`)       | `@heossihq/qnsi-ai-sdk`                                       | `qnsi.ai`                           | `qnsi/ai`                       | `qnsi::ai`                      | `qnsi.ai`                 |
 | Local PQC primitives             | `@heossihq/qnsi-cryptography` (via `@heossihq/liboqs-native`) | `qnsi.crypto` (via `liboqs-python`) | `qnsi/crypto` (via `liboqs-go`) | `qnsi::crypto` (via `oqs` 0.11) | Bouncy Castle / OS-native |
-| Webhook signature verify + parse | per-service                                                   | `qnsi.parse_qnsi_webhook`           | `qnsi.ParseWebhook`             | `qnsi::parse_webhook`           | `QnsiWebhooks`            |
+| Webhook ML-DSA-65 verify + parse | `parseQnsiWebhook`                                            | `qnsi.parse_qnsi_webhook`           | `qnsi.VerifyWebhook`            | `qnsi::parse_webhook`           | `QnsiWebhooks`            |
 
 All SDKs ship the same **11 customer-facing service modules** plus local PQC primitives and webhook verification. Current published releases are tracked in [SDK Overview](./overview); registry verification is run before customer-facing version claims are updated.
 

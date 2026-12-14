@@ -407,11 +407,7 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | POST | `/billing/v1/tiers/downgrade` |  |
 | GET | `/billing/v1/usage/:tenantId` |  |
 | GET | `/billing/v1/usage/:tenantId/daily` |  |
-| POST | `/feature-flags/disable` | Disable a feature flag for a tenant (admin only) POST /feature-flags/disable |
-| POST | `/feature-flags/enable` | Enable a feature flag for a tenant (admin only) POST /feature-flags/enable |
 | POST | `/feature-flags/sync/:tenantId` | Sync feature flags from tenant features (migration helper) POST /feature-flags/sync/:tenantId |
-| GET | `/feature-flags/tenant/:tenantId` | Get all enabled feature flags for a tenant GET /feature-flags/tenant/:tenantId |
-| GET | `/feature-flags/tenant/:tenantId/:flagKey` | Get details of a specific feature flag for a tenant GET /feature-flags/tenant/:tenantId/:flagKey |
 | GET | `/infrastructure/v1/activations` | Get all infrastructure activations for a tenant GET /infrastructure/v1/activations |
 | POST | `/infrastructure/v1/activations/:activationId/deactivate` | Customer deactivates feature POST /infrastructure/v1/activations/:activationId/deactivate |
 | GET | `/infrastructure/v1/activations/:featureType` | Get activation for a specific feature GET /infrastructure/v1/activations/:featureType |
@@ -924,6 +920,13 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | POST | `/security/v1/threat-intel/feeds/:feedId/refresh` | Trigger feed refresh |
 | POST | `/security/v1/threat-intel/indicators` | Report a new indicator |
 | GET | `/security/v1/threat-intel/stats` | Get threat intelligence statistics |
+| GET | `/security/v1/webhooks/deliveries` |  |
+| GET | `/security/v1/webhooks/endpoints` |  |
+| POST | `/security/v1/webhooks/endpoints` |  |
+| DELETE | `/security/v1/webhooks/endpoints/:endpointId` |  |
+| POST | `/security/v1/webhooks/endpoints/:endpointId/test` | Sends one signed qnsi.webhook.test.v1 delivery now and returns its recorded outcome. |
+| GET | `/security/v1/webhooks/event-types` |  |
+| GET | `/security/v1/webhooks/signing-keys` |  |
 
 ## Storage
 
@@ -1086,7 +1089,7 @@ This page is auto-generated from statically visible `server.get/post/put/delete/
 | GET | `/tenant/v1/tenants/:id` |  |
 | PATCH | `/tenant/v1/tenants/:id` |  |
 | GET | `/tenant/v1/tenants/:id/add-ons` |  |
-| POST | `/tenant/v1/tenants/:id/add-ons` | Declarative entropy-source contract. See /trust/entropy. |
+| POST | `/tenant/v1/tenants/:id/add-ons` |  |
 | GET | `/tenant/v1/tenants/:id/approvals/:approvalId` | type (crypto-policy-change, tenant-delete, …). The approve path dispatches the side effect by the request's resourceType so new gated operations reuse this. |
 | POST | `/tenant/v1/tenants/:id/approvals/:approvalId/approve` | Checker approves. On quorum the gated change is applied exactly once, dispatched by resourceType (maker != checker enforced by the gate). |
 | POST | `/tenant/v1/tenants/:id/approvals/:approvalId/reject` |  |

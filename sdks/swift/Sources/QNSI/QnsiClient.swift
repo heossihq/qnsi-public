@@ -4,11 +4,11 @@ import Foundation
 ///
 /// One client owns one URLSession and one activation cache. The eleven service
 /// sub-clients (vault, kms, audit, auth, tenant, access, billing, cryptoInventory,
-/// storage, search, ai) share both. Mirrors the `@heossihq/qnsp` (npm), `qnsp`
+/// storage, search, ai) share both. Mirrors the `@heossihq/qnsi` (npm), `qnsi`
 /// (PyPI), Go/Rust, and `com.heossi:qnsi` (JVM) SDKs.
 ///
 /// ```swift
-/// let qnsi = try QnsiClient(apiKey: ProcessInfo.processInfo.environment["QNSP_API_KEY"] ?? "")
+/// let qnsi = try QnsiClient(apiKey: ProcessInfo.processInfo.environment["QNSI_API_KEY"] ?? "")
 /// try await qnsi.ensureActivated()   // surfaces an invalid key at startup
 /// print("tenant=\(try await qnsi.tenantId()) tier=\(try await qnsi.tier())")
 /// ```

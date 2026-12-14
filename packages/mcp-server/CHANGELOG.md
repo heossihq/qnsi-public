@@ -1,5 +1,18 @@
 # @heossihq/qnsi-mcp
 
+## 0.6.0
+
+### Minor Changes
+
+- dee4bc6: The 27 remaining `qnsp_*` tools are listed as `qnsi_*`. A tools/call under an old name
+  is still answered by the tool with the same suffix, so saved client configurations
+  keep working. The server sends `x-qnsi-tenant-id` / `x-qnsi-tenant`.
+
+### Patch Changes
+
+- Updated dependencies [dee4bc6]
+  - @heossihq/qnsi@0.9.0
+
 ## 0.5.0
 
 ### Minor Changes

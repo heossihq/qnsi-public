@@ -50,126 +50,143 @@ public enum QnsiDevicePqc {
 
     /// Whether CryptoKit PQC is available on this OS (iOS 26+ / macOS 26+).
     public static var isAvailable: Bool {
-        if #available(iOS 26.0, macOS 26.0, watchOS 26.0, tvOS 26.0, *) {
-            return true
-        }
-        return false
+        isAvailable(on: .running)
     }
 
-    private static func requireAvailable() throws {
-        guard isAvailable else {
-            throw QnsiError.devicePqc(
-                message: "CryptoKit PQC requires iOS 26 / macOS 26 or later; failing closed (no classical fallback)"
-            )
+    static func isAvailable(on runtime: CryptoKitPqcRuntime) -> Bool {
+        guard runtime.reportsFloor, #available(iOS 26.0, macOS 26.0, watchOS 26.0, tvOS 26.0, *) else {
+            return false
         }
+        return true
+    }
+
+    static func unavailable() -> QnsiError {
+        .devicePqc(
+            message: "CryptoKit PQC requires iOS 26 / macOS 26 or later; failing closed (no classical fallback)"
+        )
     }
 
     // MARK: ML-KEM (FIPS 203)
 
     /// Generate an ML-KEM key pair on-device.
     public static func generateKemKeyPair(_ algorithm: KemAlgorithm) throws -> KeyPair {
-        try requireAvailable()
-        if #available(iOS 26.0, macOS 26.0, watchOS 26.0, tvOS 26.0, *) {
-            switch algorithm {
-            case .mlKem768:
-                let key = try MLKEM768.PrivateKey()
-                return KeyPair(
-                    algorithm: algorithm.rawValue, provider: provider,
-                    publicKey: key.publicKey.rawRepresentation, privateSeed: key.seedRepresentation
-                )
-            case .mlKem1024:
-                let key = try MLKEM1024.PrivateKey()
-                return KeyPair(
-                    algorithm: algorithm.rawValue, provider: provider,
-                    publicKey: key.publicKey.rawRepresentation, privateSeed: key.seedRepresentation
-                )
-            }
+        try generateKemKeyPair(algorithm, on: .running)
+    }
+
+    static func generateKemKeyPair(_ algorithm: KemAlgorithm, on runtime: CryptoKitPqcRuntime) throws -> KeyPair {
+        guard runtime.reportsFloor, #available(iOS 26.0, macOS 26.0, watchOS 26.0, tvOS 26.0, *) else {
+            throw unavailable()
         }
-        throw QnsiError.devicePqc(message: "unreachable: availability checked")
+        switch algorithm {
+        case .mlKem768:
+            let key = try MLKEM768.PrivateKey()
+            return KeyPair(
+                algorithm: algorithm.rawValue, provider: provider,
+                publicKey: key.publicKey.rawRepresentation, privateSeed: key.seedRepresentation
+            )
+        case .mlKem1024:
+            let key = try MLKEM1024.PrivateKey()
+            return KeyPair(
+                algorithm: algorithm.rawValue, provider: provider,
+                publicKey: key.publicKey.rawRepresentation, privateSeed: key.seedRepresentation
+            )
+        }
     }
 
     /// Encapsulate to a raw ML-KEM public key, producing a ciphertext and shared secret.
     public static func encapsulate(_ algorithm: KemAlgorithm, publicKey: Data) throws -> Encapsulation {
-        try requireAvailable()
-        if #available(iOS 26.0, macOS 26.0, watchOS 26.0, tvOS 26.0, *) {
-            switch algorithm {
-            case .mlKem768:
-                let key = try MLKEM768.PublicKey(rawRepresentation: publicKey)
-                let result = try key.encapsulate()
-                return Encapsulation(
-                    algorithm: algorithm.rawValue, provider: provider,
-                    ciphertext: result.encapsulated,
-                    sharedSecret: result.sharedSecret.withUnsafeBytes { Data($0) }
-                )
-            case .mlKem1024:
-                let key = try MLKEM1024.PublicKey(rawRepresentation: publicKey)
-                let result = try key.encapsulate()
-                return Encapsulation(
-                    algorithm: algorithm.rawValue, provider: provider,
-                    ciphertext: result.encapsulated,
-                    sharedSecret: result.sharedSecret.withUnsafeBytes { Data($0) }
-                )
-            }
+        try encapsulate(algorithm, publicKey: publicKey, on: .running)
+    }
+
+    static func encapsulate(_ algorithm: KemAlgorithm, publicKey: Data, on runtime: CryptoKitPqcRuntime) throws -> Encapsulation {
+        guard runtime.reportsFloor, #available(iOS 26.0, macOS 26.0, watchOS 26.0, tvOS 26.0, *) else {
+            throw unavailable()
         }
-        throw QnsiError.devicePqc(message: "unreachable: availability checked")
+        switch algorithm {
+        case .mlKem768:
+            let key = try MLKEM768.PublicKey(rawRepresentation: publicKey)
+            let result = try key.encapsulate()
+            return Encapsulation(
+                algorithm: algorithm.rawValue, provider: provider,
+                ciphertext: result.encapsulated,
+                sharedSecret: result.sharedSecret.withUnsafeBytes { Data($0) }
+            )
+        case .mlKem1024:
+            let key = try MLKEM1024.PublicKey(rawRepresentation: publicKey)
+            let result = try key.encapsulate()
+            return Encapsulation(
+                algorithm: algorithm.rawValue, provider: provider,
+                ciphertext: result.encapsulated,
+                sharedSecret: result.sharedSecret.withUnsafeBytes { Data($0) }
+            )
+        }
     }
 
     /// Decapsulate an ML-KEM ciphertext with the private seed, recovering the shared secret.
     public static func decapsulate(_ algorithm: KemAlgorithm, privateSeed: Data, ciphertext: Data) throws -> Data {
-        try requireAvailable()
-        if #available(iOS 26.0, macOS 26.0, watchOS 26.0, tvOS 26.0, *) {
-            switch algorithm {
-            case .mlKem768:
-                let key = try MLKEM768.PrivateKey(seedRepresentation: privateSeed, publicKey: nil)
-                let secret = try key.decapsulate(ciphertext)
-                return secret.withUnsafeBytes { Data($0) }
-            case .mlKem1024:
-                let key = try MLKEM1024.PrivateKey(seedRepresentation: privateSeed, publicKey: nil)
-                let secret = try key.decapsulate(ciphertext)
-                return secret.withUnsafeBytes { Data($0) }
-            }
+        try decapsulate(algorithm, privateSeed: privateSeed, ciphertext: ciphertext, on: .running)
+    }
+
+    static func decapsulate(_ algorithm: KemAlgorithm, privateSeed: Data, ciphertext: Data, on runtime: CryptoKitPqcRuntime) throws -> Data {
+        guard runtime.reportsFloor, #available(iOS 26.0, macOS 26.0, watchOS 26.0, tvOS 26.0, *) else {
+            throw unavailable()
         }
-        throw QnsiError.devicePqc(message: "unreachable: availability checked")
+        switch algorithm {
+        case .mlKem768:
+            let key = try MLKEM768.PrivateKey(seedRepresentation: privateSeed, publicKey: nil)
+            let secret = try key.decapsulate(ciphertext)
+            return secret.withUnsafeBytes { Data($0) }
+        case .mlKem1024:
+            let key = try MLKEM1024.PrivateKey(seedRepresentation: privateSeed, publicKey: nil)
+            let secret = try key.decapsulate(ciphertext)
+            return secret.withUnsafeBytes { Data($0) }
+        }
     }
 
     // MARK: ML-DSA (FIPS 204)
 
     /// Generate an ML-DSA key pair on-device.
     public static func generateSigningKeyPair(_ algorithm: SignatureAlgorithm) throws -> KeyPair {
-        try requireAvailable()
-        if #available(iOS 26.0, macOS 26.0, watchOS 26.0, tvOS 26.0, *) {
-            switch algorithm {
-            case .mlDsa65:
-                let key = try MLDSA65.PrivateKey()
-                return KeyPair(
-                    algorithm: algorithm.rawValue, provider: provider,
-                    publicKey: key.publicKey.rawRepresentation, privateSeed: key.seedRepresentation
-                )
-            case .mlDsa87:
-                let key = try MLDSA87.PrivateKey()
-                return KeyPair(
-                    algorithm: algorithm.rawValue, provider: provider,
-                    publicKey: key.publicKey.rawRepresentation, privateSeed: key.seedRepresentation
-                )
-            }
+        try generateSigningKeyPair(algorithm, on: .running)
+    }
+
+    static func generateSigningKeyPair(_ algorithm: SignatureAlgorithm, on runtime: CryptoKitPqcRuntime) throws -> KeyPair {
+        guard runtime.reportsFloor, #available(iOS 26.0, macOS 26.0, watchOS 26.0, tvOS 26.0, *) else {
+            throw unavailable()
         }
-        throw QnsiError.devicePqc(message: "unreachable: availability checked")
+        switch algorithm {
+        case .mlDsa65:
+            let key = try MLDSA65.PrivateKey()
+            return KeyPair(
+                algorithm: algorithm.rawValue, provider: provider,
+                publicKey: key.publicKey.rawRepresentation, privateSeed: key.seedRepresentation
+            )
+        case .mlDsa87:
+            let key = try MLDSA87.PrivateKey()
+            return KeyPair(
+                algorithm: algorithm.rawValue, provider: provider,
+                publicKey: key.publicKey.rawRepresentation, privateSeed: key.seedRepresentation
+            )
+        }
     }
 
     /// Sign a message with an ML-DSA private seed.
     public static func sign(_ algorithm: SignatureAlgorithm, privateSeed: Data, message: Data) throws -> Data {
-        try requireAvailable()
-        if #available(iOS 26.0, macOS 26.0, watchOS 26.0, tvOS 26.0, *) {
-            switch algorithm {
-            case .mlDsa65:
-                let key = try MLDSA65.PrivateKey(seedRepresentation: privateSeed, publicKey: nil)
-                return try key.signature(for: message)
-            case .mlDsa87:
-                let key = try MLDSA87.PrivateKey(seedRepresentation: privateSeed, publicKey: nil)
-                return try key.signature(for: message)
-            }
+        try sign(algorithm, privateSeed: privateSeed, message: message, on: .running)
+    }
+
+    static func sign(_ algorithm: SignatureAlgorithm, privateSeed: Data, message: Data, on runtime: CryptoKitPqcRuntime) throws -> Data {
+        guard runtime.reportsFloor, #available(iOS 26.0, macOS 26.0, watchOS 26.0, tvOS 26.0, *) else {
+            throw unavailable()
         }
-        throw QnsiError.devicePqc(message: "unreachable: availability checked")
+        switch algorithm {
+        case .mlDsa65:
+            let key = try MLDSA65.PrivateKey(seedRepresentation: privateSeed, publicKey: nil)
+            return try key.signature(for: message)
+        case .mlDsa87:
+            let key = try MLDSA87.PrivateKey(seedRepresentation: privateSeed, publicKey: nil)
+            return try key.signature(for: message)
+        }
     }
 
     /// Verify an ML-DSA signature against a raw public key.
@@ -179,17 +196,50 @@ public enum QnsiDevicePqc {
         message: Data,
         signature: Data
     ) throws -> Bool {
-        try requireAvailable()
-        if #available(iOS 26.0, macOS 26.0, watchOS 26.0, tvOS 26.0, *) {
-            switch algorithm {
-            case .mlDsa65:
-                let key = try MLDSA65.PublicKey(rawRepresentation: publicKey)
-                return key.isValidSignature(signature, for: message)
-            case .mlDsa87:
-                let key = try MLDSA87.PublicKey(rawRepresentation: publicKey)
-                return key.isValidSignature(signature, for: message)
-            }
+        try verify(algorithm, publicKey: publicKey, message: message, signature: signature, on: .running)
+    }
+
+    static func verify(
+        _ algorithm: SignatureAlgorithm,
+        publicKey: Data,
+        message: Data,
+        signature: Data,
+        on runtime: CryptoKitPqcRuntime
+    ) throws -> Bool {
+        guard runtime.reportsFloor, #available(iOS 26.0, macOS 26.0, watchOS 26.0, tvOS 26.0, *) else {
+            throw unavailable()
         }
-        throw QnsiError.devicePqc(message: "unreachable: availability checked")
+        switch algorithm {
+        case .mlDsa65:
+            let key = try MLDSA65.PublicKey(rawRepresentation: publicKey)
+            return key.isValidSignature(signature, for: message)
+        case .mlDsa87:
+            let key = try MLDSA87.PublicKey(rawRepresentation: publicKey)
+            return key.isValidSignature(signature, for: message)
+        }
+    }
+}
+
+/// The operating system that CryptoKit PQC operations run on.
+///
+/// CryptoKit ships ML-KEM and ML-DSA from iOS 26 / macOS 26 / watchOS 26 / tvOS 26, the
+/// release in which all four platforms share major version 26. Every PQC entry point
+/// requires BOTH this reported version to meet that floor AND the compiler-checked
+/// `#available` condition; when either fails the operation throws (fail closed), so the
+/// SDK never reports a PQC result it did not compute. `running` reads the real version
+/// from `ProcessInfo`; tests construct older versions to exercise the fail-closed path
+/// on a host that is itself above the floor.
+struct CryptoKitPqcRuntime: Sendable {
+    static let floor = OperatingSystemVersion(majorVersion: 26, minorVersion: 0, patchVersion: 0)
+
+    let os: OperatingSystemVersion
+
+    static var running: CryptoKitPqcRuntime {
+        CryptoKitPqcRuntime(os: ProcessInfo.processInfo.operatingSystemVersion)
+    }
+
+    var reportsFloor: Bool {
+        (os.majorVersion, os.minorVersion, os.patchVersion)
+            >= (Self.floor.majorVersion, Self.floor.minorVersion, Self.floor.patchVersion)
     }
 }
