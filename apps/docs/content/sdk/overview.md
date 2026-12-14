@@ -158,7 +158,7 @@ cargo add qnsi --features crypto   # with local PQC primitives via oqs 0.11
 
 ```kotlin
 // Gradle (Kotlin DSL) - JVM (Spring/Java/Kotlin) + Android (API 21+)
-implementation("com.heossi:qnsi:0.4.0")
+implementation("com.heossi:qnsi:0.5.0")
 ```
 
 ## Quick start

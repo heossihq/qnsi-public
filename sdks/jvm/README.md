@@ -15,7 +15,7 @@ ML-DSA-65 webhook verifier) - run on both. Mirrors the wire contract of the `@he
 > federation are intentionally not exposed (no per-call backend surface).
 > (Supersedes the retired `io.cuilabs:qnsp` line published under the former brand.)
 
-## Manifest operation access (unreleased source)
+## Manifest operation access
 
 `SurfaceClient.operations()` returns the bundled catalog of 947 manifest
 declarations across 15 services. `qnsi.surface.callOperation(operationId,
@@ -35,7 +35,7 @@ below.
 Gradle (Kotlin DSL):
 ```kotlin
 dependencies {
-    implementation("com.heossi:qnsi:0.4.0")
+    implementation("com.heossi:qnsi:0.5.0")
 }
 ```
 
@@ -44,7 +44,7 @@ Maven:
 <dependency>
   <groupId>com.heossi</groupId>
   <artifactId>qnsi</artifactId>
-  <version>0.4.0</version>
+  <version>0.5.0</version>
 </dependency>
 ```
 
@@ -88,7 +88,7 @@ reference `@heossihq/qnsi` SDK's untyped responses); KMS `sign`/`wrap`/`unwrap`
 return `ByteArray`, `verify` returns `Boolean`. Mutating calls accept an
 optional `idempotencyKey`; list calls accept a `query` map.
 
-## Webhook verification (0.5.0, unreleased source)
+## Webhook verification (0.5.0)
 
 QNSI signs every webhook delivery with **ML-DSA-65** (FIPS 204, pure mode, empty
 context) using the platform webhook signing key. A receiver verifies with the

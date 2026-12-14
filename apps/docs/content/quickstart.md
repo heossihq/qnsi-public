@@ -141,7 +141,7 @@ let secret = c.vault().create_secret(CreateSecretRequest {
 ```kotlin
 // Gradle (Kotlin DSL): build.gradle.kts
 dependencies {
-    implementation("com.heossi:qnsi:0.4.0")
+    implementation("com.heossi:qnsi:0.5.0")
 }
 ```
 

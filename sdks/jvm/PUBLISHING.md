@@ -1,16 +1,17 @@
 # Publishing `com.heossi:qnsi` to Maven Central
 
-> **Status (2026-06-22):** target coordinates are **`com.heossi:qnsi:0.3.0`** (com.heossi
-> reverse-maps to the real domain `heossi.com`). NOT yet on Central - gated on the
-> `com.heossi` namespace being DNS-verified on `heossi.com`. The artifact is publish-ready:
-> `ProdSmokeTest` 3/3 vs prod, signed bundle valid (`gpg --verify` Good).
+> **Status (2026-12-14):** `com.heossi:qnsi` 0.3.0, 0.4.0 and 0.5.0 and `com.heossi:qnsi-crypto`
+> 0.1.0 are on Maven Central. Publish with
+> `scripts/automation/publish-jvm-central.sh --publish <qnsi|qnsi-crypto>`: for `qnsi` it runs
+> the exact-100% gate (`pnpm test:sdk-jvm`) and `ProdSmokeTest` against production (canary
+> credentials from Secrets Manager `qnsp/prod/synthetic-canary-key`), refuses a version Central
+> already serves, refuses any signature not from the release key, uploads, releases and waits
+> for PUBLISHED. Prove the published jar with
+> `QNSI_WEBHOOK_SDKS=jvm AWS_PROFILE=qnsp-admin node scripts/verify/webhooks-prod.mjs`.
 >
-> **What IS on Central:** the legacy `io.cuilabs:qnsp` (`0.1.0`, `0.2.0`) under the former
-> brand. **Maven Central is immutable** - those published artifacts can NOT be
-> deleted (by anyone, including Sonatype); they can only be **superseded/deprecated**.
-> `io.heossi:qnsi` was NEVER published (a prior doc claim of "io.heossi:qnsi:0.1.0 live" was
-> a rebrand-sed error - the real deployment `23e36075…` was `io.cuilabs:qnsp`). The steps
-> below are the repeatable API runbook.
+> **Legacy:** `io.cuilabs:qnsp` (`0.1.0`, `0.2.0`) stays on Central under the former brand.
+> **Maven Central is immutable** - published artifacts can NOT be deleted (by anyone,
+> including Sonatype); they can only be superseded.
 
 ## How 0.1.0 was published (the working method)
 
@@ -28,7 +29,9 @@ done **manually** (the vanniktech plugin requires Kotlin ≥ 2.2; this SDK is on
 6. Release: `POST /api/v1/publisher/deployment/<id>` → `PUBLISHING` → `PUBLISHED`.
 
 Signing key: GPG fpr `182CDEB39D55E271B305187EBD823F45EE73F8E1` (keyid `BD823F45EE73F8E1`),
-on keys.openpgp.org + keyserver.ubuntu.com. Creds (`CENTRAL_USERNAME/PASSWORD`,
+identity `HEOSSI (PTE.) LTD (QNSI release signing) <qnsi-security@heossi.com>` since 2026-12-14
+(the former-brand identity is revoked, the key is unchanged), on keyserver.ubuntu.com and
+keys.openpgp.org (which shows the identity only after the address confirms its verification mail). Creds (`CENTRAL_USERNAME/PASSWORD`,
 `SIGNING_PASSWORD`, `SIGNING_KEY_ID`) live in the gitignored `.env`.
 
 ## Original prerequisites (now satisfied)

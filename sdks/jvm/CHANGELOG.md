@@ -1,6 +1,10 @@
 # Changelog - `com.heossi:qnsi` (JVM SDK)
 
-## 0.5.0 - unreleased
+## 0.5.0 - 2026-12-14
+
+Published to Maven Central on 2026-12-14, signed by key
+`182CDEB39D55E271B305187EBD823F45EE73F8E1` (identity
+`HEOSSI (PTE.) LTD (QNSI release signing) <qnsi-security@heossi.com>`).
 
 ### Breaking: ML-DSA-65 webhook verification replaces HMAC
 

@@ -22,7 +22,7 @@ Gradle (Kotlin DSL):
 
 ```kotlin
 dependencies {
-    implementation("com.heossi:qnsi:0.4.0")
+    implementation("com.heossi:qnsi:0.5.0")
 }
 ```
 
@@ -32,7 +32,7 @@ Maven:
 <dependency>
   <groupId>com.heossi</groupId>
   <artifactId>qnsi</artifactId>
-  <version>0.4.0</version>
+  <version>0.5.0</version>
 </dependency>
 ```
 

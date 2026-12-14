@@ -126,7 +126,7 @@ See the [Rust page](/sdk/rust) for full quick-start.
 ```kotlin
 // Gradle (Kotlin DSL)
 dependencies {
-    implementation("com.heossi:qnsi:0.4.0")
+    implementation("com.heossi:qnsi:0.5.0")
 }
 ```
 
