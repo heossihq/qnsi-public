@@ -28,7 +28,7 @@ contents or matched source lines.
 Install the published QNSI SDK/CLI:
 
 ```bash
-pnpm add -g @heossihq/qnsi@0.9.0
+pnpm add -g @heossihq/qnsi@0.9.1
 qnsi crypto scan ./ --format table
 ```
 
@@ -74,10 +74,10 @@ contains only fields the specification defines:
 
 Property values are strings, as CycloneDX requires.
 
-`@heossihq/qnsi` 0.9.0 has two defects that later releases fix: it ignores `--output <file>`
+`@heossihq/qnsi` 0.9.0 had two defects, fixed in 0.9.1: it ignored `--output <file>`
 (redirect stdout instead, for example `qnsi crypto scan ./ --format cbom > qnsi-code.cbom.json`),
-and its CBOM places `format`, `schemaVersion`, `summary`, `postureClass`, and `occurrences` as
-top-level and component keys, which fails CycloneDX 1.7 schema validation.
+and its CBOM placed `format`, `schemaVersion`, `summary`, `postureClass`, and `occurrences` as
+top-level and component keys, which failed CycloneDX 1.7 schema validation.
 
 ## What it detects
 

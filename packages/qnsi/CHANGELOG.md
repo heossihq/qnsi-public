@@ -1,5 +1,26 @@
 # @heossihq/qnsi
 
+## 0.9.1
+
+### Patch Changes
+
+- f125a23: Fix two `qnsi crypto scan` defects in 0.9.0.
+
+  `--format cbom` now emits a document that validates against the official CycloneDX 1.7
+  JSON schema. 0.9.0 added `format`, `schemaVersion` and `summary` at the root and
+  `postureClass` and `occurrences` on each component, which the schema rejects. Those facts now
+  travel in spec-defined places: `qnsi:`-prefixed `properties` (`qnsi:format`,
+  `qnsi:schemaVersion` = `3`, `qnsi:ruleSetVersion`, `qnsi:summary:*` in `metadata.properties`;
+  `qnsi:postureClass` and `qnsi:occurrences` on each component), and one standard
+  `evidence.occurrences` entry (path and line, no source text) per finding. The document also
+  gains a `serialNumber`, `version`, `bom-ref`s and the non-deprecated `metadata.tools` form.
+  The `--upload` findings payload is unchanged.
+
+  `--output <file>` now writes the file. The program-level `--output <format>` option captured
+  the value, so the file was never written. The global option keeps working for every other
+  command. `crypto scan --output` now refuses the `table` format and values that are format
+  names (`json`, `table`, `yaml`) or blank, instead of silently ignoring them.
+
 ## 0.9.0
 
 ### Minor Changes

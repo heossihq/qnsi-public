@@ -7,7 +7,7 @@
       "registryUrl": "https://www.npmjs.com/package/@heossihq/qnsi",
       "role": "primary-sdk-and-cli",
       "source": "packages/qnsi",
-      "version": "0.9.0"
+      "version": "0.9.1"
     },
     {
       "ecosystem": "PyPI",
@@ -70,7 +70,7 @@
       "registryUrl": "https://www.npmjs.com/package/@heossihq/qnsi-mcp",
       "role": "integration-server",
       "source": "packages/mcp-server",
-      "version": "0.6.0"
+      "version": "0.6.1"
     },
     {
       "ecosystem": "npm",

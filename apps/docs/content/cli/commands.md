@@ -21,7 +21,7 @@ source_files:
 
 Complete command reference for the QNSI CLI.
 
-The published unified CLI ships with `@heossihq/qnsi` 0.9.0. Commands below use the
+The published unified CLI ships with `@heossihq/qnsi` 0.9.1. Commands below use the
 production edge gateway unless a service URL is explicitly configured.
 
 ## Global Options

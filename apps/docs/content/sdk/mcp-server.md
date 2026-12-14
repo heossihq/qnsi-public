@@ -27,10 +27,10 @@ https://cloud.qnsi.heossi.com/api/mcp
 
 ## Local (stdio) package
 
-`@heossihq/qnsi-mcp` 0.6.0 on npm runs the server locally over stdio, for clients that start a process rather than call a URL. It needs Node.js 26.13.1 or later and reads the API key from `QNSI_API_KEY` (`QNSI_PLATFORM_URL` defaults to `https://api.qnsi.heossi.com`).
+`@heossihq/qnsi-mcp` 0.6.1 on npm runs the server locally over stdio, for clients that start a process rather than call a URL. It needs Node.js 26.13.1 or later and reads the API key from `QNSI_API_KEY` (`QNSI_PLATFORM_URL` defaults to `https://api.qnsi.heossi.com`).
 
 ```bash
-pnpm add --global @heossihq/qnsi-mcp@0.6.0
+pnpm add --global @heossihq/qnsi-mcp@0.6.1
 ```
 
 Register the installed `qnsi-mcp` binary with your client, for example:

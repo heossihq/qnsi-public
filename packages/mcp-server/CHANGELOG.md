@@ -1,5 +1,14 @@
 # @heossihq/qnsi-mcp
 
+## 0.6.1
+
+### Patch Changes
+
+- 6ece056: package.json carries `mcpName: io.github.heossihq/qnsi`, which the Official MCP Registry
+  requires to prove that the npm package belongs to the registered server.
+- Updated dependencies [f125a23]
+  - @heossihq/qnsi@0.9.1
+
 ## 0.6.0
 
 ### Minor Changes

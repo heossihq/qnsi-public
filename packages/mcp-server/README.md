@@ -42,7 +42,7 @@ Requires Node.js 26.13.1 or later (`engines.node` is `>=26.13.1`).
 Install the pinned package globally with pnpm:
 
 ```bash
-pnpm add --global @heossihq/qnsi-mcp@0.6.0
+pnpm add --global @heossihq/qnsi-mcp@0.6.1
 ```
 
 Configure the installed `qnsi-mcp` binary. Keep real API keys out of committed
