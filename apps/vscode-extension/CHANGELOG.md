@@ -1,5 +1,12 @@
 # qnsi
 
+## 0.4.1
+
+### Changed
+
+- The extension icon and the activity-bar icon are the current QNSI mark, the yellow keyed-ring Q.
+  The previous rounded-square Q and the shield glyph are retired.
+
 ## 0.4.0
 
 ### Fixed

@@ -1533,7 +1533,11 @@ const NORMALIZED_LIFECYCLE_INDEX: Readonly<Record<string, AlgorithmLifecycleMeta
  * Returns null if the algorithm is unknown.
  */
 export function getAlgorithmLifecycle(algorithm: string): AlgorithmLifecycleMetadata | null {
-	return NORMALIZED_LIFECYCLE_INDEX[normalizeAlgorithmId(algorithm)] ?? null;
+	const id = normalizeAlgorithmId(algorithm);
+	// Own keys only: an inherited name such as "constructor" is not an algorithm.
+	return Object.hasOwn(NORMALIZED_LIFECYCLE_INDEX, id)
+		? (NORMALIZED_LIFECYCLE_INDEX[id] as AlgorithmLifecycleMetadata)
+		: null;
 }
 
 /**

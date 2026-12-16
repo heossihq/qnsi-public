@@ -80,6 +80,12 @@ describe("ALGORITHM_LIFECYCLE_REGISTRY NIST security levels", () => {
 	it("rejects algorithms outside the registry instead of assuming a level", () => {
 		expect(getAlgorithmLifecycle("made-up-kem")).toBeNull();
 	});
+
+	it("never resolves an inherited object property as an algorithm", () => {
+		for (const name of ["constructor", "__proto__", "toString", "valueOf", "hasOwnProperty"]) {
+			expect(getAlgorithmLifecycle(name), name).toBeNull();
+		}
+	});
 });
 
 describe("standards provenance", () => {

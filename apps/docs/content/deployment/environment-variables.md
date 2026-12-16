@@ -72,7 +72,7 @@ This document lists all environment variables used across QNSI services.
 
 ### OAuth and Identity Federation
 
-- `CLOUD_OAUTH_SESSION_SECRET` - CSRF/session protection secret for social OAuth start/callback flows
+- `CLOUD_OAUTH_SESSION_SECRET` - CSRF/session protection secret for social OAuth start/callback flows; also the HKDF input for the keys that seal MCP OAuth client IDs and authorization codes (`apps/cloud/lib/mcp-oauth-seal.ts`)
 - `CLOUD_OAUTH_GITHUB_CLIENT_ID` - GitHub OAuth app client ID
 - `CLOUD_OAUTH_GITHUB_CLIENT_SECRET` - GitHub OAuth app client secret
 - `CLOUD_OAUTH_GITHUB_CALLBACK_URL` - Optional GitHub callback override

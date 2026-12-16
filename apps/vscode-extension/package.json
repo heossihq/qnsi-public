@@ -2,7 +2,7 @@
 	"name": "qnsi",
 	"displayName": "QNSI - Quantum-Native Security Infrastructure",
 	"description": "Find quantum-vulnerable cryptography in your code, export a CycloneDX CBOM, and manage post-quantum keys and secrets with QNSI from VS Code.",
-	"version": "0.4.0",
+	"version": "0.4.1",
 	"publisher": "Heossi",
 	"license": "Apache-2.0",
 	"private": true,
@@ -283,7 +283,7 @@
 		"verify:detector": "esbuild test/detector.smoke.ts --bundle --platform=node --format=cjs --outfile=dist/detector.smoke.cjs && node dist/detector.smoke.cjs",
 		"build:test": "node esbuild.test.mjs",
 		"test": "node esbuild.mjs && node esbuild.test.mjs && node test/runTest.mjs",
-		"gen:icon": "node scripts/gen-icon.mjs",
+		"gen:icon": "node ../../scripts/brand/qnsi-mark-icons.mjs",
 		"lint": "biome check .",
 		"package": "node esbuild.mjs && pnpm dlx @vscode/vsce@^3.6.0 package --no-dependencies --skip-license -o qnsi.vsix"
 	},

@@ -6,6 +6,12 @@ QNSI is primarily delivered as a hosted service (QNSI Cloud). Security fixes are
 
 For private/VPC/sovereign deployments, support status is defined by your contract and deployment configuration.
 
+For published client packages (SDKs, the MCP server and the VS Code extension):
+
+Only the latest release is supported. Every fix, including every security fix, ships in a new release and is not backported. Earlier releases remain published but receive no fixes: upgrade to the latest release.
+
+Past releases are never unpublished or deleted. A release with a known vulnerability is marked deprecated in its registry with a pointer to the fixed release. See the [Versioning Policy](https://docs.qnsi.heossi.com/_meta/versioning-policy).
+
 ## Reporting a Vulnerability
 
 Please report security vulnerabilities privately to:

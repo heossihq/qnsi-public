@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="QNSI"><title>QNSI</title><path fill="currentColor" d="M12 1.5 3.5 4.7v6.6c0 5 3.6 9.3 8.5 10.7 4.9-1.4 8.5-5.7 8.5-10.7V4.7L12 1.5Zm0 6.2a2.4 2.4 0 0 1 1.2 4.55l.85 3.25H9.95l.85-3.25A2.4 2.4 0 0 1 12 7.7Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="24" height="24" role="img" aria-label="QNSI"><title>QNSI</title><g transform="translate(-5.05 -5.05) scale(1.0639)"><circle cx="232" cy="232" r="166" fill="none" stroke="currentColor" stroke-width="84" />
+	<g transform="translate(232 232) rotate(45)">
+		<path d="M 110 -58 H 240 L 274 -24 V 24 L 240 58 H 110 A 58 58 0 0 1 110 -58 Z" fill="currentColor" />
+		<path d="M 199.75 -58 L 221.13 -58 A 30 30 0 0 1 193.26 -76.91 L 190 -40 Z" fill="currentColor" />
+		<path d="M 199.75 58 L 221.13 58 A 30 30 0 0 0 193.26 76.91 L 190 40 Z" fill="currentColor" />
+	</g></g></svg>
