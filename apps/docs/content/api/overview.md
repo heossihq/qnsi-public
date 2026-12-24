@@ -8,7 +8,7 @@ copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
 
-- /apps/edge-gateway/src/config/env.ts
+- /services/edge-gateway/src/config/env.ts
 - /packages/security/src/tenant-crypto-policy-client.ts
 
 ---

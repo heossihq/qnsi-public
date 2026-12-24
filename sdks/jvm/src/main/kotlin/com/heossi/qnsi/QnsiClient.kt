@@ -68,7 +68,7 @@ public class QnsiClient @JvmOverloads constructor(
 
     init {
         if (apiKey.isBlank()) {
-            throw QnsiAuthException("api key required (sign up at https://cloud.qnsi.heossi.com/auth)")
+            throw QnsiAuthException("api key required (sign up at https://platform.qnsi.heossi.com/sign-in)")
         }
         val t = Internal(apiKey = apiKey, baseUrlRaw = baseUrl, timeoutMs = timeoutMs)
         internal = t

@@ -8,8 +8,8 @@ copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
 
-- /apps/auth-service/src/server.ts
-- /apps/edge-gateway/src/routes/proxy.ts
+- /services/auth-service/src/server.ts
+- /services/edge-gateway/src/routes/proxy.ts
 
 ---
 
@@ -32,7 +32,7 @@ Many services return errors in this structure:
 
 ## Auth Service Error Codes
 
-From `apps/auth-service/src/server.ts`:
+From `services/auth-service/src/server.ts`:
 
 | Status | Error Code                  | Description                             |
 | ------ | --------------------------- | --------------------------------------- |
@@ -45,7 +45,7 @@ From `apps/auth-service/src/server.ts`:
 
 ## Edge Gateway Error Codes
 
-From `apps/edge-gateway/src/routes/proxy.ts`:
+From `services/edge-gateway/src/routes/proxy.ts`:
 
 | Status | Error Code          | Description         |
 | ------ | ------------------- | ------------------- |
@@ -68,7 +68,7 @@ Rate limit response includes details:
 
 ## Token Service Error Codes
 
-From `apps/auth-service/src/modules/tokens/service.ts`:
+From `services/auth-service/src/modules/tokens/service.ts`:
 
 | Status | Error Code        | Description          |
 | ------ | ----------------- | -------------------- |

@@ -166,7 +166,7 @@ export interface KmsServiceClient {
 	}>;
 }
 
-/** Default QNSP cloud API base URL. Get a free API key at https://cloud.qnsi.heossi.com/signup */
+/** Default QNSP cloud API base URL. Get a free API key at https://platform.qnsi.heossi.com/sign-in?mode=sign-up */
 export const QNSP_CLOUD_URL = "https://api.qnsi.heossi.com";
 
 export interface HttpKmsServiceClientAuthConfig {
@@ -281,7 +281,7 @@ export class HttpKmsServiceClient implements KmsServiceClient {
 		if (second == null) {
 			throw new Error(
 				"QNSP KMS Client: apiToken is required. " +
-					"Get your free API key at https://cloud.qnsi.heossi.com/signup - " +
+					"Get your free API key at https://platform.qnsi.heossi.com/sign-in?mode=sign-up - " +
 					"no credit card required (FREE tier: 10 GB storage, 50,000 API calls/month). " +
 					"Docs: https://docs.qnsi.heossi.com/sdk/kms-client",
 			);
@@ -290,7 +290,7 @@ export class HttpKmsServiceClient implements KmsServiceClient {
 			if (!second || second.trim().length === 0) {
 				throw new Error(
 					"QNSP KMS Client: apiToken is required. " +
-						"Get your free API key at https://cloud.qnsi.heossi.com/signup - " +
+						"Get your free API key at https://platform.qnsi.heossi.com/sign-in?mode=sign-up - " +
 						"no credit card required (FREE tier: 10 GB storage, 50,000 API calls/month). " +
 						"Docs: https://docs.qnsi.heossi.com/sdk/kms-client",
 				);

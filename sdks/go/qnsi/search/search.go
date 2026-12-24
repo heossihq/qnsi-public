@@ -1,7 +1,7 @@
 // Package search is the QNSI Search client - encrypted vector search
 // with SSE-X.
 //
-// Wraps `apps/search-service` (see /proxy/search in production).
+// Wraps `services/search-service` (see /proxy/search in production).
 // Requires the `vector-sse-x-search` add-on.
 package search
 

@@ -12,7 +12,7 @@
  *   Set the compatibility API-key variable, then run qnsi-mcp
  *
  * Configuration:
- *   API-key compatibility variable - Required. Get one at https://cloud.qnsi.heossi.com/api-keys
+ *   API-key compatibility variable - Required. Get one at https://platform.qnsi.heossi.com/identity/tokens
  *   Platform-URL compatibility variable - Optional. Defaults to https://api.qnsi.heossi.com
  */
 
@@ -324,7 +324,7 @@ export function getRequiredEnv(name: string): string {
 	const value = process.env[name];
 	if (!value || value.length === 0) {
 		process.stderr.write(
-			`Error: ${name} is required. Get your free API key at https://cloud.qnsi.heossi.com/api-keys\n`,
+			`Error: ${name} is required. Get your free API key at https://platform.qnsi.heossi.com/identity/tokens\n`,
 		);
 		process.exit(1);
 	}

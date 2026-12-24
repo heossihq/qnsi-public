@@ -138,6 +138,14 @@ export class KmsSurfaceClient {
 	}
 
 	/**
+	 * GET /kms/v1/approvals/pending - Dual-control: every pending, unexpired approval request of the workspace (key revocations and BYOHSM connection changes), with where to approve or reject it
+	 * Classification: PROTECTED.
+	 */
+	async getApprovalsPending(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/approvals/pending`, undefined, opts);
+	}
+
+	/**
 	 * GET /kms/v1/keys/:keyId/approvals/pending - Read the tenant-bound pending revocation request for a key
 	 * Classification: PROTECTED.
 	 */
@@ -351,7 +359,7 @@ export class KmsSurfaceClient {
 	}
 
 	/**
-	 * POST /kms/v1/keys/:keyId/verify - Verify a PQC signature - requires pqc-code-signing addon
+	 * POST /kms/v1/keys/:keyId/verify - Verify a PQC signature (a read, open to every plan; signing requires the pqc-code-signing addon)
 	 * Classification: PROTECTED.
 	 */
 	async postKeysKeyIdVerify(
@@ -518,7 +526,7 @@ export class KmsSurfaceClient {
 	}
 
 	/**
-	 * PATCH /kms/v1/byohsm/connections/:connectionId - Update an HSM connection
+	 * PATCH /kms/v1/byohsm/connections/:connectionId - Update an HSM connection (202 pending_approval when its keyPolicy.requireDualControl is true)
 	 * Classification: PROTECTED.
 	 */
 	async patchByohsmConnectionsConnectionId(
@@ -535,7 +543,7 @@ export class KmsSurfaceClient {
 	}
 
 	/**
-	 * DELETE /kms/v1/byohsm/connections/:connectionId - Delete an HSM connection
+	 * DELETE /kms/v1/byohsm/connections/:connectionId - Delete an HSM connection (202 pending_approval when its keyPolicy.requireDualControl is true)
 	 * Classification: PROTECTED.
 	 */
 	async deleteByohsmConnectionsConnectionId(
@@ -551,7 +559,60 @@ export class KmsSurfaceClient {
 	}
 
 	/**
-	 * POST /kms/v1/byohsm/connections/:connectionId/validate - Validate an HSM connection
+	 * GET /kms/v1/byohsm/connections/:connectionId/approvals/:approvalId - Dual-control: status of a pending change or deletion of a dual-control HSM connection
+	 * Classification: PROTECTED.
+	 */
+	async getByohsmConnectionsConnectionIdApprovalsApprovalId(
+		connectionId: string,
+		approvalId: string,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/byohsm/connections/${encodePathSegment(connectionId)}/approvals/${encodePathSegment(approvalId)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /kms/v1/byohsm/connections/:connectionId/approvals/:approvalId/approve - Dual-control: a second principal (never the requester) approves an HSM connection change or deletion, which then runs once
+	 * Classification: PROTECTED.
+	 */
+	async postByohsmConnectionsConnectionIdApprovalsApprovalIdApprove(
+		connectionId: string,
+		approvalId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/byohsm/connections/${encodePathSegment(connectionId)}/approvals/${encodePathSegment(approvalId)}/approve`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /kms/v1/byohsm/connections/:connectionId/approvals/:approvalId/reject - Dual-control: reject a pending HSM connection change or deletion
+	 * Classification: PROTECTED.
+	 */
+	async postByohsmConnectionsConnectionIdApprovalsApprovalIdReject(
+		connectionId: string,
+		approvalId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/byohsm/connections/${encodePathSegment(connectionId)}/approvals/${encodePathSegment(approvalId)}/reject`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /kms/v1/byohsm/connections/:connectionId/validate - Validate an HSM connection: connectivity, capability discovery and a real AES-256 generate and wrap/unwrap round trip in the HSM; the RSA-2048 sign/verify check runs only with testSignVerify=true and is labelled classical
 	 * Classification: PROTECTED.
 	 */
 	async postByohsmConnectionsConnectionIdValidate(
@@ -568,7 +629,7 @@ export class KmsSurfaceClient {
 	}
 
 	/**
-	 * POST /kms/v1/byohsm/keys - Create a key on external HSM
+	 * POST /kms/v1/byohsm/keys - Create a key on external HSM (AES, RSA, EC); ML-KEM and ML-DSA are refused 422 BYOHSM_OPERATION_UNSUPPORTED because the pkcs11js binding has no PKCS #11 v3.2 key-pair or KEM API; HSM-rooted PQC keys use HSPK (pqc/seal)
 	 * Classification: PROTECTED.
 	 */
 	async postByohsmKeys(body?: unknown, opts?: RequestOptions): Promise<unknown> {
@@ -648,7 +709,7 @@ export class KmsSurfaceClient {
 	}
 
 	/**
-	 * GET /kms/v1/escrow/policies - Read-only legacy escrow policy classification; all legacy mutations return 410
+	 * GET /kms/v1/escrow/policies - Read-only legacy escrow policy classification; legacy write routes were deleted (use /kms/v2/custody)
 	 * Classification: PROTECTED.
 	 */
 	async getEscrowPolicies(opts?: RequestOptions): Promise<unknown> {
@@ -711,182 +772,6 @@ export class KmsSurfaceClient {
 	 */
 	async getRecoveryRequests(opts?: RequestOptions): Promise<unknown> {
 		return this.internal.request("GET", `${PATH_PREFIX}/v1/recovery-requests`, undefined, opts);
-	}
-
-	/**
-	 * POST /kms/v1/keys/:keyId/archive - Permanently disabled legacy archive mutation; fails closed 410 (use /kms/v2/custody)
-	 * Classification: PROTECTED.
-	 */
-	async postKeysKeyIdArchive(
-		keyId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/keys/${encodePathSegment(keyId)}/archive`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /kms/v1/archived-keys/:archivedKeyId/access - Permanently disabled legacy archive material access; fails closed 410 (use /kms/v2/custody)
-	 * Classification: PROTECTED.
-	 */
-	async postArchivedKeysArchivedKeyIdAccess(
-		archivedKeyId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/archived-keys/${encodePathSegment(archivedKeyId)}/access`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * DELETE /kms/v1/archived-keys/expired - Permanently disabled legacy archive purge; fails closed 410 (use /kms/v2/custody)
-	 * Classification: PROTECTED.
-	 */
-	async deleteArchivedKeysExpired(opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"DELETE",
-			`${PATH_PREFIX}/v1/archived-keys/expired`,
-			undefined,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /kms/v1/recovery-requests - Permanently disabled legacy recovery mutation; fails closed 410 (use /kms/v2/custody)
-	 * Classification: PROTECTED.
-	 */
-	async postRecoveryRequests(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/recovery-requests`, body, opts);
-	}
-
-	/**
-	 * POST /kms/v1/recovery-requests/:requestId/approve - Permanently disabled legacy recovery approval; fails closed 410 (use /kms/v2/custody)
-	 * Classification: PROTECTED.
-	 */
-	async postRecoveryRequestsRequestIdApprove(
-		requestId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/recovery-requests/${encodePathSegment(requestId)}/approve`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /kms/v1/recovery-requests/:requestId/reject - Permanently disabled legacy recovery rejection; fails closed 410 (use /kms/v2/custody)
-	 * Classification: PROTECTED.
-	 */
-	async postRecoveryRequestsRequestIdReject(
-		requestId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/recovery-requests/${encodePathSegment(requestId)}/reject`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /kms/v1/recovery-requests/:requestId/execute - Permanently disabled legacy recovery execution; fails closed 410 (use /kms/v2/custody)
-	 * Classification: PROTECTED.
-	 */
-	async postRecoveryRequestsRequestIdExecute(
-		requestId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/recovery-requests/${encodePathSegment(requestId)}/execute`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /kms/v1/escrow/keys - Permanently disabled legacy escrow key creation; fails closed 410 (use /kms/v2/custody)
-	 * Classification: PROTECTED.
-	 */
-	async postEscrowKeys(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/escrow/keys`, body, opts);
-	}
-
-	/**
-	 * POST /kms/v1/escrow/policies - Permanently disabled legacy escrow policy creation; fails closed 410 (use /kms/v2/custody)
-	 * Classification: PROTECTED.
-	 */
-	async postEscrowPolicies(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/escrow/policies`, body, opts);
-	}
-
-	/**
-	 * PATCH /kms/v1/escrow/policies/:policyId - Permanently disabled legacy escrow policy update; fails closed 410 (use /kms/v2/custody)
-	 * Classification: PROTECTED.
-	 */
-	async patchEscrowPoliciesPolicyId(
-		policyId: string,
-		body?: unknown,
-		opts?: RequestOptions,
-	): Promise<unknown> {
-		return this.internal.request(
-			"PATCH",
-			`${PATH_PREFIX}/v1/escrow/policies/${encodePathSegment(policyId)}`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /kms/v1/escrow/recovery/initiate - Permanently disabled legacy escrow recovery initiation; fails closed 410 (use /kms/v2/custody)
-	 * Classification: PROTECTED.
-	 */
-	async postEscrowRecoveryInitiate(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/escrow/recovery/initiate`, body, opts);
-	}
-
-	/**
-	 * POST /kms/v1/escrow/recovery/submit-share - Permanently disabled legacy escrow share submission; fails closed 410 (use /kms/v2/custody)
-	 * Classification: PROTECTED.
-	 */
-	async postEscrowRecoverySubmitShare(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request(
-			"POST",
-			`${PATH_PREFIX}/v1/escrow/recovery/submit-share`,
-			body,
-			opts,
-		);
-	}
-
-	/**
-	 * POST /kms/v1/escrow/recovery/approve - Permanently disabled legacy escrow recovery approval; fails closed 410 (use /kms/v2/custody)
-	 * Classification: PROTECTED.
-	 */
-	async postEscrowRecoveryApprove(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/escrow/recovery/approve`, body, opts);
-	}
-
-	/**
-	 * POST /kms/v1/escrow/recovery/execute - Permanently disabled legacy escrow recovery execution; fails closed 410 (use /kms/v2/custody)
-	 * Classification: PROTECTED.
-	 */
-	async postEscrowRecoveryExecute(body?: unknown, opts?: RequestOptions): Promise<unknown> {
-		return this.internal.request("POST", `${PATH_PREFIX}/v1/escrow/recovery/execute`, body, opts);
 	}
 
 	/**
@@ -965,7 +850,7 @@ export class KmsSurfaceClient {
 	}
 
 	/**
-	 * POST /kms/v2/custody/recovery-requests/:requestId/approve - Approve a canonical recovery request with distinct approver enforcement
+	 * POST /kms/v2/custody/recovery-requests/:requestId/approve - Approve a canonical recovery request with distinct approver enforcement; approvalMethod is checked against the verified credential: ops_approval needs a person session or API key, admin_token an administrator session (write:infrastructure), multi_sig is refused 422 APPROVAL_METHOD_UNVERIFIED (no signature is verified)
 	 * Classification: PROTECTED.
 	 */
 	async postCustodyRecoveryRequestsRequestIdApprove(
@@ -1153,7 +1038,7 @@ export class KmsSurfaceClient {
 	}
 
 	/**
-	 * GET /kms/v1/keys/stats -
+	 * GET /kms/v1/keys/stats - Key counts: totalKeys (unrevoked keys), limitCount (the figure the active-key quota enforces, platform tenant-wrapping keys excluded by the same predicate the create path uses), activeKeyLimit (plan limit from billing, -1 no limit, null unreadable) and opsThisMonth
 	 * Classification: PROTECTED.
 	 */
 	async getKeysStats(opts?: RequestOptions): Promise<unknown> {
@@ -1161,7 +1046,15 @@ export class KmsSurfaceClient {
 	}
 
 	/**
-	 * POST /kms/v1/byok/import - Import a BYOK key; an existing key ID returns 409 KEY_ALREADY_EXISTS. A creator-reserved key id or the serviceKeyKind metadata marker is refused 403 KMS_SERVICE_KEY_RESERVED, recorded
+	 * POST /kms/v1/byok/wrapping-keys - Issue a single-use ML-KEM-1024 (FIPS 203) wrapping public key for a verified BYOK import, valid 24 hours; the private key is generated by liboqs, self-tested and stored sealed
+	 * Classification: PROTECTED.
+	 */
+	async postByokWrappingKeys(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/byok/wrapping-keys`, body, opts);
+	}
+
+	/**
+	 * POST /kms/v1/byok/import - Import a BYOK key. With wrappingKeyId and publicKey (verified import): KMS decapsulates the ML-KEM-1024 wrap, opens AES-256-GCM, checks key lengths and a key-pair self-test, and seals the ML-KEM or ML-DSA private key; the key is usable. Without wrappingKeyId the import is a record of bytes KMS never opens, refused 409 BYOK_MATERIAL_UNVERIFIED by every cryptographic operation. An existing key ID returns 409 KEY_ALREADY_EXISTS. A creator-reserved key id or the serviceKeyKind metadata marker is refused 403 KMS_SERVICE_KEY_RESERVED, recorded
 	 * Classification: PROTECTED.
 	 */
 	async postByokImport(body?: unknown, opts?: RequestOptions): Promise<unknown> {

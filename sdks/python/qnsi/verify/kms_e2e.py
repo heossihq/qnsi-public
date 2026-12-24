@@ -6,7 +6,7 @@
 Runs the REAL developer journey with NO mocks, mirroring the npm harness
 (scripts/verify/sdk-qnsi-e2e.mjs):
 
-  1. signup (free)          -> POST https://cloud.qnsi.heossi.com/api/signup/initiate
+  1. signup (free)          -> POST https://platform.qnsi.heossi.com/api/auth/sign-up
   2. SDK activate           -> POST /billing/v1/sdk/activate (first KMS call triggers it)
   3. kms.create_key         -> real PQC signing key (dilithium-3 = ML-DSA-65)
   4. kms.sign / kms.verify  -> sign bytes + verify the signature
@@ -33,7 +33,7 @@ import httpx  # noqa: E402  (the SDK's own dependency)
 
 from qnsi import QnsiClient  # noqa: E402
 
-CLOUD = os.environ.get("QNSP_E2E_CLOUD", "https://cloud.qnsi.heossi.com")
+PLATFORM = os.environ.get("QNSI_E2E_PLATFORM", "https://platform.qnsi.heossi.com")
 API = os.environ.get("QNSP_E2E_API", "https://api.qnsi.heossi.com")
 
 _passed = 0
@@ -60,25 +60,26 @@ def main() -> int:
 
     # 1. signup
     with httpx.Client(timeout=30.0) as h:
+        # The platform sign-up route accepts same-origin requests only.
         res = h.post(
-            f"{CLOUD}/api/signup/initiate",
+            f"{PLATFORM}/api/auth/sign-up",
+            headers={"origin": PLATFORM, "user-agent": "qnsi-py-e2e/1.0"},
             json={
                 "firstName": "E2E", "lastName": "PySDK",
-                "organizationName": f"PySDK E2E {rand}",
-                "email": email, "country": "Singapore", "countryCode": "sgp",
-                "password": password, "plan": "free",
-                "metadata": {"tp": {"primaryGoal": "ai-inference"}},
+                "organization": f"PySDK E2E {rand}",
+                "email": email, "countryCode": "sgp",
+                "password": password, "acceptTerms": True,
             },
         )
         signup = res.json() if res.content else {}
-        if res.status_code == 200 and signup.get("directProvisioned") and isinstance(signup.get("firstApiKey"), str):
-            ok("signup (free, card-free)", f"tenant={signup.get('tenantSlug')} key={signup['firstApiKey'][:16]}…")
+        if res.status_code == 201 and signup.get("status") == "created" and isinstance(signup.get("apiKey"), str):
+            ok("signup (free, card-free)", f"workspace={signup.get('workspaceId')} key={signup['apiKey'][:16]}…")
         else:
             bad("signup", f"HTTP {res.status_code} {str(signup)[:160]}")
             return finish()
 
-    api_key = signup["firstApiKey"]
-    tenant_id = signup.get("tenantId")
+    api_key = signup["apiKey"]
+    tenant_id = signup.get("workspaceId")
     client = QnsiClient(api_key=api_key)
 
     # 2. activate (implicit on first call) + 3. create_key
@@ -128,11 +129,11 @@ def main() -> int:
                     headers={"authorization": f"Bearer {token}", "x-qnsi-tenant-id": tenant_id},
                     json={},
                 )
-                print(f"  cleanup: schedule-deletion HTTP {dr.status_code} (test tenant {signup.get('tenantSlug')})")
+                print(f"  cleanup: schedule-deletion HTTP {dr.status_code} (test workspace {tenant_id})")
             else:
-                print(f"  cleanup: login returned no token; test tenant {signup.get('tenantSlug')} left for purge")
+                print(f"  cleanup: login returned no token; test workspace {tenant_id} left for purge")
     except Exception as e:  # noqa: BLE001
-        print(f"  cleanup: {e!r} (test tenant {signup.get('tenantSlug')})")
+        print(f"  cleanup: {e!r} (test workspace {tenant_id})")
 
     return finish()
 

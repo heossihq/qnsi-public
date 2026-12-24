@@ -33,14 +33,15 @@ export const USE_CASE_SOURCES: readonly UseCaseSource[] = [
 		publisher: "NIST",
 		title: "Key Management Guidelines",
 		url: "https://csrc.nist.gov/projects/key-management/key-management-guidelines",
-		relevance: "Key metadata, lifecycle, policy, protection, and organizational practices.",
+		relevance:
+			"Key types and their protection, key-management functions, policy and planning, and practices for key-management organizations.",
 	},
 	{
 		id: "nist-zero-trust",
 		publisher: "NIST",
 		title: "SP 800-207 Zero Trust Architecture",
 		url: "https://csrc.nist.gov/pubs/sp/800/207/final",
-		relevance: "Resource-focused access decisions for users, devices, services, and workloads.",
+		relevance: "Resource-focused access decisions for users, devices, assets, and services.",
 	},
 	{
 		id: "nist-identity",
@@ -54,7 +55,8 @@ export const USE_CASE_SOURCES: readonly UseCaseSource[] = [
 		publisher: "NIST",
 		title: "SP 800-218 Secure Software Development Framework",
 		url: "https://csrc.nist.gov/pubs/sp/800/218/final",
-		relevance: "Secure software development practices and supply-chain evidence.",
+		relevance:
+			"Secure software development practices and a common vocabulary for supplier communication in software acquisition.",
 	},
 	{
 		id: "nist-csrm",
@@ -91,7 +93,7 @@ export const USE_CASE_SOURCES: readonly UseCaseSource[] = [
 		title: "Product Security Bad Practices",
 		url: "https://www.cisa.gov/news-events/alerts/2025/01/17/cisa-and-fbi-release-updated-guidance-product-security-bad-practices",
 		relevance:
-			"Avoidable product-security practices affecting critical infrastructure and software buyers.",
+			"Voluntary guidance on product-security bad practices for software manufacturers, especially those supporting critical infrastructure.",
 	},
 	{
 		id: "cra-summary",
@@ -137,7 +139,7 @@ export const USE_CASE_SOURCES: readonly UseCaseSource[] = [
 		title: "Cybersecurity Act",
 		url: "https://www.csa.gov.sg/legislation/cybersecurity-act/",
 		relevance:
-			"Singapore CII, foundational digital infrastructure, incident, and supplier obligations.",
+			"Singapore CII and foundational digital infrastructure obligations, including incident reporting that extends to CII supply-chain incidents.",
 	},
 	{
 		id: "sg-csa-quantum-safe",
@@ -191,7 +193,7 @@ export const USE_CASE_SOURCES: readonly UseCaseSource[] = [
 		publisher: "IMDA Singapore",
 		title: "Internet of Things standards and frameworks",
 		url: "https://www.imda.gov.sg/regulations-and-licensing-listing/ict-standards-and-quality-of-service/it-standards-and-frameworks/internet-of-things",
-		relevance: "IoT security, threat modelling, interoperability, and lifecycle requirements.",
+		relevance: "IoT security requirements, threat modelling, and interoperability standards.",
 	},
 	{
 		id: "mas-psn05",
@@ -306,7 +308,8 @@ export const USE_CASE_SOURCES: readonly UseCaseSource[] = [
 		publisher: "International Maritime Organization",
 		title: "Maritime cyber risk",
 		url: "https://www.imo.org/en/ourwork/security/pages/cyber-security.aspx",
-		relevance: "Cyber risk across shipboard IT and operational technology under safety management.",
+		relevance:
+			"Maritime cyber risk management for technology assets and systems, addressed in ISM Code safety management systems.",
 	},
 	{
 		id: "nhtsa-auto",

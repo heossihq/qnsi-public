@@ -152,6 +152,66 @@ describe("liboqs provider - Branch Coverage", () => {
 			);
 		});
 
+		it("never selects round-3 Dilithium for an ML-DSA algorithm", async () => {
+			// A build that exposes only the pre-standard round-3 mechanism (not FIPS 204)
+			// must refuse dilithium-2 rather than execute Dilithium2 under an ML-DSA label.
+			const constructed: string[] = [];
+			const roundThreeOnlyModule = {
+				KEM: class {
+					constructor(public algorithm: string) {
+						if (algorithm !== "Kyber512") {
+							throw new Error(`unsupported KEM ${algorithm}`);
+						}
+					}
+					generateKeypair() {
+						return { publicKey: new Uint8Array(1), secretKey: new Uint8Array(1) };
+					}
+				},
+				Sig: class {
+					constructor(public algorithm: string) {
+						constructed.push(algorithm);
+						if (algorithm !== "Dilithium2") {
+							throw new Error(`unsupported signature ${algorithm}`);
+						}
+					}
+				},
+				getSupportedKems: () => ["Kyber512"],
+				getSupportedSignatures: () => ["Dilithium2"],
+			};
+
+			let resolveError: unknown;
+			try {
+				resolveSignatureAlias(roundThreeOnlyModule as never, "dilithium-2");
+			} catch (error) {
+				resolveError = error;
+			}
+			expect(resolveError).toBeInstanceOf(PqcAlgorithmUnavailableError);
+			expect((resolveError as PqcAlgorithmUnavailableError).algorithm).toBe("dilithium-2");
+			expect((resolveError as Error).message).toBe(
+				"None of the aliases (ML-DSA-44) are supported for signature algorithm 'dilithium-2'",
+			);
+			expect(constructed).toEqual(["ML-DSA-44"]);
+			expect(isSignatureSupported(roundThreeOnlyModule as never, "ML-DSA-44")).toBe(false);
+
+			const factory = createLiboqsProviderFactory({
+				loadModule: vi.fn(async () => roundThreeOnlyModule as never),
+			});
+			await expect(factory.create({ algorithms: ["dilithium-2"] })).rejects.toThrow(
+				"Algorithm 'dilithium-2' is not supported by the liboqs module in this environment",
+			);
+
+			const provider = await factory.create();
+			const generateError = await provider
+				.generateKeyPair({ algorithm: "dilithium-2" })
+				.then(() => undefined)
+				.catch((caught: unknown) => caught);
+			expect(generateError).toBeInstanceOf(PqcAlgorithmUnavailableError);
+			expect((generateError as Error).message).toBe(
+				"Algorithm 'dilithium-2' is not enabled for this liboqs provider",
+			);
+			expect(constructed).not.toContain("Dilithium2");
+		});
+
 		it("types algorithms not enabled for the provider as PqcAlgorithmUnavailableError", async () => {
 			const stubModule = {
 				KEM: class {
@@ -263,7 +323,7 @@ describe("liboqs provider - Branch Coverage", () => {
 					}
 				},
 				getSupportedKems: () => ["Kyber512"],
-				getSupportedSignatures: () => ["Dilithium2"],
+				getSupportedSignatures: () => ["ML-DSA-44"],
 			};
 
 			const loadModule = vi.fn(async () => stubModule);
@@ -303,7 +363,7 @@ describe("liboqs provider - Branch Coverage", () => {
 					}
 				},
 				getSupportedKems: () => ["Kyber512", "Kyber768"],
-				getSupportedSignatures: () => ["Dilithium2", "Dilithium3"],
+				getSupportedSignatures: () => ["ML-DSA-44", "ML-DSA-65"],
 			};
 
 			const loadModule = vi.fn(async () => stubModule);
@@ -342,7 +402,7 @@ describe("liboqs provider - Branch Coverage", () => {
 					}
 				},
 				getSupportedKems: () => ["Kyber512"],
-				getSupportedSignatures: () => ["Dilithium2"],
+				getSupportedSignatures: () => ["ML-DSA-44"],
 			};
 
 			const loadModule = vi.fn(async () => stubModule);
@@ -418,7 +478,7 @@ describe("liboqs provider - Branch Coverage", () => {
 					}
 				},
 				getSupportedKems: () => ["Kyber512"],
-				getSupportedSignatures: () => ["Dilithium2"],
+				getSupportedSignatures: () => ["ML-DSA-44"],
 			};
 
 			const loadModule = vi.fn(async () => stubModule);
@@ -455,7 +515,7 @@ describe("liboqs provider - Branch Coverage", () => {
 						return true;
 					}
 				},
-				getSupportedSignatures: () => ["Dilithium2"],
+				getSupportedSignatures: () => ["ML-DSA-44"],
 			};
 
 			const loadModule = vi.fn(async () => stubModule);
@@ -577,7 +637,7 @@ describe("liboqs provider - Branch Coverage", () => {
 					}
 				},
 				getSupportedKems: () => [],
-				getSupportedSignatures: () => ["Dilithium2"],
+				getSupportedSignatures: () => ["ML-DSA-44"],
 			};
 
 			const loadModule = vi.fn(async () => stubModule);

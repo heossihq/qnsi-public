@@ -2,7 +2,7 @@
 
 title: Certificate Service
 version: 0.0.1
-last_updated: 2026-12-06
+last_updated: 2026-12-17
 description: QNSI private certificate authority covering API issuance, CRL and OCSP revocation, ACME enrollment (in rollout), per-plan certificate limits, the Certificate capacity add-on, and the private-trust boundary.
 copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
@@ -10,16 +10,18 @@ source_files:
 
 - /packages/pki/src/tier-profile.ts
 - /packages/pricing/src/catalog.ts
-- /apps/crypto-inventory-service/src/routes/acme.ts
-- /apps/crypto-inventory-service/src/routes/pki-public.ts
-- /apps/crypto-inventory-service/src/services/pki/authority-service.ts
-- /apps/crypto-inventory-service/src/services/rbac.ts
+- /services/pki-service/src/routes/acme.ts
+- /services/pki-service/src/routes/pki-public.ts
+- /services/pki-service/src/services/pki/authority-service.ts
+- /services/pki-service/src/services/rbac.ts
 - /packages/shared-kernel/src/roles.ts
-- /apps/billing-service/src/routes/billing.ts
+- /services/billing-service/src/routes/billing.ts
 
 ---
 
 The QNSI certificate service is a post-quantum private certificate authority (CA). Every tenant gets its own authority. The CA is included in every plan: there are no per-CA fees and no per-certificate fees.
+
+Every certificate, CRL and OCSP response is signed with keys held in QNSI KMS, and every signature is verified before it is used. The CA holds no private key.
 
 ## Private trust only
 

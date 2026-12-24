@@ -40,7 +40,7 @@ const SDK_VERSION = "0.3.0";
 
 export interface QnsiToolkitConfig {
 	/**
-	 * QNSI API key. Get one at https://cloud.qnsi.heossi.com/api-keys
+	 * QNSI API key. Get one at https://platform.qnsi.heossi.com/identity/tokens
 	 * The API key carries the tenant ID - no separate tenantId needed.
 	 */
 	readonly apiKey: string;
@@ -132,7 +132,7 @@ export class QnsiToolkit {
 			throw new Error(
 				"@heossihq/qnsi/langchain: call `await toolkit.activate()` once before `getTools()`. " +
 					"This validates your QNSI API key and resolves the tenant ID. " +
-					"Free signup (no credit card): https://cloud.qnsi.heossi.com/auth",
+					"Free signup (no credit card): https://platform.qnsi.heossi.com/sign-in",
 			);
 		}
 	}

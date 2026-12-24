@@ -1,5 +1,67 @@
 # @heossihq/qnsi
 
+## 0.10.0
+
+### Minor Changes
+
+- 32ce869: Add `cryptoInventory.importCbom(document)`, `importSbom(document)` and `importCsv(csv)`,
+  which call the new crypto-inventory import routes `POST /crypto/v1/assets/import/cbom`,
+  `/import/sbom` and `/import/csv` (CycloneDX 1.6/1.7 CBOM, CycloneDX or SPDX 2.3 JSON SBOM,
+  and CSV inventories).
+- cbf00e1: Breaking: the generated `client.surface.kms` (`KmsSurfaceClient`) loses the 14 legacy
+  KMS archive and escrow write methods, and `QNSI_OPERATIONS` (and so the MCP
+  `qnsi_list_operations` / operation execution catalog) drops their 14 operations, from 947
+  to 933. kms-service had answered every one of these routes with `410 NOT_RECOVERABLE`
+  since 2026-07-26; the routes were deleted on 2026-12-15 and now answer 404, so no call
+  to these methods could succeed.
+
+  Removed methods and their `/kms/v2/custody` replacements:
+  - `postKeysKeyIdArchive` (`POST /kms/v1/keys/:keyId/archive`): use `postCustodyRecords`.
+  - `postArchivedKeysArchivedKeyIdAccess` (`POST /kms/v1/archived-keys/:archivedKeyId/access`):
+    no replacement; wrapped legacy material is never returned. Import a recoverable archive
+    with `postCustodyLegacyArchivesArchivedKeyIdImport`.
+  - `deleteArchivedKeysExpired` (`DELETE /kms/v1/archived-keys/expired`): no replacement;
+    legacy archives are retained as audit evidence.
+  - `postRecoveryRequests` (`POST /kms/v1/recovery-requests`): use
+    `postCustodyLegacyArchivesArchivedKeyIdImport`, then `postCustodyRecoveryRequests`.
+  - `postRecoveryRequestsRequestIdApprove`: use `postCustodyRecoveryRequestsRequestIdApprove`.
+  - `postRecoveryRequestsRequestIdReject`: use `postCustodyRecoveryRequestsRequestIdReject`.
+  - `postRecoveryRequestsRequestIdExecute`: use `postCustodyRecoveryRequestsRequestIdExecute`.
+  - `postEscrowKeys` (`POST /kms/v1/escrow/keys`): use `postCustodyRecords`.
+  - `postEscrowPolicies` (`POST /kms/v1/escrow/policies`) and `patchEscrowPoliciesPolicyId`
+    (`PATCH /kms/v1/escrow/policies/:policyId`): no replacement; custody v2 has no escrow
+    policy object.
+  - `postEscrowRecoveryInitiate`: use `postCustodyRecoveryRequests`.
+  - `postEscrowRecoverySubmitShare`: no replacement; custody v2 recovery is maker-checker
+    approval, not share submission. Legacy escrow rows are not recoverable.
+  - `postEscrowRecoveryApprove`: use `postCustodyRecoveryRequestsRequestIdApprove`.
+  - `postEscrowRecoveryExecute`: use `postCustodyRecoveryRequestsRequestIdExecute`.
+
+  The legacy read methods stay: `getEscrowPolicies`, `getEscrowPoliciesPolicyId`,
+  `getEscrowKeys`, `getEscrowRecoveryRequestId`, `getEscrowAudit`, `getArchivedKeys` and
+  `getRecoveryRequests`. Use `getCustodyLegacyClassifications` to classify legacy rows.
+- 21fb025: Add `qnsi crypto deps [directory]`: reads package-lock.json, npm-shrinkwrap.json,
+  pnpm-lock.yaml, yarn.lock, Cargo.lock, poetry.lock, uv.lock, requirements*.txt, go.mod
+  and packages.lock.json, prints the dependency set or a CycloneDX 1.6 SBOM with package
+  URLs (`--format sbom`), and with `--upload --repo-id <id>` imports it through
+  `POST /crypto/v1/assets/import/sbom`, which keeps the known cryptographic libraries.
+- 9a396fb: Add `qnsi crypto image <reference>`: pulls a container image over the OCI Distribution
+  API (Bearer token challenge; `QNSI_REGISTRY_USERNAME`/`QNSI_REGISTRY_PASSWORD` for private
+  registries), verifies every blob digest, applies layer whiteouts and reads the Debian and
+  Alpine package databases, the RPM database (rpmdb.sqlite or Berkeley DB, as RHEL,
+  Rocky, Alma, Fedora and Amazon Linux use) and every lockfile in the image. `--format sbom` prints a CycloneDX
+  1.6 SBOM; `--upload` imports it so the cryptographic libraries enter the inventory. SUSE
+  ndb databases are reported as not read.
+
+### Patch Changes
+
+- 35815a4: The KMS surface client gains the BYOHSM connection approval methods (status, approve, reject)
+  for connections whose keyPolicy.requireDualControl is true, whose deletion and changes now
+  answer 202 pending_approval. Signing documents the PQC Code Signing add-on it requires;
+  verification stays open to every plan.
+  It also gains the tenant-wide pending approvals list and the BYOK wrapping-key method for
+  verified BYOK imports.
+
 ## 0.9.1
 
 ### Patch Changes

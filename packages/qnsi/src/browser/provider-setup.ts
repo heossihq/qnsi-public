@@ -21,7 +21,7 @@ export type RuntimeEnvironment = "browser" | "node" | "edge";
 
 /** Options for initializing the PQC provider. */
 export interface InitializePqcProviderOptions {
-	/** QNSI API key - required. Get one at https://cloud.qnsi.heossi.com/signup */
+	/** QNSI API key - required. Get one at https://platform.qnsi.heossi.com/sign-in?mode=sign-up */
 	readonly apiKey: string;
 	/** Optional subset of algorithms to enable. Defaults to all noble-supported. */
 	readonly algorithms?: readonly PqcAlgorithm[] | undefined;

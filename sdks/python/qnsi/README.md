@@ -8,11 +8,11 @@ Python client for QNSI with service convenience APIs, optional local PQC primiti
 through liboqs, and webhook verification. Language SDKs are independently versioned;
 complete wire-schema parity and production acceptance require separate evidence.
 
-> **Free tier available.** Free-forever account at <https://cloud.qnsi.heossi.com/auth> - 60-second signup, no credit card. Includes 10 GB PQC storage, 50 000 API calls/month, 20 KMS keys, 25 vault secrets.
+> **Free tier available.** Free-forever account at <https://platform.qnsi.heossi.com/sign-in> - 60-second signup, no credit card. Includes 10 GB PQC storage, 50 000 API calls/month, 20 KMS keys, 25 vault secrets.
 
 ## Manifest operation access (unreleased source)
 
-`qnsi.surface.operations()` returns the bundled catalog of 947 manifest
+`qnsi.surface.operations()` returns the bundled catalog of 971 manifest
 declarations across 15 services. `qnsi.surface.call_operation(operation_id,
 path_parameters=..., body=..., query=..., idempotency_key=...)` uses the existing
 activation, tenant binding and retry transport. Reserved query characters and
@@ -43,7 +43,7 @@ pip install 'qnsi[crypto]'
 
 | Platform      | Command                                                                                |
 | ------------- | -------------------------------------------------------------------------------------- |
-| macOS         | Build a shared liboqs 0.17.0 library with CMake; the Homebrew bottle is static-only |
+| macOS         | Build a shared liboqs 0.17.0 library with CMake; the Homebrew bottle is static-only    |
 | Debian/Ubuntu | `apt install liboqs-dev`                                                               |
 | From source   | `cmake -DBUILD_SHARED_LIBS=ON ...` - see <https://github.com/open-quantum-safe/liboqs> |
 
@@ -156,13 +156,13 @@ async def receive(request: Request) -> dict:
 
 Each delivery carries these headers (names are case-insensitive):
 
-| Header                     | Value                                                     |
-| -------------------------- | --------------------------------------------------------- |
-| `X-QNSI-Webhook-Id`        | Delivery id, stable across retries                        |
-| `X-QNSI-Webhook-Timestamp` | ISO-8601 UTC instant, e.g. `2026-12-13T09:30:00.000Z`     |
-| `X-QNSI-Event-Type`        | Event type                                                |
-| `X-QNSI-Signature-Key-Id`  | Signing key id, e.g. `qnsi-webhook-2026-12`               |
-| `X-QNSI-Signature`         | `ML-DSA-65=<base64 of the 3309-byte signature>`           |
+| Header                     | Value                                                 |
+| -------------------------- | ----------------------------------------------------- |
+| `X-QNSI-Webhook-Id`        | Delivery id, stable across retries                    |
+| `X-QNSI-Webhook-Timestamp` | ISO-8601 UTC instant, e.g. `2026-12-13T09:30:00.000Z` |
+| `X-QNSI-Event-Type`        | Event type                                            |
+| `X-QNSI-Signature-Key-Id`  | Signing key id, e.g. `qnsi-webhook-2026-12`           |
+| `X-QNSI-Signature`         | `ML-DSA-65=<base64 of the 3309-byte signature>`       |
 
 The signed message is `"qnsi-webhook-v1" LF <webhook id> LF <timestamp> LF <raw body>`
 (pure ML-DSA-65, empty context), so neither the id nor the timestamp can be changed without
@@ -187,11 +187,11 @@ without parsing the body, and returns the key id that verified the delivery.
 
 All errors descend from `qnsi.QnsiError`:
 
-| Class              | When                                                   |
-| ------------------ | ------------------------------------------------------ |
-| `QnsiNetworkError` | DNS, TLS, timeout, or connection failure               |
-| `QnsiAuthError`    | API key rejected at activation                         |
-| `QnsiApiError`     | A service returned 4xx/5xx with a structured body      |
+| Class              | When                                                                                     |
+| ------------------ | ---------------------------------------------------------------------------------------- |
+| `QnsiNetworkError` | DNS, TLS, timeout, or connection failure                                                 |
+| `QnsiAuthError`    | API key rejected at activation                                                           |
+| `QnsiApiError`     | A service returned 4xx/5xx with a structured body                                        |
 | `QnsiWebhookError` | Signature mismatch, unknown key, stale timestamp, malformed body, missing `qnsi[crypto]` |
 
 ```python
@@ -231,6 +231,7 @@ security envelopes, signatures, deployment identities or document versions.
 The backend remains authoritative for schema and cryptographic validation.
 
 The convenience modules below expose subsets of service contracts:
+
 - `qnsi.vault` - secrets management (create / get / get-version / rotate / soft-delete / list-versions), dynamic engine catalog/configuration, credential issuance, lease lifecycle and measured statistics
 - `qnsi.kms` - server-side PQC keys (create / list / get / rotate / delete / sign / verify / wrap / unwrap)
 - `qnsi.audit` - immutable hash-chained event log (log-event / ingest-events / list-events)
@@ -244,6 +245,7 @@ The convenience modules below expose subsets of service contracts:
 - `qnsi.ai` - model registry, AI workloads with enclave attestation, `invoke_inference`, artifacts
 
 Local primitives + integration:
+
 - `qnsi.crypto` (requires `qnsi[crypto]`) - ML-KEM (512/768/1024), ML-DSA (44/65/87), SLH-DSA (12 variants using liboqs 0.16 `SLH_DSA_*` identifiers with legacy SPHINCS+ fallbacks), Falcon/FN-DSA (512/1024), plus BIKE, FrodoKEM, MAYO (Classic McEliece retired 2026-12-11). Available algorithms depend on the installed native build; unavailable algorithms fail closed. (CROSS was removed outright on 2026-11-05.)
 - `qnsi.parse_qnsi_webhook` / `qnsi.verify_qnsi_webhook_signature` (requires `qnsi[crypto]`) - ML-DSA-65 webhook verification against the pinned QNSI key + replay window
 - `qnsi.QnsiClient` - API-key activation with caching and 401 retry

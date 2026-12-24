@@ -34,7 +34,7 @@ const migration = await inventory.getPqcMigrationStatus("your-tenant-id");
 ## Requirements
 
 - Node.js >= 26.13.1 (`engines` in `package.json`; QNSI monorepo baseline)
-- A QNSI account and API key - [sign up free](https://cloud.qnsi.heossi.com/auth) with GitHub, Google, or email
+- A QNSI account and API key - [sign up free](https://platform.qnsi.heossi.com/sign-in) with GitHub, Google, or email
 
 ## License
 

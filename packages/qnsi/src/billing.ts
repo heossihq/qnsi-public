@@ -1,6 +1,6 @@
 /**
  * QNSI Billing - entitlement queries, usage meters, invoice listing,
- * credit balance. Wraps `apps/billing-service` (`/billing/v1`).
+ * credit balance. Wraps `services/billing-service` (`/billing/v1`).
  */
 
 import type { Internal, RequestOptions } from "./_internal.js";

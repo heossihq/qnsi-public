@@ -33,7 +33,7 @@ Start here for self-service help:
 For customers with support plans:
 
 ```
-https://cloud.qnsi.heossi.com/support
+https://qnsi.heossi.com/contact
 ```
 
 ### Email

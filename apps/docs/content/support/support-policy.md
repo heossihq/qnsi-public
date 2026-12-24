@@ -113,7 +113,7 @@ Response times are measured from ticket submission to first substantive response
 Primary channel for all support requests:
 
 ```
-https://cloud.qnsi.heossi.com/support
+https://qnsi.heossi.com/contact
 ```
 
 ### 5.2 Email

@@ -16,7 +16,7 @@ How to increase rate limits and quotas.
 
 Upgrade your plan for higher limits:
 
-1. Go to https://cloud.qnsi.heossi.com
+1. Go to https://platform.qnsi.heossi.com
 2. Navigate to Billing > Plan
 3. Select higher tier
 4. Limits increase immediately

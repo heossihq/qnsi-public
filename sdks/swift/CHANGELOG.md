@@ -3,6 +3,12 @@
 All notable changes to the QNSI Swift SDK. Versions follow semver; SwiftPM
 consumers install them from the `heossihq/qnsi-public` mirror by semver tag.
 
+## Unreleased
+
+### Removed
+
+- The bundled operation catalog (`surface-operations.json`) drops the 14 legacy KMS archive and escrow write operations, from 947 to 933 entries: `POST /kms/v1/keys/:keyId/archive`, `POST /kms/v1/archived-keys/:archivedKeyId/access`, `DELETE /kms/v1/archived-keys/expired`, `POST /kms/v1/recovery-requests` and its `/:requestId/approve`, `/reject` and `/execute`, `POST /kms/v1/escrow/keys`, `POST /kms/v1/escrow/policies`, `PATCH /kms/v1/escrow/policies/:policyId`, and `POST /kms/v1/escrow/recovery/initiate`, `/submit-share`, `/approve` and `/execute`. kms-service answered all of them with `410 NOT_RECOVERABLE` from 2026-07-26 and deleted them on 2026-12-15 (they now answer 404). Use the `/kms/v2/custody` operations instead; the legacy `GET` operations remain.
+
 ## 0.2.0 - 2026-12-14
 
 Tagged `0.2.0` on heossihq/qnsi-public (3f52a29).

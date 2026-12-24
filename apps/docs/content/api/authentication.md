@@ -7,8 +7,8 @@ copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
 
-- /apps/auth-service/src/server.ts
-- /apps/auth-service/src/config/env.ts
+- /services/auth-service/src/server.ts
+- /services/auth-service/src/config/env.ts
 - /packages/shared-kernel/src/constants.ts
 
 ---
@@ -59,7 +59,7 @@ Authorization: Bearer <access_token>
 
 ## Service Token Authentication
 
-From `apps/auth-service/src/server.ts`:
+From `services/auth-service/src/server.ts`:
 
 ```http
 POST /auth/service-token
@@ -115,7 +115,7 @@ GET /auth/jwt/public-key?kid=<key_id>
 
 ## Token Lifetime
 
-From `apps/auth-service/src/config/env.ts`:
+From `services/auth-service/src/config/env.ts`:
 
 | Setting           | Environment Variable        | Default             |
 | ----------------- | --------------------------- | ------------------- |

@@ -7,12 +7,12 @@ copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
 
-- /apps/tenant-service/src/services/tenant-service.ts
-- /apps/tenant-service/src/routes/tenants.ts
-- /apps/cloud/app/(portal)/settings/settings-client.tsx
-- /apps/cloud/app/api/auth/join-request/route.ts
-- /apps/cloud/app/api/settings/tenant/join-requests/[requestId]/review/route.ts
-- /apps/auth-service/src/server.ts
+- /services/tenant-service/src/services/tenant-service.ts
+- /services/tenant-service/src/routes/tenants.ts
+- /apps/platform/app/identity/members/page.tsx
+- /apps/platform/app/api/auth/join-request/route.ts
+- /apps/platform/lib/identity-actions.ts
+- /services/auth-service/src/server.ts
 
 ---
 

@@ -8,8 +8,8 @@ copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
 
-- /apps/audit-service/src/routes/events.ts
-- /apps/audit-service/src/services/audit-store.ts
+- /services/audit-service/src/routes/events.ts
+- /services/audit-service/src/services/audit-store.ts
 
 ---
 
@@ -19,7 +19,7 @@ List endpoints use cursor-based pagination.
 
 ## Request Parameters
 
-From `apps/audit-service/src/routes/events.ts`:
+From `services/audit-service/src/routes/events.ts`:
 
 | Parameter | Type    | Description                        |
 | --------- | ------- | ---------------------------------- |

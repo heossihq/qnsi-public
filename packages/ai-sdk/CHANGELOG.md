@@ -83,7 +83,7 @@
 
 - 7256284: SDK onboarding error messages and edge gateway universal auth enforcement
   - All 12 SDKs now return developer-friendly 401 error messages with signup URL
-    (https://cloud.qnsi.heossi.com/signup) and documentation links when API key
+    (https://platform.qnsi.heossi.com/sign-in?mode=sign-up) and documentation links when API key
     is missing and backend returns 401
   - Edge gateway service proxy now enforces authentication on ALL non-health,
     non-public proxy routes (previously only tenant-service and ai-orchestrator

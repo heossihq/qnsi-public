@@ -104,7 +104,7 @@ export function loadConfig(overrides?: Partial<CliConfig>): CliConfig {
 	// Local development still works: set QNSI_EDGE_GATEWAY_URL, or any per-service
 	// QNSI_*_SERVICE_URL, and it wins.
 	const edgeGatewayUrl = process.env["QNSI_EDGE_GATEWAY_URL"] ?? DEFAULT_EDGE_GATEWAY_URL;
-	const cloudPortalUrl = process.env["QNSI_CLOUD_PORTAL_URL"] ?? "https://cloud.qnsi.heossi.com";
+	const cloudPortalUrl = process.env["QNSI_CLOUD_PORTAL_URL"] ?? "https://platform.qnsi.heossi.com";
 
 	const defaults: CliConfig = {
 		edgeGatewayUrl,

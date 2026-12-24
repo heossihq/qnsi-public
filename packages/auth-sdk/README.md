@@ -33,7 +33,7 @@ const refreshed = await auth.refreshToken({ refreshToken: tokens.refreshToken!.t
 
 QNSI supports one-click sign-up and sign-in via GitHub and Google. OAuth is handled by the QNSI Cloud Portal BFF - no SDK code required for the OAuth flow itself.
 
-**Sign up or sign in at:** [cloud.qnsi.heossi.com/auth](https://cloud.qnsi.heossi.com/auth)
+**Sign up or sign in at:** [platform.qnsi.heossi.com/sign-in](https://platform.qnsi.heossi.com/sign-in)
 
 Supported providers:
 
@@ -88,7 +88,7 @@ verified native audit retention. Production acceptance remains NOT VERIFIED.
 ## Requirements
 
 - Node.js >= 26.13.1 (`engines` in `package.json`; QNSI monorepo baseline)
-- A QNSI account and API key - [sign up free](https://cloud.qnsi.heossi.com/auth) with GitHub, Google, or email
+- A QNSI account and API key - [sign up free](https://platform.qnsi.heossi.com/sign-in) with GitHub, Google, or email
 
 ## License
 

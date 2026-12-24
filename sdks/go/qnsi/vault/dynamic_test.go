@@ -72,6 +72,12 @@ func TestDynamicVaultWireContracts(t *testing.T) {
 	if seen[len(seen)-1].Header.Get("idempotency-key") != "owned-idem" {
 		t.Fatal("Missing idempotency key")
 	}
+	result, err = client.CreateDynamicSecretConfig(ctx, DynamicSecretConfigRequest{Name: "customer", EngineType: "postgresql", ConnectionSecretID: "0b9c5a4e-7f3d-4c1a-9e2b-5d6f7a8b9c0d"}, "")
+	check(result, err, "/dynamic-secrets/configs")
+	wantCustomer := map[string]any{"name": "customer", "engineType": "postgresql", "connectionSecretId": "0b9c5a4e-7f3d-4c1a-9e2b-5d6f7a8b9c0d", "tenantId": "owned-tenant"}
+	if !reflect.DeepEqual(bodies[len(bodies)-1], wantCustomer) {
+		t.Fatalf("Customer connection wire mismatch: %#v", bodies[len(bodies)-1])
+	}
 	ttl, max := 60, 120
 	result, err = client.CreateDynamicSecretConfig(ctx, DynamicSecretConfigRequest{Name: "owned", EngineType: "postgresql", ConnectionRef: "approved-test-reference", SecretType: "database", RoleTemplate: map[string]any{"role": "readonly"}, DefaultTTLSeconds: &ttl, MaxTTLSeconds: &max, TenantID: "owned-tenant"}, "")
 	check(result, err, "/dynamic-secrets/configs")

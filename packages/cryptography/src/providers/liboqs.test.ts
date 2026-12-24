@@ -90,9 +90,9 @@ describe("liboqs provider factory", () => {
 		version: () => "1.0.0",
 		getSupportedKems: () => ["Kyber512", "Kyber768", "Kyber1024"],
 		getSupportedSignatures: () => [
-			"Dilithium2",
-			"Dilithium3",
-			"Dilithium5",
+			"ML-DSA-44",
+			"ML-DSA-65",
+			"ML-DSA-87",
 			"Falcon-512",
 			"Falcon-1024",
 			"SPHINCS+-SHAKE-128f-simple",

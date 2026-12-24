@@ -7,8 +7,8 @@ source_files:
 
 - /packages/qnsi/src/code-scan/
 - /packages/qnsi/src/cli/commands/crypto-scan.ts
-- /apps/crypto-inventory-service/src/routes/code-scan-reports.ts
-- /apps/crypto-inventory-service/src/connectors/code-repo-connector.ts
+- /services/crypto-inventory-service/src/routes/code-scan-reports.ts
+- /services/crypto-inventory-service/src/connectors/code-repo-connector.ts
 
 ---
 
@@ -28,7 +28,7 @@ contents or matched source lines.
 Install the published QNSI SDK/CLI:
 
 ```bash
-pnpm add -g @heossihq/qnsi@0.9.1
+pnpm add -g @heossihq/qnsi@0.10.0
 qnsi crypto scan ./ --format table
 ```
 

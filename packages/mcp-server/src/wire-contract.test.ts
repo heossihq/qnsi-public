@@ -379,7 +379,7 @@ describe("MCP tools emit only canonically mounted routes", () => {
 			let manifest = manifests.get(directory);
 			if (!manifest) {
 				manifest = JSON.parse(
-					await readFile(`${repoRoot}apps/${directory}/service.manifest.json`, "utf8"),
+					await readFile(`${repoRoot}services/${directory}/service.manifest.json`, "utf8"),
 				) as { routes: Array<{ method: string; path: string }> };
 				manifests.set(directory, manifest);
 			}

@@ -1761,45 +1761,13 @@ key exists in plaintext only transiently in memory during the signature, then is
 Errors: `404` custody key not found/inactive; `502` HSM operation failed (e.g. the
 sealed key was tampered or does not belong to this HSM root); `503` HSM unavailable.
 
-### Key Escrow
+### Key Escrow (legacy, read-only)
 
-**Note:** These endpoints require the `key-escrow` add-on.
-
-#### POST /kms/v1/escrow/policies
-
-Create a key escrow policy.
-
-**Authentication:** Bearer token required  
-**Required Controls:** `entitlements`, `audit`  
-**Required Add-on:** `key-escrow`
-
-**Request Body:**
-
-```json
-{
-	"name": "string",
-	"description": "string",
-	"keyTypes": ["string"],
-	"escrowAgents": [
-		{
-			"agentId": "string",
-			"role": "primary | secondary | witness"
-		}
-	],
-	"recoveryThreshold": "number",
-	"retentionPeriod": "string (ISO 8601 duration)"
-}
-```
-
-**Response (201):**
-
-```json
-{
-	"policyId": "string",
-	"name": "string",
-	"createdAt": "string"
-}
-```
+**Note:** These endpoints require the `key-escrow` add-on. They serve historical legacy
+escrow records for classification and audit only. The legacy escrow write routes (policy
+create/update, escrow creation, and recovery initiate/submit-share/approve/execute) were
+retired with HTTP 410 on 2026-07-26 and deleted on 2026-12-15; they now answer 404. Custody
+and dual-control recovery use `/kms/v2/custody`.
 
 #### GET /kms/v1/escrow/policies
 
@@ -1848,68 +1816,6 @@ Get key escrow policy details.
 }
 ```
 
-#### PATCH /kms/v1/escrow/policies/:policyId
-
-Update a key escrow policy.
-
-**Authentication:** Bearer token required  
-**Required Controls:** `entitlements`, `audit`  
-**Required Add-on:** `key-escrow`
-
-**Request Body:**
-
-```json
-{
-	"name": "string",
-	"description": "string",
-	"escrowAgents": ["object"],
-	"recoveryThreshold": "number"
-}
-```
-
-**Response (200):**
-
-```json
-{
-	"policyId": "string",
-	"updatedAt": "string"
-}
-```
-
-#### POST /kms/v1/escrow/keys
-
-Create a key escrow.
-
-**Authentication:** Bearer token required  
-**Required Controls:** `entitlements`, `quota`, `audit`, `metering`  
-**Required Add-on:** `key-escrow`  
-**Billable Operation:** `kms.escrow.create`
-
-**Request Body:**
-
-```json
-{
-	"keyId": "string",
-	"policyId": "string",
-	"metadata": {
-		"reason": "string",
-		"expiresAt": "string (ISO 8601)"
-	}
-}
-```
-
-**Response (201):**
-
-```json
-{
-	"escrowId": "string",
-	"keyId": "string",
-	"policyId": "string",
-	"status": "active",
-	"createdAt": "string"
-}
-```
-
 #### GET /kms/v1/escrow/keys
 
 List escrowed keys.
@@ -1931,123 +1837,6 @@ List escrowed keys.
 			"createdAt": "string"
 		}
 	]
-}
-```
-
-#### POST /kms/v1/escrow/recovery/initiate
-
-Initiate key recovery from escrow.
-
-**Authentication:** Bearer token required  
-**Required Controls:** `entitlements`, `audit`  
-**Required Add-on:** `key-escrow`
-
-**Request Body:**
-
-```json
-{
-	"escrowId": "string",
-	"reason": "string",
-	"urgency": "normal | urgent | emergency"
-}
-```
-
-**Response (201):**
-
-```json
-{
-	"requestId": "string",
-	"escrowId": "string",
-	"status": "pending_shares",
-	"requiredShares": "number",
-	"submittedShares": "number",
-	"createdAt": "string"
-}
-```
-
-#### POST /kms/v1/escrow/recovery/submit-share
-
-Submit a recovery share.
-
-**Authentication:** Bearer token required  
-**Required Controls:** `entitlements`, `audit`  
-**Required Add-on:** `key-escrow`
-
-**Request Body:**
-
-```json
-{
-	"requestId": "string",
-	"share": "string (base64)",
-	"agentId": "string"
-}
-```
-
-**Response (200):**
-
-```json
-{
-	"requestId": "string",
-	"submittedShares": "number",
-	"requiredShares": "number",
-	"status": "pending_shares | ready_for_approval | approved"
-}
-```
-
-#### POST /kms/v1/escrow/recovery/approve
-
-Approve a key recovery request.
-
-**Authentication:** Bearer token required  
-**Required Controls:** `entitlements`, `audit`  
-**Required Add-on:** `key-escrow`
-
-**Request Body:**
-
-```json
-{
-	"requestId": "string",
-	"decision": "approve | deny",
-	"reason": "string"
-}
-```
-
-**Response (200):**
-
-```json
-{
-	"requestId": "string",
-	"status": "approved | denied",
-	"decidedBy": "string",
-	"decidedAt": "string"
-}
-```
-
-#### POST /kms/v1/escrow/recovery/execute
-
-Execute key recovery.
-
-**Authentication:** Bearer token required  
-**Required Controls:** `entitlements`, `quota`, `audit`, `metering`  
-**Required Add-on:** `key-escrow`  
-**Billable Operation:** `kms.escrow.recover`
-
-**Request Body:**
-
-```json
-{
-	"requestId": "string"
-}
-```
-
-**Response (200):**
-
-```json
-{
-	"requestId": "string",
-	"keyId": "string",
-	"recoveredKey": "string (base64)",
-	"recoveredAt": "string"
 }
 ```
 
@@ -2395,35 +2184,44 @@ Create a dynamic secret configuration.
 **Authentication:** Bearer token required  
 **Required Controls:** `entitlements`, `audit`
 
-**Request Body:**
+**Request Body:** give exactly one of `connectionRef` and `connectionSecretId`.
 
 ```json
 {
 	"name": "string",
-	"type": "database | cloud_credentials | api_key | certificate",
-	"backend": {
-		"type": "postgres | mysql | mongodb | aws | azure | gcp",
-		"connectionString": "string",
-		"credentials": "object"
-	},
-	"template": {
-		"usernameTemplate": "string",
-		"roleTemplate": "string"
-	},
-	"ttl": {
-		"default": "string (ISO 8601 duration)",
-		"max": "string (ISO 8601 duration)"
-	}
+	"engineType": "aws_iam | postgresql | mysql | mariadb | mssql | oracle | mongodb | redis | cassandra | gcp_sa | azure_sp | kubernetes_sa | ssh_signed_certs",
+	"connectionRef": "string (an admin connection QNSI operations approved)",
+	"connectionSecretId": "uuid (a Vault secret in your workspace holding the admin connection)",
+	"secretType": "string",
+	"roleTemplate": "object",
+	"defaultTtlSeconds": "number",
+	"maxTtlSeconds": "number"
 }
 ```
+
+`connectionSecretId` lets a workspace use its own admin connection. Store the connection as a
+Vault secret (it is sealed with ML-KEM like every other secret) whose payload is the engine's
+connection JSON and whose metadata carries `qnsiPurpose: "dynamic-secret-admin-connection"` and
+`qnsiEngineType` equal to `engineType`. The connection is validated per engine when the
+configuration is created and again on every credential request, renewal and revocation:
+TLS is required (for example `sslMode: "require"`, `encrypt: true`, `tls: true`), the endpoint
+must resolve only to public addresses, a kubeconfig may not use exec, auth-provider or file
+references, a GCP key must belong to the named project, and an AWS role must use the workspace
+id as its external id and may not live in a QNSI account. Refusals answer `400` with
+`CONNECTION_SECRET_NOT_FOUND`, `CONNECTION_SECRET_NOT_DESIGNATED`,
+`CONNECTION_SECRET_ENGINE_MISMATCH`, `CONNECTION_INVALID`, `CONNECTION_TRANSPORT_UNPROTECTED`,
+`CONNECTION_ENDPOINT_NOT_PUBLIC` or `CONNECTION_PRIVILEGE_REJECTED`. A secret from another
+workspace answers `CONNECTION_SECRET_NOT_FOUND`.
 
 **Response (201):**
 
 ```json
 {
-	"configId": "string",
+	"id": "string",
 	"name": "string",
-	"type": "string",
+	"engineType": "string",
+	"connectionRef": "string",
+	"connectionSecretId": "string | null",
 	"createdAt": "string"
 }
 ```
@@ -2573,7 +2371,7 @@ Get dynamic secrets statistics.
 
 #### POST /v1/leakage-detection/policies
 
-Create leakage detection policy.
+Create leakage detection policy. Every accepted field changes what the scan does.
 
 **Authentication:** Bearer token required  
 **Required Controls:** `entitlements`, `audit`
@@ -2584,27 +2382,40 @@ Create leakage detection policy.
 {
 	"name": "string",
 	"description": "string",
-	"secretPatterns": [
-		{
-			"type": "regex | keyword | entropy",
-			"pattern": "string",
-			"severity": "low | medium | high | critical"
-		}
-	],
-	"scanTargets": ["github", "gitlab", "pastebin", "s3"],
-	"actions": {
-		"onDetection": "alert | rotate | revoke",
-		"notificationChannels": ["string"]
-	}
+	"enabled": "boolean (default true)",
+	"scanTargets": {
+		"secretTypes": ["api_key | password | certificate | ssh_key | token | connection_string"],
+		"secretNames": ["string"],
+		"secretTags": { "key": "value" }
+	},
+	"scanSources": ["internal_scan"],
+	"alerting": {
+		"enabled": "boolean (opens incidents)",
+		"minSeverity": "info | low | medium | high | critical"
+	},
+	"autoRemediation": {
+		"enabled": "boolean",
+		"actions": ["revoke_leases"],
+		"requireApproval": "boolean (default true)"
+	},
+	"scanSchedule": { "intervalMinutes": "number (5 to 10080, default 60)" }
 }
 ```
+
+A source other than `internal_scan` answers `400 SOURCE_NOT_SCANNED`, any threat feed answers
+`400 THREAT_FEED_NOT_INTEGRATED`, `webhookUrl`, `emailRecipients` or `slackChannel` answers
+`400 ALERT_CHANNEL_NOT_DELIVERED`, and a remediation action other than `revoke_leases` answers
+`400 REMEDIATION_NOT_IMPLEMENTED`. QNSI has no integration that would act on them. With
+`requireApproval: true` the scan records `revoke_leases` as a recommended action on the incident;
+with `false` it revokes the secret's active leases.
 
 **Response (201):**
 
 ```json
 {
-	"policyId": "string",
+	"id": "string",
 	"name": "string",
+	"enabled": "boolean",
 	"createdAt": "string"
 }
 ```
@@ -2775,12 +2586,76 @@ Update leakage incident.
 
 #### POST /v1/leakage-detection/scan
 
-Answers `501 CAPABILITY_UNAVAILABLE`: QNSI does not scan for leaked secrets. Report what your own
-scanner finds with `POST /v1/leakage-detection/incidents`.
+Scan the workspace's own Vault and record what it finds.
+
+**Authentication:** Bearer token required\
+**Required Controls:** `entitlements`, `quota`, `audit`, `metering`
+
+**Request Body:**
+
+```json
+{
+	"policyId": "uuid (optional; applies its targets, severity threshold and remediation)",
+	"secretIds": ["uuid"],
+	"sources": ["internal_scan"],
+	"force": "boolean (open incidents even when an open one exists for the same finding)"
+}
+```
+
+The scan decrypts each in-scope secret inside vault-service and checks it for vendor-published
+example credentials, shipped default passwords, short or low-entropy values, and values shared
+by more than one secret (compared with a keyed hash that lives only for that scan). No secret
+value or hash is stored or returned. Findings at or above the policy's `minSeverity` open
+incidents with source `internal_scan`. Enabled policies with `scanSchedule.intervalMinutes`
+also run on that schedule.
+
+Not scanned: public repositories, paste sites, the dark web and threat feeds (QNSI has no
+integration with them; `sources` other than `internal_scan` answer `400 SOURCE_NOT_SCANNED`,
+`threatFeeds` answer `400 THREAT_FEED_NOT_INTEGRATED`), and crypto-inventory code-scan findings
+(they carry algorithm usage and line hashes, not secret values). Every result lists these under
+`results.sources.notScanned`.
+
+**Response (200):**
+
+```json
+{
+	"scanId": "string",
+	"status": "completed",
+	"policyId": "string | null",
+	"trigger": "manual",
+	"startedAt": "string",
+	"completedAt": "string",
+	"incidentsFound": "number",
+	"results": {
+		"sources": {
+			"scanned": ["internal_scan"],
+			"notScanned": [{ "source": "string", "reason": "string" }]
+		},
+		"secrets": {
+			"considered": "number",
+			"scanned": "number",
+			"outOfScope": "number",
+			"unreadable": ["string"],
+			"notFound": ["string"]
+		},
+		"findings": [
+			{
+				"secretId": "string",
+				"check": "string",
+				"severity": "string",
+				"incidentId": "string | null"
+			}
+		]
+	}
+}
+```
+
+Errors: `404` unknown policy, `409 POLICY_DISABLED`, `409 POLICY_NOT_INTERPRETABLE`,
+`503 SCAN_FAILED` (the scan row is marked failed).
 
 #### GET /v1/leakage-detection/scans/:scanId
 
-Get scan status.
+Get a recorded scan.
 
 **Authentication:** Bearer token required  
 **Required Controls:** `entitlements`
@@ -2789,10 +2664,12 @@ Get scan status.
 
 ```json
 {
-	"scanId": "string",
-	"status": "queued | running | completed | failed",
-	"progress": "number",
-	"findings": "number",
+	"id": "string",
+	"status": "running | completed | failed",
+	"policyId": "string | null",
+	"trigger": "manual | scheduled",
+	"incidentsFound": "number",
+	"results": "object",
 	"startedAt": "string",
 	"completedAt": "string | null"
 }
@@ -2865,12 +2742,20 @@ Create new secret version.
 {
 	"secretId": "string",
 	"value": "string",
-	"metadata": {
-		"reason": "string",
-		"changedBy": "string"
-	}
+	"metadata": "object",
+	"retentionPolicy": {
+		"maxVersions": "number",
+		"retentionDays": "number",
+		"destroyOnArchive": "boolean"
+	},
+	"changeReason": "string"
 }
 ```
+
+Without `retentionPolicy`, the version keeps the secret's current policy; a secret with none
+takes the workspace's default named retention policy (`isDefault: true`). A `rotationPolicy`
+field answers `400`: history versions do not rotate themselves; rotate with
+`POST /v1/secrets/:id/rotate`.
 
 **Response (201):**
 

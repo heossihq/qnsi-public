@@ -9,11 +9,11 @@ primitives (FIPS 203/204/205, pure Rust), and webhook verification. Language SDK
 versioned; complete wire-schema parity and production acceptance require separate
 evidence.
 
-> **Free tier available.** Free-forever account at <https://cloud.qnsi.heossi.com/auth> - 60-second signup, no credit card. Includes 10 GB PQC storage, 50 000 API calls/month, 20 KMS keys, 25 vault secrets.
+> **Free tier available.** Free-forever account at <https://platform.qnsi.heossi.com/sign-in> - 60-second signup, no credit card. Includes 10 GB PQC storage, 50 000 API calls/month, 20 KMS keys, 25 vault secrets.
 
 ## Manifest operation access (unreleased source)
 
-`qnsi::surface::operations()` returns the bundled catalog of 947 manifest
+`qnsi::surface::operations()` returns the bundled catalog of 971 manifest
 declarations across 15 services. `client.call_operation(operation_id,
 &path_parameters, body, query, idempotency_key).await` uses the shared activation,
 tenant binding and retry transport. Path parameters are encoded; missing and
@@ -201,11 +201,11 @@ way.
 
 All errors flow through `qnsi::Error`:
 
-| Variant                   | When                                                   |
-| ------------------------- | ------------------------------------------------------ |
-| `qnsi::Error::Network(_)` | DNS, TLS, timeout, or connection failure               |
-| `qnsi::Error::Auth(_)`    | API key rejected at activation                         |
-| `qnsi::Error::Api(_)`     | A service returned 4xx/5xx with a structured body      |
+| Variant                   | When                                                                                    |
+| ------------------------- | --------------------------------------------------------------------------------------- |
+| `qnsi::Error::Network(_)` | DNS, TLS, timeout, or connection failure                                                |
+| `qnsi::Error::Auth(_)`    | API key rejected at activation                                                          |
+| `qnsi::Error::Api(_)`     | A service returned 4xx/5xx with a structured body                                       |
 | `qnsi::Error::Webhook(_)` | ML-DSA-65 signature mismatch, untrusted key id, expired timestamp, malformed body, etc. |
 
 ```rust
@@ -234,19 +234,21 @@ If the activation token is rotated server-side, the SDK invalidates its cache an
 ## What's covered today
 
 Convenience modules expose the following subsets of service contracts:
-- `qnsi::vault` - secret creation, retrieval, version history, rotation, soft deletion, dynamic engine/configuration catalogs, credential issuance, lease listing/renewal/revocation and measured dynamic-secret statistics - wraps `apps/vault-service`
-- `qnsi::kms` - `create_key`, `list_keys`, `get_key`, `rotate_key`, `delete_key`, `sign`, `verify`, `wrap`, `unwrap_` - wraps `apps/kms-service`
-- `qnsi::audit` - `log_event`, `ingest_events` (batch), `list_events` - wraps `apps/audit-service`
-- `qnsi::auth` - `login`, `refresh_token`, `revoke`, `mfa_challenge`/`mfa_verify`, `evaluate_risk`, `list_risk_policies` - wraps `apps/auth-service`
-- `qnsi::tenant` - `create_tenant`, `get_tenant`, `update_tenant`, `list_tenants`, `get_crypto_policy`, `upsert_crypto_policy`, `get_current_health`, `get_current_quotas` - wraps `apps/tenant-service`
-- `qnsi::access` - `create_role`, `get_role`, `list_roles`, `delete_role`, `assign_role`, `revoke_role_assignment`, `check_permission` - wraps `apps/access-control-service`
-- `qnsi::billing` - `get_entitlements`, `ingest_meter`, `ingest_meters`, `list_invoices`, `get_invoice`, `get_credit_balance` - wraps `apps/billing-service`
-- `qnsi::crypto_inventory` - `list_assets`, `get_asset`, `get_asset_stats`, `discover_assets`, `get_readiness_score` - wraps `apps/crypto-inventory-service` (CBOM)
-- `qnsi::storage` - `put_object`, `get_object`, `delete_object`, `list_objects`, `list_buckets` - wraps `apps/storage-service` (SSE-X)
-- `qnsi::search` - `create_index`, `list_indexes`, `delete_index`, `upsert_vectors`, `query` - wraps `apps/search-service` (vector search)
-- `qnsi::ai` - `register_model`, model lifecycle, `submit_workload`, `invoke_inference`, `register_artifact` - wraps `apps/ai-orchestrator`
+
+- `qnsi::vault` - secret creation, retrieval, version history, rotation, soft deletion, dynamic engine/configuration catalogs, credential issuance, lease listing/renewal/revocation and measured dynamic-secret statistics - wraps `services/vault-service`
+- `qnsi::kms` - `create_key`, `list_keys`, `get_key`, `rotate_key`, `delete_key`, `sign`, `verify`, `wrap`, `unwrap_` - wraps `services/kms-service`
+- `qnsi::audit` - `log_event`, `ingest_events` (batch), `list_events` - wraps `services/audit-service`
+- `qnsi::auth` - `login`, `refresh_token`, `revoke`, `mfa_challenge`/`mfa_verify`, `evaluate_risk`, `list_risk_policies` - wraps `services/auth-service`
+- `qnsi::tenant` - `create_tenant`, `get_tenant`, `update_tenant`, `list_tenants`, `get_crypto_policy`, `upsert_crypto_policy`, `get_current_health`, `get_current_quotas` - wraps `services/tenant-service`
+- `qnsi::access` - `create_role`, `get_role`, `list_roles`, `delete_role`, `assign_role`, `revoke_role_assignment`, `check_permission` - wraps `services/access-control-service`
+- `qnsi::billing` - `get_entitlements`, `ingest_meter`, `ingest_meters`, `list_invoices`, `get_invoice`, `get_credit_balance` - wraps `services/billing-service`
+- `qnsi::crypto_inventory` - `list_assets`, `get_asset`, `get_asset_stats`, `discover_assets`, `get_readiness_score` - wraps `services/crypto-inventory-service` (CBOM)
+- `qnsi::storage` - `put_object`, `get_object`, `delete_object`, `list_objects`, `list_buckets` - wraps `services/storage-service` (SSE-X)
+- `qnsi::search` - `create_index`, `list_indexes`, `delete_index`, `upsert_vectors`, `query` - wraps `services/search-service` (vector search)
+- `qnsi::ai` - `register_model`, model lifecycle, `submit_workload`, `invoke_inference`, `register_artifact` - wraps `services/ai-orchestrator`
 
 Local primitives + integration:
+
 - `qnsi::crypto` (feature-gated on `crypto`) - algorithm resolvers for ML-KEM, ML-DSA, historical SPHINCS+ names, Falcon, BIKE, FrodoKEM, Classic-McEliece and MAYO. Resolver names and historical aliases do not establish FIPS conformance or execution of every algorithm. (CROSS was removed outright on 2026-11-05.)
 - `qnsi::parse_webhook` - ML-DSA-65 (FIPS 204) webhook signature verification against the embedded production key (or a caller key map) + typed `qnsi::WebhookEvent`
 - `qnsi::Client::new` - API-key activation against `/billing/v1/sdk/activate` with caching and 401 retry

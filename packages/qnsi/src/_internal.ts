@@ -16,7 +16,7 @@ import { QnsiApiError, QnsiAuthError, QnsiNetworkError } from "./errors.js";
 export const SDK_ID = "qnsi";
 // Bump in lockstep with packages/qnsi/package.json `version` (activation
 // telemetry label). Same release contract as browser/sdk-package-version.ts.
-export const SDK_VERSION = "0.9.1";
+export const SDK_VERSION = "0.10.0";
 
 const DEFAULT_BASE_URL = "https://api.qnsi.heossi.com";
 const DEFAULT_TIMEOUT_MS = 15_000;
@@ -24,7 +24,7 @@ const EXPIRY_BUFFER_MS = 60_000; // refresh 60 s before expiry
 
 /** Public configuration accepted by `new QnsiClient(opts)`. */
 export interface QnsiClientOptions {
-	/** API key issued from <https://cloud.qnsi.heossi.com/api-keys>. Required. */
+	/** API key issued from <https://platform.qnsi.heossi.com/identity/tokens>. Required. */
 	readonly apiKey: string;
 	/** Override the QNSI edge-gateway URL. Defaults to https://api.qnsi.heossi.com. */
 	readonly baseUrl?: string;
@@ -54,7 +54,9 @@ export class Internal {
 
 	constructor(opts: QnsiClientOptions) {
 		if (!opts.apiKey || opts.apiKey.trim().length === 0) {
-			throw new QnsiAuthError("api key required (sign up at https://cloud.qnsi.heossi.com/auth)");
+			throw new QnsiAuthError(
+				"api key required (sign up at https://platform.qnsi.heossi.com/sign-in)",
+			);
 		}
 		this.apiKey = opts.apiKey;
 		this.baseUrl = (opts.baseUrl ?? DEFAULT_BASE_URL).replace(/\/$/, "");

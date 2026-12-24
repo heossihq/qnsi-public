@@ -17,7 +17,7 @@
  *
  * Compliance-anchor policy: anchors pointing at /security/compliance
  * resolve only for the three company frameworks published in
- * apps/audit-service/src/services/compliance-service.ts (soc2, hipaa,
+ * services/audit-service/src/services/compliance-service.ts (soc2, hipaa,
  * gdpr, pci-dss, iso27001, pdpa, mas-trm). Frameworks beyond that
  * (CNSA 2.0, FedRAMP, NIS2, NERC CIP, FERPA, SOX, DORA, FIPS
  * 140-3, NIST 800-208) render as plain-text labels until they are
@@ -160,7 +160,7 @@ export const SOLUTIONS_CATALOG: readonly SolutionVertical[] = [
 				capability: "Crypto Inventory (CBOM)",
 				path: "/platform/crypto-inventory",
 				relevance:
-					"Continuous inventory of every cryptographic asset across the estate - including legacy RSA/ECDSA",
+					"Inventory of the cryptographic assets discovery reaches through cloud connectors, host agents, Kubernetes and source scans - including legacy RSA/ECDSA",
 			},
 		],
 		developerPatterns: [

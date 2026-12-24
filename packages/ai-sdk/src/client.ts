@@ -121,7 +121,7 @@ export class AiOrchestratorClient {
 		if (!options.apiKey || options.apiKey.trim().length === 0) {
 			throw new Error(
 				"QNSP AI SDK: apiKey is required. " +
-					"Get your free API key at https://cloud.qnsi.heossi.com/signup - " +
+					"Get your free API key at https://platform.qnsi.heossi.com/sign-in?mode=sign-up - " +
 					"no credit card required (FREE tier: 10 GB storage, 50,000 API calls/month). " +
 					"Docs: https://docs.qnsi.heossi.com/sdk/ai-sdk",
 			);
@@ -918,7 +918,7 @@ export class AiOrchestratorClient {
 				if (response.status === 401) {
 					throw new AiOrchestratorError(
 						"QNSP AI Orchestrator API: Authentication failed. " +
-							"Verify your token is valid or get a new API key at https://cloud.qnsi.heossi.com/signup " +
+							"Verify your token is valid or get a new API key at https://platform.qnsi.heossi.com/sign-in?mode=sign-up " +
 							"Docs: https://docs.qnsi.heossi.com/sdk/ai-sdk",
 						response.status,
 					);

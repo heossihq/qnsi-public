@@ -20,7 +20,7 @@ import java.io.IOException
  * MUST exist (alongside the `"jvm"` runtime) in ALL of:
  *   - packages/sdk-activation/src/types.ts          (canonical enum)
  *   - packages/qnsi/src/_activation/types.ts        (inlined mirror)
- *   - apps/billing-service/src/routes/sdk-activation-schemas.ts (billing mirror)
+ *   - services/billing-service/src/routes/sdk-activation-schemas.ts (billing mirror)
  * and billing-service must be deployed with `qnsi-jvm`/`jvm` accepted BEFORE
  * this SDK is published - otherwise activation returns a Zod schema rejection
  * even though the deploy "succeeds".

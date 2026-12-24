@@ -11,7 +11,7 @@ and platform health. Authentication, tenant binding, and entitlements are enforc
 by the platform.
 
 > **Free tier available.** Get an API key at
-> <https://cloud.qnsi.heossi.com/signup?src=mcp> - no credit card.
+> <https://platform.qnsi.heossi.com/sign-in?mode=sign-up&src=mcp> - no credit card.
 
 ---
 
@@ -42,7 +42,7 @@ Requires Node.js 26.13.1 or later (`engines.node` is `>=26.13.1`).
 Install the pinned package globally with pnpm:
 
 ```bash
-pnpm add --global @heossihq/qnsi-mcp@0.6.1
+pnpm add --global @heossihq/qnsi-mcp@0.7.0
 ```
 
 Configure the installed `qnsi-mcp` binary. Keep real API keys out of committed
@@ -97,7 +97,7 @@ Restart or reconnect the MCP server after changing configuration.
 ### Added in 0.5.0
 
 Version 0.5.0 registers 30 tools. `qnsi_list_operations` discovers the
-947 manifest declarations with service/search filters and bounded pagination.
+971 manifest declarations with service/search filters and bounded pagination.
 `qnsi_call_operation` executes a selected declaration with validated, encoded
 path parameters, a JSON body, query options and an idempotency key. The existing
 `qnsi_api_request` also accepts query options, idempotency keys and DELETE bodies.
@@ -147,16 +147,16 @@ configurations should use the `qnsi_*` names.
 | `qnsi_api_request`           | Full-surface passthrough to any customer-facing edge route (/proxy/...); edge enforces entitlements per route.                                                               | Any         |
 
 If your tier does not include a feature, the tool returns a clear upgrade
-message with a deep link to <https://cloud.qnsi.heossi.com/billing>.
+message with a deep link to <https://platform.qnsi.heossi.com/billing>.
 
 ---
 
 ## Configuration
 
-| Env var             | Required | Default                       | Purpose                                                                        |
-| ------------------- | -------- | ----------------------------- | ------------------------------------------------------------------------------ |
-| `QNSI_API_KEY`      | yes      | -                             | Tenant-scoped API key. Create one at <https://cloud.qnsi.heossi.com/api-keys>. |
-| `QNSI_PLATFORM_URL` | no       | `https://api.qnsi.heossi.com` | Point at a staging or self-hosted edge gateway.                                |
+| Env var             | Required | Default                       | Purpose                                                                                  |
+| ------------------- | -------- | ----------------------------- | ---------------------------------------------------------------------------------------- |
+| `QNSI_API_KEY`      | yes      | -                             | Tenant-scoped API key. Create one at <https://platform.qnsi.heossi.com/identity/tokens>. |
+| `QNSI_PLATFORM_URL` | no       | `https://api.qnsi.heossi.com` | Point at a staging or self-hosted edge gateway.                                          |
 
 ---
 
@@ -187,7 +187,7 @@ No data is cached locally; every call is a round-trip to your tenant.
 ## Links
 
 - **Docs:** <https://docs.qnsi.heossi.com/sdk/mcp-server>
-- **Cloud console:** <https://cloud.qnsi.heossi.com>
+- **Cloud console:** <https://platform.qnsi.heossi.com>
 - **Pricing:** <https://qnsi.heossi.com/pricing>
 - **Issues:** <https://github.com/heossihq/qnsi-public/issues>
 

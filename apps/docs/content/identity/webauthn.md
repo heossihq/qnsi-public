@@ -8,8 +8,8 @@ copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
 
-- /apps/auth-service/src/config/env.ts
-- /apps/auth-service/src/server.ts
+- /services/auth-service/src/config/env.ts
+- /services/auth-service/src/server.ts
 
 ---
 
@@ -19,7 +19,7 @@ QNSI supports WebAuthn for passwordless authentication.
 
 ## Configuration
 
-From `apps/auth-service/src/config/env.ts`:
+From `services/auth-service/src/config/env.ts`:
 
 | Setting            | Environment Variable | Default             |
 | ------------------ | -------------------- | ------------------- |

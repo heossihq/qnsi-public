@@ -32,6 +32,7 @@ org. There is **no PyPI API for this - it is web-UI only.**
 
 Per <https://docs.pypi.org/organization-accounts/actions/project-actions/>,
 logged in as the `heossi` user (who owns both the project and the org):
+
 1. **Your organizations** → **Manage** on `heossi`
 2. **Projects**
 3. Scroll to the bottom, pick **`qnsp`** from the project dropdown
@@ -50,6 +51,7 @@ trusted-publishing fallback below.
 
 `qnsp` now exists, so this is a **regular** trusted-publisher binding (not the
 "pending publisher" flow). Add it on the project's own page:
+
 1. <https://pypi.org/manage/project/qnsp/settings/publishing/> →
    **Add a new publisher** (GitHub Actions), values (case-sensitive):
 
@@ -105,6 +107,7 @@ The publish action is invoked with `skip-existing: true`, so re-running
 the workflow on the same version is a no-op (PyPI rejects the duplicate
 upload, and the action treats it as a successful skip). To trigger a real
 publish:
+
 1. Bump `version` in
    [`sdks/python/qnsi/pyproject.toml`](pyproject.toml).
 2. Add a new entry to [`CHANGELOG.md`](CHANGELOG.md).
@@ -117,8 +120,9 @@ publish:
 `sdkId="qnsi-python"` and `runtime="python"` (v0.2.0 to v0.4.x sent the legacy
 `sdkId="qnsp-python"`, which the schema keeps accepting). Both the sdkId and the
 runtime label live in two source-of-truth files that are kept in sync:
+
 - [`packages/sdk-activation/src/types.ts`](../../../packages/sdk-activation/src/types.ts)
-- [`apps/billing-service/src/routes/sdk-activation-schemas.ts`](../../../apps/billing-service/src/routes/sdk-activation-schemas.ts)
+- [`services/billing-service/src/routes/sdk-activation-schemas.ts`](../../../services/billing-service/src/routes/sdk-activation-schemas.ts)
 
 Production billing-service was redeployed on 2026-04-30 (commit
 [`112f54075b49`](https://github.com/heossihq/qnsi-public/commit/112f54075b49),

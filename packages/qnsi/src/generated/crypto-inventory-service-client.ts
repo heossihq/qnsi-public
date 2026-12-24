@@ -31,11 +31,35 @@ export class CryptoInventorySurfaceClient {
 	}
 
 	/**
-	 * POST /crypto/v1/assets/import - Import an external cryptographic inventory (SBOM/CBOM/scan); each asset is auto-classified and PQC-readiness-assessed
+	 * POST /crypto/v1/assets/import - Import a JSON array of already-normalised cryptographic assets (up to 1000); each asset is auto-classified and PQC-readiness-assessed
 	 * Classification: PROTECTED.
 	 */
 	async postAssetsImport(body?: unknown, opts?: RequestOptions): Promise<unknown> {
 		return this.internal.request("POST", `${PATH_PREFIX}/v1/assets/import`, body, opts);
+	}
+
+	/**
+	 * POST /crypto/v1/assets/import/cbom - Import a CycloneDX 1.6/1.7 CBOM: cryptographic-asset components (algorithm, certificate, protocol, related-crypto-material) become assets with bom-ref and dependency provenance
+	 * Classification: PROTECTED.
+	 */
+	async postAssetsImportCbom(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/assets/import/cbom`, body, opts);
+	}
+
+	/**
+	 * POST /crypto/v1/assets/import/sbom - Import a CycloneDX or SPDX 2.3 JSON SBOM: known cryptographic libraries become library assets with version; unrecognised components are returned, not guessed
+	 * Classification: PROTECTED.
+	 */
+	async postAssetsImportSbom(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/assets/import/sbom`, body, opts);
+	}
+
+	/**
+	 * POST /crypto/v1/assets/import/csv - Import a CSV inventory with the documented header set; strict per-row validation, all-or-nothing
+	 * Classification: PROTECTED.
+	 */
+	async postAssetsImportCsv(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/assets/import/csv`, body, opts);
 	}
 
 	/**
@@ -415,7 +439,7 @@ export class CryptoInventorySurfaceClient {
 	}
 
 	/**
-	 * DELETE /crypto/v1/policies/:id -
+	 * DELETE /crypto/v1/policies/:id - Delete a crypto policy. Not plan-gated on purpose: removing a policy is always allowed; creating and changing policies needs compliance.reports.enabled
 	 * Classification: PROTECTED.
 	 */
 	async deletePoliciesId(id: string, opts?: RequestOptions): Promise<unknown> {
@@ -931,7 +955,7 @@ export class CryptoInventorySurfaceClient {
 	}
 
 	/**
-	 * POST /crypto/v1/migration/executions/:id/cancel -
+	 * POST /crypto/v1/migration/executions/:id/cancel - Cancel a migration execution. Not plan-gated on purpose: a workspace can always stop in-flight migration work, including after its plan lapses; starting, approving and resuming need crypto.migration.automation.enabled
 	 * Classification: PROTECTED.
 	 */
 	async postMigrationExecutionsIdCancel(
@@ -965,7 +989,7 @@ export class CryptoInventorySurfaceClient {
 	}
 
 	/**
-	 * POST /crypto/v1/migration/executions/:id/pause -
+	 * POST /crypto/v1/migration/executions/:id/pause - Pause a migration execution. Not plan-gated on purpose: a workspace can always halt in-flight migration work, including after its plan lapses; resuming needs crypto.migration.automation.enabled
 	 * Classification: PROTECTED.
 	 */
 	async postMigrationExecutionsIdPause(
@@ -1054,7 +1078,7 @@ export class CryptoInventorySurfaceClient {
 	}
 
 	/**
-	 * POST /crypto/v1/migration/asset-actions/:id/confirm-cutover - Customer confirms cutover of an asset awaiting customer-driven migration (Model A)
+	 * POST /crypto/v1/migration/asset-actions/:id/confirm-cutover - Customer confirms cutover of an asset awaiting customer-driven migration (Model A). Not plan-gated on purpose: it records a cutover the customer already made and calls no provider, so in-flight work can be closed out after a plan lapses
 	 * Classification: PROTECTED.
 	 */
 	async postMigrationAssetActionsIdConfirmCutover(
@@ -1071,7 +1095,7 @@ export class CryptoInventorySurfaceClient {
 	}
 
 	/**
-	 * POST /crypto/v1/migration/asset-actions/:id/reconcile - Reconcile an ambiguous provider outcome using hashed verification evidence
+	 * POST /crypto/v1/migration/asset-actions/:id/reconcile - Reconcile an ambiguous provider outcome using hashed verification evidence. Not plan-gated on purpose: it records evidence and calls no provider, so in-flight work can be closed out after a plan lapses
 	 * Classification: PROTECTED.
 	 */
 	async postMigrationAssetActionsIdReconcile(
@@ -1109,7 +1133,7 @@ export class CryptoInventorySurfaceClient {
 	}
 
 	/**
-	 * POST /crypto/v1/policies/:id/disable -
+	 * POST /crypto/v1/policies/:id/disable - Disable a crypto policy. Not plan-gated on purpose: switching enforcement off is always allowed; creating and changing policies needs compliance.reports.enabled
 	 * Classification: PROTECTED.
 	 */
 	async postPoliciesIdDisable(id: string, body?: unknown, opts?: RequestOptions): Promise<unknown> {
@@ -1235,6 +1259,273 @@ export class CryptoInventorySurfaceClient {
 		return this.internal.request(
 			"PUT",
 			`${PATH_PREFIX}/v1/scan-schedules/${encodePathSegment(id)}`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /crypto/v1/code-scan-reports - List the tenant's stored code-scan reports, newest first, with the total for paging. Optional repoId filter.
+	 * Classification: PROTECTED.
+	 */
+	async getCodeScanReports(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/code-scan-reports`, undefined, opts);
+	}
+
+	/**
+	 * GET /crypto/v1/code-scan-reports/repos - List the tenant's scanned repositories with agent, report and finding counts.
+	 * Classification: PROTECTED.
+	 */
+	async getCodeScanReportsRepos(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/code-scan-reports/repos`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * PATCH /crypto/v1/assets/:id - Set operator fields on an asset: owner, notes, tags, labels. Discovery never overwrites them.
+	 * Classification: PROTECTED.
+	 */
+	async patchAssetsId(id: string, body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"PATCH",
+			`${PATH_PREFIX}/v1/assets/${encodePathSegment(id)}`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /crypto/v1/assets/:id/archive - Archive an asset: it leaves lists and scoring and keeps its history. 409 when already archived.
+	 * Classification: PROTECTED.
+	 */
+	async postAssetsIdArchive(id: string, body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/assets/${encodePathSegment(id)}/archive`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /crypto/v1/assets/:id/unarchive - Restore an archived asset. 409 when it is not archived.
+	 * Classification: PROTECTED.
+	 */
+	async postAssetsIdUnarchive(id: string, body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/assets/${encodePathSegment(id)}/unarchive`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /crypto/v1/assets/:id/risk-acceptance - The open, unexpired accepted risk of an asset (reason, approver, expiry), or null.
+	 * Classification: PROTECTED.
+	 */
+	async getAssetsIdRiskAcceptance(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/assets/${encodePathSegment(id)}/risk-acceptance`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * PUT /crypto/v1/assets/:id/risk-acceptance - Accept the risk of one asset with a reason and an expiry within 365 days; the approver is the authenticated person.
+	 * Classification: PROTECTED.
+	 */
+	async putAssetsIdRiskAcceptance(
+		id: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"PUT",
+			`${PATH_PREFIX}/v1/assets/${encodePathSegment(id)}/risk-acceptance`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * DELETE /crypto/v1/assets/:id/risk-acceptance - Revoke the open accepted risk of an asset.
+	 * Classification: PROTECTED.
+	 */
+	async deleteAssetsIdRiskAcceptance(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"DELETE",
+			`${PATH_PREFIX}/v1/assets/${encodePathSegment(id)}/risk-acceptance`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /crypto/v1/assets/:id/rescan - Enqueue a discovery run of the asset's source (scope: source). 409 for archived assets and sources that cannot be pulled on demand.
+	 * Classification: PROTECTED.
+	 */
+	async postAssetsIdRescan(id: string, body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/assets/${encodePathSegment(id)}/rescan`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * PUT /crypto/v1/pqc-readiness/recommendations/:id/state - Set a recommendation to open, accepted, dismissed (reason required) or done.
+	 * Classification: PROTECTED.
+	 */
+	async putPqcReadinessRecommendationsIdState(
+		id: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"PUT",
+			`${PATH_PREFIX}/v1/pqc-readiness/recommendations/${encodePathSegment(id)}/state`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /crypto/v1/migration/plans - Save the current migration plan under a name, with its confirmation hash.
+	 * Classification: PROTECTED.
+	 */
+	async postMigrationPlans(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/migration/plans`, body, opts);
+	}
+
+	/**
+	 * GET /crypto/v1/migration/plans - List saved migration plans, newest first, with the total for paging.
+	 * Classification: PROTECTED.
+	 */
+	async getMigrationPlans(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/migration/plans`, undefined, opts);
+	}
+
+	/**
+	 * GET /crypto/v1/migration/plans/:id - Get a saved migration plan and whether it still matches the current inventory.
+	 * Classification: PROTECTED.
+	 */
+	async getMigrationPlansId(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/migration/plans/${encodePathSegment(id)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * DELETE /crypto/v1/migration/plans/:id - Delete a saved migration plan; its dry-runs stay in history.
+	 * Classification: PROTECTED.
+	 */
+	async deleteMigrationPlansId(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"DELETE",
+			`${PATH_PREFIX}/v1/migration/plans/${encodePathSegment(id)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /crypto/v1/migration/plans/:id/dry-run - Dry-run the migration now and compare it with a saved plan; stored in dry-run history.
+	 * Classification: PROTECTED.
+	 */
+	async postMigrationPlansIdDryRun(
+		id: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/migration/plans/${encodePathSegment(id)}/dry-run`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /crypto/v1/migration/dry-runs - List stored migration dry-runs, newest first, with the total for paging. Optional planId filter.
+	 * Classification: PROTECTED.
+	 */
+	async getMigrationDryRuns(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/migration/dry-runs`, undefined, opts);
+	}
+
+	/**
+	 * GET /crypto/v1/evidence/packs - List stored evidence packs, newest first, with the total for paging.
+	 * Classification: PROTECTED.
+	 */
+	async getEvidencePacks(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/evidence/packs`, undefined, opts);
+	}
+
+	/**
+	 * GET /crypto/v1/evidence/packs/:id - Get one stored evidence pack.
+	 * Classification: PROTECTED.
+	 */
+	async getEvidencePacksId(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/evidence/packs/${encodePathSegment(id)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /crypto/v1/readiness/reports - Sign the current PQC readiness with a tenant ML-DSA key held in KMS and store the signed report.
+	 * Classification: PROTECTED.
+	 */
+	async postReadinessReports(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/readiness/reports`, body, opts);
+	}
+
+	/**
+	 * GET /crypto/v1/readiness/reports - List signed readiness reports, newest first, with the total for paging.
+	 * Classification: PROTECTED.
+	 */
+	async getReadinessReports(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/readiness/reports`, undefined, opts);
+	}
+
+	/**
+	 * GET /crypto/v1/readiness/reports/:id - Get one signed readiness report with its signature, key id and public key.
+	 * Classification: PROTECTED.
+	 */
+	async getReadinessReportsId(id: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/readiness/reports/${encodePathSegment(id)}`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /crypto/v1/readiness/reports/:id/verify - Verify a stored readiness report against the public key KMS publishes now.
+	 * Classification: PROTECTED.
+	 */
+	async postReadinessReportsIdVerify(
+		id: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/readiness/reports/${encodePathSegment(id)}/verify`,
 			body,
 			opts,
 		);

@@ -2,6 +2,14 @@
 
 All notable changes to `qnsp` (Python SDK) will be documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+### Fixed
+- `ML-DSA-44`, `ML-DSA-65` and `ML-DSA-87` now resolve only to the FIPS 204 liboqs mechanism of the same name. The registry no longer falls back to the pre-standard round-3 `Dilithium2`, `Dilithium3` or `Dilithium5` mechanisms, which are not FIPS 204 ML-DSA and are not interoperable with it. A liboqs build without ML-DSA now fails closed (the algorithm is reported unsupported) instead of signing or verifying with round-3 Dilithium under an ML-DSA name. On a liboqs build that exposes ML-DSA, the selected mechanism is the same as before.
+
+### Removed
+
+- The bundled operation catalog (`surface-operations.json`) drops the 14 legacy KMS archive and escrow write operations, from 947 to 933 entries: `POST /kms/v1/keys/:keyId/archive`, `POST /kms/v1/archived-keys/:archivedKeyId/access`, `DELETE /kms/v1/archived-keys/expired`, `POST /kms/v1/recovery-requests` and its `/:requestId/approve`, `/reject` and `/execute`, `POST /kms/v1/escrow/keys`, `POST /kms/v1/escrow/policies`, `PATCH /kms/v1/escrow/policies/:policyId`, and `POST /kms/v1/escrow/recovery/initiate`, `/submit-share`, `/approve` and `/execute`. kms-service answered all of them with `410 NOT_RECOVERABLE` from 2026-07-26 and deleted them on 2026-12-15 (they now answer 404). Use the `/kms/v2/custody` operations instead; the legacy `GET` operations remain.
+
 ## [0.5.0] - 2026-12-13
 
 **Breaking: webhook verification is now ML-DSA-65.** The HMAC-SHA-256 `sha256=` shared-secret verifier is removed; no QNSI webhook delivery was ever signed that way.

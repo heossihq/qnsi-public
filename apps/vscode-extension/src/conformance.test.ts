@@ -171,15 +171,16 @@ describe("configureMcpCommand", () => {
 		];
 		expect(uri.fsPath).toBe("/repo/.vscode/mcp.json");
 		const written = JSON.parse(Buffer.from(bytes).toString("utf8")) as {
-			servers: { qnsi: { type: string; url: string; headers: Record<string, string> } };
+			servers: {
+				qnsi: { type: string; command: string; args: string[]; env: Record<string, string> };
+			};
 			inputs: unknown[];
 		};
-		// The hosted server, not the npm package (0.4.0 does not install).
-		expect(written.servers.qnsi.type).toBe("http");
-		expect(written.servers.qnsi.url).toBe("https://cloud.qnsi.heossi.com/api/mcp");
-		expect(written.servers.qnsi.headers["Authorization"]).toMatch(
-			/^Bearer \$\{input:qnsi-api-key\}$/,
-		);
+		// The published npm server at an exact proven version (the hosted endpoint was removed).
+		expect(written.servers.qnsi.type).toBe("stdio");
+		expect(written.servers.qnsi.command).toBe("npx");
+		expect(written.servers.qnsi.args).toEqual(["-y", "@heossihq/qnsi-mcp@0.7.0"]);
+		expect(written.servers.qnsi.env["QNSI_API_KEY"]).toMatch(/^\$\{input:qnsi-api-key\}$/);
 		expect(written.inputs).toHaveLength(1);
 		expect(vscode.window.showTextDocument).toHaveBeenCalled();
 	});

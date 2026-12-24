@@ -78,7 +78,7 @@ all = [
 
 [project.urls]
 Homepage = "https://qnsi.heossi.com"
-Console = "https://cloud.qnsi.heossi.com"
+Console = "https://platform.qnsi.heossi.com"
 Documentation = "https://docs.qnsi.heossi.com/sdk/python"
 Repository = "https://github.com/heossihq/qnsi-public"
 Issues = "https://github.com/heossihq/qnsi-public/issues"

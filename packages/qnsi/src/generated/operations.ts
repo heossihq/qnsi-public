@@ -3247,6 +3247,25 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		description: "Deactivate an infrastructure activation",
 	},
 	{
+		id: "billing-service.getInfrastructureV1ManagedCloudhsmCsr",
+		service: "billing-service",
+		method: "GET",
+		manifestPath: "/infrastructure/v1/managed-cloudhsm/csr",
+		path: "/proxy/billing/infrastructure/v1/managed-cloudhsm/csr",
+		pathParameters: [],
+		description: "Download the managed CloudHSM cluster CSR for the customer's own CA",
+	},
+	{
+		id: "billing-service.postInfrastructureV1ManagedCloudhsmCertificate",
+		service: "billing-service",
+		method: "POST",
+		manifestPath: "/infrastructure/v1/managed-cloudhsm/certificate",
+		path: "/proxy/billing/infrastructure/v1/managed-cloudhsm/certificate",
+		pathParameters: [],
+		description:
+			"Upload the cluster certificate signed by the customer's CA (workspace administrator)",
+	},
+	{
 		id: "crypto-inventory-service.getCbom",
 		service: "crypto-inventory-service",
 		method: "GET",
@@ -3273,7 +3292,37 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		path: "/proxy/crypto/v1/assets/import",
 		pathParameters: [],
 		description:
-			"Import an external cryptographic inventory (SBOM/CBOM/scan); each asset is auto-classified and PQC-readiness-assessed",
+			"Import a JSON array of already-normalised cryptographic assets (up to 1000); each asset is auto-classified and PQC-readiness-assessed",
+	},
+	{
+		id: "crypto-inventory-service.postAssetsImportCbom",
+		service: "crypto-inventory-service",
+		method: "POST",
+		manifestPath: "/crypto/v1/assets/import/cbom",
+		path: "/proxy/crypto/v1/assets/import/cbom",
+		pathParameters: [],
+		description:
+			"Import a CycloneDX 1.6/1.7 CBOM: cryptographic-asset components (algorithm, certificate, protocol, related-crypto-material) become assets with bom-ref and dependency provenance",
+	},
+	{
+		id: "crypto-inventory-service.postAssetsImportSbom",
+		service: "crypto-inventory-service",
+		method: "POST",
+		manifestPath: "/crypto/v1/assets/import/sbom",
+		path: "/proxy/crypto/v1/assets/import/sbom",
+		pathParameters: [],
+		description:
+			"Import a CycloneDX or SPDX 2.3 JSON SBOM: known cryptographic libraries become library assets with version; unrecognised components are returned, not guessed",
+	},
+	{
+		id: "crypto-inventory-service.postAssetsImportCsv",
+		service: "crypto-inventory-service",
+		method: "POST",
+		manifestPath: "/crypto/v1/assets/import/csv",
+		path: "/proxy/crypto/v1/assets/import/csv",
+		pathParameters: [],
+		description:
+			"Import a CSV inventory with the documented header set; strict per-row validation, all-or-nothing",
 	},
 	{
 		id: "crypto-inventory-service.getCertificatesExpiry",
@@ -3571,7 +3620,8 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		manifestPath: "/crypto/v1/policies/:id",
 		path: "/proxy/crypto/v1/policies/:id",
 		pathParameters: ["id"],
-		description: "",
+		description:
+			"Delete a crypto policy. Not plan-gated on purpose: removing a policy is always allowed; creating and changing policies needs compliance.reports.enabled",
 	},
 	{
 		id: "crypto-inventory-service.deletePostureReset",
@@ -4030,7 +4080,8 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		manifestPath: "/crypto/v1/migration/executions/:id/cancel",
 		path: "/proxy/crypto/v1/migration/executions/:id/cancel",
 		pathParameters: ["id"],
-		description: "",
+		description:
+			"Cancel a migration execution. Not plan-gated on purpose: a workspace can always stop in-flight migration work, including after its plan lapses; starting, approving and resuming need crypto.migration.automation.enabled",
 	},
 	{
 		id: "crypto-inventory-service.postMigrationExecutionsIdApprove",
@@ -4048,7 +4099,8 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		manifestPath: "/crypto/v1/migration/executions/:id/pause",
 		path: "/proxy/crypto/v1/migration/executions/:id/pause",
 		pathParameters: ["id"],
-		description: "",
+		description:
+			"Pause a migration execution. Not plan-gated on purpose: a workspace can always halt in-flight migration work, including after its plan lapses; resuming needs crypto.migration.automation.enabled",
 	},
 	{
 		id: "crypto-inventory-service.postMigrationExecutionsIdResume",
@@ -4105,7 +4157,7 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		path: "/proxy/crypto/v1/migration/asset-actions/:id/confirm-cutover",
 		pathParameters: ["id"],
 		description:
-			"Customer confirms cutover of an asset awaiting customer-driven migration (Model A)",
+			"Customer confirms cutover of an asset awaiting customer-driven migration (Model A). Not plan-gated on purpose: it records a cutover the customer already made and calls no provider, so in-flight work can be closed out after a plan lapses",
 	},
 	{
 		id: "crypto-inventory-service.postMigrationAssetActionsIdReconcile",
@@ -4114,7 +4166,8 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		manifestPath: "/crypto/v1/migration/asset-actions/:id/reconcile",
 		path: "/proxy/crypto/v1/migration/asset-actions/:id/reconcile",
 		pathParameters: ["id"],
-		description: "Reconcile an ambiguous provider outcome using hashed verification evidence",
+		description:
+			"Reconcile an ambiguous provider outcome using hashed verification evidence. Not plan-gated on purpose: it records evidence and calls no provider, so in-flight work can be closed out after a plan lapses",
 	},
 	{
 		id: "crypto-inventory-service.postObservationsTlsAggregates",
@@ -4141,7 +4194,8 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		manifestPath: "/crypto/v1/policies/:id/disable",
 		path: "/proxy/crypto/v1/policies/:id/disable",
 		pathParameters: ["id"],
-		description: "",
+		description:
+			"Disable a crypto policy. Not plan-gated on purpose: switching enforcement off is always allowed; creating and changing policies needs compliance.reports.enabled",
 	},
 	{
 		id: "crypto-inventory-service.postPoliciesIdEnable",
@@ -4223,6 +4277,213 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		path: "/proxy/crypto/v1/scan-schedules/:id",
 		pathParameters: ["id"],
 		description: "",
+	},
+	{
+		id: "crypto-inventory-service.getCodeScanReports",
+		service: "crypto-inventory-service",
+		method: "GET",
+		manifestPath: "/crypto/v1/code-scan-reports",
+		path: "/proxy/crypto/v1/code-scan-reports",
+		pathParameters: [],
+		description:
+			"List the tenant's stored code-scan reports, newest first, with the total for paging. Optional repoId filter.",
+	},
+	{
+		id: "crypto-inventory-service.getCodeScanReportsRepos",
+		service: "crypto-inventory-service",
+		method: "GET",
+		manifestPath: "/crypto/v1/code-scan-reports/repos",
+		path: "/proxy/crypto/v1/code-scan-reports/repos",
+		pathParameters: [],
+		description: "List the tenant's scanned repositories with agent, report and finding counts.",
+	},
+	{
+		id: "crypto-inventory-service.patchAssetsId",
+		service: "crypto-inventory-service",
+		method: "PATCH",
+		manifestPath: "/crypto/v1/assets/:id",
+		path: "/proxy/crypto/v1/assets/:id",
+		pathParameters: ["id"],
+		description:
+			"Set operator fields on an asset: owner, notes, tags, labels. Discovery never overwrites them.",
+	},
+	{
+		id: "crypto-inventory-service.postAssetsIdArchive",
+		service: "crypto-inventory-service",
+		method: "POST",
+		manifestPath: "/crypto/v1/assets/:id/archive",
+		path: "/proxy/crypto/v1/assets/:id/archive",
+		pathParameters: ["id"],
+		description:
+			"Archive an asset: it leaves lists and scoring and keeps its history. 409 when already archived.",
+	},
+	{
+		id: "crypto-inventory-service.postAssetsIdUnarchive",
+		service: "crypto-inventory-service",
+		method: "POST",
+		manifestPath: "/crypto/v1/assets/:id/unarchive",
+		path: "/proxy/crypto/v1/assets/:id/unarchive",
+		pathParameters: ["id"],
+		description: "Restore an archived asset. 409 when it is not archived.",
+	},
+	{
+		id: "crypto-inventory-service.getAssetsIdRiskAcceptance",
+		service: "crypto-inventory-service",
+		method: "GET",
+		manifestPath: "/crypto/v1/assets/:id/risk-acceptance",
+		path: "/proxy/crypto/v1/assets/:id/risk-acceptance",
+		pathParameters: ["id"],
+		description:
+			"The open, unexpired accepted risk of an asset (reason, approver, expiry), or null.",
+	},
+	{
+		id: "crypto-inventory-service.putAssetsIdRiskAcceptance",
+		service: "crypto-inventory-service",
+		method: "PUT",
+		manifestPath: "/crypto/v1/assets/:id/risk-acceptance",
+		path: "/proxy/crypto/v1/assets/:id/risk-acceptance",
+		pathParameters: ["id"],
+		description:
+			"Accept the risk of one asset with a reason and an expiry within 365 days; the approver is the authenticated person.",
+	},
+	{
+		id: "crypto-inventory-service.deleteAssetsIdRiskAcceptance",
+		service: "crypto-inventory-service",
+		method: "DELETE",
+		manifestPath: "/crypto/v1/assets/:id/risk-acceptance",
+		path: "/proxy/crypto/v1/assets/:id/risk-acceptance",
+		pathParameters: ["id"],
+		description: "Revoke the open accepted risk of an asset.",
+	},
+	{
+		id: "crypto-inventory-service.postAssetsIdRescan",
+		service: "crypto-inventory-service",
+		method: "POST",
+		manifestPath: "/crypto/v1/assets/:id/rescan",
+		path: "/proxy/crypto/v1/assets/:id/rescan",
+		pathParameters: ["id"],
+		description:
+			"Enqueue a discovery run of the asset's source (scope: source). 409 for archived assets and sources that cannot be pulled on demand.",
+	},
+	{
+		id: "crypto-inventory-service.putPqcReadinessRecommendationsIdState",
+		service: "crypto-inventory-service",
+		method: "PUT",
+		manifestPath: "/crypto/v1/pqc-readiness/recommendations/:id/state",
+		path: "/proxy/crypto/v1/pqc-readiness/recommendations/:id/state",
+		pathParameters: ["id"],
+		description: "Set a recommendation to open, accepted, dismissed (reason required) or done.",
+	},
+	{
+		id: "crypto-inventory-service.postMigrationPlans",
+		service: "crypto-inventory-service",
+		method: "POST",
+		manifestPath: "/crypto/v1/migration/plans",
+		path: "/proxy/crypto/v1/migration/plans",
+		pathParameters: [],
+		description: "Save the current migration plan under a name, with its confirmation hash.",
+	},
+	{
+		id: "crypto-inventory-service.getMigrationPlans",
+		service: "crypto-inventory-service",
+		method: "GET",
+		manifestPath: "/crypto/v1/migration/plans",
+		path: "/proxy/crypto/v1/migration/plans",
+		pathParameters: [],
+		description: "List saved migration plans, newest first, with the total for paging.",
+	},
+	{
+		id: "crypto-inventory-service.getMigrationPlansId",
+		service: "crypto-inventory-service",
+		method: "GET",
+		manifestPath: "/crypto/v1/migration/plans/:id",
+		path: "/proxy/crypto/v1/migration/plans/:id",
+		pathParameters: ["id"],
+		description: "Get a saved migration plan and whether it still matches the current inventory.",
+	},
+	{
+		id: "crypto-inventory-service.deleteMigrationPlansId",
+		service: "crypto-inventory-service",
+		method: "DELETE",
+		manifestPath: "/crypto/v1/migration/plans/:id",
+		path: "/proxy/crypto/v1/migration/plans/:id",
+		pathParameters: ["id"],
+		description: "Delete a saved migration plan; its dry-runs stay in history.",
+	},
+	{
+		id: "crypto-inventory-service.postMigrationPlansIdDryRun",
+		service: "crypto-inventory-service",
+		method: "POST",
+		manifestPath: "/crypto/v1/migration/plans/:id/dry-run",
+		path: "/proxy/crypto/v1/migration/plans/:id/dry-run",
+		pathParameters: ["id"],
+		description:
+			"Dry-run the migration now and compare it with a saved plan; stored in dry-run history.",
+	},
+	{
+		id: "crypto-inventory-service.getMigrationDryRuns",
+		service: "crypto-inventory-service",
+		method: "GET",
+		manifestPath: "/crypto/v1/migration/dry-runs",
+		path: "/proxy/crypto/v1/migration/dry-runs",
+		pathParameters: [],
+		description:
+			"List stored migration dry-runs, newest first, with the total for paging. Optional planId filter.",
+	},
+	{
+		id: "crypto-inventory-service.getEvidencePacks",
+		service: "crypto-inventory-service",
+		method: "GET",
+		manifestPath: "/crypto/v1/evidence/packs",
+		path: "/proxy/crypto/v1/evidence/packs",
+		pathParameters: [],
+		description: "List stored evidence packs, newest first, with the total for paging.",
+	},
+	{
+		id: "crypto-inventory-service.getEvidencePacksId",
+		service: "crypto-inventory-service",
+		method: "GET",
+		manifestPath: "/crypto/v1/evidence/packs/:id",
+		path: "/proxy/crypto/v1/evidence/packs/:id",
+		pathParameters: ["id"],
+		description: "Get one stored evidence pack.",
+	},
+	{
+		id: "crypto-inventory-service.postReadinessReports",
+		service: "crypto-inventory-service",
+		method: "POST",
+		manifestPath: "/crypto/v1/readiness/reports",
+		path: "/proxy/crypto/v1/readiness/reports",
+		pathParameters: [],
+		description:
+			"Sign the current PQC readiness with a tenant ML-DSA key held in KMS and store the signed report.",
+	},
+	{
+		id: "crypto-inventory-service.getReadinessReports",
+		service: "crypto-inventory-service",
+		method: "GET",
+		manifestPath: "/crypto/v1/readiness/reports",
+		path: "/proxy/crypto/v1/readiness/reports",
+		pathParameters: [],
+		description: "List signed readiness reports, newest first, with the total for paging.",
+	},
+	{
+		id: "crypto-inventory-service.getReadinessReportsId",
+		service: "crypto-inventory-service",
+		method: "GET",
+		manifestPath: "/crypto/v1/readiness/reports/:id",
+		path: "/proxy/crypto/v1/readiness/reports/:id",
+		pathParameters: ["id"],
+		description: "Get one signed readiness report with its signature, key id and public key.",
+	},
+	{
+		id: "crypto-inventory-service.postReadinessReportsIdVerify",
+		service: "crypto-inventory-service",
+		method: "POST",
+		manifestPath: "/crypto/v1/readiness/reports/:id/verify",
+		path: "/proxy/crypto/v1/readiness/reports/:id/verify",
+		pathParameters: ["id"],
+		description: "Verify a stored readiness report against the public key KMS publishes now.",
 	},
 	{
 		id: "crypto-inventory-service.postPkiAuthorities",
@@ -4404,6 +4665,16 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		description: "Dual-control: approval request status for a gated key operation",
 	},
 	{
+		id: "kms-service.getApprovalsPending",
+		service: "kms-service",
+		method: "GET",
+		manifestPath: "/kms/v1/approvals/pending",
+		path: "/proxy/kms/v1/approvals/pending",
+		pathParameters: [],
+		description:
+			"Dual-control: every pending, unexpired approval request of the workspace (key revocations and BYOHSM connection changes), with where to approve or reject it",
+	},
+	{
 		id: "kms-service.getKeysKeyIdApprovalsPending",
 		service: "kms-service",
 		method: "GET",
@@ -4549,7 +4820,8 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		manifestPath: "/kms/v1/keys/:keyId/verify",
 		path: "/proxy/kms/v1/keys/:keyId/verify",
 		pathParameters: ["keyId"],
-		description: "Verify a PQC signature - requires pqc-code-signing addon",
+		description:
+			"Verify a PQC signature (a read, open to every plan; signing requires the pqc-code-signing addon)",
 	},
 	{
 		id: "kms-service.getAnalyticsUsage",
@@ -4675,7 +4947,8 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		manifestPath: "/kms/v1/byohsm/connections/:connectionId",
 		path: "/proxy/kms/v1/byohsm/connections/:connectionId",
 		pathParameters: ["connectionId"],
-		description: "Update an HSM connection",
+		description:
+			"Update an HSM connection (202 pending_approval when its keyPolicy.requireDualControl is true)",
 	},
 	{
 		id: "kms-service.deleteByohsmConnectionsConnectionId",
@@ -4684,7 +4957,37 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		manifestPath: "/kms/v1/byohsm/connections/:connectionId",
 		path: "/proxy/kms/v1/byohsm/connections/:connectionId",
 		pathParameters: ["connectionId"],
-		description: "Delete an HSM connection",
+		description:
+			"Delete an HSM connection (202 pending_approval when its keyPolicy.requireDualControl is true)",
+	},
+	{
+		id: "kms-service.getByohsmConnectionsConnectionIdApprovalsApprovalId",
+		service: "kms-service",
+		method: "GET",
+		manifestPath: "/kms/v1/byohsm/connections/:connectionId/approvals/:approvalId",
+		path: "/proxy/kms/v1/byohsm/connections/:connectionId/approvals/:approvalId",
+		pathParameters: ["connectionId", "approvalId"],
+		description:
+			"Dual-control: status of a pending change or deletion of a dual-control HSM connection",
+	},
+	{
+		id: "kms-service.postByohsmConnectionsConnectionIdApprovalsApprovalIdApprove",
+		service: "kms-service",
+		method: "POST",
+		manifestPath: "/kms/v1/byohsm/connections/:connectionId/approvals/:approvalId/approve",
+		path: "/proxy/kms/v1/byohsm/connections/:connectionId/approvals/:approvalId/approve",
+		pathParameters: ["connectionId", "approvalId"],
+		description:
+			"Dual-control: a second principal (never the requester) approves an HSM connection change or deletion, which then runs once",
+	},
+	{
+		id: "kms-service.postByohsmConnectionsConnectionIdApprovalsApprovalIdReject",
+		service: "kms-service",
+		method: "POST",
+		manifestPath: "/kms/v1/byohsm/connections/:connectionId/approvals/:approvalId/reject",
+		path: "/proxy/kms/v1/byohsm/connections/:connectionId/approvals/:approvalId/reject",
+		pathParameters: ["connectionId", "approvalId"],
+		description: "Dual-control: reject a pending HSM connection change or deletion",
 	},
 	{
 		id: "kms-service.postByohsmConnectionsConnectionIdValidate",
@@ -4693,7 +4996,8 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		manifestPath: "/kms/v1/byohsm/connections/:connectionId/validate",
 		path: "/proxy/kms/v1/byohsm/connections/:connectionId/validate",
 		pathParameters: ["connectionId"],
-		description: "Validate an HSM connection",
+		description:
+			"Validate an HSM connection: connectivity, capability discovery and a real AES-256 generate and wrap/unwrap round trip in the HSM; the RSA-2048 sign/verify check runs only with testSignVerify=true and is labelled classical",
 	},
 	{
 		id: "kms-service.postByohsmKeys",
@@ -4702,7 +5006,8 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		manifestPath: "/kms/v1/byohsm/keys",
 		path: "/proxy/kms/v1/byohsm/keys",
 		pathParameters: [],
-		description: "Create a key on external HSM",
+		description:
+			"Create a key on external HSM (AES, RSA, EC); ML-KEM and ML-DSA are refused 422 BYOHSM_OPERATION_UNSUPPORTED because the pkcs11js binding has no PKCS #11 v3.2 key-pair or KEM API; HSM-rooted PQC keys use HSPK (pqc/seal)",
 	},
 	{
 		id: "kms-service.getByohsmKeys",
@@ -4784,7 +5089,8 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		manifestPath: "/kms/v1/escrow/policies",
 		path: "/proxy/kms/v1/escrow/policies",
 		pathParameters: [],
-		description: "Read-only legacy escrow policy classification; all legacy mutations return 410",
+		description:
+			"Read-only legacy escrow policy classification; legacy write routes were deleted (use /kms/v2/custody)",
 	},
 	{
 		id: "kms-service.getEscrowPoliciesPolicyId",
@@ -4839,146 +5145,6 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		path: "/proxy/kms/v1/recovery-requests",
 		pathParameters: [],
 		description: "Read-only legacy archive recovery history",
-	},
-	{
-		id: "kms-service.postKeysKeyIdArchive",
-		service: "kms-service",
-		method: "POST",
-		manifestPath: "/kms/v1/keys/:keyId/archive",
-		path: "/proxy/kms/v1/keys/:keyId/archive",
-		pathParameters: ["keyId"],
-		description:
-			"Permanently disabled legacy archive mutation; fails closed 410 (use /kms/v2/custody)",
-	},
-	{
-		id: "kms-service.postArchivedKeysArchivedKeyIdAccess",
-		service: "kms-service",
-		method: "POST",
-		manifestPath: "/kms/v1/archived-keys/:archivedKeyId/access",
-		path: "/proxy/kms/v1/archived-keys/:archivedKeyId/access",
-		pathParameters: ["archivedKeyId"],
-		description:
-			"Permanently disabled legacy archive material access; fails closed 410 (use /kms/v2/custody)",
-	},
-	{
-		id: "kms-service.deleteArchivedKeysExpired",
-		service: "kms-service",
-		method: "DELETE",
-		manifestPath: "/kms/v1/archived-keys/expired",
-		path: "/proxy/kms/v1/archived-keys/expired",
-		pathParameters: [],
-		description:
-			"Permanently disabled legacy archive purge; fails closed 410 (use /kms/v2/custody)",
-	},
-	{
-		id: "kms-service.postRecoveryRequests",
-		service: "kms-service",
-		method: "POST",
-		manifestPath: "/kms/v1/recovery-requests",
-		path: "/proxy/kms/v1/recovery-requests",
-		pathParameters: [],
-		description:
-			"Permanently disabled legacy recovery mutation; fails closed 410 (use /kms/v2/custody)",
-	},
-	{
-		id: "kms-service.postRecoveryRequestsRequestIdApprove",
-		service: "kms-service",
-		method: "POST",
-		manifestPath: "/kms/v1/recovery-requests/:requestId/approve",
-		path: "/proxy/kms/v1/recovery-requests/:requestId/approve",
-		pathParameters: ["requestId"],
-		description:
-			"Permanently disabled legacy recovery approval; fails closed 410 (use /kms/v2/custody)",
-	},
-	{
-		id: "kms-service.postRecoveryRequestsRequestIdReject",
-		service: "kms-service",
-		method: "POST",
-		manifestPath: "/kms/v1/recovery-requests/:requestId/reject",
-		path: "/proxy/kms/v1/recovery-requests/:requestId/reject",
-		pathParameters: ["requestId"],
-		description:
-			"Permanently disabled legacy recovery rejection; fails closed 410 (use /kms/v2/custody)",
-	},
-	{
-		id: "kms-service.postRecoveryRequestsRequestIdExecute",
-		service: "kms-service",
-		method: "POST",
-		manifestPath: "/kms/v1/recovery-requests/:requestId/execute",
-		path: "/proxy/kms/v1/recovery-requests/:requestId/execute",
-		pathParameters: ["requestId"],
-		description:
-			"Permanently disabled legacy recovery execution; fails closed 410 (use /kms/v2/custody)",
-	},
-	{
-		id: "kms-service.postEscrowKeys",
-		service: "kms-service",
-		method: "POST",
-		manifestPath: "/kms/v1/escrow/keys",
-		path: "/proxy/kms/v1/escrow/keys",
-		pathParameters: [],
-		description:
-			"Permanently disabled legacy escrow key creation; fails closed 410 (use /kms/v2/custody)",
-	},
-	{
-		id: "kms-service.postEscrowPolicies",
-		service: "kms-service",
-		method: "POST",
-		manifestPath: "/kms/v1/escrow/policies",
-		path: "/proxy/kms/v1/escrow/policies",
-		pathParameters: [],
-		description:
-			"Permanently disabled legacy escrow policy creation; fails closed 410 (use /kms/v2/custody)",
-	},
-	{
-		id: "kms-service.patchEscrowPoliciesPolicyId",
-		service: "kms-service",
-		method: "PATCH",
-		manifestPath: "/kms/v1/escrow/policies/:policyId",
-		path: "/proxy/kms/v1/escrow/policies/:policyId",
-		pathParameters: ["policyId"],
-		description:
-			"Permanently disabled legacy escrow policy update; fails closed 410 (use /kms/v2/custody)",
-	},
-	{
-		id: "kms-service.postEscrowRecoveryInitiate",
-		service: "kms-service",
-		method: "POST",
-		manifestPath: "/kms/v1/escrow/recovery/initiate",
-		path: "/proxy/kms/v1/escrow/recovery/initiate",
-		pathParameters: [],
-		description:
-			"Permanently disabled legacy escrow recovery initiation; fails closed 410 (use /kms/v2/custody)",
-	},
-	{
-		id: "kms-service.postEscrowRecoverySubmitShare",
-		service: "kms-service",
-		method: "POST",
-		manifestPath: "/kms/v1/escrow/recovery/submit-share",
-		path: "/proxy/kms/v1/escrow/recovery/submit-share",
-		pathParameters: [],
-		description:
-			"Permanently disabled legacy escrow share submission; fails closed 410 (use /kms/v2/custody)",
-	},
-	{
-		id: "kms-service.postEscrowRecoveryApprove",
-		service: "kms-service",
-		method: "POST",
-		manifestPath: "/kms/v1/escrow/recovery/approve",
-		path: "/proxy/kms/v1/escrow/recovery/approve",
-		pathParameters: [],
-		description:
-			"Permanently disabled legacy escrow recovery approval; fails closed 410 (use /kms/v2/custody)",
-	},
-	{
-		id: "kms-service.postEscrowRecoveryExecute",
-		service: "kms-service",
-		method: "POST",
-		manifestPath: "/kms/v1/escrow/recovery/execute",
-		path: "/proxy/kms/v1/escrow/recovery/execute",
-		pathParameters: [],
-		description:
-			"Permanently disabled legacy escrow recovery execution; fails closed 410 (use /kms/v2/custody)",
 	},
 	{
 		id: "kms-service.postCustodyRecords",
@@ -5042,7 +5208,8 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		manifestPath: "/kms/v2/custody/recovery-requests/:requestId/approve",
 		path: "/proxy/kms/v2/custody/recovery-requests/:requestId/approve",
 		pathParameters: ["requestId"],
-		description: "Approve a canonical recovery request with distinct approver enforcement",
+		description:
+			"Approve a canonical recovery request with distinct approver enforcement; approvalMethod is checked against the verified credential: ops_approval needs a person session or API key, admin_token an administrator session (write:infrastructure), multi_sig is refused 422 APPROVAL_METHOD_UNVERIFIED (no signature is verified)",
 	},
 	{
 		id: "kms-service.postCustodyRecoveryRequestsRequestIdReject",
@@ -5159,7 +5326,18 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		manifestPath: "/kms/v1/keys/stats",
 		path: "/proxy/kms/v1/keys/stats",
 		pathParameters: [],
-		description: "",
+		description:
+			"Key counts: totalKeys (unrevoked keys), limitCount (the figure the active-key quota enforces, platform tenant-wrapping keys excluded by the same predicate the create path uses), activeKeyLimit (plan limit from billing, -1 no limit, null unreadable) and opsThisMonth",
+	},
+	{
+		id: "kms-service.postByokWrappingKeys",
+		service: "kms-service",
+		method: "POST",
+		manifestPath: "/kms/v1/byok/wrapping-keys",
+		path: "/proxy/kms/v1/byok/wrapping-keys",
+		pathParameters: [],
+		description:
+			"Issue a single-use ML-KEM-1024 (FIPS 203) wrapping public key for a verified BYOK import, valid 24 hours; the private key is generated by liboqs, self-tested and stored sealed",
 	},
 	{
 		id: "kms-service.postByokImport",
@@ -5169,7 +5347,7 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		path: "/proxy/kms/v1/byok/import",
 		pathParameters: [],
 		description:
-			"Import a BYOK key; an existing key ID returns 409 KEY_ALREADY_EXISTS. A creator-reserved key id or the serviceKeyKind metadata marker is refused 403 KMS_SERVICE_KEY_RESERVED, recorded",
+			"Import a BYOK key. With wrappingKeyId and publicKey (verified import): KMS decapsulates the ML-KEM-1024 wrap, opens AES-256-GCM, checks key lengths and a key-pair self-test, and seals the ML-KEM or ML-DSA private key; the key is usable. Without wrappingKeyId the import is a record of bytes KMS never opens, refused 409 BYOK_MATERIAL_UNVERIFIED by every cryptographic operation. An existing key ID returns 409 KEY_ALREADY_EXISTS. A creator-reserved key id or the serviceKeyKind metadata marker is refused 403 KMS_SERVICE_KEY_RESERVED, recorded",
 	},
 	{
 		id: "kms-service.postKeysKeyIdUnwrap",
@@ -7257,6 +7435,35 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		description: "Read compliance residency documentId",
 	},
 	{
+		id: "storage-service.getSigningPublicKey",
+		service: "storage-service",
+		method: "GET",
+		manifestPath: "/storage/v1/signing/public-key",
+		path: "/proxy/storage/v1/signing/public-key",
+		pathParameters: [],
+		description:
+			"Read the ML-DSA-65 public key that verifies download manifests, resume tokens and collaboration signatures",
+	},
+	{
+		id: "storage-service.postSigningVerify",
+		service: "storage-service",
+		method: "POST",
+		manifestPath: "/storage/v1/signing/verify",
+		path: "/proxy/storage/v1/signing/verify",
+		pathParameters: [],
+		description:
+			"Verify a download manifest, resume token or storage signature against the published signing key",
+	},
+	{
+		id: "storage-service.getComplianceResidencyPublicKey",
+		service: "storage-service",
+		method: "GET",
+		manifestPath: "/storage/v1/compliance/residency/public-key",
+		path: "/proxy/storage/v1/compliance/residency/public-key",
+		pathParameters: [],
+		description: "Read the ML-DSA-65 public key that verifies residency proofs",
+	},
+	{
 		id: "storage-service.getComplianceResidencyRegionRegion",
 		service: "storage-service",
 		method: "GET",
@@ -7587,7 +7794,8 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		manifestPath: "/storage/v1/tiering/policies/:policyId/evaluate",
 		path: "/proxy/storage/v1/tiering/policies/:policyId/evaluate",
 		pathParameters: ["policyId"],
-		description: "Submit tiering policies policyId evaluate",
+		description:
+			"Evaluate a tiering policy; without dryRun=true it records a tier transition and the policy's last run, so it needs write:storage",
 	},
 	{
 		id: "storage-service.postUploadsUploadIdComplete",
@@ -7606,6 +7814,35 @@ export const QNSI_OPERATIONS: readonly QnsiOperation[] = [
 		path: "/proxy/storage/v1/uploads/:uploadId/parts/:partId",
 		pathParameters: ["uploadId", "partId"],
 		description: "Replace uploads uploadId parts partId",
+	},
+	{
+		id: "storage-service.getUploadsUploadIdParts",
+		service: "storage-service",
+		method: "GET",
+		manifestPath: "/storage/v1/uploads/:uploadId/parts",
+		path: "/proxy/storage/v1/uploads/:uploadId/parts",
+		pathParameters: ["uploadId"],
+		description:
+			"List the parts of an upload already stored, with each part's required size, so a browser can resume",
+	},
+	{
+		id: "storage-service.postUploadsUploadIdPartUrls",
+		service: "storage-service",
+		method: "POST",
+		manifestPath: "/storage/v1/uploads/:uploadId/part-urls",
+		path: "/proxy/storage/v1/uploads/:uploadId/part-urls",
+		pathParameters: ["uploadId"],
+		description:
+			"Issue single-use, 15-minute direct part-upload URLs bound to the tenant, upload, part and exact length",
+	},
+	{
+		id: "storage-service.postDocumentsDocumentIdVersionsVersionDownloadUrl",
+		service: "storage-service",
+		method: "POST",
+		manifestPath: "/storage/v1/documents/:documentId/versions/:version/download-url",
+		path: "/proxy/storage/v1/documents/:documentId/versions/:version/download-url",
+		pathParameters: ["documentId", "version"],
+		description: "Issue a single-use, 15-minute direct download URL for a document version",
 	},
 	{
 		id: "tenant-service.postTenants",

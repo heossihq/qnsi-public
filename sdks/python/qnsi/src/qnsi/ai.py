@@ -9,7 +9,7 @@ from qnsi._service import _ServiceClient
 
 
 class AIClient(_ServiceClient):
-    """AI client. Wraps ``apps/ai-orchestrator`` (``/ai/v1``)."""
+    """AI client. Wraps ``services/ai-orchestrator`` (``/ai/v1``)."""
 
     PATH_PREFIX = "/ai/v1"
 

@@ -91,7 +91,7 @@ class ApiKeyActivation:
         if not api_key or not api_key.strip():
             raise ValueError(
                 "api_key is required. Get a free QNSP API key at "
-                "https://cloud.qnsi.heossi.com/auth - no credit card required."
+                "https://platform.qnsi.heossi.com/sign-in - no credit card required."
             )
         self._api_key = api_key
         self._base_url = base_url.rstrip("/")
@@ -181,7 +181,7 @@ class ApiKeyActivation:
             body = _safe_json(response)
             message = (
                 "QNSP rejected your API key. "
-                "Get a free API key at https://cloud.qnsi.heossi.com/api-keys"
+                "Get a free API key at https://platform.qnsi.heossi.com/identity/tokens"
             )
             if isinstance(body, dict):
                 err = body.get("error") or body.get("message")

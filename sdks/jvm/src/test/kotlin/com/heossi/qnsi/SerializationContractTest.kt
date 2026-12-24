@@ -108,8 +108,8 @@ class SerializationContractTest {
     @Test
     fun bundledCatalogLoadsAndMissingOrCorruptCatalogsFailClosed() {
         val operations = SurfaceClient.operations()
-        // README.md states these counts ("947 manifest declarations across 15 services").
-        assertEquals(947, operations.size)
+        // README.md states these counts ("971 manifest declarations across 15 services").
+        assertEquals(971, operations.size)
         assertEquals(15, operations.map { it.service }.toSet().size)
         assertEquals(operations.size, operations.map { it.id }.toSet().size)
         assertTrue(operations.all { it.path.startsWith("/") && it.method in setOf("GET", "POST", "PUT", "PATCH", "DELETE") })

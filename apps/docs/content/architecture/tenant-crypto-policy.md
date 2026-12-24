@@ -10,7 +10,7 @@ source_files:
 - /packages/security/src/tenant-crypto-policy-client.ts
 - /packages/security/src/crypto-policy-profiles.ts
 - /packages/tenant-sdk/src/index.ts
-- /apps/tenant-service/src/routes/tenants.ts
+- /services/tenant-service/src/routes/tenants.ts
 
 ---
 

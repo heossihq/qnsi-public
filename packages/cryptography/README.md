@@ -6,7 +6,7 @@ Abstractions and helpers for post-quantum cryptography within the Quantum-Native
 
 ## Get your free QNSI API key
 
-A free-forever QNSI account takes 60 seconds to set up - sign in with GitHub, Google, or email at <https://cloud.qnsi.heossi.com/auth>. No credit card required. Free tier includes 10 GB PQC storage, 50,000 API calls/month, 20 KMS keys, and 25 vault secrets - and full access to this package.
+A free-forever QNSI account takes 60 seconds to set up - sign in with GitHub, Google, or email at <https://platform.qnsi.heossi.com/sign-in>. No credit card required. Free tier includes 10 GB PQC storage, 50,000 API calls/month, 20 KMS keys, and 25 vault secrets - and full access to this package.
 
 ## Usage
 

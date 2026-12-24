@@ -7,7 +7,7 @@ copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
 
-- /apps/audit-service/src/config/env.ts
+- /services/audit-service/src/config/env.ts
 
 ---
 
@@ -17,7 +17,7 @@ QNSI Audit Service captures all security-relevant events with cryptographic inte
 
 ## Service Configuration
 
-From `apps/audit-service/src/config/env.ts`:
+From `services/audit-service/src/config/env.ts`:
 
 | Setting           | Environment Variable      | Default        |
 | ----------------- | ------------------------- | -------------- |

@@ -3,7 +3,7 @@
 	"name": "io.github.heossihq/qnsi",
 	"title": "QNSI",
 	"description": "Post-quantum KMS keys, vault secrets, crypto inventory and audit for agents. Hosted or local stdio.",
-	"version": "0.6.1",
+	"version": "0.7.0",
 	"repository": {
 		"url": "https://github.com/heossihq/qnsi-public",
 		"source": "github",
@@ -15,38 +15,16 @@
 			"registryType": "npm",
 			"registryBaseUrl": "https://registry.npmjs.org",
 			"identifier": "@heossihq/qnsi-mcp",
-			"version": "0.6.1",
+			"version": "0.7.0",
 			"transport": {
 				"type": "stdio"
 			},
 			"environmentVariables": [
 				{
 					"name": "QNSI_API_KEY",
-					"description": "QNSI API key. Create a key at https://cloud.qnsi.heossi.com/api-keys.",
+					"description": "QNSI API key. Create a key at https://platform.qnsi.heossi.com/identity/tokens.",
 					"isRequired": true,
 					"isSecret": true
-				}
-			]
-		}
-	],
-	"remotes": [
-		{
-			"type": "streamable-http",
-			"url": "https://cloud.qnsi.heossi.com/api/mcp",
-			"headers": [
-				{
-					"name": "Authorization",
-					"description": "QNSI API key sent as a bearer token. Create a key at https://cloud.qnsi.heossi.com/api-keys.",
-					"isRequired": true,
-					"isSecret": true,
-					"value": "Bearer {qnsi_api_key}",
-					"variables": {
-						"qnsi_api_key": {
-							"description": "QNSI API key",
-							"isRequired": true,
-							"isSecret": true
-						}
-					}
 				}
 			]
 		}

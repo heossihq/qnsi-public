@@ -399,9 +399,9 @@ return { payload: record.payloadB64 };`,
 		snippets: [
 			{
 				language: "json",
-				label: "Claude Code - add the hosted QNSI MCP server",
-				code: `claude mcp add --transport http qnsi https://cloud.qnsi.heossi.com/api/mcp \\
-  --header "Authorization: Bearer $QNSI_API_KEY"`,
+				label: "Claude Code - add the QNSI MCP server",
+				code: `claude mcp add qnsi --env QNSI_API_KEY=$QNSI_API_KEY \\
+  -- npx -y @heossihq/qnsi-mcp@0.6.1`,
 			},
 		],
 		relatedSolutions: [

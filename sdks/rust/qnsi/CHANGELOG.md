@@ -2,6 +2,12 @@
 
 All notable changes to the QNSI Rust SDK (`qnsi` on crates.io) will be documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Removed
+
+- The bundled operation catalog (`surface-operations.json`) drops the 14 legacy KMS archive and escrow write operations, from 947 to 933 entries: `POST /kms/v1/keys/:keyId/archive`, `POST /kms/v1/archived-keys/:archivedKeyId/access`, `DELETE /kms/v1/archived-keys/expired`, `POST /kms/v1/recovery-requests` and its `/:requestId/approve`, `/reject` and `/execute`, `POST /kms/v1/escrow/keys`, `POST /kms/v1/escrow/policies`, `PATCH /kms/v1/escrow/policies/:policyId`, and `POST /kms/v1/escrow/recovery/initiate`, `/submit-share`, `/approve` and `/execute`. kms-service answered all of them with `410 NOT_RECOVERABLE` from 2026-07-26 and deleted them on 2026-12-15 (they now answer 404). Use the `/kms/v2/custody` operations instead; the legacy `GET` operations remain.
+
 ## [0.5.0] - 2026-12-13
 
 **Breaking release.** Published to crates.io on 2026-12-14. 0.4.0 was never published.
@@ -52,8 +58,8 @@ Not published to crates.io.
 
 ### Added
 
-- `qnsi::auth` - `Client` with `login`, `refresh_token`, `revoke`, WebAuthn passkey lifecycle (register/authenticate start+complete, list, delete), `mfa_challenge`/`mfa_verify`, `federate_saml`/`federate_oidc`, `evaluate_risk`, `list_risk_policies`. Wraps `apps/auth-service` (`/auth/v1`).
-- `qnsi::ai` - `Client` with model registry (`register_model`, `list_models`, `get_model`, `update_model`, `activate_model`, `deploy_model`), workloads (`submit_workload`, `get_workload`, `list_workloads`, `cancel_workload`) with enclave-attestation metadata, `invoke_inference`, `register_artifact`. Wraps `apps/ai-orchestrator` (`/ai/v1`).
+- `qnsi::auth` - `Client` with `login`, `refresh_token`, `revoke`, WebAuthn passkey lifecycle (register/authenticate start+complete, list, delete), `mfa_challenge`/`mfa_verify`, `federate_saml`/`federate_oidc`, `evaluate_risk`, `list_risk_policies`. Wraps `services/auth-service` (`/auth/v1`).
+- `qnsi::ai` - `Client` with model registry (`register_model`, `list_models`, `get_model`, `update_model`, `activate_model`, `deploy_model`), workloads (`submit_workload`, `get_workload`, `list_workloads`, `cancel_workload`) with enclave-attestation metadata, `invoke_inference`, `register_artifact`. Wraps `services/ai-orchestrator` (`/ai/v1`).
 - Top-level `Client::auth()` and `Client::ai()` accessors.
 
 ### Changed

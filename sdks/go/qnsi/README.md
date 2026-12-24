@@ -4,11 +4,11 @@ Go client for QNSI with service convenience APIs, optional local PQC primitives
 through liboqs, and webhook verification. Language SDKs are independently versioned;
 complete wire-schema parity and production acceptance require separate evidence.
 
-> **Free tier available.** Free-forever account at <https://cloud.qnsi.heossi.com/auth> - 60-second signup, no credit card. Includes 10 GB PQC storage, 50 000 API calls/month, 20 KMS keys, 25 vault secrets.
+> **Free tier available.** Free-forever account at <https://platform.qnsi.heossi.com/sign-in> - 60-second signup, no credit card. Includes 10 GB PQC storage, 50 000 API calls/month, 20 KMS keys, 25 vault secrets.
 
 ## Manifest operation access
 
-`qnsi.Operations()` returns a fresh bundled catalog of 947 manifest declarations
+`qnsi.Operations()` returns a fresh bundled catalog of 971 manifest declarations
 across 15 services. `client.CallOperation(ctx, operationID, pathParameters, body,
 query, idempotencyKey)` uses shared activation, tenant binding and retry. Path
 parameters are encoded, and missing or dot-segment parameters fail before HTTP.
@@ -202,19 +202,21 @@ If the activation token is rotated server-side, the SDK invalidates its cache an
 ## What's covered today
 
 Convenience modules expose the following subsets of service contracts:
-- `qnsi/vault` - secret lifecycle, dynamic engine catalog/configuration, provider credentials, lease lifecycle and measured statistics - wraps `apps/vault-service`
-- `qnsi/kms` - `CreateKey`, `ListKeys`, `GetKey`, `RotateKey`, `DeleteKey`, `Sign`, `Verify`, `Wrap`, `Unwrap` - wraps `apps/kms-service`
-- `qnsi/audit` - `LogEvent`, `IngestEvents` (batch), `ListEvents` - wraps `apps/audit-service`
-- `qnsi/auth` - `Login` (caches the session), `RefreshToken`, `Revoke`, `MfaChallenge`/`MfaVerify`, `EvaluateRisk`, `ListRiskPolicies` - wraps `apps/auth-service`. Current source also contains WebAuthn and federation workflows; their complete coverage and production acceptance remain NOT VERIFIED. Browser ceremonies and endpoint-specific authentication still apply.
-- `qnsi/tenant` - `CreateTenant`, `GetTenant`, `UpdateTenant`, `ListTenants`, `GetCryptoPolicy`, `UpsertCryptoPolicy`, `GetCurrentHealth`, `GetCurrentQuotas` - wraps `apps/tenant-service`
-- `qnsi/access` - `CreateRole`, `GetRole`, `ListRoles`, `DeleteRole`, `AssignRole`, `RevokeRoleAssignment`, `CheckPermission` - wraps `apps/access-control-service`
-- `qnsi/billing` - `GetEntitlements`, `IngestMeter`, `IngestMeters`, `ListInvoices`, `GetInvoice`, `GetCreditBalance` - wraps `apps/billing-service`
-- `qnsi/cryptoinventory` - `ListAssets`, `GetAsset`, `GetAssetStats`, `DiscoverAssets`, `GetReadinessScore` - wraps `apps/crypto-inventory-service` (CBOM)
-- `qnsi/storage` - `PutObject`, `GetObject`, `DeleteObject`, `ListObjects`, `ListBuckets` - wraps `apps/storage-service` (SSE-X)
-- `qnsi/search` - `CreateIndex`, `ListIndexes`, `DeleteIndex`, `UpsertVectors`, `Query` - wraps `apps/search-service` (vector search)
-- `qnsi/ai` - `RegisterModel`, model lifecycle, `SubmitWorkload`, `InvokeInference`, `RegisterArtifact` - wraps `apps/ai-orchestrator`
+
+- `qnsi/vault` - secret lifecycle, dynamic engine catalog/configuration, provider credentials, lease lifecycle and measured statistics - wraps `services/vault-service`
+- `qnsi/kms` - `CreateKey`, `ListKeys`, `GetKey`, `RotateKey`, `DeleteKey`, `Sign`, `Verify`, `Wrap`, `Unwrap` - wraps `services/kms-service`
+- `qnsi/audit` - `LogEvent`, `IngestEvents` (batch), `ListEvents` - wraps `services/audit-service`
+- `qnsi/auth` - `Login` (caches the session), `RefreshToken`, `Revoke`, `MfaChallenge`/`MfaVerify`, `EvaluateRisk`, `ListRiskPolicies` - wraps `services/auth-service`. Current source also contains WebAuthn and federation workflows; their complete coverage and production acceptance remain NOT VERIFIED. Browser ceremonies and endpoint-specific authentication still apply.
+- `qnsi/tenant` - `CreateTenant`, `GetTenant`, `UpdateTenant`, `ListTenants`, `GetCryptoPolicy`, `UpsertCryptoPolicy`, `GetCurrentHealth`, `GetCurrentQuotas` - wraps `services/tenant-service`
+- `qnsi/access` - `CreateRole`, `GetRole`, `ListRoles`, `DeleteRole`, `AssignRole`, `RevokeRoleAssignment`, `CheckPermission` - wraps `services/access-control-service`
+- `qnsi/billing` - `GetEntitlements`, `IngestMeter`, `IngestMeters`, `ListInvoices`, `GetInvoice`, `GetCreditBalance` - wraps `services/billing-service`
+- `qnsi/cryptoinventory` - `ListAssets`, `GetAsset`, `GetAssetStats`, `DiscoverAssets`, `GetReadinessScore` - wraps `services/crypto-inventory-service` (CBOM)
+- `qnsi/storage` - `PutObject`, `GetObject`, `DeleteObject`, `ListObjects`, `ListBuckets` - wraps `services/storage-service` (SSE-X)
+- `qnsi/search` - `CreateIndex`, `ListIndexes`, `DeleteIndex`, `UpsertVectors`, `Query` - wraps `services/search-service` (vector search)
+- `qnsi/ai` - `RegisterModel`, model lifecycle, `SubmitWorkload`, `InvokeInference`, `RegisterArtifact` - wraps `services/ai-orchestrator`
 
 Local primitives + integration:
+
 - `qnsi/crypto` (requires liboqs at link time) - ML-KEM (512/768/1024), ML-DSA (44/65/87), SLH-DSA (12 variants using liboqs `SLH_DSA_*` identifiers), Falcon/FN-DSA (512/1024), plus BIKE, FrodoKEM, Classic-McEliece, MAYO - the liboqs-go surface exposed through QNSI names (CROSS was removed outright on 2026-11-05)
 - `qnsi.VerifyWebhook` - ML-DSA-65 webhook signature verification (standard library `crypto/mldsa`, no cgo) + typed `qnsi.WebhookEvent`
 - `qnsi.NewClient` - API-key activation against `/billing/v1/sdk/activate` with caching and 401 retry
@@ -226,8 +228,10 @@ Each subclient also exposes a `Do(ctx, method, path, body, query, idempotencyKey
 `ListDynamicSecretEngines`, `CreateDynamicSecretConfig`,
 `ListDynamicSecretConfigs`, `RequestCredentials`, `ListLeases`, `RenewLease`,
 `RevokeLease` and `GetDynamicSecretStats` use the mounted dynamic-credential
-contract. Configuration creation requires `EngineType` and an approved
-`ConnectionRef`, with optional role template and pointer-valued TTL limits.
+contract. Configuration creation requires `EngineType` and exactly one of an
+operations-approved `ConnectionRef` or `ConnectionSecretID`, the id of a
+designated Vault secret in the workspace that holds the admin connection as
+JSON, with optional role template and pointer-valued TTL limits.
 It does not create account resources or infer a connection approval. Response
 maps retain engine-specific credentials, nullable metadata and lifecycle state.
 `ListLeases` accepts an optional `includeAllStatuses` boolean; `RevokeLease`

@@ -1,6 +1,6 @@
 /**
  * QNSI Audit - immutable, hash-chained event log. Wraps
- * `apps/audit-service` (`/audit/v1`).
+ * `services/audit-service` (`/audit/v1`).
  */
 
 import type { Internal, RequestOptions } from "./_internal.js";
@@ -18,7 +18,7 @@ export interface LogEventRequest {
  * actually accepts. This is the contract-translation boundary - callers keep
  * passing `{ eventType, payload, tags }` unchanged.
  *
- * `normalizeBatch` (`apps/audit-service/src/services/audit-service.ts`) matches
+ * `normalizeBatch` (`services/audit-service/src/services/audit-service.ts`) matches
  * one of three strict schemas. The `_internal` client injects a top-level
  * `tenantId` into every body, which **fails** the `legacyAttestation` schema
  * (`{ eventType, timestamp?, severity?, payload? }`, `.strict()` → rejects

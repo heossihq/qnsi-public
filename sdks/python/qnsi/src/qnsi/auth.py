@@ -9,7 +9,7 @@ from qnsi._service import _ServiceClient
 
 
 class AuthClient(_ServiceClient):
-    """Auth client. Wraps ``apps/auth-service`` (``/auth``)."""
+    """Auth client. Wraps ``services/auth-service`` (``/auth``)."""
 
     PATH_PREFIX = "/auth"
 

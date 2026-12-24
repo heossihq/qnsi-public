@@ -1,7 +1,7 @@
 // Package storage is the QNSI Storage client - PQC-encrypted object
 // storage with SSE-X (server-side encryption with extended PQC).
 //
-// Wraps `apps/storage-service` (see /proxy/storage in production).
+// Wraps `services/storage-service` (see /proxy/storage in production).
 // Requires a billing tier with `sseEnabled: true` (see ClientLimits.SSE).
 package storage
 

@@ -37,7 +37,7 @@ const unwrapped = await kms.unwrapKey({
 mismatched tenant/key identity; caller metadata is never used as authority.
 Legacy keys remain `exportable: null`. Service enforcement is not a claim of
 hardware non-extractability. See the repository
-[custody contract](../../apps/kms-service/README.md#authoritative-non-exportability-contract)
+[custody contract](../../services/kms-service/README.md#authoritative-non-exportability-contract)
 for rollout requirements and limitations. This contract change is local and
 unreleased until deployment and release checks are completed.
 
@@ -48,7 +48,7 @@ unreleased until deployment and release checks are completed.
 ## Requirements
 
 - Node.js >= 26.13.1 (`engines` in `package.json`; QNSI monorepo baseline)
-- A QNSI account and API key - [sign up free](https://cloud.qnsi.heossi.com/auth) with GitHub, Google, or email
+- A QNSI account and API key - [sign up free](https://platform.qnsi.heossi.com/sign-in) with GitHub, Google, or email
 
 ## License
 

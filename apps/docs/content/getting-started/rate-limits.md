@@ -8,8 +8,8 @@ copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
 
-- /apps/edge-gateway/src/config/env.ts
-- /apps/edge-gateway/src/routes/proxy.ts
+- /services/edge-gateway/src/config/env.ts
+- /services/edge-gateway/src/routes/proxy.ts
 
 ---
 
@@ -19,7 +19,7 @@ QNSI enforces rate limits at the edge gateway to protect platform stability.
 
 ## Default Rate Limit
 
-From `apps/edge-gateway/src/config/env.ts`:
+From `services/edge-gateway/src/config/env.ts`:
 
 | Setting           | Environment Variable  | Default   |
 | ----------------- | --------------------- | --------- |
@@ -27,7 +27,7 @@ From `apps/edge-gateway/src/config/env.ts`:
 
 ## How Rate Limiting Works
 
-From `apps/edge-gateway/src/routes/proxy.ts`:
+From `services/edge-gateway/src/routes/proxy.ts`:
 
 - Limits are **per-tenant, per-route**
 - Algorithm: Token bucket

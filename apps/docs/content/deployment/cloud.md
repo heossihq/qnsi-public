@@ -42,7 +42,7 @@ QNSI is available as a managed cloud service.
 
 ## Getting started
 
-1. Sign up at https://cloud.qnsi.heossi.com
+1. Sign up at https://platform.qnsi.heossi.com
 2. Create tenant
 3. Configure authentication
 4. Start integrating

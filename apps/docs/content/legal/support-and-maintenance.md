@@ -1,12 +1,12 @@
 ---
 title: Support and Maintenance Policy
 description: Support scope, severity handling, maintenance notices, and the difference between response targets and contractual guarantees.
-last_updated: 2026-07-13
+last_updated: 2026-12-20
 copyright: © 2026 HEOSSI (PTE.) LTD. All rights reserved.
 ---
 # Support and Maintenance Policy
 
-Last updated: 2026-07-13 · Effective: 2026-07-13
+Last updated: 2026-12-20 · Effective: 2026-12-20
 
 Draft pending review by qualified counsel. It must not be represented as counsel-approved.
 
@@ -16,7 +16,7 @@ Draft pending review by qualified counsel. It must not be represented as counsel
 
 ## Support channels and scope
 
-Submit technical and account issues through the authenticated Cloud Portal or qnsi-support@heossi.com. Security incidents must be sent to qnsi-security@heossi.com. Include the tenant, impact, timestamps, request identifiers, and reproducible evidence, but never send passwords, private keys, API secrets, or unredacted sensitive data.
+Submit technical and account issues through the authenticated QNSI Platform or qnsi-support@heossi.com. Security incidents must be sent to qnsi-security@heossi.com. Include the tenant, impact, timestamps, request identifiers, and reproducible evidence, but never send passwords, private keys, API secrets, or unredacted sensitive data.
 
 Support covers QNSI service behaviour, documented APIs and SDKs, and reasonable configuration guidance. It does not include developing your application, administering third-party infrastructure, legal advice, formal certification, or forensic services unless agreed in writing.
 

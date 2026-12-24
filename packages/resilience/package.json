@@ -23,7 +23,7 @@
 		"typescript",
 		"nodejs"
 	],
-	"homepage": "https://cloud.qnsi.heossi.com",
+	"homepage": "https://platform.qnsi.heossi.com",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/heossihq/qnsi-public",

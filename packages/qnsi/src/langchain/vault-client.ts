@@ -102,7 +102,7 @@ export class VaultClient {
 	constructor(config: VaultClientConfig) {
 		if (!config.apiKey || config.apiKey.trim().length === 0) {
 			throw new Error(
-				"QNSI Vault: apiKey is required. Get a free key at https://cloud.qnsi.heossi.com/auth",
+				"QNSI Vault: apiKey is required. Get a free key at https://platform.qnsi.heossi.com/sign-in",
 			);
 		}
 		this.#baseUrl = (config.baseUrl ?? DEFAULT_BASE_URL).replace(/\/$/, "");

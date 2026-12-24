@@ -5,7 +5,7 @@ import { printError } from "./output.js";
 // Accept canonical environment variables and legacy-prefixed aliases.
 bridgeQnsiEnv();
 
-const CLOUD_PORTAL_URL = process.env["QNSI_CLOUD_PORTAL_URL"] ?? "https://cloud.qnsi.heossi.com";
+const CLOUD_PORTAL_URL = process.env["QNSI_CLOUD_PORTAL_URL"] ?? "https://platform.qnsi.heossi.com";
 
 export interface BackendErrorResponse {
 	readonly error: string;

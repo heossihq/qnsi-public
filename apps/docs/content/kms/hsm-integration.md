@@ -7,9 +7,9 @@ last_updated: 2026-07-20
 copyright: © 2025 HEOSSI. All rights reserved.
 source_files:
 
-- /apps/kms-service/src/routes/byohsm.ts
-- /apps/kms-service/src/routes/byohsm-provider.ts
-- /apps/kms-service/src/modules/keys/service.ts
+- /services/kms-service/src/routes/byohsm.ts
+- /services/kms-service/src/routes/byohsm-provider.ts
+- /services/kms-service/src/modules/keys/service.ts
 - /packages/qnsi/src/kms.ts
 
 ---
@@ -97,7 +97,7 @@ be rotated (`resealPqcPrivateKey`) without regenerating the PQC keypair.
 
 HSPK provides a practical custody pattern when the qualified HSM does not itself expose
 the required PQC mechanism. The unified `@heossihq/qnsi` SDK provides HSPK seal and sign
-client methods, and the hosted MCP server exposes the same authorized operations to MCP agents.
+client methods, and the MCP server (`@heossihq/qnsi-mcp`) exposes the same authorized operations to MCP agents.
 
 ## Live qualification
 

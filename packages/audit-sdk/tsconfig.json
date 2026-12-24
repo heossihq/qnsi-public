@@ -8,7 +8,7 @@
 		"paths": {
 			"@heossihq/qnsi-observability": ["../observability/dist/index.d.ts"],
 			"@heossihq/qnsi-*": ["../*/src"],
-			"@heossihq/qnsi-app/*": ["../../apps/*/src"]
+			"@heossihq/qnsi-app/*": ["../../services/*/src", "../../apps/*/src"]
 		}
 	},
 	"include": ["src/**/*.ts"],

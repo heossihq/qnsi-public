@@ -49,7 +49,7 @@ See our [Vulnerability Disclosure Policy](/legal/vulnerability-disclosure) for:
 1. **Support Portal** (recommended for customers):
 
    ```
-   https://cloud.qnsi.heossi.com/support
+   https://qnsi.heossi.com/contact
    ```
 
 2. **GitHub Issues** (for SDK/client bugs):
@@ -162,7 +162,7 @@ https://qnsi.heossi.com#overview
 1. **Support Portal** (for customers):
 
    ```
-   https://cloud.qnsi.heossi.com/support
+   https://qnsi.heossi.com/contact
    ```
 
    Select "Feature Request" as the ticket type.

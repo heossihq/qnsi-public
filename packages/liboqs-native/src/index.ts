@@ -82,6 +82,12 @@ declare namespace liboqs {
 		readonly lengthPublicKey: number;
 		readonly lengthSecretKey: number;
 		readonly lengthSignature: number;
+		/**
+		 * Shortest signature verify() passes to liboqs. Equal to lengthSignature
+		 * for fixed-length schemes; 41 for unpadded Falcon. Shorter or longer
+		 * signatures return false without reaching liboqs.
+		 */
+		readonly minLengthSignature: number;
 	}
 
 	interface KEM {

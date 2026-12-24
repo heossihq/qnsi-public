@@ -91,7 +91,7 @@ export const PUBLIC_CAPABILITY_AREAS: readonly PublicCapabilityArea[] = [
 		integrations: [
 			"AWS, Azure, GCP, IBM, Oracle, Alibaba, Akamai, Cloudflare, Fastly, DigitalOcean",
 			"HashiCorp Vault",
-			"Kubernetes and host agents",
+			"Kubernetes API connector and host agent",
 			"QNSI CLI and normalized inventory API",
 			"CycloneDX",
 		],

@@ -634,6 +634,35 @@ export class StorageSurfaceClient {
 	}
 
 	/**
+	 * GET /storage/v1/signing/public-key - Read the ML-DSA-65 public key that verifies download manifests, resume tokens and collaboration signatures
+	 * Classification: PROTECTED.
+	 */
+	async getSigningPublicKey(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("GET", `${PATH_PREFIX}/v1/signing/public-key`, undefined, opts);
+	}
+
+	/**
+	 * POST /storage/v1/signing/verify - Verify a download manifest, resume token or storage signature against the published signing key
+	 * Classification: PROTECTED.
+	 */
+	async postSigningVerify(body?: unknown, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request("POST", `${PATH_PREFIX}/v1/signing/verify`, body, opts);
+	}
+
+	/**
+	 * GET /storage/v1/compliance/residency/public-key - Read the ML-DSA-65 public key that verifies residency proofs
+	 * Classification: PROTECTED.
+	 */
+	async getComplianceResidencyPublicKey(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/compliance/residency/public-key`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
 	 * GET /storage/v1/compliance/residency/region/:region - Read compliance residency region region
 	 * Classification: PROTECTED.
 	 */
@@ -1130,7 +1159,7 @@ export class StorageSurfaceClient {
 	}
 
 	/**
-	 * POST /storage/v1/tiering/policies/:policyId/evaluate - Submit tiering policies policyId evaluate
+	 * POST /storage/v1/tiering/policies/:policyId/evaluate - Evaluate a tiering policy; without dryRun=true it records a tier transition and the policy's last run, so it needs write:storage
 	 * Classification: PROTECTED.
 	 */
 	async postTieringPoliciesPolicyIdEvaluate(
@@ -1176,6 +1205,54 @@ export class StorageSurfaceClient {
 		return this.internal.request(
 			"PUT",
 			`${PATH_PREFIX}/v1/uploads/${encodePathSegment(uploadId)}/parts/${encodePathSegment(partId)}`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * GET /storage/v1/uploads/:uploadId/parts - List the parts of an upload already stored, with each part's required size, so a browser can resume
+	 * Classification: PROTECTED.
+	 */
+	async getUploadsUploadIdParts(uploadId: string, opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/v1/uploads/${encodePathSegment(uploadId)}/parts`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /storage/v1/uploads/:uploadId/part-urls - Issue single-use, 15-minute direct part-upload URLs bound to the tenant, upload, part and exact length
+	 * Classification: PROTECTED.
+	 */
+	async postUploadsUploadIdPartUrls(
+		uploadId: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/uploads/${encodePathSegment(uploadId)}/part-urls`,
+			body,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /storage/v1/documents/:documentId/versions/:version/download-url - Issue a single-use, 15-minute direct download URL for a document version
+	 * Classification: PROTECTED.
+	 */
+	async postDocumentsDocumentIdVersionsVersionDownloadUrl(
+		documentId: string,
+		version: string,
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/v1/documents/${encodePathSegment(documentId)}/versions/${encodePathSegment(version)}/download-url`,
 			body,
 			opts,
 		);

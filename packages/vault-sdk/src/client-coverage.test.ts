@@ -209,6 +209,20 @@ describe("dynamic secrets", () => {
 			{ id: ID },
 		);
 		expect(lastUrl()).not.toContain("tenantId=");
+		await call(
+			(c) =>
+				c.createDynamicSecretConfig({
+					name: "customer-db",
+					engineType: "postgresql",
+					connectionSecretId: ID,
+				}),
+			{ id: ID },
+		);
+		expect(JSON.parse(String(lastInit().body))).toEqual({
+			name: "customer-db",
+			engineType: "postgresql",
+			connectionSecretId: ID,
+		});
 
 		await call(
 			(c) =>
@@ -370,6 +384,7 @@ describe("leakage detection", () => {
 			(c) =>
 				c.triggerLeakageScan({
 					tenantId: TENANT,
+					policyId: ID,
 					secretIds: [ID],
 					sources: [],
 					threatFeeds: [],
@@ -378,6 +393,7 @@ describe("leakage detection", () => {
 			{ scanId: ID },
 		);
 		expect(lastUrl()).toContain(`scan?tenantId=${TENANT}`);
+		expect(JSON.parse(String(lastInit().body))).toMatchObject({ policyId: ID, force: true });
 		await call((c) => c.triggerLeakageScan(), { scanId: ID });
 
 		await call((c) => c.getLeakageStats({ tenantId: TENANT }), { total: 0 });
@@ -394,7 +410,6 @@ describe("versioned secrets", () => {
 					secretId: ID,
 					value: "dg==",
 					metadata: {},
-					rotationPolicy: {} as never,
 					retentionPolicy: {} as never,
 					changeReason: "r",
 					approvedBy: "a",
@@ -402,6 +417,7 @@ describe("versioned secrets", () => {
 			{ version: 2 },
 		);
 		expect(lastUrl()).toContain(`versioned-secrets?tenantId=${TENANT}`);
+		expect(JSON.parse(String(lastInit().body))).not.toHaveProperty("rotationPolicy");
 		await call((c) => c.createSecretVersion({ secretId: ID, value: "dg==" }), { version: 2 });
 
 		await call(

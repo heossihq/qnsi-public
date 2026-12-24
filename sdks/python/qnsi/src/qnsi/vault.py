@@ -3,7 +3,7 @@
 Mirrors the public surface of the TypeScript ``@heossihq/qnsi-vault-sdk`` for the
 methods most-used by Python LLM workloads: create, get, rotate, delete.
 
-Wire paths come from ``apps/vault-service/src/routes/secrets.ts`` and the
+Wire paths come from ``services/vault-service/src/routes/secrets.ts`` and the
 TypeScript SDK at ``packages/vault-sdk/src/index.ts``.
 
 Example::
@@ -52,7 +52,7 @@ class VaultClient(_ServiceClient):
         not an authoritative selector. Server recipient configuration and tenant
         policy determine the executed algorithm in the returned envelope.
         """
-        # WIRE CONTRACT (apps/vault-service createSecretSchema):
+        # WIRE CONTRACT (services/vault-service createSecretSchema):
         #     { tenantId: uuid, name: min 3, payload: string, metadata, rotationPolicy }
         #
         # This sent `payloadBase64` and a top-level `algorithm`. The backend requires
@@ -100,7 +100,7 @@ class VaultClient(_ServiceClient):
     ) -> dict[str, Any]:
         """Rotate the secret to a fresh version. Old versions remain
         accessible by version number for the configured retention window."""
-        # WIRE CONTRACT (apps/vault-service rotateSecretSchema):
+        # WIRE CONTRACT (services/vault-service rotateSecretSchema):
         #     { tenantId: uuid, newPayload?: string, metadata?, rotationPolicy? }
         #
         # Same defect as create_secret: this sent `newPayloadBase64`, which the backend

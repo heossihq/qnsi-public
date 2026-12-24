@@ -6,7 +6,7 @@
 	},
 	"type": "module",
 	"license": "Apache-2.0",
-	"description": "TypeScript SDK for QNSI post-quantum authentication: PQC-signed JWTs, WebAuthn passkeys, MFA, and OIDC federation. Zero-config - defaults to cloud.qnsi.heossi.com. Free API key required.",
+	"description": "TypeScript SDK for QNSI post-quantum authentication: PQC-signed JWTs, WebAuthn passkeys, MFA, and OIDC federation. Zero-config - defaults to platform.qnsi.heossi.com. Free API key required.",
 	"exports": {
 		"./package.json": "./package.json",
 		".": {
@@ -64,7 +64,7 @@
 		"url": "https://github.com/heossihq/qnsi-public",
 		"directory": "packages/auth-sdk"
 	},
-	"homepage": "https://cloud.qnsi.heossi.com",
+	"homepage": "https://platform.qnsi.heossi.com",
 	"bugs": {
 		"url": "https://github.com/heossihq/qnsi-public/issues"
 	},

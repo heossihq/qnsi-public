@@ -1,6 +1,6 @@
 /**
  * QNSI Access-Control - RBAC: roles, permissions, role assignments.
- * Wraps `apps/access-control-service` (`/access/v1`).
+ * Wraps `services/access-control-service` (`/access/v1`).
  */
 
 import type { Internal, RequestOptions } from "./_internal.js";

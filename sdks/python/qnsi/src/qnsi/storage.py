@@ -10,7 +10,7 @@ from qnsi._service import _ServiceClient
 
 
 class StorageClient(_ServiceClient):
-    """Storage client. Wraps ``apps/storage-service`` (``/storage/storage/v1``).
+    """Storage client. Wraps ``services/storage-service`` (``/storage/storage/v1``).
 
     Bytes are base64-encoded at the boundary; consumers work with raw
     ``bytes`` and the SDK handles the encoding.

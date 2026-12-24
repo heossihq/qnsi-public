@@ -1516,4 +1516,33 @@ export class BillingSurfaceClient {
 			opts,
 		);
 	}
+
+	/**
+	 * GET /infrastructure/v1/managed-cloudhsm/csr - Download the managed CloudHSM cluster CSR for the customer's own CA
+	 * Classification: PROTECTED.
+	 */
+	async getInfrastructureV1ManagedCloudhsmCsr(opts?: RequestOptions): Promise<unknown> {
+		return this.internal.request(
+			"GET",
+			`${PATH_PREFIX}/infrastructure/v1/managed-cloudhsm/csr`,
+			undefined,
+			opts,
+		);
+	}
+
+	/**
+	 * POST /infrastructure/v1/managed-cloudhsm/certificate - Upload the cluster certificate signed by the customer's CA (workspace administrator)
+	 * Classification: PROTECTED.
+	 */
+	async postInfrastructureV1ManagedCloudhsmCertificate(
+		body?: unknown,
+		opts?: RequestOptions,
+	): Promise<unknown> {
+		return this.internal.request(
+			"POST",
+			`${PATH_PREFIX}/infrastructure/v1/managed-cloudhsm/certificate`,
+			body,
+			opts,
+		);
+	}
 }

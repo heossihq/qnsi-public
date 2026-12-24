@@ -7,8 +7,8 @@ copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
 
-- /apps/storage-service/src/config/env.ts
-- /apps/kms-service/src/config/env.ts
+- /services/storage-service/src/config/env.ts
+- /services/kms-service/src/config/env.ts
 
 ---
 

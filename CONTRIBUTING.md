@@ -32,6 +32,7 @@ pnpm smoke:e2e          # Run E2E behavior tests
 ### PR Coverage Checks
 
 All PRs run these automatically:
+
 - `coverage:validate` - Ensures vitest configs aren't gamed
 - `coverage:diff` - New/changed code meets tier thresholds
 - Regression check - Coverage doesn't drop vs baseline
@@ -41,11 +42,12 @@ All PRs run these automatically:
 ### Security Services Require Security Team Review
 
 Files in these paths require `@heossihq/security-team` approval:
-- `apps/auth-service/**`
-- `apps/vault-service/**`
-- `apps/kms-service/**`
-- `apps/access-control-service/**`
-- `apps/security-monitoring-service/**`
+
+- `services/auth-service/**`
+- `services/vault-service/**`
+- `services/kms-service/**`
+- `services/access-control-service/**`
+- `services/security-monitoring-service/**`
 - `packages/cryptography/**`
 
 ### Coverage Baseline Changes
@@ -69,6 +71,7 @@ All services must follow enterprise error semantics:
 ## Smoke Tests
 
 The smoke suite (`scripts/ci/smoke-suite.ts`) verifies runtime behavior:
+
 - No 500 for invalid input/tokens
 - Correct 401/403 on auth failures
 - Health endpoints available

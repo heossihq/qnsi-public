@@ -1,7 +1,7 @@
 // Package tenant is the QNSI Tenant client - tenant CRUD, crypto-policy
 // management, sub-tenant onboarding, and quota / health introspection.
 //
-// This module wraps the routes exposed by `apps/tenant-service` (see
+// This module wraps the routes exposed by `services/tenant-service` (see
 // /proxy/tenant in production). Most methods are reserved for tenants
 // that manage sub-tenants on the QNSI platform; consult the QNSI API
 // docs for the policy that gates each route.

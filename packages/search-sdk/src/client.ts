@@ -51,7 +51,7 @@ import type {
 } from "./types.js";
 import { validateUUID } from "./validation.js";
 
-/** Default QNSP cloud API base URL. Get a free API key at https://cloud.qnsi.heossi.com/signup */
+/** Default QNSP cloud API base URL. Get a free API key at https://platform.qnsi.heossi.com/sign-in?mode=sign-up */
 export const DEFAULT_BASE_URL = "https://api.qnsi.heossi.com";
 
 const synonymTypeSchema = z.enum(["equivalent", "one_way", "hyponym", "hypernym"]);
@@ -424,7 +424,7 @@ export class SearchClient {
 		if (!options.apiKey || options.apiKey.trim().length === 0) {
 			throw new Error(
 				"QNSP Search SDK: apiKey is required. " +
-					"Get your free API key at https://cloud.qnsi.heossi.com/signup - " +
+					"Get your free API key at https://platform.qnsi.heossi.com/sign-in?mode=sign-up - " +
 					"no credit card required (FREE tier: 10 GB storage, 50,000 API calls/month). " +
 					"Docs: https://docs.qnsi.heossi.com/sdk/search-sdk",
 			);

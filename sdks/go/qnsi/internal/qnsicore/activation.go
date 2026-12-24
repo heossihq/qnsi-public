@@ -87,7 +87,7 @@ type Activator struct {
 
 func NewActivator(apiKey, baseURL string, timeout time.Duration, httpClient *http.Client) (*Activator, error) {
 	if strings.TrimSpace(apiKey) == "" {
-		return nil, errors.New("qnsi: api key required (sign up at https://cloud.qnsi.heossi.com/auth)")
+		return nil, errors.New("qnsi: api key required (sign up at https://platform.qnsi.heossi.com/sign-in)")
 	}
 	if baseURL == "" {
 		baseURL = DefaultBaseURL

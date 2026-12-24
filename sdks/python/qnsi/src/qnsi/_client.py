@@ -5,7 +5,7 @@ sub-namespaces (``vault``, ``kms``, ``audit``, …). Local PQC primitives
 live under ``qnsp.crypto`` and require the ``qnsi[crypto]`` extra.
 
 Customer onboarding is identical for everyone - there are no per-partner
-constructors. Anyone with a free QNSP API key (https://cloud.qnsi.heossi.com/auth)
+constructors. Anyone with a free QNSP API key (https://platform.qnsi.heossi.com/sign-in)
 gets the same surface.
 """
 
@@ -45,7 +45,7 @@ class QnsiClient:
     pool on exit.
 
     Args:
-        api_key: A ``qnsp_pqc_*`` API key from https://cloud.qnsi.heossi.com/api-keys.
+        api_key: A ``qnsp_pqc_*`` API key from https://platform.qnsi.heossi.com/identity/tokens.
         base_url: Override the QNSP edge-gateway URL. Defaults to production.
         timeout: Per-request timeout in seconds.
         http_client: Optional pre-configured ``httpx.Client`` (useful for

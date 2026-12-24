@@ -9,7 +9,7 @@ from qnsi._service import _ServiceClient
 
 
 class CryptoInventoryClient(_ServiceClient):
-    """Crypto-inventory client. Wraps ``apps/crypto-inventory-service``
+    """Crypto-inventory client. Wraps ``services/crypto-inventory-service``
     (``/crypto/v1``)."""
 
     PATH_PREFIX = "/crypto/v1"

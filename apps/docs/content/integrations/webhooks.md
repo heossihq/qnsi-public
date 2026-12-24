@@ -1,4 +1,5 @@
 ---
+
 title: Webhooks
 version: 0.1.0
 last_updated: 2026-12-13
@@ -16,14 +17,14 @@ Webhook endpoints need the **Integration Pack** or the **Security Webhooks** add
 
 ## Events
 
-| Event type | Sent when |
-| --- | --- |
-| `tenant.tier.changed.v1` | The workspace's billing tier changed. |
-| `tenant.algorithm_policy.provisioned.v1` | The workspace's permitted PQC algorithm policy was provisioned or replaced. |
-| `crypto.compliance_policy.changed.v1` | A crypto compliance policy was created, updated, enabled, disabled or deleted. |
-| `crypto.asset.discovered.v1` | Crypto inventory discovered a cryptographic asset. |
-| `security.threat.detected.v1` | Security monitoring raised a threat alert. |
-| `qnsi.webhook.test.v1` | You asked for a test delivery. |
+| Event type                               | Sent when                                                                      |
+| ---------------------------------------- | ------------------------------------------------------------------------------ |
+| `tenant.tier.changed.v1`                 | The workspace's billing tier changed.                                          |
+| `tenant.algorithm_policy.provisioned.v1` | The workspace's permitted PQC algorithm policy was provisioned or replaced.    |
+| `crypto.compliance_policy.changed.v1`    | A crypto compliance policy was created, updated, enabled, disabled or deleted. |
+| `crypto.asset.discovered.v1`             | Crypto inventory discovered a cryptographic asset.                             |
+| `security.threat.detected.v1`            | Security monitoring raised a threat alert.                                     |
+| `qnsi.webhook.test.v1`                   | You asked for a test delivery.                                                 |
 
 `GET /proxy/security/v1/webhooks/event-types` returns the same list.
 
@@ -49,14 +50,14 @@ QNSI refuses a destination unless:
 The destination is checked again, DNS included, before every attempt, and QNSI connects to the
 address it checked. Redirects are not followed.
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `GET` | `/proxy/security/v1/webhooks/endpoints` | List endpoints |
-| `POST` | `/proxy/security/v1/webhooks/endpoints` | Register an endpoint |
-| `DELETE` | `/proxy/security/v1/webhooks/endpoints/{endpointId}` | Remove an endpoint and its deliveries |
-| `POST` | `/proxy/security/v1/webhooks/endpoints/{endpointId}/test` | Send a signed test delivery now |
-| `GET` | `/proxy/security/v1/webhooks/deliveries` | Delivery history (`endpointId`, `limit` up to 200) |
-| `GET` | `/proxy/security/v1/webhooks/signing-keys` | The public keys that sign deliveries |
+| Method   | Path                                                      | Purpose                                            |
+| -------- | --------------------------------------------------------- | -------------------------------------------------- |
+| `GET`    | `/proxy/security/v1/webhooks/endpoints`                   | List endpoints                                     |
+| `POST`   | `/proxy/security/v1/webhooks/endpoints`                   | Register an endpoint                               |
+| `DELETE` | `/proxy/security/v1/webhooks/endpoints/{endpointId}`      | Remove an endpoint and its deliveries              |
+| `POST`   | `/proxy/security/v1/webhooks/endpoints/{endpointId}/test` | Send a signed test delivery now                    |
+| `GET`    | `/proxy/security/v1/webhooks/deliveries`                  | Delivery history (`endpointId`, `limit` up to 200) |
+| `GET`    | `/proxy/security/v1/webhooks/signing-keys`                | The public keys that sign deliveries               |
 
 ## What a delivery looks like
 
@@ -115,8 +116,8 @@ export function verifyQnsiDelivery(headers: Record<string, string>, rawBody: Buf
 
 ## The signing key
 
-| Key id | Algorithm | SHA3-256 of the public key |
-| --- | --- | --- |
+| Key id                 | Algorithm | SHA3-256 of the public key                                         |
+| ---------------------- | --------- | ------------------------------------------------------------------ |
 | `qnsi-webhook-2026-12` | ML-DSA-65 | `13a6d9493580040cd8c3b898be47631f9fe185013e9b79c9262655e20aa504e5` |
 
 Fetch the public key once with `GET /proxy/security/v1/webhooks/signing-keys`, check its

@@ -9,7 +9,7 @@ require independent evidence.
 
 ## Manifest operation access
 
-`SurfaceClient.operations()` returns the bundled catalog of 947 manifest
+`SurfaceClient.operations()` returns the bundled catalog of 971 manifest
 declarations across 15 services. `qnsi.surface.callOperation(operationId:,
 pathParameters:, body:, options:)` uses the shared transport and returns
 `JSONValue`, preserving object, array and scalar JSON responses. Options carry
@@ -114,7 +114,7 @@ Activation sends `sdkId: "qnsi-swift"`, `runtime: "swift"` to
 `POST /billing/v1/sdk/activate`. Both values must exist in the billing-service
 activation enum (`packages/sdk-activation/src/types.ts`,
 `packages/qnsi/src/_activation/types.ts`,
-`apps/billing-service/src/routes/sdk-activation-schemas.ts`) and billing-service
+`services/billing-service/src/routes/sdk-activation-schemas.ts`) and billing-service
 must be deployed with them BEFORE this SDK is published.
 
 ## Build & test

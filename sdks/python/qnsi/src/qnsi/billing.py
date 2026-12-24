@@ -9,7 +9,7 @@ from qnsi._service import _ServiceClient
 
 
 class BillingClient(_ServiceClient):
-    """Billing client. Wraps ``apps/billing-service`` (``/billing/v1``)."""
+    """Billing client. Wraps ``services/billing-service`` (``/billing/v1``)."""
 
     PATH_PREFIX = "/billing/v1"
 

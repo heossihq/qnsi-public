@@ -87,7 +87,25 @@ export const cryptoCompliancePolicyChangedPayloadSchema = z.object({
 
 export const cryptoAssetDiscoveredPayloadSchema = z.object({
 	assetId: z.string(),
-	assetType: z.enum(["certificate", "key", "secret", "tls_endpoint", "ssh_key", "jwt_key"]),
+	// Every crypto-inventory asset type (services/crypto-inventory-service/src/types.ts ASSET_TYPES).
+	assetType: z.enum([
+		"certificate",
+		"key",
+		"secret",
+		"tls_endpoint",
+		"ssh_key",
+		"jwt_key",
+		"code_usage",
+		"algorithm",
+		"protocol",
+		"library",
+		"ipsec_tunnel",
+		"device_profile",
+		"protocol_endpoint",
+		"crypto_config",
+		"crypto_library",
+		"encrypted_data",
+	]),
 	source: z.string(),
 	algorithm: z.string().optional(),
 	cryptoGeneration: z.enum(["pqc", "hybrid", "classical"]).optional(),

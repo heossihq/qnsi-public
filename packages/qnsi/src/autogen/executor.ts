@@ -129,7 +129,7 @@ export interface WorkloadDetail extends WorkloadSummary {
 
 export interface QnsiExecutorConfig {
 	/**
-	 * QNSI API key. Get one at https://cloud.qnsi.heossi.com/api-keys
+	 * QNSI API key. Get one at https://platform.qnsi.heossi.com/identity/tokens
 	 * The API key carries the tenant ID - no separate tenantId needed.
 	 */
 	readonly apiKey: string;

@@ -114,7 +114,7 @@ export interface VectorStoreQueryResult {
 
 export interface QnsiVectorStoreConfig {
 	/**
-	 * QNSI API key. Get one at https://cloud.qnsi.heossi.com/api-keys
+	 * QNSI API key. Get one at https://platform.qnsi.heossi.com/identity/tokens
 	 * The API key carries the tenant ID internally - no separate tenantId needed.
 	 */
 	readonly apiKey: string;

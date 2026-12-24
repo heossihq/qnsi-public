@@ -11,7 +11,7 @@ source_files:
 - /packages/shared-kernel/src/constants.ts
 - /packages/shared-kernel/src/auth.ts
 - /packages/shared-kernel/src/jwt.ts
-- /apps/auth-service/src/config/env.ts
+- /services/auth-service/src/config/env.ts
 
 ---
 
@@ -62,7 +62,7 @@ interface JwtPayload {
 
 ### Token Lifetime
 
-From `apps/auth-service/src/config/env.ts`:
+From `services/auth-service/src/config/env.ts`:
 
 | Setting                     | Default             | Description                |
 | --------------------------- | ------------------- | -------------------------- |

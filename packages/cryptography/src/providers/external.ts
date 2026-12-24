@@ -13,7 +13,7 @@ export interface ExternalPqcProviderMetadata {
 /**
  * Activation parameters added in v0.2.0. External consumers must pass
  * `apiKey` - get a free key (no credit card, free-forever tier) at
- * https://cloud.qnsi.heossi.com/auth. See README "Migration from v0.1.x".
+ * https://platform.qnsi.heossi.com/sign-in. See README "Migration from v0.1.x".
  *
  * QNSP backend services (inside the trust boundary, not external consumers)
  * may pass `internal: true` to bypass the activation handshake. This flag is
@@ -23,7 +23,7 @@ export interface ExternalPqcProviderMetadata {
 export interface ExternalPqcProviderInitOptions {
 	/**
 	 * QNSP API key. Required for external consumers since v0.2.0. Free signup:
-	 * https://cloud.qnsi.heossi.com/auth (free-forever tier - 10 GB storage,
+	 * https://platform.qnsi.heossi.com/sign-in (free-forever tier - 10 GB storage,
 	 * 50,000 API calls/month, 20 KMS keys, 25 vault secrets, no credit card).
 	 */
 	readonly apiKey?: string;
@@ -68,7 +68,7 @@ const SDK_PACKAGE_VERSION = "0.2.0";
  * a registered tenant before returning a working provider.
  *
  * Why activation: QNSP offers a free-forever tier (no credit card, 60-second
- * GitHub/Google/email signup at https://cloud.qnsi.heossi.com/auth). Tying SDK
+ * GitHub/Google/email signup at https://platform.qnsi.heossi.com/sign-in). Tying SDK
  * usage to a tenant is the price of using the QNSP-branded SDK; the underlying
  * `@noble/post-quantum` and `@open-quantum-safe/liboqs` libraries are
  * separately Apache-2.0 / MIT and free to use directly without QNSP.
@@ -86,7 +86,7 @@ export async function initializeExternalPqcProvider(
 			"@heossihq/qnsi-cryptography v0.2.0+ requires `options.apiKey`. " +
 				"Get a free API key (no credit card, free-forever tier - 10 GB storage, " +
 				"50,000 API calls/month, 20 KMS keys, 25 vault secrets) at " +
-				"https://cloud.qnsi.heossi.com/auth. " +
+				"https://platform.qnsi.heossi.com/sign-in. " +
 				"See README 'Migration from v0.1.x' for details. " +
 				"If you only need the underlying primitives without QNSP, use " +
 				"@noble/post-quantum or @open-quantum-safe/liboqs directly.",

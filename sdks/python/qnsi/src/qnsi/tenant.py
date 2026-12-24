@@ -8,7 +8,7 @@ from qnsi._service import _ServiceClient
 
 
 class TenantClient(_ServiceClient):
-    """Tenant-service client. Wraps ``apps/tenant-service`` (``/tenant/v1``).
+    """Tenant-service client. Wraps ``services/tenant-service`` (``/tenant/v1``).
 
     Used to provision sub-tenants, manage per-tenant crypto policy, fetch
     quota usage, and read health snapshots.

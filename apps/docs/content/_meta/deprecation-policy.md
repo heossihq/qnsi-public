@@ -8,8 +8,8 @@ license: BSL-1.1
 source_files:
 
 - /packages/shared-kernel/package.json
-- /apps/platform-api/src/server.ts
-- /apps/edge-gateway/src/routes/proxy.ts
+- /services/platform-api/src/server.ts
+- /services/edge-gateway/src/routes/proxy.ts
 
 ---
 
@@ -19,10 +19,10 @@ This policy reflects what is actually implemented in code as of the current mono
 
 ## Current Implementation Check
 
-| Component              | File                                    | Deprecation Header Logic                                    |
-| ---------------------- | --------------------------------------- | ----------------------------------------------------------- |
-| Edge gateway responses | `apps/edge-gateway/src/routes/proxy.ts` | **No** `Deprecation`/`Sunset` header emission logic present |
-| Platform API           | `apps/platform-api/src/server.ts`       | No middleware inserting deprecation headers                 |
+| Component              | File                                        | Deprecation Header Logic                                    |
+| ---------------------- | ------------------------------------------- | ----------------------------------------------------------- |
+| Edge gateway responses | `services/edge-gateway/src/routes/proxy.ts` | **No** `Deprecation`/`Sunset` header emission logic present |
+| Platform API           | `services/platform-api/src/server.ts`       | No middleware inserting deprecation headers                 |
 
 Because no automatic headers exist, deprecation notices must be communicated via documentation and release notes.
 

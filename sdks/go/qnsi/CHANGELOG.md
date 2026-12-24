@@ -2,6 +2,12 @@
 
 All notable changes to the QNSI Go SDK (`github.com/heossihq/qnsi-public/sdks/go/qnsi`) will be documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Removed
+
+- The bundled operation catalog (`surface-operations.json`) drops the 14 legacy KMS archive and escrow write operations, from 947 to 933 entries: `POST /kms/v1/keys/:keyId/archive`, `POST /kms/v1/archived-keys/:archivedKeyId/access`, `DELETE /kms/v1/archived-keys/expired`, `POST /kms/v1/recovery-requests` and its `/:requestId/approve`, `/reject` and `/execute`, `POST /kms/v1/escrow/keys`, `POST /kms/v1/escrow/policies`, `PATCH /kms/v1/escrow/policies/:policyId`, and `POST /kms/v1/escrow/recovery/initiate`, `/submit-share`, `/approve` and `/execute`. kms-service answered all of them with `410 NOT_RECOVERABLE` from 2026-07-26 and deleted them on 2026-12-15 (they now answer 404). Use the `/kms/v2/custody` operations instead; the legacy `GET` operations remain.
+
 ## [0.5.0] - 2026-12-14
 
 Tagged `sdks/go/qnsi/v0.5.0` on heossihq/qnsi-public (3f52a29) and served by proxy.golang.org.
@@ -72,8 +78,8 @@ gated on the synthetic-canary key).
 
 ### Added
 
-- `qnsp/auth` - `*Client` with `Login`, `RefreshToken`, `Revoke`, WebAuthn passkey lifecycle (register/authenticate start+complete, list, delete), `MfaChallenge`/`MfaVerify`, `FederateSAML`/`FederateOIDC`, `EvaluateRisk`, `ListRiskPolicies`. Wraps `apps/auth-service` (`/auth/v1`).
-- `qnsp/ai` - `*Client` with model registry (`RegisterModel`, `ListModels`, `GetModel`, `UpdateModel`, `ActivateModel`, `DeployModel`), workloads (`SubmitWorkload`, `GetWorkload`, `ListWorkloads`, `CancelWorkload`) with enclave-attestation metadata, `InvokeInference`, `RegisterArtifact`. Wraps `apps/ai-orchestrator` (`/ai/v1`).
+- `qnsp/auth` - `*Client` with `Login`, `RefreshToken`, `Revoke`, WebAuthn passkey lifecycle (register/authenticate start+complete, list, delete), `MfaChallenge`/`MfaVerify`, `FederateSAML`/`FederateOIDC`, `EvaluateRisk`, `ListRiskPolicies`. Wraps `services/auth-service` (`/auth/v1`).
+- `qnsp/ai` - `*Client` with model registry (`RegisterModel`, `ListModels`, `GetModel`, `UpdateModel`, `ActivateModel`, `DeployModel`), workloads (`SubmitWorkload`, `GetWorkload`, `ListWorkloads`, `CancelWorkload`) with enclave-attestation metadata, `InvokeInference`, `RegisterArtifact`. Wraps `services/ai-orchestrator` (`/ai/v1`).
 - Top-level `Client.Auth()` and `Client.AI()` accessors.
 
 ### Changed

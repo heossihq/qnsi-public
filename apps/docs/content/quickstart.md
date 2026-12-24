@@ -14,7 +14,7 @@ Get from zero to a working QNSI integration in under 10 minutes.
 
 ## 1. Create an account
 
-Sign up at [cloud.qnsi.heossi.com/auth](https://cloud.qnsi.heossi.com/auth).
+Sign up at [platform.qnsi.heossi.com/sign-in](https://platform.qnsi.heossi.com/sign-in).
 
 Available paths today:
 

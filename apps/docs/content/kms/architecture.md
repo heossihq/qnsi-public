@@ -8,8 +8,8 @@ copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
 
-- /apps/kms-service/src/config/env.ts
-- /apps/kms-service/src/index.ts
+- /services/kms-service/src/config/env.ts
+- /services/kms-service/src/index.ts
 
 ---
 
@@ -19,7 +19,7 @@ The Key Management Service (KMS) provides centralized cryptographic key operatio
 
 ## Service Configuration
 
-From `apps/kms-service/src/config/env.ts`:
+From `services/kms-service/src/config/env.ts`:
 
 | Setting           | Environment Variable    | Default       |
 | ----------------- | ----------------------- | ------------- |
@@ -32,7 +32,7 @@ From `apps/kms-service/src/config/env.ts`:
 
 ## HSM/PKCS#11 Configuration
 
-From `apps/kms-service/src/config/env.ts`:
+From `services/kms-service/src/config/env.ts`:
 
 | Setting     | Environment Variable     | Description             |
 | ----------- | ------------------------ | ----------------------- |

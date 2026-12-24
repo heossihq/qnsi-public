@@ -10,7 +10,7 @@ source_files:
 - /apps/qnsp-agent/src/scan-checkpoint.ts
 - /apps/qnsp-agent/src/offline-bundle.ts
 - /apps/qnsp-agent/src/spool.ts
-- /apps/crypto-inventory-service/src/routes/offline-agent-bundles.ts
+- /services/crypto-inventory-service/src/routes/offline-agent-bundles.ts
 
 ---
 

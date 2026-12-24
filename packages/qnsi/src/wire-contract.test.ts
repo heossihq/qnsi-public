@@ -26,6 +26,7 @@
  * These assert the BODY THE SDK BUILDS. No network, no credentials.
  */
 import { describe, expect, it } from "vitest";
+import { CryptoInventoryClient } from "./crypto-inventory.js";
 import { KmsClient } from "./kms.js";
 import { VaultClient } from "./vault.js";
 
@@ -87,6 +88,37 @@ describe("kms.rotateKey: it sent NO BODY, and had never rotated a key", () => {
 				"reason"
 			],
 		).toBe("scheduled rotation");
+	});
+});
+
+describe("crypto-inventory format imports send the body the backend parses", () => {
+	// services/crypto-inventory-service/src/routes/import.ts: documentRequestSchema is
+	// { tenantId?, document: object }; csvRequestSchema is { tenantId?, csv: string }.
+	it("wraps a CBOM and an SBOM as { tenantId, document } and a CSV as { tenantId, csv }", async () => {
+		const { internal, calls } = spy();
+		const client = new CryptoInventoryClient(internal);
+		const cbom = { bomFormat: "CycloneDX", specVersion: "1.6", components: [] };
+		const sbom = { spdxVersion: "SPDX-2.3", packages: [] };
+		await client.importCbom(cbom);
+		await client.importSbom(sbom);
+		await client.importCsv("asset_type,algorithm\nkey,RSA-2048");
+		expect(calls).toEqual([
+			{
+				method: "POST",
+				path: "/proxy/crypto/v1/assets/import/cbom",
+				body: { tenantId: TENANT, document: cbom },
+			},
+			{
+				method: "POST",
+				path: "/proxy/crypto/v1/assets/import/sbom",
+				body: { tenantId: TENANT, document: sbom },
+			},
+			{
+				method: "POST",
+				path: "/proxy/crypto/v1/assets/import/csv",
+				body: { tenantId: TENANT, csv: "asset_type,algorithm\nkey,RSA-2048" },
+			},
+		]);
 	});
 });
 
@@ -375,6 +407,9 @@ describe("QNSI service clients emit only canonically mounted manifest routes", (
 				"getPqcReadinessScore",
 				"getReadinessScore",
 				"importAssets",
+				"importCbom",
+				"importCsv",
+				"importSbom",
 				"issueCertificate",
 				"issueHybridCertificate",
 				"listAssets",
@@ -543,6 +578,9 @@ describe("QNSI service clients emit only canonically mounted manifest routes", (
 		await cryptoInventory.getCbom();
 		await cryptoInventory.listDiscoveryRuns();
 		await cryptoInventory.importAssets({ assets: [] });
+		await cryptoInventory.importCbom({ bomFormat: "CycloneDX", specVersion: "1.6" });
+		await cryptoInventory.importSbom({ spdxVersion: "SPDX-2.3" });
+		await cryptoInventory.importCsv("asset_type,algorithm\nkey,RSA-2048");
 
 		await kms.createKey({ intent: "signing" });
 		await kms.upgradeKey("key-id");
@@ -660,7 +698,7 @@ describe("QNSI service clients emit only canonically mounted manifest routes", (
 			security,
 		});
 
-		expect(calls).toHaveLength(103);
+		expect(calls).toHaveLength(106);
 		const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
 		const manifests = new Map<string, { routes: Array<{ method: string; path: string }> }>();
 		for (const call of calls) {
@@ -671,7 +709,7 @@ describe("QNSI service clients emit only canonically mounted manifest routes", (
 			let manifest = manifests.get(directory);
 			if (!manifest) {
 				manifest = JSON.parse(
-					await readFile(`${repoRoot}apps/${directory}/service.manifest.json`, "utf8"),
+					await readFile(`${repoRoot}services/${directory}/service.manifest.json`, "utf8"),
 				) as { routes: Array<{ method: string; path: string }> };
 				manifests.set(directory, manifest);
 			}

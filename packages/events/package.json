@@ -9,7 +9,7 @@
 		"access": "public"
 	},
 	"type": "module",
-	"description": "Event envelope schemas and cloud-native messaging contracts for the QNSI quantum-native security infrastructure. Get a free API key at cloud.qnsi.heossi.com.",
+	"description": "Event envelope schemas and cloud-native messaging contracts for the QNSI quantum-native security infrastructure. Get a free API key at platform.qnsi.heossi.com.",
 	"keywords": [
 		"qnsi",
 		"pqc",
@@ -24,7 +24,7 @@
 		"quantum-safe",
 		"zero-trust"
 	],
-	"homepage": "https://cloud.qnsi.heossi.com",
+	"homepage": "https://platform.qnsi.heossi.com",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/heossihq/qnsi-public",

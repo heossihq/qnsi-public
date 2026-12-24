@@ -5,10 +5,10 @@ description: Execute PQC migration plans with hash-bound review, four-eyes appro
 last_updated: 2026-07-20
 source_files:
 
-- /apps/crypto-inventory-service/src/routes/migration-execution.ts
-- /apps/crypto-inventory-service/src/routes/migration-cutover.ts
-- /apps/crypto-inventory-service/src/services/migration-execution-service.ts
-- /apps/crypto-inventory-service/src/services/migration-asset-action-store.ts
+- /services/crypto-inventory-service/src/routes/migration-execution.ts
+- /services/crypto-inventory-service/src/routes/migration-cutover.ts
+- /services/crypto-inventory-service/src/services/migration-execution-service.ts
+- /services/crypto-inventory-service/src/services/migration-asset-action-store.ts
 
 ---
 

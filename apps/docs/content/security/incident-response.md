@@ -77,7 +77,7 @@ How QNSI handles security incidents.
 Report security concerns:
 
 - Email: qnsi-security@heossi.com
-- Portal: https://cloud.qnsi.heossi.com/security
+- Portal: https://platform.qnsi.heossi.com/threats/posture
 
 ## Customer responsibilities
 

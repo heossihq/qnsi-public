@@ -26,7 +26,7 @@
 //! # }
 //! ```
 //!
-//! Sign up for a free QNSI account at <https://cloud.qnsi.heossi.com/auth>.
+//! Sign up for a free QNSI account at <https://platform.qnsi.heossi.com/sign-in>.
 //!
 //! ## Local PQC primitives
 //!
@@ -124,7 +124,7 @@ impl Client {
         if opts.api_key.trim().is_empty() {
             return Err(Error::Auth(AuthError {
                 code: None,
-                message: "api_key is required (sign up at https://cloud.qnsi.heossi.com/auth)"
+                message: "api_key is required (sign up at https://platform.qnsi.heossi.com/sign-in)"
                     .into(),
             }));
         }
@@ -263,7 +263,7 @@ mod tests {
             Client::with_user_agent(options(" "), USER_AGENT)
                 .unwrap_err()
                 .to_string(),
-            "qnsi: auth error: api_key is required (sign up at https://cloud.qnsi.heossi.com/auth)"
+            "qnsi: auth error: api_key is required (sign up at https://platform.qnsi.heossi.com/sign-in)"
         );
         // A header value cannot contain a line break, so reqwest refuses to
         // build the HTTP client; that refusal must surface as a NetworkError.

@@ -17,7 +17,7 @@ ML-DSA-65 webhook verifier) - run on both. Mirrors the wire contract of the `@he
 
 ## Manifest operation access
 
-`SurfaceClient.operations()` returns the bundled catalog of 947 manifest
+`SurfaceClient.operations()` returns the bundled catalog of 971 manifest
 declarations across 15 services. `qnsi.surface.callOperation(operationId,
 pathParameters, body, options)` uses shared activation, tenant binding and retry.
 It returns `JsonElement`, preserving object, array and scalar JSON responses;
@@ -33,6 +33,7 @@ below.
 ## Install
 
 Gradle (Kotlin DSL):
+
 ```kotlin
 dependencies {
     implementation("com.heossi:qnsi:0.5.0")
@@ -40,6 +41,7 @@ dependencies {
 ```
 
 Maven:
+
 ```xml
 <dependency>
   <groupId>com.heossi</groupId>
@@ -48,7 +50,7 @@ Maven:
 </dependency>
 ```
 
-Get a free API key at <https://cloud.qnsi.heossi.com/auth>.
+Get a free API key at <https://platform.qnsi.heossi.com/sign-in>.
 
 ## Design
 
@@ -129,9 +131,10 @@ The SDK calls `POST /billing/v1/sdk/activate` with
 repository activation enums. Live enrollment and authentication still require
 independent acceptance against the deployed billing-service; source enum
 membership alone does not establish that a published client can authenticate:
+
 - `packages/sdk-activation/src/types.ts`
 - `packages/qnsi/src/_activation/types.ts`
-- `apps/billing-service/src/routes/sdk-activation-schemas.ts`
+- `services/billing-service/src/routes/sdk-activation-schemas.ts`
 
 Verify the live activation contract with authorized credentials before release.
 Do not infer tenant approval from a catalog or caller-supplied metadata.

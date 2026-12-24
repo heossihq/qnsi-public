@@ -7,8 +7,8 @@ copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
 
-- /apps/audit-service/src/config/env.ts
-- /apps/billing-service/src/pricing/config.ts
+- /services/audit-service/src/config/env.ts
+- /services/billing-service/src/pricing/config.ts
 
 ---
 
@@ -18,7 +18,7 @@ Configure how long audit logs are retained via Audit Service (port 8103).
 
 ## Default Retention
 
-From `apps/audit-service/src/config/env.ts`:
+From `services/audit-service/src/config/env.ts`:
 
 | Setting        | Environment Variable   | Default        |
 | -------------- | ---------------------- | -------------- |
@@ -26,7 +26,7 @@ From `apps/audit-service/src/config/env.ts`:
 
 ## Retention Add-ons
 
-From `apps/billing-service/src/pricing/config.ts`:
+From `services/billing-service/src/pricing/config.ts`:
 
 | Add-on                       | Retention Period |
 | ---------------------------- | ---------------- |

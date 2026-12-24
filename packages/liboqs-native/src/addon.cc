@@ -24,6 +24,41 @@ std::vector<uint8_t> BufferToVector(const Napi::Value& value, const std::string&
 	return std::vector<uint8_t>(buffer.Data(), buffer.Data() + buffer.Length());
 }
 
+/*
+ * Signature length bounds enforced before liboqs sees a signature.
+ *
+ * Defence in depth in the binding, independent of upstream fixes. The
+ * signature buffer arrives unchecked from callers such as
+ * POST /kms/v1/keys/:keyId/verify, and a verifier that trusts the caller's
+ * length can read past it. Upstream liboqs has shipped such reads before
+ * (short SLH-DSA signatures, fixed in liboqs PR #2587; 4 to 12 byte LMS
+ * signatures in hss_validate_signature_init, fixed in PR #2507). The binding
+ * therefore rejects any signature outside [minimum, length_signature] itself,
+ * whatever liboqs version it is linked against.
+ *
+ * The minimum is the scheme's exact length unless the scheme is listed below
+ * as variable-length. signature-length-guard.test.ts signs with every
+ * signature scheme the linked liboqs enables and fails if any scheme other
+ * than those listed produces a signature shorter than length_signature. An
+ * unlisted variable-length scheme fails closed: its shorter signatures are
+ * rejected, never passed to liboqs unchecked.
+ */
+constexpr size_t kFalconHeaderAndNonceLength = 1 + 40;
+
+size_t MinimumSignatureLength(const OQS_SIG* sig) {
+	const std::string name = sig->method_name ? sig->method_name : "";
+	// Compressed Falcon: header byte, 40-byte nonce, then the encoded s2
+	// (liboqs pqclean_falcon-*_clean/pqclean.c rejects siglen < 1 + NONCELEN).
+	if (name == OQS_SIG_alg_falcon_512 || name == OQS_SIG_alg_falcon_1024) {
+		return kFalconHeaderAndNonceLength;
+	}
+	return sig->length_signature;
+}
+
+bool SignatureLengthAcceptable(size_t length, size_t minimum, size_t maximum) {
+	return length >= minimum && length <= maximum;
+}
+
 class KEMWrapper : public Napi::ObjectWrap<KEMWrapper> {
 public:
 	static Napi::Function DefineClass(Napi::Env env) {
@@ -286,6 +321,10 @@ public:
 		Napi::Buffer<uint8_t> signatureBuffer = info[1].As<Napi::Buffer<uint8_t>>();
 		const auto public_key = BufferToVector(info[2], "publicKey", sig_->length_public_key);
 
+		if (!SignatureLengthAcceptable(signatureBuffer.Length(), MinimumSignatureLength(sig_), sig_->length_signature)) {
+			return Napi::Boolean::New(env, false);
+		}
+
 		OQS_STATUS status = OQS_SIG_verify(
 			sig_,
 			messageBuffer.Data(),
@@ -316,6 +355,7 @@ public:
 		result.Set("lengthPublicKey", Napi::Number::New(env, static_cast<double>(sig_->length_public_key)));
 		result.Set("lengthSecretKey", Napi::Number::New(env, static_cast<double>(sig_->length_secret_key)));
 		result.Set("lengthSignature", Napi::Number::New(env, static_cast<double>(sig_->length_signature)));
+		result.Set("minLengthSignature", Napi::Number::New(env, static_cast<double>(MinimumSignatureLength(sig_))));
 		return result;
 	}
 
@@ -404,7 +444,10 @@ public:
 		Napi::Buffer<uint8_t> signatureBuffer = info[1].As<Napi::Buffer<uint8_t>>();
 		const auto public_key = BufferToVector(info[2], "publicKey", sig_->length_public_key);
 
-		if (signatureBuffer.Length() > sig_->length_signature) {
+		// liboqs defines one signature length per LMS/XMSS parameter set
+		// (sig_stfl_lms.h / sig_stfl_xmss.h *_length_signature), so any other
+		// length is rejected before hss_validate_signature_init can read it.
+		if (!SignatureLengthAcceptable(signatureBuffer.Length(), sig_->length_signature, sig_->length_signature)) {
 			return Napi::Boolean::New(env, false);
 		}
 

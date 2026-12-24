@@ -7,23 +7,23 @@ copyright: © 2025-2026 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
 
-- /apps/edge-gateway/src/config/env.ts
-- /apps/auth-service/src/config/env.ts
-- /apps/kms-service/src/config/env.ts
-- /apps/vault-service/src/config/env.ts
-- /apps/storage-service/src/config/env.ts
-- /apps/audit-service/src/config/env.ts
-- /apps/ai-orchestrator/src/config/env.ts
-- /apps/access-control-service/src/config/env.ts
-- /apps/observability-service/src/config/env.ts
-- /apps/security-monitoring-service/src/config/env.ts
+- /services/edge-gateway/src/config/env.ts
+- /services/auth-service/src/config/env.ts
+- /services/kms-service/src/config/env.ts
+- /services/vault-service/src/config/env.ts
+- /services/storage-service/src/config/env.ts
+- /services/audit-service/src/config/env.ts
+- /services/ai-orchestrator/src/config/env.ts
+- /services/access-control-service/src/config/env.ts
+- /services/observability-service/src/config/env.ts
+- /services/security-monitoring-service/src/config/env.ts
 - /packages/security/src/tenant-crypto-policy-client.ts
 
 ---
 
 # System Overview
 
-QNSI is a microservice-based platform exposing tenant-scoped security primitives via an API-first model. All services integrate with tenant-crypto-policy-client for consistent algorithm selection based on tenant billing tiers and custom crypto policies. The platform is migrating from legacy v0 tiers to v1 profiles + tiers (evidence-first model), and the live cloud path now integrates with XIIS for remote-provider trust posture, assurance verification, and release enforcement.
+QNSI is a microservice-based platform exposing tenant-scoped security primitives via an API-first model. All services integrate with tenant-crypto-policy-client for consistent algorithm selection based on tenant billing tiers and custom crypto policies. The platform is migrating from legacy v0 tiers to v1 profiles + tiers (evidence-first model).
 
 As of March 2026, the platform comprises 13 core services with expanded capabilities including risk-based authentication, just-in-time access, AI orchestration with bias monitoring, dynamic secrets, real-time audit streaming, and comprehensive observability.
 
@@ -38,12 +38,7 @@ As of March 2026, the platform comprises 13 core services with expanded capabili
 
 ## XIIS Control-Plane Integration
 
-QNSI now integrates with XIIS as an external assurance and trust-verification control plane.
-
-- `apps/cloud` calls XIIS for control-plane health, remote-provider posture, assurance report verification, and release-bundle enforcement.
-- XIIS-backed data is surfaced in trust summary and exported evidence packs.
-- XIIS verifier routes in the cloud portal accept authenticated verification requests for attestation, environment attestation, and runtime evidence.
-- Frontend products consume `XIIS_CONTROL_PLANE_URL` and `XIIS_CONTROL_PLANE_API_TOKEN` to enable live XIIS-backed verification paths.
+The XIIS integration is deactivated (product-owner decision, 2026-10-26). No control-plane URL, API token or signing secret is injected into any production environment, and the customer platform (`apps/platform`) makes no XIIS calls. The Cloud portal that called XIIS was removed on 2026-12-19.
 
 ## Tenant Crypto Policy Integration
 
@@ -99,7 +94,7 @@ Service ports derived from `apps/*/src/config/env.ts`:
 
 ## Edge Gateway Features
 
-From `apps/edge-gateway/src/config/env.ts`:
+From `services/edge-gateway/src/config/env.ts`:
 
 | Feature         | Default   | Description                              |
 | --------------- | --------- | ---------------------------------------- |
@@ -184,16 +179,16 @@ In production, `platform-api` is deployed and routed through edge-gateway at `/p
 
 ### Tenant & Billing
 
-| Capability            | Service           | Description                                          |
-| --------------------- | ----------------- | ---------------------------------------------------- |
-| Health Dashboard      | `tenant-service`  | Consolidated tenant health metrics                   |
-| Quota Forecasting     | `tenant-service`  | Predictive usage with capacity recommendations       |
-| Onboarding Automation | `tenant-service`  | Onboarding workflow templates and progress records   |
-| Isolation Audit       | `tenant-service`  | Isolation audit requests, results and findings       |
-| Revenue Analytics     | `billing-service` | Real-time dashboards by tenant/product/region        |
-| Usage Forecasting     | `billing-service` | ML-powered consumption predictions                   |
-| Dunning Automation    | `billing-service` | Intelligent retry scheduling with escalation         |
-| Credit System         | `billing-service` | Promotional credits and referral rewards             |
+| Capability            | Service           | Description                                        |
+| --------------------- | ----------------- | -------------------------------------------------- |
+| Health Dashboard      | `tenant-service`  | Consolidated tenant health metrics                 |
+| Quota Forecasting     | `tenant-service`  | Predictive usage with capacity recommendations     |
+| Onboarding Automation | `tenant-service`  | Onboarding workflow templates and progress records |
+| Isolation Audit       | `tenant-service`  | Isolation audit requests, results and findings     |
+| Revenue Analytics     | `billing-service` | Real-time dashboards by tenant/product/region      |
+| Usage Forecasting     | `billing-service` | ML-powered consumption predictions                 |
+| Dunning Automation    | `billing-service` | Intelligent retry scheduling with escalation       |
+| Credit System         | `billing-service` | Promotional credits and referral rewards           |
 
 ### Audit & Compliance
 

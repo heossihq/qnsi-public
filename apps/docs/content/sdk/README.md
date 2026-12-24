@@ -21,8 +21,8 @@ description: Per-language SDKs (TypeScript, Python, Go, Rust, JVM/Android) and S
 The pages below document each service's client **shape** - the methods, request bodies and
 error codes. They are accurate at the wire level. They are **not** separate npm packages:
 every client below ships **inside `@heossihq/qnsi`** and is reached as `qnsi.<service>` (or
-imported by name from `@heossihq/qnsi`). The public npm package is `@heossihq/qnsi`; the MCP server is hosted at
-`https://cloud.qnsi.heossi.com/api/mcp`.
+imported by name from `@heossihq/qnsi`). The public npm package is `@heossihq/qnsi`; the MCP server is the npm package
+`@heossihq/qnsi-mcp` (stdio).
 
 - [Access Control client](./access-control-sdk) - `qnsi.access`
 - [AI client](./ai-sdk) - `qnsi.ai`

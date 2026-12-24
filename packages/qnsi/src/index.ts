@@ -30,7 +30,7 @@
  * });
  * ```
  *
- * Sign up for a free QNSI account at https://cloud.qnsi.heossi.com/auth.
+ * Sign up for a free QNSI account at https://platform.qnsi.heossi.com/sign-in.
  */
 
 export type { RequestOptions } from "./_internal.js";

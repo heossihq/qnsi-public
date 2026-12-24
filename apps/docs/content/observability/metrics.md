@@ -7,9 +7,9 @@ copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
 
-- /apps/observability-service/src/config/env.ts
-- /apps/pdp-service/src/pdp-metrics.ts
-- /apps/edge-gateway/src/observability.ts
+- /services/observability-service/src/config/env.ts
+- /services/pdp-service/src/pdp-metrics.ts
+- /services/edge-gateway/src/observability.ts
 
 ---
 
@@ -19,7 +19,7 @@ QNSI exposes metrics for monitoring platform health and performance.
 
 ## Observability Service Configuration
 
-From `apps/observability-service/src/config/env.ts`:
+From `services/observability-service/src/config/env.ts`:
 
 | Setting       | Environment Variable                 | Default   |
 | ------------- | ------------------------------------ | --------- |
@@ -95,7 +95,7 @@ POST /otlp/v1/logs
 
 ## PDP and edge enforcement (production signals)
 
-From `apps/pdp-service/src/pdp-metrics.ts` and `apps/edge-gateway/src/observability.ts` (typically exported via OTLP with CloudWatch namespace **`QNSI`** when using the ADOT awsemf pipeline in `infra/terraform/modules/otlp_gateway`):
+From `services/pdp-service/src/pdp-metrics.ts` and `services/edge-gateway/src/observability.ts` (typically exported via OTLP with CloudWatch namespace **`QNSI`** when using the ADOT awsemf pipeline in `infra/terraform/modules/otlp_gateway`):
 
 | Metric                                              | Type      | Notable attributes                                  |
 | --------------------------------------------------- | --------- | --------------------------------------------------- |

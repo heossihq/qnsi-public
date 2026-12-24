@@ -8,7 +8,7 @@ license: BSL-1.1
 source_files:
 
 - /packages/cryptography/src/provider.ts
-- /apps/auth-service/src/config/env.ts
+- /services/auth-service/src/config/env.ts
 
 ---
 
@@ -43,7 +43,7 @@ type PqcAlgorithm =
 
 ## QNSI Defaults
 
-From `apps/auth-service/src/config/env.ts`:
+From `services/auth-service/src/config/env.ts`:
 
 | Setting          | Environment Variable                   | Default       |
 | ---------------- | -------------------------------------- | ------------- |

@@ -1,6 +1,6 @@
 /**
  * QNSI Tenant - tenant CRUD, crypto-policy management, current-health,
- * current-quotas. Wraps `apps/tenant-service` (`/tenant/v1`).
+ * current-quotas. Wraps `services/tenant-service` (`/tenant/v1`).
  */
 
 import type { Internal, RequestOptions } from "./_internal.js";

@@ -38,7 +38,7 @@ This document lists all environment variables used across QNSI services.
 - `TP_GATE_PASS` - Optional access code for preview signup (optional)
 - `PREVIEW_TOKEN_TTL_DAYS` - Preview token time-to-live in days (default: 14)
 - `SALES_EMAIL` - Sales team email for preview signup notifications (default: qnsi-sales@heossi.com)
-- `CLOUD_PORTAL_URL` - Cloud portal URL for redirect (default: https://cloud.qnsi.heossi.com)
+- `CLOUD_PORTAL_URL` - Cloud portal URL for redirect (default: https://platform.qnsi.heossi.com)
 
 ### Email (SMTP)
 
@@ -54,39 +54,23 @@ This document lists all environment variables used across QNSI services.
 - `WEB_OBSERVABILITY_METRICS_INTERVAL_MS` - Metrics collection interval (default: 60000)
 - `WEB_OBSERVABILITY_METRICS_TIMEOUT_MS` - Metrics timeout (default: 15000)
 
-## Cloud Portal (`apps/cloud`)
+## Customer Platform (`apps/platform`)
+
+The platform holds no credential in its environment. Deployed, it receives Secrets Manager IDs
+only and reads the values at runtime (`apps/platform/lib/runtime-secrets.ts`).
 
 ### Service URLs
 
-- `WEB_EDGE_GATEWAY_URL` - Edge Gateway URL (required)
-- `WEB_TENANT_SERVICE_URL` - Tenant Service URL (optional, derived from edge-gateway)
-- `WEB_BILLING_SERVICE_URL` - Billing Service URL (optional, derived from edge-gateway)
-- `WEB_AUTH_SERVICE_URL` - Auth Service URL (optional, derived from edge-gateway)
-- `XIIS_CONTROL_PLANE_URL` - XIIS control plane base URL for cross-product control-plane integrations (optional)
-- `XIIS_CONTROL_PLANE_API_TOKEN` - XIIS control plane bearer token used for trust summary, evidence verification, and XIIS-backed assurance calls (optional, but required to enable authenticated XIIS calls)
+- `PLATFORM_EDGE_GATEWAY_URL` - Edge Gateway URL the platform server calls (required; HTTPS, or HTTP only on a loopback host)
+- `PLATFORM_PUBLIC_ORIGIN` - Exact public origin of the app, used by the same-origin checks on the auth routes (required; production: https://platform.qnsi.heossi.com)
+- `PLATFORM_UPSTREAM_TIMEOUT_MS` - Upper bound for each upstream request in milliseconds, 1000 to 30000 (default: 10000)
+### Provider sign-in and service account (optional)
 
-### Invite and access gate (optional)
-
-- `TP_GATE_JWT_SECRET` - JWT secret for preview invite tokens (required)
-- `CLOUD_PORTAL_URL` - Cloud portal base URL (default: https://cloud.qnsi.heossi.com)
-
-### OAuth and Identity Federation
-
-- `CLOUD_OAUTH_SESSION_SECRET` - CSRF/session protection secret for social OAuth start/callback flows; also the HKDF input for the keys that seal MCP OAuth client IDs and authorization codes (`apps/cloud/lib/mcp-oauth-seal.ts`)
-- `CLOUD_OAUTH_GITHUB_CLIENT_ID` - GitHub OAuth app client ID
-- `CLOUD_OAUTH_GITHUB_CLIENT_SECRET` - GitHub OAuth app client secret
-- `CLOUD_OAUTH_GITHUB_CALLBACK_URL` - Optional GitHub callback override
-- `CLOUD_OAUTH_GOOGLE_CLIENT_ID` - Google OAuth app client ID
-- `CLOUD_OAUTH_GOOGLE_CLIENT_SECRET` - Google OAuth app client secret
-- `CLOUD_OAUTH_GOOGLE_CALLBACK_URL` - Optional Google callback override
-- `CLOUD_OAUTH_LINKEDIN_CLIENT_ID` - LinkedIn OAuth app client ID
-- `CLOUD_OAUTH_LINKEDIN_CLIENT_SECRET` - LinkedIn OAuth app client secret
-- `CLOUD_OAUTH_LINKEDIN_CALLBACK_URL` - Optional LinkedIn callback override
-- `CLOUD_OAUTH_MICROSOFT_CLIENT_ID` - Microsoft OAuth app client ID
-- `CLOUD_OAUTH_MICROSOFT_CLIENT_SECRET` - Microsoft OAuth app client secret
-- `CLOUD_OAUTH_MICROSOFT_CALLBACK_URL` - Optional Microsoft callback override
-
-## Billing Service (`apps/billing-service`)
+- `PLATFORM_OAUTH_PROVIDER_SECRET_ID` - Secrets Manager ID of the GitHub, Google, Microsoft and LinkedIn client IDs and secrets
+- `PLATFORM_OAUTH_SESSION_SECRET_ID` - Secrets Manager ID of the key that signs the OAuth state (set together with the provider ID)
+- `PLATFORM_SERVICE_ACCOUNT_SECRET_ID` - Secrets Manager ID of the `platform-portal` auth-service service account
+  Leave all three unset locally: every provider then shows as not set up on that server.
+## Billing Service (`services/billing-service`)
 
 ### Database
 
@@ -105,7 +89,7 @@ This document lists all environment variables used across QNSI services.
 
 - `GITHUB_MARKETPLACE_WEBHOOK_SECRET` - GitHub Marketplace webhook signing secret used to verify `X-Hub-Signature-256` on GitHub Marketplace deliveries including `ping` and `marketplace_purchase` (optional, but required to enable the route)
 
-## Auth Service (`apps/auth-service`)
+## Auth Service (`services/auth-service`)
 
 ### Federation Background Work
 
@@ -150,7 +134,7 @@ This document lists all environment variables used across QNSI services.
 - `SMTP_USER` - SMTP username (required)
 - `SMTP_PASSWORD` - SMTP password (required)
 - `EMAIL_FROM_ADDRESS` - From email address (default: noreply@heossi.com)
-- `CLOUD_PORTAL_URL` - Cloud portal URL (default: https://cloud.qnsi.heossi.com)
+- `CLOUD_PORTAL_URL` - Cloud portal URL (default: https://platform.qnsi.heossi.com)
 
 ## Common Service Variables
 

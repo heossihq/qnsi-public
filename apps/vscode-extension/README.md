@@ -47,9 +47,9 @@ permissions of your API key.
 
 ## Connect your workspace
 
-1. [Create a free account](https://cloud.qnsi.heossi.com/auth?mode=signup). No credit card
+1. [Create a free account](https://platform.qnsi.heossi.com/sign-in?mode=sign-up). No credit card
    is required.
-2. Create an API key in [QNSI Cloud](https://cloud.qnsi.heossi.com/api-keys).
+2. Create an API key in [QNSI Cloud](https://platform.qnsi.heossi.com/identity/tokens).
 3. Run **QNSI: Sign In with API Key**.
 
 Grant the key only the scopes you need. Conformance status requires `read:audit`. The key

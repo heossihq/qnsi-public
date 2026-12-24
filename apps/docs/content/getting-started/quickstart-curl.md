@@ -8,8 +8,8 @@ copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
 
-- /apps/auth-service/src/server.ts
-- /apps/kms-service/src/config/env.ts
+- /services/auth-service/src/server.ts
+- /services/kms-service/src/config/env.ts
 
 ---
 

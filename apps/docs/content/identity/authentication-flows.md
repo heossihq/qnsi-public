@@ -55,24 +55,24 @@ One-click sign-up and sign-in via GitHub, Google, LinkedIn, or Microsoft. Handle
 
 **Environment variables** (Cloud Portal):
 
-| Variable                              | Description                                                  |
-| ------------------------------------- | ------------------------------------------------------------ |
-| `CLOUD_OAUTH_GITHUB_CLIENT_ID`        | GitHub OAuth app client ID                                   |
-| `CLOUD_OAUTH_GITHUB_CLIENT_SECRET`    | GitHub OAuth app client secret                               |
-| `CLOUD_OAUTH_GITHUB_CALLBACK_URL`     | Optional GitHub callback override                            |
-| `CLOUD_OAUTH_GOOGLE_CLIENT_ID`        | Google OAuth app client ID                                   |
-| `CLOUD_OAUTH_GOOGLE_CLIENT_SECRET`    | Google OAuth app client secret                               |
-| `CLOUD_OAUTH_GOOGLE_CALLBACK_URL`     | Optional Google callback override                            |
-| `CLOUD_OAUTH_LINKEDIN_CLIENT_ID`      | LinkedIn OAuth app client ID                                 |
-| `CLOUD_OAUTH_LINKEDIN_CLIENT_SECRET`  | LinkedIn OAuth app client secret                             |
-| `CLOUD_OAUTH_LINKEDIN_CALLBACK_URL`   | Optional LinkedIn callback override                          |
-| `CLOUD_OAUTH_MICROSOFT_CLIENT_ID`     | Microsoft OAuth app client ID                                |
-| `CLOUD_OAUTH_MICROSOFT_CLIENT_SECRET` | Microsoft OAuth app client secret                            |
-| `CLOUD_OAUTH_MICROSOFT_CALLBACK_URL`  | Optional Microsoft callback override                         |
-| `CLOUD_OAUTH_SESSION_SECRET`          | HMAC secret for CSRF state signing                           |
-| `CLOUD_PORTAL_URL`                    | Callback base URL (default: `https://cloud.qnsi.heossi.com`) |
+| Variable                              | Description                                                     |
+| ------------------------------------- | --------------------------------------------------------------- |
+| `CLOUD_OAUTH_GITHUB_CLIENT_ID`        | GitHub OAuth app client ID                                      |
+| `CLOUD_OAUTH_GITHUB_CLIENT_SECRET`    | GitHub OAuth app client secret                                  |
+| `CLOUD_OAUTH_GITHUB_CALLBACK_URL`     | Optional GitHub callback override                               |
+| `CLOUD_OAUTH_GOOGLE_CLIENT_ID`        | Google OAuth app client ID                                      |
+| `CLOUD_OAUTH_GOOGLE_CLIENT_SECRET`    | Google OAuth app client secret                                  |
+| `CLOUD_OAUTH_GOOGLE_CALLBACK_URL`     | Optional Google callback override                               |
+| `CLOUD_OAUTH_LINKEDIN_CLIENT_ID`      | LinkedIn OAuth app client ID                                    |
+| `CLOUD_OAUTH_LINKEDIN_CLIENT_SECRET`  | LinkedIn OAuth app client secret                                |
+| `CLOUD_OAUTH_LINKEDIN_CALLBACK_URL`   | Optional LinkedIn callback override                             |
+| `CLOUD_OAUTH_MICROSOFT_CLIENT_ID`     | Microsoft OAuth app client ID                                   |
+| `CLOUD_OAUTH_MICROSOFT_CLIENT_SECRET` | Microsoft OAuth app client secret                               |
+| `CLOUD_OAUTH_MICROSOFT_CALLBACK_URL`  | Optional Microsoft callback override                            |
+| `CLOUD_OAUTH_SESSION_SECRET`          | HMAC secret for CSRF state signing                              |
+| `CLOUD_PORTAL_URL`                    | Callback base URL (default: `https://platform.qnsi.heossi.com`) |
 
-**Sign up / sign in at:** [cloud.qnsi.heossi.com/auth](https://cloud.qnsi.heossi.com/auth)
+**Sign up / sign in at:** [platform.qnsi.heossi.com/sign-in](https://platform.qnsi.heossi.com/sign-in)
 
 ### Enterprise Federation (OIDC / SAML)
 

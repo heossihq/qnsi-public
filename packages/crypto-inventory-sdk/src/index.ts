@@ -199,7 +199,7 @@ export interface DiscoverAssetsRequest {
 	readonly source?: "kms" | "vault" | "edge-gateway";
 }
 
-/** Default QNSP cloud API base URL. Get a free API key at https://cloud.qnsi.heossi.com/signup */
+/** Default QNSP cloud API base URL. Get a free API key at https://platform.qnsi.heossi.com/sign-in?mode=sign-up */
 export const DEFAULT_BASE_URL = "https://api.qnsi.heossi.com";
 
 export interface CryptoInventoryClientConfig {
@@ -624,7 +624,7 @@ export class CryptoInventoryClient {
 		if (!config.apiKey || config.apiKey.trim().length === 0) {
 			throw new Error(
 				"QNSP Crypto Inventory SDK: apiKey is required. " +
-					"Get your free API key at https://cloud.qnsi.heossi.com/signup - " +
+					"Get your free API key at https://platform.qnsi.heossi.com/sign-in?mode=sign-up - " +
 					"no credit card required (FREE tier: 10 GB storage, 50,000 API calls/month). " +
 					"Docs: https://docs.qnsi.heossi.com/sdk/crypto-inventory-sdk",
 			);

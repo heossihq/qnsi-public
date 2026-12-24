@@ -1,6 +1,6 @@
 /**
  * QNSI KMS - server-side PQC keys with sign, verify, wrap, and unwrap.
- * Wraps `apps/kms-service` (`/kms/v1`).
+ * Wraps `services/kms-service` (`/kms/v1`).
  */
 
 import type { Internal, RequestOptions } from "./_internal.js";

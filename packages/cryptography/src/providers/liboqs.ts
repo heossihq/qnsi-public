@@ -249,10 +249,13 @@ const SIGNATURE_ALGORITHM_MAP: Record<PqcAlgorithm, readonly string[] | null> = 
 	"kyber-512": null,
 	"kyber-768": null,
 	"kyber-1024": null,
-	// FIPS 204 - ML-DSA
-	"dilithium-2": ["ML-DSA-44", "Dilithium2"],
-	"dilithium-3": ["ML-DSA-65", "Dilithium3"],
-	"dilithium-5": ["ML-DSA-87", "Dilithium5"],
+	// FIPS 204 - ML-DSA. Only the FIPS 204 mechanism is listed. Round-3 Dilithium
+	// (liboqs "Dilithium2/3/5") is not FIPS 204 ML-DSA and is not interoperable
+	// with it, so it must never be selected under this label: a build without
+	// ML-DSA fails closed with PqcAlgorithmUnavailableError instead.
+	"dilithium-2": ["ML-DSA-44"],
+	"dilithium-3": ["ML-DSA-65"],
+	"dilithium-5": ["ML-DSA-87"],
 	// FIPS 205 - SLH-DSA
 	"sphincs-sha2-128f-simple": [
 		"SLH_DSA_PURE_SHA2_128F",

@@ -5,7 +5,7 @@
 
 The official **single-package** Node.js / TypeScript SDK for QNSI. It exposes typed clients for the mounted vault, KMS, audit, auth, tenant, access-control, billing, crypto-inventory, storage, search, and AI routes, plus local PQC utilities and webhook verification. Cross-language SDKs are independently versioned and may expose different contracts.
 
-> **Platform:** <https://qnsi.heossi.com> · **Free tier:** free-forever account at <https://cloud.qnsi.heossi.com/auth> - 60-second signup, no credit card. Includes 10 GB PQC storage, 50 000 API calls/month, 20 KMS keys, 25 vault secrets.
+> **Platform:** <https://qnsi.heossi.com> · **Free tier:** free-forever account at <https://platform.qnsi.heossi.com/sign-in> - 60-second signup, no credit card. Includes 10 GB PQC storage, 50 000 API calls/month, 20 KMS keys, 25 vault secrets.
 
 ## Why one package?
 
@@ -67,8 +67,8 @@ await qnsi.billing.getEntitlements();
 
 ### Manifest operation surface (unreleased source)
 
-`QNSI_OPERATIONS` describes 947 manifest declarations across 15 customer-facing
-services (876 distinct service/verb/edge-path contracts, including compatibility
+`QNSI_OPERATIONS` describes 971 manifest declarations across 15 customer-facing
+services (967 distinct service/verb/edge-path contracts, including compatibility
 aliases). Generated surface clients preserve their existing methods and add
 optional `RequestOptions` for pagination queries and idempotency keys. Generated
 path parameters are encoded as single URL segments; empty and dot segments fail
@@ -82,19 +82,19 @@ production acceptance of these source changes are **NOT VERIFIED**.
 
 Each sub-namespace wraps one QNSI backend service:
 
-| Sub-client             | Wraps                                          | Key methods                                                                                                                                                                                                                              |
-| ---------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `qnsi.vault`           | `apps/vault-service` (`/vault/v1`)             | `createSecret`, `getSecret`, `getSecretVersion`, `rotateSecret`, `deleteSecret`, `listSecretVersions`                                                                                                                                    |
-| `qnsi.kms`             | `apps/kms-service` (`/kms/v1`)                 | `createKey`, `listKeys`, `getKey`, `rotateKey`, `deleteKey`, `sign`, `verify`, `wrap`, `unwrap`                                                                                                                                          |
-| `qnsi.audit`           | `apps/audit-service` (`/audit/v1`)             | `listEvents` (events are written by QNSI services, not by API keys)                                                                                                                                                                      |
-| `qnsi.auth`            | `apps/auth-service` (`/auth`)                  | `login`, `refreshToken`, `revoke`, passkey lifecycle including `deletePasskey(credentialId, userId)`, `mfaChallenge` / `mfaVerify`, `federateSAML` / `federateOIDC`, `evaluateRisk`                                                      |
-| `qnsi.tenant`          | `apps/tenant-service` (`/tenant/v1`)           | `createTenant`, `getTenant`, `updateTenant`, `listTenants`, `getCryptoPolicy`, `upsertCryptoPolicy`, `getCurrentHealth`, `getCurrentQuotas`                                                                                              |
-| `qnsi.access`          | `apps/access-control-service` (`/access/v1`)   | `createRole`, `getRole`, `listRoles`, `deleteRole`, `assignRole`, `revokeRoleAssignment`, `checkPermission`                                                                                                                              |
-| `qnsi.billing`         | `apps/billing-service` (`/billing/v1`)         | `getEntitlements`, `ingestMeter`, `ingestMeters`, `listInvoices`, `getInvoice`, `getCreditBalance`                                                                                                                                       |
-| `qnsi.cryptoInventory` | `apps/crypto-inventory-service` (`/crypto/v1`) | `listAssets`, `getAsset`, `getAssetStats`, `discoverAssets`, `getReadinessScore`; private CA: `createCa`, `listCas`, `issueCertificate`, `issueHybridCertificate`, `revokeCertificate`, `publishCrl`, `createAcmeCredential` (see below) |
-| `qnsi.storage`         | `apps/storage-service` (`/storage/v1`)         | `putObject`, `getObject` (returns `[bytes, descriptor]`), `deleteObject`, `listObjects`, `listBuckets`                                                                                                                                   |
-| `qnsi.search`          | `apps/search-service` (`/search/v1`)           | `createIndex`, `listIndexes`, `deleteIndex`, `upsertVectors`, `query`                                                                                                                                                                    |
-| `qnsi.ai`              | `apps/ai-orchestrator` (`/ai/v1`)              | model registry, deployments, workloads, inference, artifacts                                                                                                                                                                             |
+| Sub-client             | Wraps                                              | Key methods                                                                                                                                                                                                                              |
+| ---------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `qnsi.vault`           | `services/vault-service` (`/vault/v1`)             | `createSecret`, `getSecret`, `getSecretVersion`, `rotateSecret`, `deleteSecret`, `listSecretVersions`                                                                                                                                    |
+| `qnsi.kms`             | `services/kms-service` (`/kms/v1`)                 | `createKey`, `listKeys`, `getKey`, `rotateKey`, `deleteKey`, `sign`, `verify`, `wrap`, `unwrap`                                                                                                                                          |
+| `qnsi.audit`           | `services/audit-service` (`/audit/v1`)             | `listEvents` (events are written by QNSI services, not by API keys)                                                                                                                                                                      |
+| `qnsi.auth`            | `services/auth-service` (`/auth`)                  | `login`, `refreshToken`, `revoke`, passkey lifecycle including `deletePasskey(credentialId, userId)`, `mfaChallenge` / `mfaVerify`, `federateSAML` / `federateOIDC`, `evaluateRisk`                                                      |
+| `qnsi.tenant`          | `services/tenant-service` (`/tenant/v1`)           | `createTenant`, `getTenant`, `updateTenant`, `listTenants`, `getCryptoPolicy`, `upsertCryptoPolicy`, `getCurrentHealth`, `getCurrentQuotas`                                                                                              |
+| `qnsi.access`          | `services/access-control-service` (`/access/v1`)   | `createRole`, `getRole`, `listRoles`, `deleteRole`, `assignRole`, `revokeRoleAssignment`, `checkPermission`                                                                                                                              |
+| `qnsi.billing`         | `services/billing-service` (`/billing/v1`)         | `getEntitlements`, `ingestMeter`, `ingestMeters`, `listInvoices`, `getInvoice`, `getCreditBalance`                                                                                                                                       |
+| `qnsi.cryptoInventory` | `services/crypto-inventory-service` (`/crypto/v1`) | `listAssets`, `getAsset`, `getAssetStats`, `discoverAssets`, `getReadinessScore`; private CA: `createCa`, `listCas`, `issueCertificate`, `issueHybridCertificate`, `revokeCertificate`, `publishCrl`, `createAcmeCredential` (see below) |
+| `qnsi.storage`         | `services/storage-service` (`/storage/v1`)         | `putObject`, `getObject` (returns `[bytes, descriptor]`), `deleteObject`, `listObjects`, `listBuckets`                                                                                                                                   |
+| `qnsi.search`          | `services/search-service` (`/search/v1`)           | `createIndex`, `listIndexes`, `deleteIndex`, `upsertVectors`, `query`                                                                                                                                                                    |
+| `qnsi.ai`              | `services/ai-orchestrator` (`/ai/v1`)              | model registry, deployments, workloads, inference, artifacts                                                                                                                                                                             |
 
 ### Private certificate authority
 

@@ -110,30 +110,40 @@ Generate ephemeral credentials on-demand for databases, cloud providers, and oth
 
 ### Create a Dynamic Secret Configuration
 
+Name the admin connection, never pass admin credentials inline. Use a connection QNSI
+operations approved (`connectionRef`), or your own: store the connection JSON as a Vault secret
+designated for it and pass its id as `connectionSecretId`.
+
 ```ts
-const config = await vault.createDynamicSecretConfig({
-	name: "postgres-readonly",
-	secretType: "database",
-	backend: {
-		type: "postgresql",
-		host: "db.example.com",
-		port: 5432,
-		database: "myapp",
-		adminUsername: "admin",
-		adminPassword: "admin-password",
-	},
-	defaultTtlSeconds: 3600, // 1 hour
-	maxTtlSeconds: 86400, // 24 hours
-	template: {
-		usernameTemplate: "readonly_{{timestamp}}_{{random}}",
-		creationStatements: [
-			"CREATE ROLE \"{{name}}\" WITH LOGIN PASSWORD '{{password}}' VALID UNTIL '{{expiration}}'",
-			'GRANT SELECT ON ALL TABLES IN SCHEMA public TO "{{name}}"',
-		],
-		revocationStatements: ['DROP ROLE IF EXISTS "{{name}}"'],
+const connection = await vault.createSecret({
+	name: "orders-db-admin",
+	payload: Buffer.from(
+		JSON.stringify({
+			host: "orders.db.example.com",
+			port: 5432,
+			database: "orders",
+			username: "qnsi_admin",
+			password: "<admin password>",
+			sslMode: "require",
+		}),
+	).toString("base64"),
+	metadata: {
+		qnsiPurpose: "dynamic-secret-admin-connection",
+		qnsiEngineType: "postgresql",
 	},
 });
+
+const config = await vault.createDynamicSecretConfig({
+	name: "postgres-readonly",
+	engineType: "postgresql",
+	connectionSecretId: connection.id,
+	defaultTtlSeconds: 3600, // 1 hour
+	maxTtlSeconds: 86400, // 24 hours
+});
 ```
+
+The connection must use TLS and resolve only to public addresses; it is checked when the
+configuration is created and again on every credential request.
 
 ### Request Credentials
 
@@ -181,9 +191,11 @@ console.log(stats);
 
 ## Secret Leakage Detection
 
-QNSI records leaked-secret incidents that your own scanners or people report, and tracks the
-response. QNSI does not scan repositories, paste sites, the dark web or threat feeds, a stored
-policy is a record that nothing runs, and `triggerLeakageScan` answers `501`.
+QNSI scans the workspace's own Vault for vendor-published example credentials, shipped default
+passwords, weak values and values shared by more than one secret, applies your policies, and
+records incidents. It does not scan repositories, paste sites, the dark web or threat feeds;
+requests naming them are refused, and every scan result lists them as not scanned. You can
+also report incidents your own scanners find.
 
 ### List Policies
 
@@ -239,13 +251,12 @@ const updated = await vault.updateIncidentStatus(incident.id, {
 
 ```ts
 const scan = await vault.triggerLeakageScan({
+	policyId: "<policy_uuid>", // optional: targets, severity threshold, remediation
 	secretIds: ["<secret_uuid_1>", "<secret_uuid_2>"],
-	sources: ["github", "dark_web"],
-	threatFeeds: ["have_i_been_pwned"],
-	force: true,
 });
 
-console.log(scan.scanId); // Track scan progress
+console.log(scan.incidentsFound);
+console.log(scan.results.sources.notScanned); // what this scan did not examine
 ```
 
 ### Leakage Statistics
@@ -275,11 +286,7 @@ const version = await vault.createSecretVersion({
 	secretId: "<secret_uuid>",
 	value: Buffer.from("new-secret-value").toString("base64"),
 	metadata: { rotatedBy: "admin", reason: "scheduled-rotation" },
-	rotationPolicy: {
-		enabled: true,
-		intervalDays: 30,
-		notifyBeforeDays: 7,
-	},
+	// Omit retentionPolicy to keep the secret's policy or apply the workspace default.
 	retentionPolicy: {
 		maxVersions: 10,
 		retentionDays: 365,

@@ -1,7 +1,7 @@
 /**
  * QNSI Crypto-Inventory (CBOM) - asset catalogue, discovery runs,
  * deprecation policies, PQC migration readiness. Wraps
- * `apps/crypto-inventory-service` (`/crypto/v1`).
+ * `services/crypto-inventory-service` (`/crypto/v1`).
  */
 
 import type { Internal, RequestOptions } from "./_internal.js";
@@ -130,6 +130,36 @@ export class CryptoInventoryClient {
 	 */
 	importAssets(body: Record<string, unknown>, opts?: Pick<RequestOptions, "idempotencyKey">) {
 		return this.internal.request("POST", `${PATH_PREFIX}/assets/import`, body, opts);
+	}
+
+	/**
+	 * Import a CycloneDX 1.6 or 1.7 CBOM (the parsed JSON document). Every
+	 * `cryptographic-asset` component (algorithm, certificate, protocol,
+	 * related-crypto-material) becomes an asset that keeps its `bom-ref` and
+	 * dependency edges; material that is not a key or secret is returned in
+	 * `skipped`. Re-importing the same document updates the same assets.
+	 */
+	importCbom(document: Record<string, unknown>, opts?: Pick<RequestOptions, "idempotencyKey">) {
+		return this.internal.request("POST", `${PATH_PREFIX}/assets/import/cbom`, { document }, opts);
+	}
+
+	/**
+	 * Import a CycloneDX (1.4 to 1.7) or SPDX 2.3 JSON SBOM. Components that are
+	 * known cryptographic libraries become `library` assets with their version
+	 * (algorithm "unknown", not assessed); every other component is returned in
+	 * `notRecognised`.
+	 */
+	importSbom(document: Record<string, unknown>, opts?: Pick<RequestOptions, "idempotencyKey">) {
+		return this.internal.request("POST", `${PATH_PREFIX}/assets/import/sbom`, { document }, opts);
+	}
+
+	/**
+	 * Import a CSV inventory (header row required; columns documented in the
+	 * crypto-inventory-service README). All-or-nothing: any invalid row returns
+	 * 400 with every row error and stores nothing.
+	 */
+	importCsv(csv: string, opts?: Pick<RequestOptions, "idempotencyKey">) {
+		return this.internal.request("POST", `${PATH_PREFIX}/assets/import/csv`, { csv }, opts);
 	}
 
 	/**

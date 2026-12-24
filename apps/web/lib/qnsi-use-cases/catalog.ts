@@ -2122,9 +2122,9 @@ export const QNSI_USE_CASES: readonly QnsiUseCase[] = [
 		owner: "Head of AI Platform · DPO · Security Engineering",
 		decision:
 			"How do we prove agent identity, disclosure and action provenance for interactive AI systems without breaking the product?",
-		pain: "EU AI Act Article 50 transparency duties apply from 2 August 2026 and OWASP agent-control guidance now expects attributable agent actions, but most stacks cannot show which model, which tool and which human approved an action.",
+		pain: "EU AI Act Article 50 transparency duties apply from 2 August 2026 and the OWASP Agent Control Standard calls for agents whose actions are traceable, so a stack must be able to show which model, which tool and which human approved an action.",
 		trigger:
-			"Article 50 in-force date (2 August 2026), OWASP Agentic Top 10 (2026) adoption, or a customer contract requiring AI provenance.",
+			"Article 50 application date (2 August 2026), OWASP Agentic Top 10 (2026) adoption, or a customer contract requiring AI provenance.",
 		qnsiAction:
 			"Record agent provenance with ML-DSA-signed action records, enforce tenant policy on AI surfaces, and retain audit-chain evidence for disclosure.",
 		deliverable:
@@ -2144,8 +2144,8 @@ export const QNSI_USE_CASES: readonly QnsiUseCase[] = [
 			"ML-DSA signed actions",
 			"AI transparency",
 		],
-		asOf: "2026-10-26",
-		reviewedAt: "2026-10-26",
+		asOf: "2026-12-18",
+		reviewedAt: "2026-12-18",
 		priority: "primary",
 	},
 	{
@@ -2157,7 +2157,7 @@ export const QNSI_USE_CASES: readonly QnsiUseCase[] = [
 			"How do we meet the CRA's actively-exploited-vulnerability and severe-incident reporting duties without leaking customer data in the process?",
 		pain: "CRA Article 14 reporting applies from September 2026 through the ENISA Single Reporting Platform, and manufacturers must report inside strict windows while protecting evidence and customer data.",
 		trigger:
-			"CRA Article 14 enforcement from 11 September 2026, or a notified-body conformity-assessment schedule.",
+			"CRA Article 14 reporting obligations applying from 11 September 2026, or a notified-body conformity-assessment schedule.",
 		qnsiAction:
 			"Scope affected products from inventory and CBOM records, encrypt and sign incident evidence, and govern the disclosure workflow with policy-controlled access.",
 		deliverable:
@@ -2173,8 +2173,8 @@ export const QNSI_USE_CASES: readonly QnsiUseCase[] = [
 			"product security",
 			"CBOM",
 		],
-		asOf: "2026-10-26",
-		reviewedAt: "2026-10-26",
+		asOf: "2026-12-18",
+		reviewedAt: "2026-12-18",
 		priority: "primary",
 	},
 	{
@@ -2184,9 +2184,9 @@ export const QNSI_USE_CASES: readonly QnsiUseCase[] = [
 		owner: "Federal Program Lead · Cryptography Lead · CISO",
 		decision:
 			"Which high-value asset systems can meet the accelerated PQC key-establishment deadline, and in what sequence?",
-		pain: "EO 14412 (June 2026) accelerates federal HVA and high-impact-system PQC key-establishment migration ahead of earlier timelines, and suppliers must show inventory, CBOM and a dated migration plan.",
+		pain: "EO 14412 (22 June 2026) has agencies review their HVA and high-impact-system inventory, transition those systems to PQC key establishment by 31 December 2030 and PQC signatures by 31 December 2031, and submit a plan to do so, and it orders CBOM minimum-elements guidance and a proposed FAR rule requiring covered contractors to comply with NIST FIPS, including the PQC FIPS, by 31 December 2030.",
 		trigger:
-			"EO 14412 direction and agency CIO milestones, alongside FedRAMP 2026 consolidated-rules reporting.",
+			"EO 14412 direction and agency PQC migration plans, alongside the FedRAMP Consolidated Rules for 2026, which take mandatory effect on 1 January 2027.",
 		qnsiAction:
 			"Classify HVA cryptography from inventory/CBOM records, plan FIPS 203/204/205 transitions, and publish signed migration evidence.",
 		deliverable:
@@ -2202,8 +2202,8 @@ export const QNSI_USE_CASES: readonly QnsiUseCase[] = [
 			"FedRAMP 2026",
 			"CBOM",
 		],
-		asOf: "2026-10-26",
-		reviewedAt: "2026-10-26",
+		asOf: "2026-12-18",
+		reviewedAt: "2026-12-18",
 		priority: "primary",
 	},
 	{
@@ -2213,7 +2213,7 @@ export const QNSI_USE_CASES: readonly QnsiUseCase[] = [
 		owner: "CISO · OT Security Lead · Compliance",
 		decision:
 			"How do we align cryptography and key custody with CSA CII CCOP 2026 without disrupting OT?",
-		pain: "CSA's 2026 CII Code of Practice raises expectations for cryptographic governance in critical information infrastructure, including key custody and crypto-policy evidence.",
+		pain: "CSA's Cybersecurity Code of Practice for CII 2026, issued 29 July 2026, requires CII owners to protect every CII cryptographic key against unauthorised access and to track and manage key lifecycles, reviewing those mechanisms at least every 12 months.",
 		trigger: "CSA CII CCOP 2026 adoption and CII regulatory review cycles.",
 		qnsiAction:
 			"Apply QNSI policy tiers with HSM custody, record crypto-policy evidence and stage quantum-safe transitions for CII segments.",
@@ -2230,8 +2230,8 @@ export const QNSI_USE_CASES: readonly QnsiUseCase[] = [
 			"OT security",
 			"Singapore CII",
 		],
-		asOf: "2026-10-26",
-		reviewedAt: "2026-10-26",
+		asOf: "2026-12-18",
+		reviewedAt: "2026-12-18",
 		priority: "primary",
 	},
 	{
@@ -2241,7 +2241,7 @@ export const QNSI_USE_CASES: readonly QnsiUseCase[] = [
 		owner: "Payments Security Lead · QSA Liaison · Platform Engineering",
 		decision:
 			"How do we evidence post-quantum signing and integrity for cardholder-data paths under PCI DSS 4.0.1?",
-		pain: "PCI DSS 4.0.1 expects cryptographic agility and documented key management, and assessors increasingly ask about PQC posture for future-dated obligations.",
+		pain: "PCI DSS v4.x requires documented key-management procedures and, under Requirement 12.3.3 (required since 31 March 2025), a cipher-suite and protocol inventory reviewed at least every 12 months with a documented strategy for anticipated changes in cryptographic vulnerabilities.",
 		trigger: "PCI DSS 4.0.1 assessment cycles and acquiring-bank PQC questionnaires.",
 		qnsiAction:
 			"Record cardholder-path signing operations with policy-enforced algorithms, produce audit-chain evidence and rehearse algorithm transitions.",
@@ -2258,8 +2258,8 @@ export const QNSI_USE_CASES: readonly QnsiUseCase[] = [
 			"crypto agility",
 			"payment security",
 		],
-		asOf: "2026-10-26",
-		reviewedAt: "2026-10-26",
+		asOf: "2026-12-18",
+		reviewedAt: "2026-12-18",
 		priority: "primary",
 	},
 	{
@@ -2269,9 +2269,9 @@ export const QNSI_USE_CASES: readonly QnsiUseCase[] = [
 		owner: "CTO · Data Protection Officer · Platform Lead",
 		decision:
 			"Can we offer customers in-region cryptographic custody without rebuilding the product?",
-		pain: "Sovereign-cloud and data-residency deals increasingly demand customer-controlled or in-region key custody with evidence, and multi-tenant SaaS stacks cannot answer with a single HSM vendor quote.",
+		pain: "A sovereign-cloud or data-residency deal can require customer-controlled or in-region key custody with evidence, which a multi-tenant SaaS stack cannot answer with a single HSM vendor quote.",
 		trigger:
-			"Enterprise RFP residency clauses, CSA Cloud CCOP expectations, or regulated-market entry.",
+			"Enterprise RFP residency clauses, CSA's announced Cloud Services Code of Practice (not yet published on 18 December 2026), or regulated-market entry.",
 		qnsiAction:
 			"Run tenant-bound custody in-region through QNSI BYOHSM/REST custody paths and policy tiers, with signed custody evidence.",
 		deliverable:
@@ -2287,8 +2287,8 @@ export const QNSI_USE_CASES: readonly QnsiUseCase[] = [
 			"crypto custody",
 			"multi-tenant SaaS",
 		],
-		asOf: "2026-10-26",
-		reviewedAt: "2026-10-26",
+		asOf: "2026-12-18",
+		reviewedAt: "2026-12-18",
 		priority: "primary",
 	},
 ] as const;

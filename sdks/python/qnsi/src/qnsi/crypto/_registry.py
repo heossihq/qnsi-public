@@ -31,10 +31,13 @@ KEM_ALGORITHMS: dict[str, tuple[str, ...]] = {
 }
 
 SIGNATURE_ALGORITHMS: dict[str, tuple[str, ...]] = {
-    # FIPS 204 - ML-DSA
-    "ML-DSA-44": ("ML-DSA-44", "Dilithium2"),
-    "ML-DSA-65": ("ML-DSA-65", "Dilithium3"),
-    "ML-DSA-87": ("ML-DSA-87", "Dilithium5"),
+    # FIPS 204 - ML-DSA. Only the FIPS 204 mechanism is listed: round-3
+    # Dilithium (liboqs "Dilithium2/3/5") is not FIPS 204 ML-DSA and is not
+    # interoperable with it, so it must never run under an ML-DSA name. A liboqs
+    # build without ML-DSA fails closed instead.
+    "ML-DSA-44": ("ML-DSA-44",),
+    "ML-DSA-65": ("ML-DSA-65",),
+    "ML-DSA-87": ("ML-DSA-87",),
     # FIPS 205 - SLH-DSA. liboqs 0.16.0 ships these under the underscore-
     # uppercase internal identifiers. Older builds may still expose SPHINCS+.
     "SLH-DSA-SHA2-128f": (

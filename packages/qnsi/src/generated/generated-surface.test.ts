@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import {
 	resolveManifestExternalPath,
+	SDK_SURFACE_OWNERS,
 	SERVICE_PROXY_DESCRIPTORS,
 } from "@heossihq/qnsi-enforcement-contract/service-proxy-descriptors";
 import { describe, expect, it, vi } from "vitest";
@@ -52,14 +53,16 @@ describe("generated customer surface clients", () => {
 			const manifest = JSON.parse(
 				readFileSync(
 					new URL(
-						`../../../../apps/${descriptor.manifestDirectory}/service.manifest.json`,
+						`../../../../services/${descriptor.manifestDirectory}/service.manifest.json`,
 						import.meta.url,
 					),
 					"utf8",
 				),
 			) as { serviceName: string; routes: { method: string; path: string; audience: string }[] };
+			// A service in SDK_SURFACE_OWNERS (pki-service) is published under its owner's surface.
+			const surface = SDK_SURFACE_OWNERS[manifest.serviceName] ?? manifest.serviceName;
 			for (const route of manifest.routes)
-				audiences.set(`${manifest.serviceName} ${route.method} ${route.path}`, route.audience);
+				audiences.set(`${surface} ${route.method} ${route.path}`, route.audience);
 		}
 		for (const operation of QNSI_OPERATIONS)
 			expect(
@@ -85,7 +88,7 @@ describe("generated customer surface clients", () => {
 			const manifest = JSON.parse(
 				readFileSync(
 					new URL(
-						`../../../../apps/${descriptor.manifestDirectory}/service.manifest.json`,
+						`../../../../services/${descriptor.manifestDirectory}/service.manifest.json`,
 						import.meta.url,
 					),
 					"utf8",

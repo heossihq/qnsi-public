@@ -1,6 +1,6 @@
 /**
  * QNSI Vault - PQC-encrypted secret storage with versioning, rotation,
- * and deletion. Wraps `apps/vault-service` (`/vault/v1`).
+ * and deletion. Wraps `services/vault-service` (`/vault/v1`).
  */
 
 import type { Internal, RequestOptions } from "./_internal.js";
@@ -16,7 +16,10 @@ function resourceSegment(value: string): string {
 export interface DynamicSecretConfigRequest {
 	readonly name: string;
 	readonly engineType: string;
-	readonly connectionRef: string;
+	/** Operations-approved Secrets Manager reference. Give exactly one of the two. */
+	readonly connectionRef?: string;
+	/** Id of a designated Vault secret in your workspace holding the admin connection as JSON. */
+	readonly connectionSecretId?: string;
 	readonly secretType?: string;
 	readonly roleTemplate?: Record<string, unknown>;
 	readonly defaultTtlSeconds?: number;
@@ -134,7 +137,10 @@ export class VaultClient {
 		return this.internal.request("GET", `${PATH_PREFIX}/dynamic-secrets/engines`);
 	}
 
-	/** Requires an approved connection reference, never inline administrator credentials. */
+	/**
+	 * Names the admin connection by an operations-approved reference or a designated Vault secret
+	 * in the workspace, never inline administrator credentials.
+	 */
 	createDynamicSecretConfig(
 		request: DynamicSecretConfigRequest,
 		opts?: Pick<RequestOptions, "idempotencyKey">,

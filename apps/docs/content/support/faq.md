@@ -164,12 +164,12 @@ Yes. You can upgrade anytime through the cloud portal with immediate effect. Dow
 
 QNSI publishes one unified SDK per supported language:
 
-- **TypeScript / Node.js:** `@heossihq/qnsi` 0.9.1 on npm. It exposes all 11 service clients and installs the `qnsi` command-line interface.
+- **TypeScript / Node.js:** `@heossihq/qnsi` 0.10.0 on npm. It exposes all 11 service clients and installs the `qnsi` command-line interface.
 - **Python:** `qnsi` 0.5.0 on PyPI.
 - **Go:** `github.com/heossihq/qnsi-public/sdks/go/qnsi`.
 - **Rust:** `qnsi` 0.5.0 on crates.io.
 - **JVM / Android:** `com.heossi:qnsi` 0.4.0 on Maven Central.
-- **AI tooling:** the hosted MCP server at `https://cloud.qnsi.heossi.com/api/mcp`.
+- **AI tooling:** the MCP server, npm package `@heossihq/qnsi-mcp` (stdio).
 
 The original TypeScript per-service packages remain available only for migration compatibility; new integrations should use `@heossihq/qnsi`. Host-agent deployment artifacts are provided through tenant onboarding rather than advertised as a public npm install. See the [SDK overview](/sdk/) for registry links and installation commands.
 
@@ -604,7 +604,7 @@ Yes. QNSI supports Kubernetes deployments:
 
 **Quick Start** (5 minutes):
 
-1. **Sign up**: [cloud.qnsi.heossi.com/auth](https://cloud.qnsi.heossi.com/auth)
+1. **Sign up**: [platform.qnsi.heossi.com/sign-in](https://platform.qnsi.heossi.com/sign-in)
 2. **Create tenant**: Provision your workspace
 3. **Install SDK**: `pnpm add @heossihq/qnsi` (or any SDK)
 4. **Authenticate**: Get API token from cloud portal
@@ -639,4 +639,4 @@ See [Getting Started Guide](/getting-started/overview) for detailed walkthrough.
 - **General inquiries**: contact@heossi.com
 - **Security issues**: qnsi-security@heossi.com
 - **Enterprise sales**: qnsi-sales@heossi.com
-- **Technical support**: [cloud.qnsi.heossi.com/support](https://cloud.qnsi.heossi.com/support)
+- **Technical support**: [qnsi.heossi.com/contact](https://qnsi.heossi.com/contact)

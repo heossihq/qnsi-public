@@ -124,7 +124,7 @@ export function toNistAlgorithmName(algorithm: string): string {
 	return ALGORITHM_TO_NIST[algorithm] ?? algorithm;
 }
 
-/** Default QNSP cloud API base URL. Get a free API key at https://cloud.qnsi.heossi.com/signup */
+/** Default QNSP cloud API base URL. Get a free API key at https://platform.qnsi.heossi.com/sign-in?mode=sign-up */
 export const DEFAULT_BASE_URL = "https://api.qnsi.heossi.com";
 
 export interface VaultClientConfig {
@@ -254,8 +254,17 @@ export interface DynamicSecretTemplate {
 export interface CreateDynamicSecretConfigRequest {
 	readonly name: string;
 	readonly engineType: DynamicSecretBackendType;
-	/** Reference to an approved admin connection in Secrets Manager, not credentials. */
-	readonly connectionRef: string;
+	/**
+	 * Reference to an admin connection QNSI operations approved in Secrets Manager. Give exactly
+	 * one of connectionRef and connectionSecretId.
+	 */
+	readonly connectionRef?: string;
+	/**
+	 * Id of a Vault secret in your own workspace that holds the admin connection as JSON. The
+	 * secret's metadata must carry qnsiPurpose "dynamic-secret-admin-connection" and qnsiEngineType
+	 * equal to engineType; TLS is required and the endpoint must be public.
+	 */
+	readonly connectionSecretId?: string;
 	readonly secretType?: DynamicSecretType;
 	readonly roleTemplate?: Record<string, unknown>;
 	/** @deprecated Historical configuration shape; never forwarded as admin credentials. */
@@ -275,6 +284,8 @@ export interface DynamicSecretConfig {
 	readonly backendType?: DynamicSecretBackendType;
 	readonly engineType?: DynamicSecretBackendType | null;
 	readonly connectionRef?: string | null;
+	/** Set when the admin connection is a Vault secret in the workspace. */
+	readonly connectionSecretId?: string | null;
 	readonly defaultTtlSeconds: number;
 	readonly maxTtlSeconds: number;
 	readonly enabled: boolean;
@@ -430,9 +441,9 @@ export interface LeakageAutoRemediation {
 	readonly requireApproval?: boolean;
 }
 
+/** How often the scheduled scan runs this policy; last-run time is read from recorded scans. */
 export interface LeakageScanSchedule {
 	readonly intervalMinutes?: number;
-	readonly lastScanAt?: string;
 }
 
 export interface CreateLeakagePolicyRequest {
@@ -539,7 +550,20 @@ export interface UpdateLeakageIncidentStatusRequest {
 	readonly tenantId?: string;
 }
 
+/**
+ * Policy creation accepts only what the scan acts on: scanSources ["internal_scan"], no threat
+ * feeds, no alert channels (webhookUrl, emailRecipients, slackChannel) and the remediation action
+ * "revoke_leases". Anything else is refused with 400 and a code naming what is not integrated.
+ */
+export type LeakagePolicyRefusalCode =
+	| "SOURCE_NOT_SCANNED"
+	| "THREAT_FEED_NOT_INTEGRATED"
+	| "ALERT_CHANNEL_NOT_DELIVERED"
+	| "REMEDIATION_NOT_IMPLEMENTED";
+
 export interface TriggerLeakageScanRequest {
+	/** Apply this policy's targets, severity threshold and remediation; default scans every secret. */
+	readonly policyId?: string;
 	readonly secretIds?: readonly string[];
 	readonly sources?: readonly LeakageSource[];
 	readonly threatFeeds?: readonly ThreatFeedProvider[];
@@ -547,11 +571,50 @@ export interface TriggerLeakageScanRequest {
 	readonly tenantId?: string;
 }
 
+export type LeakageCheck =
+	| "known_example_credential"
+	| "default_password"
+	| "weak_value"
+	| "duplicate_value";
+
+export interface LeakageScanFinding {
+	readonly secretId: string;
+	readonly check: LeakageCheck;
+	readonly severity: LeakageSeverity;
+	readonly detail: string;
+	readonly incidentId: string | null;
+	readonly incidentOpened: boolean;
+}
+
+/**
+ * A completed scan of the workspace's own vault. results.sources.notScanned lists what was not
+ * examined (external sources and threat feeds are never queried).
+ */
 export interface TriggerLeakageScanResponse {
 	readonly scanId: string;
-	readonly status: string;
+	readonly status: "completed";
+	readonly policyId: string | null;
+	readonly trigger: "manual" | "scheduled";
 	readonly startedAt: string;
-	readonly message: string;
+	readonly completedAt: string;
+	readonly incidentsFound: number;
+	readonly results: {
+		readonly engine: string;
+		readonly sources: {
+			readonly scanned: readonly string[];
+			readonly notScanned: readonly { readonly source: string; readonly reason: string }[];
+			readonly threatFeedsNotQueried: readonly string[];
+		};
+		readonly secrets: {
+			readonly considered: number;
+			readonly scanned: number;
+			readonly outOfScope: number;
+			readonly unreadable: readonly string[];
+			readonly notFound: readonly string[];
+		};
+		readonly findings: readonly LeakageScanFinding[];
+		readonly [key: string]: unknown;
+	};
 }
 
 export interface LeakageStats {
@@ -588,11 +651,11 @@ export interface LeakageStats {
 
 export type SecretVersionState = "active" | "deprecated" | "archived" | "destroyed";
 
-export interface VersionRotationPolicy {
-	readonly enabled?: boolean;
-	readonly intervalDays?: number;
-	readonly notifyBeforeDays?: number;
-}
+/**
+ * Always empty on new versions: history versions do not rotate themselves. Rotate through
+ * rotateSecret and the secret's rotation policy.
+ */
+export type VersionRotationPolicy = Readonly<Record<string, unknown>>;
 
 export interface VersionRetentionPolicy {
 	readonly maxVersions?: number;
@@ -605,7 +668,7 @@ export interface CreateSecretVersionRequest {
 	readonly secretId: string;
 	readonly value: string;
 	readonly metadata?: Record<string, unknown>;
-	readonly rotationPolicy?: VersionRotationPolicy;
+	/** Omitted: the workspace's default named retention policy applies when the secret has none. */
 	readonly retentionPolicy?: VersionRetentionPolicy;
 	readonly changeReason?: string;
 	readonly approvedBy?: string;
@@ -770,7 +833,7 @@ export class VaultClient {
 		if (!config.apiKey || config.apiKey.trim().length === 0) {
 			throw new Error(
 				"QNSP Vault SDK: apiKey is required. " +
-					"Get your free API key at https://cloud.qnsi.heossi.com/signup - " +
+					"Get your free API key at https://platform.qnsi.heossi.com/sign-in?mode=sign-up - " +
 					"no credit card required (FREE tier: 10 GB storage, 50,000 API calls/month). " +
 					"Docs: https://docs.qnsi.heossi.com/sdk/vault-sdk",
 			);
@@ -1096,7 +1159,10 @@ export class VaultClient {
 			body: {
 				name: config.name,
 				engineType: config.engineType,
-				connectionRef: config.connectionRef,
+				...(config.connectionRef !== undefined ? { connectionRef: config.connectionRef } : {}),
+				...(config.connectionSecretId !== undefined
+					? { connectionSecretId: config.connectionSecretId }
+					: {}),
 				...(config.secretType !== undefined ? { secretType: config.secretType } : {}),
 				...(config.roleTemplate !== undefined ? { roleTemplate: config.roleTemplate } : {}),
 				...(config.defaultTtlSeconds !== undefined
@@ -1436,6 +1502,7 @@ export class VaultClient {
 
 		return this.request<TriggerLeakageScanResponse>("POST", path, {
 			body: {
+				...(request?.policyId !== undefined ? { policyId: request.policyId } : {}),
 				...(request?.secretIds !== undefined ? { secretIds: request.secretIds } : {}),
 				...(request?.sources !== undefined ? { sources: request.sources } : {}),
 				...(request?.threatFeeds !== undefined ? { threatFeeds: request.threatFeeds } : {}),
@@ -1493,7 +1560,6 @@ export class VaultClient {
 				secretId: request.secretId,
 				value: request.value,
 				...(request.metadata !== undefined ? { metadata: request.metadata } : {}),
-				...(request.rotationPolicy !== undefined ? { rotationPolicy: request.rotationPolicy } : {}),
 				...(request.retentionPolicy !== undefined
 					? { retentionPolicy: request.retentionPolicy }
 					: {}),

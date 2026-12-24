@@ -2,7 +2,7 @@
 // Cryptographic Bill of Materials (CBOM): asset catalogue, discovery
 // runs, deprecation policies, and PQC migration readiness.
 //
-// Wraps `apps/crypto-inventory-service` (see /proxy/crypto in production).
+// Wraps `services/crypto-inventory-service` (see /proxy/crypto in production).
 // Requires the `crypto-attestation-cbom` add-on for full functionality.
 package cryptoinventory
 

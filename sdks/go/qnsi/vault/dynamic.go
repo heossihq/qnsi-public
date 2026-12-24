@@ -8,16 +8,19 @@ import (
 	"strconv"
 )
 
-// DynamicSecretConfigRequest uses an approved connection reference, not inline admin credentials.
+// DynamicSecretConfigRequest names the admin connection, never inline admin credentials. Set exactly
+// one of ConnectionRef (operations-approved Secrets Manager reference) and ConnectionSecretID (a
+// designated Vault secret in the workspace holding the connection as JSON).
 type DynamicSecretConfigRequest struct {
-	Name              string         `json:"name"`
-	EngineType        string         `json:"engineType"`
-	ConnectionRef     string         `json:"connectionRef"`
-	SecretType        string         `json:"secretType,omitempty"`
-	RoleTemplate      map[string]any `json:"roleTemplate,omitempty"`
-	DefaultTTLSeconds *int           `json:"defaultTtlSeconds,omitempty"`
-	MaxTTLSeconds     *int           `json:"maxTtlSeconds,omitempty"`
-	TenantID          string         `json:"tenantId,omitempty"`
+	Name               string         `json:"name"`
+	EngineType         string         `json:"engineType"`
+	ConnectionRef      string         `json:"connectionRef,omitempty"`
+	ConnectionSecretID string         `json:"connectionSecretId,omitempty"`
+	SecretType         string         `json:"secretType,omitempty"`
+	RoleTemplate       map[string]any `json:"roleTemplate,omitempty"`
+	DefaultTTLSeconds  *int           `json:"defaultTtlSeconds,omitempty"`
+	MaxTTLSeconds      *int           `json:"maxTtlSeconds,omitempty"`
+	TenantID           string         `json:"tenantId,omitempty"`
 }
 
 type DynamicCredentialsRequest struct {

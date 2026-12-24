@@ -16,9 +16,20 @@ import type { Command } from "commander";
 
 import cliPackage from "../../../package.json" with { type: "json" };
 import type { CodeCryptoFinding, ScanSummary } from "../../code-scan/index.js";
-import { RULE_SET_VERSION, scanDirectory } from "../../code-scan/index.js";
+import {
+	type DependencyScan,
+	dependencySbom,
+	type ImageInventory,
+	imageSbom,
+	inventoryImage,
+	RULE_SET_VERSION,
+	repositorySerialNumber,
+	scanDependencies,
+	scanDirectory,
+} from "../../code-scan/index.js";
 import type { CliConfig } from "../config.js";
 import { EXIT_CODES } from "../config.js";
+import { getAuthHeaders } from "../utils/auth.js";
 import { printError, printJson, printSuccess, printTable } from "../utils/output.js";
 
 const UPLOAD_TIMEOUT_MS = 30_000;
@@ -313,6 +324,64 @@ async function uploadReport(
 	return true;
 }
 
+/** Components per SBOM upload: keeps each request well under the service's 2 MiB body limit. */
+export const DEPS_UPLOAD_CHUNK = 2000;
+
+interface CryptoDepsOptions {
+	readonly exclude?: string;
+	readonly upload?: boolean;
+	readonly repoId?: string;
+	readonly format?: "table" | "sbom";
+}
+
+interface SbomImportAnswer {
+	readonly summary?: { readonly total?: number };
+	readonly message?: string;
+}
+
+/** Sends the SBOM in chunks that share its serial number, so the import stays idempotent. */
+async function uploadSbom(
+	config: CliConfig,
+	sbom: Record<string, unknown>,
+): Promise<number | null> {
+	if (!config.apiKey && !config.serviceId) {
+		printError("--upload requires QNSI_API_KEY");
+		return null;
+	}
+	const headers = await getAuthHeaders(config);
+	const url = `${(config.edgeGatewayUrl as string).replace(/\/$/, "")}/proxy/crypto/v1/assets/import/sbom`;
+	const components = sbom["components"] as unknown[];
+	let stored = 0;
+	for (let start = 0; start === 0 || start < components.length; start += DEPS_UPLOAD_CHUNK) {
+		const document = { ...sbom, components: components.slice(start, start + DEPS_UPLOAD_CHUNK) };
+		const response = await fetch(url, {
+			method: "POST",
+			headers,
+			body: JSON.stringify({ document }),
+			signal: AbortSignal.timeout(UPLOAD_TIMEOUT_MS),
+		});
+		const answer = (await response.json().catch(() => ({}))) as SbomImportAnswer;
+		if (response.status !== 201) {
+			printError(`Upload failed: ${response.status} ${answer.message ?? ""}`.trim());
+			return null;
+		}
+		stored += answer.summary?.total ?? 0;
+	}
+	return stored;
+}
+
+interface CryptoImageOptions {
+	readonly platform: string;
+	readonly format?: "table" | "sbom";
+	readonly upload?: boolean;
+}
+
+function imageCredentials(): { username: string; password: string } | null {
+	const username = process.env["QNSI_REGISTRY_USERNAME"];
+	const password = process.env["QNSI_REGISTRY_PASSWORD"];
+	return username && password ? { username, password } : null;
+}
+
 export function registerCryptoScanCommands(program: Command, config: CliConfig): void {
 	const crypto = program
 		.command("crypto")
@@ -420,6 +489,123 @@ export function registerCryptoScanCommands(program: Command, config: CliConfig):
 					process.exit(EXIT_CODES.INVALID_ARGUMENTS);
 					return;
 				}
+			}
+		});
+
+	crypto
+		.command("image <reference>")
+		.description(
+			"Pull a container image (OCI Distribution API) and report its Debian and Alpine packages and the packages its lockfiles pin; --upload adds the cryptographic libraries to the inventory",
+		)
+		.option("--platform <os/arch[/variant]>", "Platform of a multi-platform image", "linux/amd64")
+		.option("--format <format>", "Output format: table | sbom", "table")
+		.option("--upload", "Import the SBOM into the QNSI crypto inventory (requires QNSI_API_KEY)")
+		.action(async (reference: string, options: CryptoImageOptions) => {
+			if (options.format !== "table" && options.format !== "sbom") {
+				printError("--format must be table or sbom");
+				process.exit(EXIT_CODES.INVALID_ARGUMENTS);
+				return;
+			}
+			let inventory: ImageInventory;
+			try {
+				inventory = await inventoryImage(reference, {
+					platform: options.platform,
+					credentials: imageCredentials(),
+				});
+			} catch (err) {
+				printError(`Image scan failed: ${(err as Error).message}`);
+				process.exit(EXIT_CODES.GENERAL_ERROR);
+				return;
+			}
+			const sbom = imageSbom(inventory, cliPackage.version);
+			if (options.format === "sbom") {
+				printJson(sbom);
+			} else {
+				printTable({
+					image: `${inventory.reference.registry}/${inventory.reference.repository}:${inventory.reference.reference}`,
+					digest: inventory.manifestDigest,
+					os: inventory.osId ?? "unknown",
+					osPackages: inventory.packages.length,
+					lockfilePackages: inventory.dependencies.length,
+				});
+			}
+			if (inventory.unreadDatabase) {
+				printError(
+					`${inventory.unreadDatabase} is a SUSE package database, which is not read: its OS packages are not in the SBOM. Lockfiles are.`,
+				);
+			}
+			if (options.upload) {
+				const stored = await uploadSbom(config, sbom);
+				if (stored === null) {
+					process.exit(EXIT_CODES.GENERAL_ERROR);
+					return;
+				}
+				printSuccess(
+					`Imported ${stored} cryptographic libraries from the image. Other packages are not cryptographic libraries QNSI recognises and were left out.`,
+				);
+			}
+		});
+
+	crypto
+		.command("deps [directory]")
+		.description(
+			"Read lockfiles (npm, pnpm, yarn, Cargo, Poetry, uv, pip, Go, NuGet) and report the dependency set as a CycloneDX SBOM; --upload adds the cryptographic libraries to the inventory",
+		)
+		.option("--format <format>", "Output format: table | sbom", "table")
+		.option("--exclude <dirs>", "Comma-separated extra directory names to skip")
+		.option("--upload", "Import the SBOM into the QNSI crypto inventory (requires QNSI_API_KEY)")
+		.option("--repo-id <id>", "Stable repository id; the same id updates the same assets")
+		.action(async (directory: string | undefined, options: CryptoDepsOptions) => {
+			const scannedPath = resolve(directory ?? ".");
+			if (options.format !== "table" && options.format !== "sbom") {
+				printError("--format must be table or sbom");
+				process.exit(EXIT_CODES.INVALID_ARGUMENTS);
+				return;
+			}
+			if (options.upload && !options.repoId) {
+				printError("--upload requires --repo-id (stable identifier used to dedupe rescans)");
+				process.exit(EXIT_CODES.INVALID_ARGUMENTS);
+				return;
+			}
+			let scan: DependencyScan;
+			try {
+				scan = await scanDependencies(
+					scannedPath,
+					options.exclude ? options.exclude.split(",").map((d) => d.trim()) : [],
+				);
+			} catch (err) {
+				printError(`Dependency scan failed: ${(err as Error).message}`);
+				process.exit(EXIT_CODES.GENERAL_ERROR);
+				return;
+			}
+			const sbom = dependencySbom(scan, {
+				serialNumber: repositorySerialNumber(options.repoId ?? scannedPath),
+				subject: basename(scannedPath),
+				toolVersion: cliPackage.version,
+			});
+			const components = sbom["components"] as unknown[];
+			if (options.format === "sbom") {
+				printJson(sbom);
+			} else {
+				printTable(
+					scan.lockfiles.map((lockfile) => ({
+						lockfile,
+						dependencies: scan.dependencies.filter((d) => d.lockfile === lockfile).length,
+					})),
+				);
+				printSuccess(
+					`${components.length} distinct packages in ${scan.lockfiles.length} lockfiles`,
+				);
+			}
+			if (options.upload) {
+				const stored = await uploadSbom(config, sbom);
+				if (stored === null) {
+					process.exit(EXIT_CODES.GENERAL_ERROR);
+					return;
+				}
+				printSuccess(
+					`Imported ${stored} cryptographic libraries. Other packages are not cryptographic libraries QNSI recognises and were left out.`,
+				);
 			}
 		});
 }

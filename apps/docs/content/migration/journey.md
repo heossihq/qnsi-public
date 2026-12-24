@@ -35,9 +35,9 @@ Before QNSI can measure anything, it needs source visibility.
 There are two discovery paths:
 
 - **Cloud/API connectors** for managed providers such as AWS KMS, AWS ACM, Azure Key Vault, GCP KMS, HashiCorp Vault, Cloudflare, and other supported external systems
-- **QNSI agents** installed in your environment for host-level, TLS, keystore, certificate, and on-prem or private-network discovery
+- **QNSI host agents** installed on each server you want covered, for host-local key files, keystores, certificates, and TLS certificates served on that host's own 127.0.0.1
 
-Use connectors when the source already exposes usable APIs. Use agents when the source is private, self-hosted, on-premises, or when you need host-local evidence.
+Use connectors when the source already exposes usable APIs. Use an agent when you need host-local evidence from a server, including private, self-hosted, or on-premises servers. An agent inventories only the host it runs on: it does not scan other hosts on the network, and the QNSI-side TLS probe refuses private (RFC 1918), loopback, and link-local addresses.
 
 ## 2. Discover
 

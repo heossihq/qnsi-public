@@ -36,7 +36,7 @@ Maven:
 </dependency>
 ```
 
-Get a free API key at <https://cloud.qnsi.heossi.com/auth>. The client performs
+Get a free API key at <https://platform.qnsi.heossi.com/sign-in>. The client performs
 the `POST /billing/v1/sdk/activate` handshake automatically on first use (see
 [SDK Activation](../sdk-activation.md)).
 

@@ -55,7 +55,7 @@ interface ActivationState {
  * Configuration for SDK activation.
  */
 export interface SdkActivationConfig {
-	/** QNSI API key (required - get one at https://cloud.qnsi.heossi.com/signup) */
+	/** QNSI API key (required - get one at https://platform.qnsi.heossi.com/sign-in?mode=sign-up) */
 	readonly apiKey: string;
 	/** SDK package identifier */
 	readonly sdkId: SdkIdentifier;
@@ -105,7 +105,7 @@ export async function activateSdk(config: SdkActivationConfig): Promise<SdkActiv
 		throw new SdkActivationError_(
 			"INVALID_API_KEY",
 			`QNSI ${config.sdkId}: apiKey is required. ` +
-				"Get your free API key at https://cloud.qnsi.heossi.com/signup - " +
+				"Get your free API key at https://platform.qnsi.heossi.com/sign-in?mode=sign-up - " +
 				"no credit card required (FREE tier: 10 GB storage, 50,000 API calls/month). " +
 				`Docs: https://docs.qnsi.heossi.com/sdk/${config.sdkId}`,
 			401,
@@ -172,7 +172,7 @@ export async function activateSdk(config: SdkActivationConfig): Promise<SdkActiv
 			throw new SdkActivationError_(
 				"INVALID_API_KEY",
 				`QNSI ${config.sdkId}: Invalid API key. ` +
-					"Get your API key at https://cloud.qnsi.heossi.com/api-keys",
+					"Get your API key at https://platform.qnsi.heossi.com/identity/tokens",
 				401,
 			);
 		}

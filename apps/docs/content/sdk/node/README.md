@@ -61,7 +61,7 @@ const signature = await qnsi.kms.sign(key.keyId, new TextEncoder().encode("hello
 const events = await qnsi.audit.listEvents({ limit: 20 });
 ```
 
-Get a free API key at <https://cloud.qnsi.heossi.com/auth>.
+Get a free API key at <https://platform.qnsi.heossi.com/sign-in>.
 
 ## TypeScript support
 

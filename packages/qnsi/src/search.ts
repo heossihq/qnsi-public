@@ -1,6 +1,6 @@
 /**
  * QNSI Search - encrypted vector search with SSE-X. Wraps
- * `apps/search-service` (`/search/v1`).
+ * `services/search-service` (`/search/v1`).
  */
 
 import type { Internal, RequestOptions } from "./_internal.js";

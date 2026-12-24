@@ -1,7 +1,7 @@
 // Package access is the QNSI Access-Control client - RBAC: roles,
 // permissions, role assignments.
 //
-// Wraps `apps/access-control-service` (see /proxy/access in production).
+// Wraps `services/access-control-service` (see /proxy/access in production).
 package access
 
 import (

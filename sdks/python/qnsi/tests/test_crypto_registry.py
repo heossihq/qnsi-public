@@ -31,3 +31,14 @@ def test_hqc_not_registered_fail_closed(name: str) -> None:
     assert registry.is_supported_kem(name) is False
     with pytest.raises(ValueError):
         registry.resolve_kem_candidates(name)
+def test_ml_dsa_never_falls_back_to_round3_dilithium() -> None:
+    """Round-3 Dilithium is not FIPS 204 ML-DSA; it must never run under an ML-DSA name."""
+    ml_dsa_entries = {
+        name: candidates
+        for name, candidates in registry.SIGNATURE_ALGORITHMS.items()
+        if name.startswith("ML-DSA-")
+    }
+    assert sorted(ml_dsa_entries) == ["ML-DSA-44", "ML-DSA-65", "ML-DSA-87"]
+    for name, candidates in ml_dsa_entries.items():
+        assert not any("dilithium" in candidate.lower() for candidate in candidates), name
+        assert registry.resolve_signature_candidates(name) == (name,)

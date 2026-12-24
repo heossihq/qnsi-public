@@ -15,7 +15,7 @@ Use this checklist alongside [Migration Journey to QNSI](/migration/journey). Th
 - [ ] Set up the QNSI tenant, roles, and credentials
 - [ ] Decide which discovery path is required per source: cloud/API connector, agent, or both
 - [ ] Connect managed providers such as AWS, Azure, GCP, HashiCorp Vault, or CDN/TLS sources
-- [ ] Install QNSI agents where sources are private, self-hosted, or only reachable from inside the environment
+- [ ] Install a QNSI host agent on each private, self-hosted, or on-prem server whose local key files, certificates, and localhost TLS need inventory (an agent covers only its own host)
 - [ ] Confirm the connected source list reflects the intended migration scope
 
 ## 2. Discover

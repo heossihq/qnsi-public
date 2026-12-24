@@ -8,7 +8,7 @@ from qnsi._service import _ServiceClient
 
 
 class SearchClient(_ServiceClient):
-    """Search client. Wraps ``apps/search-service`` (``/search/v1``)."""
+    """Search client. Wraps ``services/search-service`` (``/search/v1``)."""
 
     PATH_PREFIX = "/search/v1"
 

@@ -1,7 +1,7 @@
 ---
 
 title: SDK Overview
-version: 0.9.1
+version: 0.10.0
 last_updated: 2026-12-13
 copyright: © 2025-2026 HEOSSI. All rights reserved.
 license: Apache-2.0
@@ -42,7 +42,7 @@ For migration work, the SDKs are the application cutover surface. Discovery typi
 
 | Language                      | Package                                                                    | Version                | Source                                                                                    | Activation `sdkId` |
 | ----------------------------- | -------------------------------------------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------- | ------------------ |
-| TypeScript / Node.js          | [`@heossihq/qnsi`](https://www.npmjs.com/package/@heossihq/qnsi)           | 0.9.1                  | [`packages/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/packages/qnsi)       | `qnsi`             |
+| TypeScript / Node.js          | [`@heossihq/qnsi`](https://www.npmjs.com/package/@heossihq/qnsi)           | 0.10.0                 | [`packages/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/packages/qnsi)       | `qnsi`             |
 | Python                        | [`qnsi`](https://pypi.org/project/qnsi/)                                   | 0.5.0                  | [`sdks/python/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/python/qnsi) | `qnsi-python`      |
 | Go                            | `github.com/heossihq/qnsi-public/sdks/go/qnsi`                             | latest module revision | [`sdks/go/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/go/qnsi)         | `qnsi-go`          |
 | Rust                          | [`qnsi`](https://crates.io/crates/qnsi)                                    | 0.5.0                  | [`sdks/rust/qnsi/`](https://github.com/heossihq/qnsi-public/tree/main/sdks/rust/qnsi)     | `qnsi-rust`        |
@@ -72,11 +72,11 @@ These were the original split before consolidation. They remain installable for 
 
 The published npm integration tooling is:
 
-| Package              | Version | Description                                                                   |
-| -------------------- | ------- | ----------------------------------------------------------------------------- |
-| `@heossihq/qnsi`     | 0.9.1   | Unified Node.js SDK and `qnsi` CLI for automation, source scanning, and CI/CD |
+| Package          | Version | Description                                                                   |
+| ---------------- | ------- | ----------------------------------------------------------------------------- |
+| `@heossihq/qnsi` | 0.10.0  | Unified Node.js SDK and `qnsi` CLI for automation, source scanning, and CI/CD |
 
-The MCP server for AI assistants is hosted at `https://cloud.qnsi.heossi.com/api/mcp` (bearer API key); see [MCP Server](./mcp-server). To run it locally over stdio, install the npm package `@heossihq/qnsi-mcp` 0.6.1; see [Local (stdio) package](./mcp-server#local-stdio-package).
+The MCP server for AI assistants is the npm package `@heossihq/qnsi-mcp` 0.7.0, which runs locally over stdio and calls the QNSI API with your API key; see [MCP Server](./mcp-server).
 
 The TypeScript package also exports `@heossihq/qnsi/browser`, `@heossihq/qnsi/langchain`, `@heossihq/qnsi/llamaindex`, `@heossihq/qnsi/autogen`, `@heossihq/qnsi/activation`, and `@heossihq/qnsi/code-scan`. Install `@heossihq/qnsi` once, then import the required subpath; these are not separate packages.
 
@@ -108,7 +108,7 @@ If workloads are still calling the old KMS, old secret store, or old certificate
 - [`@heossihq/qnsi-tenant-sdk`](./tenant-sdk) - Health dashboard, quota forecasting
 - [`@heossihq/qnsi-ai-sdk`](./ai-sdk) - Model registry, bias monitoring, prompt injection
 - [`@heossihq/qnsi-crypto-inventory-sdk`](./crypto-inventory-sdk) - Certificate lifecycle, PQC readiness
-- [Hosted MCP server](./mcp-server) - MCP integration for AI assistants
+- [MCP server](./mcp-server) - MCP integration for AI assistants
 - [`@heossihq/qnsi-resilience`](./resilience) - Shared resilience primitives used by QNSI clients
 
 ## Requirements
@@ -342,7 +342,7 @@ See the [Tenant Crypto Policy Guide](/architecture/tenant-crypto-policy) for det
 
 ### AI Tooling & Automation
 
-- **MCP Server** (hosted at `https://cloud.qnsi.heossi.com/api/mcp`): Expose tenant-scoped QNSI tools to AI assistants
+- **MCP Server** (npm `@heossihq/qnsi-mcp`, stdio): Expose tenant-scoped QNSI tools to AI assistants
 - **CLI Automation** (`@heossihq/qnsi`): Script CI/CD workflows, scan source code, and perform operational tasks with the bundled `qnsi` binary
 - **Framework Integrations**: Connect through the MCP server or the unified language SDK for agent-framework workflows
 

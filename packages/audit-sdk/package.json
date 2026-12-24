@@ -61,7 +61,7 @@
 		"url": "https://github.com/heossihq/qnsi-public",
 		"directory": "packages/audit-sdk"
 	},
-	"homepage": "https://cloud.qnsi.heossi.com",
+	"homepage": "https://platform.qnsi.heossi.com",
 	"bugs": {
 		"url": "https://github.com/heossihq/qnsi-public/issues"
 	},

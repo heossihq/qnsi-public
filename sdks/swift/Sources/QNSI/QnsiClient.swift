@@ -67,7 +67,7 @@ public final class QnsiClient: Sendable {
     ) throws {
         guard !apiKey.trimmingCharacters(in: .whitespaces).isEmpty else {
             throw QnsiError.auth(
-                message: "api key required (sign up at https://cloud.qnsi.heossi.com/auth)",
+                message: "api key required (sign up at https://platform.qnsi.heossi.com/sign-in)",
                 code: "MISSING_API_KEY"
             )
         }

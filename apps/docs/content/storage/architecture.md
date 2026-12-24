@@ -7,7 +7,7 @@ copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
 
-- /apps/storage-service/src/config/env.ts
+- /services/storage-service/src/config/env.ts
 
 ---
 
@@ -17,7 +17,7 @@ The Storage Service provides encrypted object storage with client-side encryptio
 
 ## Service Configuration
 
-From `apps/storage-service/src/config/env.ts`:
+From `services/storage-service/src/config/env.ts`:
 
 | Setting              | Environment Variable                   | Default       |
 | -------------------- | -------------------------------------- | ------------- |

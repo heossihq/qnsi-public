@@ -9,7 +9,7 @@ source_files:
 
 - /packages/cryptography/src/provider.ts
 - /packages/shared-kernel/src/jwt.ts
-- /apps/kms-service/src/modules/keys/kem-envelope.ts
+- /services/kms-service/src/modules/keys/kem-envelope.ts
 
 ---
 
@@ -31,21 +31,23 @@ The `PqcAlgorithm` type in `packages/cryptography/src/provider.ts` names every a
 
 ## Signature Algorithms
 
-| Identifier                  | Standard name                     | JWT header                   | NIST category | Use case                        |
-| --------------------------- | --------------------------------- | ---------------------------- | ------------- | ------------------------------- |
-| `dilithium-2`               | ML-DSA-44 (FIPS 204)              | `Dilithium2`                 | 2             | JWT signing (default)           |
-| `dilithium-3`               | ML-DSA-65 (FIPS 204)              | `Dilithium3`                 | 3             | High-security tokens            |
-| `dilithium-5`               | ML-DSA-87 (FIPS 204)              | `Dilithium5`                 | 5             | Maximum security                |
-| `sphincs-shake-128f-simple` | SLH-DSA-SHAKE-128f (FIPS 205)     | `SPHINCS+-SHAKE-128f-simple` | 1             | Stateless hash-based            |
-| `sphincs-shake-256f-simple` | SLH-DSA-SHAKE-256f (FIPS 205)     | `SPHINCS+-SHAKE-256f-simple` | 5             | Stateless hash-based            |
-| `falcon-512`                | FN-DSA-512 (FIPS 206, unpublished) | `Falcon512`                  | 1             | Size-constrained                |
-| `falcon-1024`               | FN-DSA-1024 (FIPS 206, unpublished)| `Falcon1024`                 | 5             | Size-constrained, high security |
+| Identifier                  | Standard name                       | JWT header                                       | NIST category | Use case                        |
+| --------------------------- | ----------------------------------- | ------------------------------------------------ | ------------- | ------------------------------- |
+| `dilithium-2`               | ML-DSA-44 (FIPS 204)                | `Dilithium2` today, `ML-DSA-44` after the switch | 2             | JWT signing (default)           |
+| `dilithium-3`               | ML-DSA-65 (FIPS 204)                | `Dilithium3` today, `ML-DSA-65` after the switch | 3             | High-security tokens            |
+| `dilithium-5`               | ML-DSA-87 (FIPS 204)                | `Dilithium5` today, `ML-DSA-87` after the switch | 5             | Maximum security                |
+| `sphincs-shake-128f-simple` | SLH-DSA-SHAKE-128f (FIPS 205)       | none (not a JOSE algorithm)                      | 1             | Stateless hash-based            |
+| `sphincs-shake-256f-simple` | SLH-DSA-SHAKE-256f (FIPS 205)       | none (not a JOSE algorithm)                      | 5             | Stateless hash-based            |
+| `falcon-512`                | FN-DSA-512 (FIPS 206, unpublished)  | none (not a JOSE algorithm)                      | 1             | Size-constrained                |
+| `falcon-1024`               | FN-DSA-1024 (FIPS 206, unpublished) | none (not a JOSE algorithm)                      | 5             | Size-constrained, high security |
+
+auth-service tokens carry the legacy JWT headers `Dilithium2`, `Dilithium3` and `Dilithium5` until the RFC 9964 signer switch is completed in production; after the switch they carry the RFC 9964 identifiers `ML-DSA-44`, `ML-DSA-65` and `ML-DSA-87` ([RFC 9964](https://www.rfc-editor.org/info/rfc9964)). Verifiers accept both names during the deprecation window. auth-service publishes each verification key as an RFC 9964 `AKP` JWK in the `jwk` member of `GET /auth/jwt/public-key`. Only these three ML-DSA algorithms have registered JOSE identifiers, so QNSI refuses to sign or verify JWTs with SLH-DSA, FN-DSA or any other algorithm.
 
 The provider also accepts the other SLH-DSA parameter sets (SHA2 and SHAKE, 128/192/256, fast `f` and small `s`) under the same `sphincs-<hash>-<level><f|s>-simple` pattern. FN-DSA is not yet a standard: NIST selected Falcon and is still writing FIPS 206, which has not been published.
 
 ## QNSI Defaults
 
-From `apps/auth-service/src/config/env.ts`:
+From `services/auth-service/src/config/env.ts`:
 
 | Setting                            | Default Value |
 | ---------------------------------- | ------------- |

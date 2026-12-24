@@ -1,7 +1,7 @@
 /**
  * QNSI Auth - JWT issuance, refresh, revocation, WebAuthn passkeys, MFA,
  * federated identity (SAML / OIDC), risk-based authentication. Wraps
- * `apps/auth-service` (routes are `/auth/*`, no `/v1` segment).
+ * `services/auth-service` (routes are `/auth/*`, no `/v1` segment).
  */
 
 import type { Internal } from "./_internal.js";

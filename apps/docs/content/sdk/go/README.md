@@ -74,18 +74,18 @@ func main() {
 
 The SDK ships nine customer-facing modules that mirror the QNSI services callable through the edge gateway today:
 
-| Module                 | Source                                                                                                                                  | What it wraps                                  |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| `qnsi/vault`           | [vault/vault.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/vault/vault.go)                                         | `apps/vault-service` (`/vault/v1`)             |
-| `qnsi/kms`             | [kms/kms.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/kms/kms.go)                                                 | `apps/kms-service` (`/kms/v1`)                 |
-| `qnsi/audit`           | [audit/audit.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/audit/audit.go)                                         | `apps/audit-service` (`/audit/v1`)             |
-| `qnsi/tenant`          | [tenant/tenant.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/tenant/tenant.go)                                     | `apps/tenant-service` (`/tenant/v1`)           |
-| `qnsi/access`          | [access/access.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/access/access.go)                                     | `apps/access-control-service` (`/access/v1`)   |
-| `qnsi/billing`         | [billing/billing.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/billing/billing.go)                                 | `apps/billing-service` (`/billing/v1`)         |
-| `qnsi/cryptoinventory` | [cryptoinventory/cryptoinventory.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/cryptoinventory/cryptoinventory.go) | `apps/crypto-inventory-service` (`/crypto/v1`) |
-| `qnsi/storage`         | [storage/storage.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/storage/storage.go)                                 | `apps/storage-service` (`/storage/storage/v1`) |
-| `qnsi/search`          | [search/search.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/search/search.go)                                     | `apps/search-service` (`/search/v1`)           |
-| `qnsi/crypto`          | [crypto/](https://github.com/heossihq/qnsi-public/tree/main/sdks/go/qnsi/crypto)                                                        | `liboqs-go` 0.17.0 (local PQC primitives)      |
+| Module                 | Source                                                                                                                                  | What it wraps                                      |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `qnsi/vault`           | [vault/vault.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/vault/vault.go)                                         | `services/vault-service` (`/vault/v1`)             |
+| `qnsi/kms`             | [kms/kms.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/kms/kms.go)                                                 | `services/kms-service` (`/kms/v1`)                 |
+| `qnsi/audit`           | [audit/audit.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/audit/audit.go)                                         | `services/audit-service` (`/audit/v1`)             |
+| `qnsi/tenant`          | [tenant/tenant.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/tenant/tenant.go)                                     | `services/tenant-service` (`/tenant/v1`)           |
+| `qnsi/access`          | [access/access.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/access/access.go)                                     | `services/access-control-service` (`/access/v1`)   |
+| `qnsi/billing`         | [billing/billing.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/billing/billing.go)                                 | `services/billing-service` (`/billing/v1`)         |
+| `qnsi/cryptoinventory` | [cryptoinventory/cryptoinventory.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/cryptoinventory/cryptoinventory.go) | `services/crypto-inventory-service` (`/crypto/v1`) |
+| `qnsi/storage`         | [storage/storage.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/storage/storage.go)                                 | `services/storage-service` (`/storage/storage/v1`) |
+| `qnsi/search`          | [search/search.go](https://github.com/heossihq/qnsi-public/blob/main/sdks/go/qnsi/search/search.go)                                     | `services/search-service` (`/search/v1`)           |
+| `qnsi/crypto`          | [crypto/](https://github.com/heossihq/qnsi-public/tree/main/sdks/go/qnsi/crypto)                                                        | `liboqs-go` 0.17.0 (local PQC primitives)          |
 
 Every subclient also exposes `Do(ctx, method, path, body, query, idempotencyKey)` so endpoints not yet typed can be called without dropping to raw `net/http`.
 

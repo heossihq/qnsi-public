@@ -1,7 +1,7 @@
 """KMS client - server-side PQC key management.
 
 Mirrors the most-used methods of ``@heossihq/qnsi-kms-client`` from the TypeScript
-SDK family. Routes verified against ``apps/kms-service/src/routes/keys.ts``:
+SDK family. Routes verified against ``services/kms-service/src/routes/keys.ts``:
 
   POST   /kms/v1/keys                 - createKey
   GET    /kms/v1/keys                 - listKeys
@@ -54,7 +54,7 @@ class KmsClient(_ServiceClient):
     ) -> dict[str, Any]:
         """Create a new tenant-scoped key.
 
-        Wire contract (``createKeySchema`` in ``apps/kms-service/src/routes/keys.ts``):
+        Wire contract (``createKeySchema`` in ``services/kms-service/src/routes/keys.ts``):
         ``{ tenantId, keyId(required, 1-255), keyType(root|master|data|byok),
         algorithm(default AES-256-GCM), metadata }``. tenantId is injected by the
         base client; ``keyId`` is generated when not supplied; ``keyType`` defaults

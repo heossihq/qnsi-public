@@ -149,7 +149,7 @@ class AuthClientTest {
         for (key in listOf("", "   ")) {
             val ex = assertFailsWith<QnsiAuthException> { QnsiClient(key, server.url("/").toString()) }
             assertNull(ex.code)
-            assertEquals("qnsi: auth error: api key required (sign up at https://cloud.qnsi.heossi.com/auth)", ex.message)
+            assertEquals("qnsi: auth error: api key required (sign up at https://platform.qnsi.heossi.com/sign-in)", ex.message)
         }
         // Default base URL and timeout: construction alone performs no activation.
         val defaults = QnsiClient("key_test")

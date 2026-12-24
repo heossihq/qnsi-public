@@ -26,7 +26,7 @@ describe("auth utilities", () => {
 	const mockConfig: CliConfig = {
 		edgeGatewayUrl: null,
 		apiKey: null,
-		cloudPortalUrl: "https://cloud.qnsi.heossi.com",
+		cloudPortalUrl: "https://platform.qnsi.heossi.com",
 		authServiceUrl: "http://localhost:8081",
 		serviceId: "test-service-id",
 		serviceSecret: "test-secret",
@@ -177,7 +177,7 @@ describe("auth utilities", () => {
 describe("getAuthHeaders: the API-key path (what a customer has)", () => {
 	const base = {
 		edgeGatewayUrl: "https://api.qnsi.heossi.com",
-		cloudPortalUrl: "https://cloud.qnsi.heossi.com",
+		cloudPortalUrl: "https://platform.qnsi.heossi.com",
 		authServiceUrl: "https://api.qnsi.heossi.com",
 		serviceId: null,
 		serviceSecret: null,

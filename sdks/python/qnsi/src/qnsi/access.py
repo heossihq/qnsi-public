@@ -8,7 +8,7 @@ from qnsi._service import _ServiceClient
 
 
 class AccessClient(_ServiceClient):
-    """Access-control client. Wraps ``apps/access-control-service``
+    """Access-control client. Wraps ``services/access-control-service``
     (``/access/v1``)."""
 
     PATH_PREFIX = "/access/v1"

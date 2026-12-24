@@ -40,7 +40,7 @@ Webhook verification (ML-DSA-65, requires ``qnsi[crypto]``)::
     # checks the X-QNSI-Webhook-Timestamp window, then parses the raw body.
     event = parse_qnsi_webhook(body=raw_body, headers=request.headers)
 
-Free signup at https://cloud.qnsi.heossi.com/auth - no credit card.
+Free signup at https://platform.qnsi.heossi.com/sign-in - no credit card.
 """
 
 # DERIVED, never hand-typed. This literal said "0.4.0" while pip installed 0.4.1 and the

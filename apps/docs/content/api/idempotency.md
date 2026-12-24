@@ -7,8 +7,8 @@ copyright: © 2025 HEOSSI. All rights reserved.
 license: BSL-1.1
 source_files:
 
-- /apps/edge-gateway/src/routes/proxy.ts
-- /apps/platform-api/src/config/env.ts
+- /services/edge-gateway/src/routes/proxy.ts
+- /services/platform-api/src/config/env.ts
 
 ---
 

@@ -39,5 +39,5 @@
 //	ss, _     := kem.Decapsulate(enc.Ciphertext, sk)
 //	// ss == enc.SharedSecret
 //
-// Sign up for a free QNSI account at https://cloud.qnsi.heossi.com/auth.
+// Sign up for a free QNSI account at https://platform.qnsi.heossi.com/sign-in.
 package qnsi

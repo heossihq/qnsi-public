@@ -25,7 +25,7 @@ const DEFAULT_MAX_FINDINGS = 50_000;
 const BINARY_SNIFF_BYTES = 8 * 1024;
 
 /** Directories never worth scanning (build output, VCS, dependencies). */
-const SKIP_DIRS: ReadonlySet<string> = new Set([
+export const SKIP_DIRS: ReadonlySet<string> = new Set([
 	".git",
 	".hg",
 	".svn",

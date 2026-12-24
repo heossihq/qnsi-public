@@ -125,7 +125,7 @@
 			{
 				"view": "qnsi.kms",
 				"when": "!qnsi.signedIn",
-				"contents": "Create and rotate post-quantum keys in your QNSI workspace.\n[Sign In](command:qnsi.signIn)\n[Create a Free Account](https://cloud.qnsi.heossi.com/auth?mode=signup)"
+				"contents": "Create and rotate post-quantum keys in your QNSI workspace.\n[Sign In](command:qnsi.signIn)\n[Create a Free Account](https://platform.qnsi.heossi.com/sign-in?mode=sign-up)"
 			},
 			{
 				"view": "qnsi.vault",
